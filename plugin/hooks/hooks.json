@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/rebuttal-gate-record.sh"
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/read-honesty-gate-record.sh"
           },
           {
             "type": "command",

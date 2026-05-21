@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-# vibe-next / rebuttal-gate-detect.py
+# vibe-next / read-honesty-gate-detect.py
 #
-# Deterministic detector for the REBUTTAL-GATE.
+# Deterministic detector for the READ-HONESTY-GATE.
 # Reads the transcript_path JSONL of the current turn, extracts the
 # assistant's tool-trace claims ("ho letto", "I read", ...) and matches
 # them against the actual tool_use blocks in the same turn. Emits JSON on
 # stdout: {"gaps": [...]}.
 #
 # Invocation:
-#   python3 rebuttal-gate-detect.py <transcript_path> [<session_id_prefix>]
+#   python3 read-honesty-gate-detect.py <transcript_path> [<session_id_prefix>]
 #
 # Contract:
 #   - Pure stdlib. No network, no GH, no file writes outside cwd.

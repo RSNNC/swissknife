@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# vibe-next / rebuttal-gate-record.sh
+# vibe-next / read-honesty-gate-record.sh
 #
-# Stop hook for REBUTTAL-GATE. Reads the hook stdin, invokes
-# rebuttal-gate-detect.py on the transcript, and if the detector reports
+# Stop hook for READ-HONESTY-GATE. Reads the hook stdin, invokes
+# read-honesty-gate-detect.py on the transcript, and if the detector reports
 # non-empty `gaps`, returns a `decision: block` JSON to make CC rewrite
 # the falsified assertion.
 #
@@ -10,14 +10,14 @@
 #   - Loop guard: stop_hook_active=true -> exit 0 silently. Max 1 block
 #     per user turn, never re-block on the corrective turn.
 #   - No telemetry yet (separation of concerns: telemetry lives in
-#     Pezzo 6 telemetry-body-rebuttal.sh + telemetry-record.sh wiring).
+#     Pezzo 6 telemetry-body-read-honesty.sh + telemetry-record.sh wiring).
 #   - Block payload goes to stdout. Diagnostics to stderr. exit 0 on all
 #     paths to preserve hook hygiene; the JSON is what carries the block.
-#   - Kill switch: VIBE_REBUTTAL_GATE_DISABLE=1 -> exit 0 silently.
+#   - Kill switch: VIBE_READ_HONESTY_GATE_DISABLE=1 -> exit 0 silently.
 
 set -u
 
-if [ "${VIBE_REBUTTAL_GATE_DISABLE:-0}" = "1" ]; then
+if [ "${VIBE_READ_HONESTY_GATE_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
@@ -26,7 +26,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TMPFILES_TO_CLEAN=()
 trap 'rm -f "${TMPFILES_TO_CLEAN[@]}" 2>/dev/null || true' EXIT
 
-IN="$(mktemp -t vibe-rebuttal-stop-in.XXXXXX)"
+IN="$(mktemp -t vibe-read-honesty-stop-in.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$IN")
 cat > "$IN"
 
@@ -51,14 +51,14 @@ if [ "${STOP_ACTIVE:-0}" = "1" ]; then
 fi
 
 if [ -z "${TRANSCRIPT_PATH:-}" ] || [ ! -s "$TRANSCRIPT_PATH" ]; then
-  echo "rebuttal-gate-record: no transcript_path, skipping" >&2
+  echo "read-honesty-gate-record: no transcript_path, skipping" >&2
   exit 0
 fi
 
-DETECT_OUT="$(mktemp -t vibe-rebuttal-detect.XXXXXX)"
+DETECT_OUT="$(mktemp -t vibe-read-honesty-detect.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$DETECT_OUT")
 
-python3 "$HERE/rebuttal-gate-detect.py" "$TRANSCRIPT_PATH" "${SESSION_ID:0:8}" \
+python3 "$HERE/read-honesty-gate-detect.py" "$TRANSCRIPT_PATH" "${SESSION_ID:0:8}" \
   > "$DETECT_OUT" 2>/dev/null || true
 
 # Decide whether to block. Block iff `gaps` is a non-empty list.
@@ -80,7 +80,7 @@ fi
 # Compose a rewrite_hint reason from the gaps. We pick the FIRST gap's
 # evidence and quote it verbatim so the model can map the correction to
 # the exact claim. Multiple gaps get listed but the reason stays compact.
-REASON_FILE="$(mktemp -t vibe-rebuttal-reason.XXXXXX)"
+REASON_FILE="$(mktemp -t vibe-read-honesty-reason.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$REASON_FILE")
 
 python3 - "$DETECT_OUT" "$REASON_FILE" <<'PY' 2>/dev/null
@@ -92,7 +92,7 @@ except Exception:
 gaps = d.get("gaps") or []
 lines = []
 lines.append(
-    "REBUTTAL-GATE: one or more assertions in your previous response are "
+    "READ-HONESTY-GATE: one or more assertions in your previous response are "
     "contradicted by the actual tool-trace of this turn. Rewrite the "
     "response so each claim matches what the tools actually did. Do not "
     "argue with this notice — fix the claim."
@@ -123,7 +123,7 @@ REASON="$(cat "$REASON_FILE" 2>/dev/null || true)"
 if [ -z "$REASON" ]; then
   # Defensive: detector said gaps>0 but reason composition failed.
   # Better to skip than emit a malformed block.
-  echo "rebuttal-gate-record: reason compose failed, skipping" >&2
+  echo "read-honesty-gate-record: reason compose failed, skipping" >&2
   exit 0
 fi
 
@@ -143,14 +143,14 @@ except Exception:
 CWD_BASENAME="$(basename "$(pwd)" 2>/dev/null || echo unknown)"
 
 SIGNATURE="events"
-CATEGORY="rebuttal-gate"
+CATEGORY="read-honesty-gate"
 
-BODY_FILE="$(mktemp -t vibe-rebuttal-body.XXXXXX)"
+BODY_FILE="$(mktemp -t vibe-read-honesty-body.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$BODY_FILE")
-COMMENT_FILE="$(mktemp -t vibe-rebuttal-cmt.XXXXXX)"
+COMMENT_FILE="$(mktemp -t vibe-read-honesty-cmt.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$COMMENT_FILE")
 
-bash "$HERE/telemetry-body-rebuttal.sh" --mode create \
+bash "$HERE/telemetry-body-read-honesty.sh" --mode create \
   --signature "$SIGNATURE" \
   --session-id-prefix "${SESSION_ID:0:8}" \
   --cwd "$CWD_BASENAME" \
@@ -161,7 +161,7 @@ bash "$HERE/telemetry-body-rebuttal.sh" --mode create \
   --gh-version "$GH_VERSION" \
   > "$BODY_FILE" 2>/dev/null || true
 
-bash "$HERE/telemetry-body-rebuttal.sh" --mode comment \
+bash "$HERE/telemetry-body-read-honesty.sh" --mode comment \
   --signature "$SIGNATURE" \
   --session-id-prefix "${SESSION_ID:0:8}" \
   --gaps-file "$DETECT_OUT" \

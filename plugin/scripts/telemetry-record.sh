@@ -112,12 +112,24 @@ if [ ! -s "$BODY_FILE" ]; then
   echo "vibe-next-telemetry: empty body file, skipping create" >&2
   exit 0
 fi
+
+# Ensure the category label exists on the repo. gh issue create -l <label>
+# fails with "label not found" if the label was never created. Diagnosed
+# 2026-05-21 in dogfood: zero read-honesty-gate issues opened despite the
+# gate blocking because the category label did not exist. Create the label
+# idempotently before opening the issue; failure here is silent.
+gh label create "$CATEGORY" \
+  --repo "$REPO" \
+  --color "ededed" \
+  --description "Auto-created by VIBE NEXT telemetry-record.sh for detector category ${CATEGORY}" \
+  >/dev/null 2>&1 || true
+
 gh issue create \
   --repo "$REPO" \
   --title "$TITLE" \
   --label "$CATEGORY" \
   --label "telemetry" \
   -F "$BODY_FILE" >/dev/null 2>&1 \
-  || echo "vibe-next-telemetry: create failed (label missing/auth/rate-limit?), skipping" >&2
+  || echo "vibe-next-telemetry: create failed (auth/rate-limit?), skipping" >&2
 
 exit 0
