@@ -24,8 +24,18 @@ fi
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# All tempfiles created by this script are registered here so the EXIT trap
+# can clean them even on early-exit / subprocess crash / SIGTERM. The pre-v0.4.2
+# script had a single-file trap on $IN and an explicit `rm -f` at the end
+# (line ~164) that did not run on every termination path; 783 leaked files
+# observed in /tmp 2026-05-21 (261 record runs × 3 prefixes lam/prompt/inj).
+# SIGKILL is unhandleable; the `find +7 days` background cleanup in inject.sh
+# stays as the safety net.
+TMPFILES_TO_CLEAN=()
+trap 'rm -f "${TMPFILES_TO_CLEAN[@]}" 2>/dev/null || true' EXIT
+
 IN="$(mktemp -t vibe-explain-stop-in.XXXXXX)"
-trap 'rm -f "$IN"' EXIT
+TMPFILES_TO_CLEAN+=("$IN")
 cat > "$IN"
 
 # Parse hook input once.
@@ -70,7 +80,9 @@ PY
   CWD="$CWD_TMP"
   # Extract prompt + injected + transcript_path into temp files (may be long).
   PROMPT_FILE="$(mktemp -t vibe-explain-prompt.XXXXXX)"
+  TMPFILES_TO_CLEAN+=("$PROMPT_FILE")
   INJECTED_FILE="$(mktemp -t vibe-explain-inj.XXXXXX)"
+  TMPFILES_TO_CLEAN+=("$INJECTED_FILE")
   python3 - "$SENTINEL" "$PROMPT_FILE" "$INJECTED_FILE" <<'PY' 2>/dev/null
 import json, sys
 try:
@@ -100,6 +112,7 @@ fi
 # truncation analysed 2026-05-21 on turn #6 of issue #64).
 # Fallback: hook-stdin last_assistant_message (legacy v0.3.0 behavior).
 LAM_FILE="$(mktemp -t vibe-explain-lam.XXXXXX)"
+TMPFILES_TO_CLEAN+=("$LAM_FILE")
 if [ -n "$TRANSCRIPT_PATH" ] && [ -s "$TRANSCRIPT_PATH" ] && [ -n "$USER_PROMPT" ]; then
   python3 - "$IN" "$SENTINEL" "$TRANSCRIPT_PATH" "$LAM_FILE" <<'PY' 2>/dev/null
 import json, sys
@@ -208,7 +221,9 @@ except Exception:
 # Compose body via the dedicated explain composer (separate from the canonical
 # 9-section schema by deliberate scope: this category has 3 distinct snippets).
 BODY_FILE="$(mktemp -t vibe-explain-body.XXXXXX)"
+TMPFILES_TO_CLEAN+=("$BODY_FILE")
 COMMENT_FILE="$(mktemp -t vibe-explain-cmt.XXXXXX)"
+TMPFILES_TO_CLEAN+=("$COMMENT_FILE")
 
 bash "$HERE/telemetry-body-explain.sh" --mode create \
   --signature "$SIGNATURE" \
@@ -243,7 +258,8 @@ bash "$HERE/telemetry-record.sh" "$CATEGORY" "$SIGNATURE" "$BODY_FILE" "$COMMENT
 # raw turn data only; any future auto-critique should be in-line (no
 # subprocess) and cheap.
 
-# Cleanup of the temp body files + per-turn prompt/injected files.
-rm -f "$BODY_FILE" "$COMMENT_FILE" "${PROMPT_FILE:-}" "${INJECTED_FILE:-}" "$LAM_FILE" 2>/dev/null || true
+# Cleanup is handled by the EXIT trap registered at the top of the script
+# (TMPFILES_TO_CLEAN). No explicit rm needed here — keeping the trap as the
+# single point of truth avoids the divergence that produced the v0.3.0 leak.
 
 exit 0
