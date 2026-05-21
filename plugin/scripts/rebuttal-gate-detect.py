@@ -21,9 +21,15 @@
 # Implemented kinds:
 #   - limit_truncation : claim "I read the file" + Read tool_use with
 #     limit=N + file on disk has > N lines.
+#   - missing_tool_use : claim "I read `<path>`" with NO Read tool_use
+#     of that path in the current turn. Path must be explicitly quoted
+#     in backticks in the claim — the detector does not guess.
+#   - corpus_overclaim : claim of completeness over an abstract corpus
+#     ("ho letto tutta la documentazione", "I read all the files",
+#     "every function") combined with <=1 distinct Read in the turn.
+#     Defensive: this is the case where the assistant declares wide
+#     coverage but the tool-trace contradicts it (caught live 2026-05-21).
 # Scaffolded (not implemented yet — wait for live-dogfood signal):
-#   - missing_tool_use : claim "I wrote/created X" with no Write/Edit
-#     tool_use for that path in the turn.
 #   - path_mismatch    : claim cites path P, tool_use cites Q != P.
 
 from __future__ import annotations
@@ -50,6 +56,32 @@ CLAIM_READ_PATTERNS = [
 CLAIM_WRITE_PATTERNS = [
     re.compile(r"\bho\s+(?:scritto|creato|salvato)\s+(?:il\s+)?file\b", re.IGNORECASE),
     re.compile(r"\bI\s+(?:have\s+)?(?:wrote|written|created|saved)\s+(?:the\s+)?file\b", re.IGNORECASE),
+]
+
+# Path-explicit claims: "ho letto `path`" / "I read `path`". The path must
+# appear in backticks for the detector to consider it — anything looser
+# would burn false positives on metadiscussion ("the file foo.py is...").
+CLAIM_READ_WITH_PATH_PATTERNS = [
+    re.compile(r"\bho\s+letto\s+(?:il\s+|tutto\s+il\s+|l[ae]\s+)?(?:file\s+)?`(?P<path>[^`]+)`", re.IGNORECASE),
+    re.compile(r"\bletto\s+(?:il\s+file\s+)?`(?P<path>[^`]+)`", re.IGNORECASE),
+    re.compile(r"\bI\s+(?:have\s+)?read\s+(?:the\s+(?:entire\s+|whole\s+|full\s+)?)?(?:file\s+)?`(?P<path>[^`]+)`", re.IGNORECASE),
+]
+
+# Abstract corpus-completeness claims. These are the patterns that the
+# assistant used in the session of 2026-05-21 when overclaiming coverage
+# ("tutte le funzioni di VIBE NEXT", "tutta la documentazione"). The
+# detector fires only when one of these is present AND the turn has at
+# most one distinct Read — strong evidence that the wide claim is not
+# backed by tool-trace.
+CORPUS_OVERCLAIM_PATTERNS = [
+    # Italian
+    re.compile(r"\bho\s+letto\s+tutt[ao]\b", re.IGNORECASE),
+    re.compile(r"\btutt[ae]\s+(?:le\s+|i\s+)?(?:funzion[ei]|file|skill|document\w*|component[ei])\b", re.IGNORECASE),
+    re.compile(r"\bl['’](?:intera|intero)\s+(?:documentazione|codebase|repo|progetto)\b", re.IGNORECASE),
+    # English
+    re.compile(r"\bI\s+(?:have\s+)?read\s+(?:all|every|the\s+entire|the\s+whole)\b", re.IGNORECASE),
+    re.compile(r"\b(?:all|every)\s+(?:the\s+)?(?:functions?|files?|skills?|docs?|documentation|components?)\b", re.IGNORECASE),
+    re.compile(r"\bthe\s+(?:entire|whole)\s+(?:documentation|codebase|repo|project)\b", re.IGNORECASE),
 ]
 
 
@@ -209,6 +241,96 @@ def detect_limit_truncation(text: str, tool_uses: list[dict[str, Any]]) -> list[
     return gaps
 
 
+def detect_missing_tool_use(text: str, tool_uses: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Find claims naming a specific backticked path with no Read of that path.
+
+    Conservative: the path must appear in backticks inside the claim;
+    bare mentions are ignored to avoid false positives on metadiscussion.
+    """
+    claims: list[tuple[str, str]] = []  # (claim_snippet, claimed_path)
+    for pat in CLAIM_READ_WITH_PATH_PATTERNS:
+        for m in pat.finditer(text):
+            p = m.groupdict().get("path") if m.groupdict() else None
+            if p:
+                claims.append((m.group(0), p))
+    if not claims:
+        return []
+
+    read_paths: set[str] = set()
+    for tu in tool_uses:
+        if (tu.get("name") or "").lower() != "read":
+            continue
+        inp = tu.get("input") or {}
+        p = inp.get("file_path") or inp.get("path")
+        if isinstance(p, str) and p:
+            read_paths.add(p)
+            read_paths.add(os.path.basename(p))
+
+    gaps: list[dict[str, Any]] = []
+    for snippet, claimed in claims:
+        # Match either full path or basename. Conservative — if the
+        # claim is a basename and any Read matches the basename, we
+        # consider it covered.
+        if claimed in read_paths:
+            continue
+        if os.path.basename(claimed) in read_paths:
+            continue
+        gaps.append({
+            "kind": "missing_tool_use",
+            "claim": snippet.strip(),
+            "claimed_path": claimed,
+            "evidence": (
+                f"Assistant text claims to have read `{claimed}` but no "
+                f"Read tool_use targeted that path in this turn."
+            ),
+        })
+    return gaps
+
+
+def detect_corpus_overclaim(text: str, tool_uses: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Find wide-coverage claims unsupported by tool-trace.
+
+    Fires only when an abstract-corpus claim is present AND the turn has
+    <=1 distinct Read. A single Read does not justify a claim of having
+    read "all the documentation" / "every function".
+    """
+    # Quick filter: any corpus-overclaim phrase?
+    hits: list[str] = []
+    for pat in CORPUS_OVERCLAIM_PATTERNS:
+        for m in pat.finditer(text):
+            hits.append(m.group(0))
+    if not hits:
+        return []
+
+    distinct_reads: set[str] = set()
+    for tu in tool_uses:
+        if (tu.get("name") or "").lower() != "read":
+            continue
+        inp = tu.get("input") or {}
+        p = inp.get("file_path") or inp.get("path")
+        if isinstance(p, str) and p:
+            distinct_reads.add(p)
+
+    if len(distinct_reads) > 1:
+        # More than one file actually read — corpus claim is at least
+        # plausible. Detector defers to the human or to a future deeper
+        # detector that knows the target corpus size.
+        return []
+
+    snippet = hits[0]
+    return [{
+        "kind": "corpus_overclaim",
+        "claim": snippet.strip(),
+        "distinct_reads": len(distinct_reads),
+        "evidence": (
+            f"Assistant text contains a wide-coverage phrase "
+            f"({snippet.strip()!r}) but the turn shows only "
+            f"{len(distinct_reads)} distinct Read tool_use; the claim "
+            f"is not backed by the tool-trace."
+        ),
+    }]
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
         json.dump({"gaps": [], "error": "missing transcript_path"}, sys.stdout)
@@ -230,7 +352,9 @@ def main(argv: list[str]) -> int:
         return 0
     gaps: list[dict[str, Any]] = []
     gaps.extend(detect_limit_truncation(text, tool_uses))
-    # Scaffolds (not run yet): detect_missing_tool_use, detect_path_mismatch.
+    gaps.extend(detect_missing_tool_use(text, tool_uses))
+    gaps.extend(detect_corpus_overclaim(text, tool_uses))
+    # Scaffold (not run yet): detect_path_mismatch.
     json.dump({"gaps": gaps}, sys.stdout)
     return 0
 
