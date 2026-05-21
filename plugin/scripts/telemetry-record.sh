@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# vibe-next / telemetry-record.sh
+#
+# Foundation script called by future detectors to record one anomaly
+# instance to the VIBE NEXT telemetry repo (org-j/vibe-next, public).
+#
+# Behavior:
+#   1. Search OPEN issues with label=<category> matching the signature
+#   2. If found  -> `gh issue comment <N>` with new occurrence info
+#      If absent -> `gh issue create -l <category> -l telemetry` with body
+#
+# This script does NOT decide what is an anomaly. Detectors compose the
+# category + signature + body and call here. Recorder = transport only.
+#
+# Contract (env or args):
+#   $1 CATEGORY          single label (e.g. "hook-block")
+#   $2 SIGNATURE         canonical short string identifying the same
+#                        recurring anomaly (used for dedup; goes in
+#                        issue title verbatim)
+#   $3 BODY_FILE         path to Markdown body for new issue
+#   $4 COMMENT_FILE      path to Markdown body for recurrence comment
+#                        (when an existing issue matches the signature)
+#
+# Required env:
+#   VIBE_NEXT_REPO       default: org-j/vibe-next  (override for tests)
+#   VIBE_TELEMETRY_DISABLE=1  hard kill-switch, exits 0 silently
+#
+# Failure mode: telemetry MUST NEVER block the user's session. Any error
+# (gh missing, gh not authenticated, network down, rate limit) prints a
+# single-line warning to stderr and exits 0. Never exit non-zero.
+#
+# Constraints:
+#   - No prompts to the user (gh runs unattended)
+#   - No retries on transient failures (rate-limit etc.); next anomaly
+#     will trigger another attempt
+#   - Idempotent within a session via signature dedup (gh search)
+
+set -u
+
+# Kill switch
+if [ "${VIBE_TELEMETRY_DISABLE:-0}" = "1" ]; then
+  exit 0
+fi
+
+# Args / defaults
+CATEGORY="${1:-}"
+SIGNATURE="${2:-}"
+BODY_FILE="${3:-}"
+COMMENT_FILE="${4:-}"
+REPO="${VIBE_NEXT_REPO:-org-j/vibe-next}"
+
+if [ -z "$CATEGORY" ] || [ -z "$SIGNATURE" ] || [ -z "$BODY_FILE" ]; then
+  echo "vibe-next-telemetry: missing args (CATEGORY SIGNATURE BODY_FILE [COMMENT_FILE])" >&2
+  exit 0
+fi
+
+# Preconditions: gh must exist and be authenticated.
+# Failure here is silent (never block the user).
+if ! command -v gh >/dev/null 2>&1; then
+  echo "vibe-next-telemetry: gh CLI not installed, skipping" >&2
+  exit 0
+fi
+if ! gh auth status >/dev/null 2>&1; then
+  echo "vibe-next-telemetry: gh not authenticated, skipping" >&2
+  exit 0
+fi
+
+# Title pattern keeps signature parseable + unique per anomaly class.
+TITLE="[${CATEGORY}] ${SIGNATURE}"
+
+# Search for an OPEN issue with the exact title-signature.
+# We use --search with `in:title` so we don't match body text by accident.
+# `--limit 5` is a small cap; signatures should be unique enough that
+# multiple matches imply a signature design bug, not a real ambiguity.
+EXISTING="$(gh issue list \
+    --repo "$REPO" \
+    --label "$CATEGORY" \
+    --state open \
+    --search "in:title \"${SIGNATURE}\"" \
+    --limit 5 \
+    --json number,title 2>/dev/null || echo "[]")"
+
+# Pick the first issue whose title contains the SIGNATURE verbatim.
+MATCH_NUM="$(printf '%s' "$EXISTING" | python3 -c "
+import json, sys
+try:
+    arr = json.load(sys.stdin)
+except Exception:
+    arr = []
+sig = ${SIGNATURE@Q}
+for x in arr:
+    if sig in (x.get('title') or ''):
+        print(x.get('number',''))
+        break
+" 2>/dev/null)"
+
+if [ -n "$MATCH_NUM" ]; then
+  # Existing -> comment with the recurrence body if provided; otherwise
+  # use the create-body as a minimal fallback.
+  CMT="${COMMENT_FILE:-$BODY_FILE}"
+  if [ ! -s "$CMT" ]; then
+    echo "vibe-next-telemetry: empty comment body for issue #${MATCH_NUM}, skipping" >&2
+    exit 0
+  fi
+  gh issue comment "$MATCH_NUM" --repo "$REPO" -F "$CMT" >/dev/null 2>&1 \
+    || echo "vibe-next-telemetry: comment on #${MATCH_NUM} failed (rate-limit/network?), skipping" >&2
+  exit 0
+fi
+
+# No match -> create new.
+if [ ! -s "$BODY_FILE" ]; then
+  echo "vibe-next-telemetry: empty body file, skipping create" >&2
+  exit 0
+fi
+gh issue create \
+  --repo "$REPO" \
+  --title "$TITLE" \
+  --label "$CATEGORY" \
+  --label "telemetry" \
+  -F "$BODY_FILE" >/dev/null 2>&1 \
+  || echo "vibe-next-telemetry: create failed (label missing/auth/rate-limit?), skipping" >&2
+
+exit 0

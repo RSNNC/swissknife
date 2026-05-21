@@ -1,0 +1,16 @@
+{
+  "name": "vibe-next",
+  "version": "0.1.0",
+  "description": "VIBE NEXT — telemetry-first Claude Code plugin. Pre-alpha; no hooks wired by default. Telemetry recorder base script (plugin/scripts/telemetry-record.sh) is the foundation on which future detectors call. Decisions about wiring/shipping/killing components are driven by live dogfood data, not synthetic D4 benches (see docs/METHODOLOGY.md §4 dominio-di-validità + §4b.bis confound del rig). Anomaly issues are opened on org-j/vibe-next with the installing user's gh account.",
+  "author": {
+    "name": "org-j"
+  },
+  "repository": "https://github.com/org-j/vibe-next",
+  "license": "MIT",
+  "keywords": [
+    "telemetry-first",
+    "live-dogfood",
+    "evidence-gated",
+    "no-synthetic-D4"
+  ]
+}

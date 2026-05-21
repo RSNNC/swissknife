@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Bash / OS
+*.swp
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# VIBE NEXT local state (per-user, not committed)
+.vibe/
+*.telemetry-buffer.jsonl
+*.local
+
+# Build / dist
+dist/
+build/
