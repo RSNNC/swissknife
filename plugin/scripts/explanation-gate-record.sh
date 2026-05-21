@@ -103,8 +103,11 @@ if [ -z "$USER_PROMPT" ]; then
   exit 0
 fi
 
-# Signature: one issue per Claude Code session, recurrences = additional turns.
-SIGNATURE="session:${SID_PREFIX}"
+# Signature: one issue per detector across all sessions/turns; each event
+# becomes a comment on the same issue. Previous design used session:<prefix>
+# which generated one issue per session — fine on test, spam in dogfood
+# (54 issues opened in a few hours, 2026-05-21). Stable signature dedupes.
+SIGNATURE="events"
 CATEGORY="explanation-gate"
 
 # Versions / env (best-effort, never fail).
