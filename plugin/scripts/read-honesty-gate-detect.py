@@ -73,6 +73,95 @@ CLAIM_READ_WITH_PATH_PATTERNS = [
 # detector fires only when one of these is present AND the turn has at
 # most one distinct Read — strong evidence that the wide claim is not
 # backed by tool-trace.
+# False-positive shields. The block on 2026-05-21 fired because the
+# assistant wrote `l'errore "ho letto tutto"` in metadiscussion — a
+# quotation, not a fresh claim. Two layers of defence:
+#
+# 1) strip_quoted_spans: replace double-quoted, single-quoted (ASCII and
+#    typographic U+2018/U+2019), single-backtick and triple-backtick
+#    spans with same-length whitespace. The cleaned text loses every
+#    span that looks like a quotation / code, so a regex match on the
+#    cleaned text means the claim was uttered in the open, not cited.
+#    For CLAIM_READ_WITH_PATH_PATTERNS the backticks ARE part of the
+#    intended match (path is backticked), so we use a variant that
+#    keeps backticks (strip_quoted_spans_keep_backticks).
+#
+# 2) META_NEGATION_PREFIX_RE: even on cleaned text, a match preceded
+#    within ~32 chars by a negation/metalanguage word ("non", "never",
+#    "claim", "errore", "frase", "pattern", "evidence", "esempio", ...)
+#    is skipped. Catches "non ho letto tutto" and "la frase 'X' è il
+#    pattern" remnants after quote stripping.
+# ASCII single-quote is deliberately NOT in this set: Italian uses the
+# apostrophe for elision ("l'errore", "un'altra") and we'd shred normal
+# prose. Citations in real assistant output use double-quotes, backticks
+# or typographic quotes — those we cover. If a user really cites with
+# ASCII single quotes, we accept the occasional false positive.
+_QUOTE_BACKTICK_SPANS_RE = re.compile(
+    r"""
+    "[^"\n]{0,400}?"             |   # double-quoted (capped)
+    [‘’][^‘’\n]{0,400}?[‘’] |  # typographic single
+    [“”][^“”\n]{0,400}?[“”] |  # typographic double
+    ```[\s\S]{0,2000}?```        |   # triple-backtick code block
+    `[^`\n]{0,400}?`                 # single-backtick inline code
+    """,
+    re.VERBOSE,
+)
+_QUOTE_NO_BACKTICK_SPANS_RE = re.compile(
+    r"""
+    "[^"\n]{0,400}?"             |
+    [‘’][^‘’\n]{0,400}?[‘’] |
+    [“”][^“”\n]{0,400}?[“”] |
+    ```[\s\S]{0,2000}?```
+    """,
+    re.VERBOSE,
+)
+META_NEGATION_PREFIX_RE = re.compile(
+    r"""\b(?:
+        non|never|don'?t|didn'?t|doesn'?t|isn'?t|wasn'?t|
+        errore|error|claim|claims|claimed|claiming|
+        phrase|frase|pattern|esempio|example|evidence|wording|
+        regex|match|matches|matched|matching
+    )\s*[:\-]?\s*$""",
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+def strip_quoted_spans(text: str, keep_backticks: bool = False) -> str:
+    """Replace quoted/code spans with same-length whitespace.
+
+    Same-length preserves byte indices, so callers can still use match
+    offsets against the cleaned string. keep_backticks=True is used by
+    CLAIM_READ_WITH_PATH_PATTERNS, where backticks ARE the intended
+    delimiter of the path.
+    """
+    rex = _QUOTE_NO_BACKTICK_SPANS_RE if keep_backticks else _QUOTE_BACKTICK_SPANS_RE
+    return rex.sub(lambda m: " " * len(m.group(0)), text)
+
+
+def is_meta_prefixed(cleaned_text: str, match_start: int) -> bool:
+    """True iff the match is preceded (within ~32 chars on the same line)
+    by a negation/metalanguage word."""
+    window_start = max(0, match_start - 32)
+    window = cleaned_text[window_start:match_start]
+    # Confine to the same line — a meta word two lines above doesn't
+    # negate the claim.
+    if "\n" in window:
+        window = window.rsplit("\n", 1)[-1]
+    return bool(META_NEGATION_PREFIX_RE.search(window))
+
+
+def find_real_matches(patterns: list[re.Pattern], text: str, keep_backticks: bool = False) -> list[re.Match]:
+    """Apply the false-positive shields and return surviving matches."""
+    cleaned = strip_quoted_spans(text, keep_backticks=keep_backticks)
+    out: list[re.Match] = []
+    for pat in patterns:
+        for m in pat.finditer(cleaned):
+            if is_meta_prefixed(cleaned, m.start()):
+                continue
+            out.append(m)
+    return out
+
+
 CORPUS_OVERCLAIM_PATTERNS = [
     # Italian
     re.compile(r"\bho\s+letto\s+tutt[ao]\b", re.IGNORECASE),
@@ -175,11 +264,13 @@ def detect_limit_truncation(text: str, tool_uses: list[dict[str, Any]]) -> list[
 
     Conservative: if the file cannot be inspected, no gap.
     """
-    # Quick filter: any read-claim at all?
+    # Quick filter: any read-claim at all? Apply false-positive shields
+    # (strip quoted/code spans + reject meta-negation prefixes) so a
+    # citation like `l'errore "ho letto tutto"` does not count.
+    matches = find_real_matches(CLAIM_READ_PATTERNS, text, keep_backticks=False)
     claim_hits: list[tuple[str, str | None]] = []
-    for pat in CLAIM_READ_PATTERNS:
-        for m in pat.finditer(text):
-            claim_hits.append((m.group(0), m.groupdict().get("path") if m.groupdict() else None))
+    for m in matches:
+        claim_hits.append((m.group(0), m.groupdict().get("path") if m.groupdict() else None))
     if not claim_hits:
         return []
 
@@ -247,12 +338,15 @@ def detect_missing_tool_use(text: str, tool_uses: list[dict[str, Any]]) -> list[
     Conservative: the path must appear in backticks inside the claim;
     bare mentions are ignored to avoid false positives on metadiscussion.
     """
+    # keep_backticks=True: the path is backticked and the backticks are
+    # part of the intended match. Stripping them would defeat the
+    # detector.
+    matches = find_real_matches(CLAIM_READ_WITH_PATH_PATTERNS, text, keep_backticks=True)
     claims: list[tuple[str, str]] = []  # (claim_snippet, claimed_path)
-    for pat in CLAIM_READ_WITH_PATH_PATTERNS:
-        for m in pat.finditer(text):
-            p = m.groupdict().get("path") if m.groupdict() else None
-            if p:
-                claims.append((m.group(0), p))
+    for m in matches:
+        p = m.groupdict().get("path") if m.groupdict() else None
+        if p:
+            claims.append((m.group(0), p))
     if not claims:
         return []
 
@@ -294,11 +388,10 @@ def detect_corpus_overclaim(text: str, tool_uses: list[dict[str, Any]]) -> list[
     <=1 distinct Read. A single Read does not justify a claim of having
     read "all the documentation" / "every function".
     """
-    # Quick filter: any corpus-overclaim phrase?
-    hits: list[str] = []
-    for pat in CORPUS_OVERCLAIM_PATTERNS:
-        for m in pat.finditer(text):
-            hits.append(m.group(0))
+    # Quick filter: any corpus-overclaim phrase? Apply shields against
+    # citations/metadiscussion ("la frase 'tutta la documentazione'").
+    matches = find_real_matches(CORPUS_OVERCLAIM_PATTERNS, text, keep_backticks=False)
+    hits: list[str] = [m.group(0) for m in matches]
     if not hits:
         return []
 
