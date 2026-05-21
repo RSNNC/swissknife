@@ -48,18 +48,6 @@ if [ "${STOP_ACTIVE:-0}" = "1" ]; then
   exit 0
 fi
 
-# Extract last_assistant_message into its own file (may be long).
-LAM_FILE="$(mktemp -t vibe-explain-lam.XXXXXX)"
-python3 - "$IN" "$LAM_FILE" <<'PY' 2>/dev/null
-import json, sys
-try:
-    d = json.load(open(sys.argv[1]))
-except Exception:
-    d = {}
-with open(sys.argv[2], "w") as f:
-    f.write(d.get("last_assistant_message") or "")
-PY
-
 # Recover the sentinel written by the inject hook.
 SENTINEL_DIR="${TMPDIR:-/tmp}/vibe-explanation-gate-$(id -u)"
 SID_PREFIX="${SESSION_ID:0:8}"
@@ -68,6 +56,7 @@ SENTINEL="$SENTINEL_DIR/${SID_PREFIX}.json"
 USER_PROMPT=""
 INJECTED=""
 CWD=""
+TRANSCRIPT_PATH=""
 if [ -n "$SID_PREFIX" ] && [ -s "$SENTINEL" ]; then
   read -r CWD_TMP <<<"$(python3 - "$SENTINEL" <<'PY' 2>/dev/null
 import json, sys
@@ -79,7 +68,7 @@ print(d.get("cwd") or "")
 PY
 )"
   CWD="$CWD_TMP"
-  # Extract prompt + injected into temp files (may be long, avoid shell quoting issues).
+  # Extract prompt + injected + transcript_path into temp files (may be long).
   PROMPT_FILE="$(mktemp -t vibe-explain-prompt.XXXXXX)"
   INJECTED_FILE="$(mktemp -t vibe-explain-inj.XXXXXX)"
   python3 - "$SENTINEL" "$PROMPT_FILE" "$INJECTED_FILE" <<'PY' 2>/dev/null
@@ -93,6 +82,100 @@ open(sys.argv[3], "w").write(d.get("injected_template") or "")
 PY
   USER_PROMPT="$(cat "$PROMPT_FILE" 2>/dev/null || true)"
   INJECTED="$(cat "$INJECTED_FILE" 2>/dev/null || true)"
+  TRANSCRIPT_PATH="$(python3 - "$SENTINEL" <<'PY' 2>/dev/null
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    d = {}
+print(d.get("transcript_path") or "")
+PY
+)"
+fi
+
+# Compose full-turn response. Preferred path: read transcript_path JSONL,
+# locate the user event matching the sentinel prompt, concatenate every
+# assistant text after it (covers multi-AskUserQuestion turns where
+# last_assistant_message is only the final segment — see issue capture
+# truncation analysed 2026-05-21 on turn #6 of issue #64).
+# Fallback: hook-stdin last_assistant_message (legacy v0.3.0 behavior).
+LAM_FILE="$(mktemp -t vibe-explain-lam.XXXXXX)"
+if [ -n "$TRANSCRIPT_PATH" ] && [ -s "$TRANSCRIPT_PATH" ] && [ -n "$USER_PROMPT" ]; then
+  python3 - "$IN" "$SENTINEL" "$TRANSCRIPT_PATH" "$LAM_FILE" <<'PY' 2>/dev/null
+import json, sys
+in_path, sentinel_path, transcript_path, out_path = sys.argv[1:5]
+try:
+    sentinel = json.load(open(sentinel_path))
+except Exception:
+    sentinel = {}
+target = (sentinel.get("prompt") or "").strip()
+
+events = []
+try:
+    for line in open(transcript_path):
+        try:
+            events.append(json.loads(line))
+        except Exception:
+            pass
+except Exception:
+    events = []
+
+# Find the most recent user event whose content equals the sentinel prompt.
+start = None
+if target:
+    for i in range(len(events) - 1, -1, -1):
+        ev = events[i]
+        if ev.get("type") != "user":
+            continue
+        msg = ev.get("message") or {}
+        c = msg.get("content")
+        if isinstance(c, str) and c.strip() == target:
+            start = i
+            break
+
+if start is None:
+    # Couldn't anchor the turn: fall back to last_assistant_message.
+    try:
+        hi = json.load(open(in_path))
+    except Exception:
+        hi = {}
+    open(out_path, "w").write(hi.get("last_assistant_message") or "")
+else:
+    # Find the NEXT UserPromptSubmit (user event with string content) after start.
+    # That marks the end of the current turn. If none found, we are at the latest
+    # turn -> read to end of file.
+    end = len(events)
+    for j in range(start + 1, len(events)):
+        ev = events[j]
+        if ev.get("type") != "user":
+            continue
+        msg = ev.get("message") or {}
+        c = msg.get("content")
+        if isinstance(c, str):
+            end = j
+            break
+    pieces = []
+    for ev in events[start + 1:end]:
+        if ev.get("type") != "assistant":
+            continue
+        msg = ev.get("message") or {}
+        for ct in msg.get("content", []) or []:
+            if isinstance(ct, dict) and ct.get("type") == "text":
+                t = ct.get("text") or ""
+                if t:
+                    pieces.append(t)
+    open(out_path, "w").write("\n\n".join(pieces))
+PY
+else
+  # No transcript path or no sentinel prompt: legacy fallback.
+  python3 - "$IN" "$LAM_FILE" <<'PY' 2>/dev/null
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    d = {}
+open(sys.argv[2], "w").write(d.get("last_assistant_message") or "")
+PY
 fi
 
 # No sentinel = the inject hook didn't fire or hasn't yet. This can happen on

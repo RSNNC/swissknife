@@ -6,7 +6,7 @@
 
 ## Status
 
-**Pre-alpha, v0.4.0.** This repo currently contains:
+**Pre-alpha, v0.4.1.** This repo currently contains:
 - Methodology + findings carried over from v1
 - Plugin scaffold with the **first detector wired**: `explanation-gate`
 - Telemetry recorder base script (`plugin/scripts/telemetry-record.sh`) + category-specific composer (`telemetry-body-explain.sh`)
