@@ -152,24 +152,15 @@ bash "$HERE/telemetry-body-explain.sh" --mode comment \
 # Fire the recorder. Recorder is no-block-on-error by contract.
 bash "$HERE/telemetry-record.sh" "$CATEGORY" "$SIGNATURE" "$BODY_FILE" "$COMMENT_FILE" || true
 
-# Spawn the critique agent in background, fully detached. It will discover
-# the issue it should comment on via the same signature lookup. We pass the
-# three artifacts as files so the agent reads them without re-parsing JSON.
-# Skip the spawn if VIBE_EXPLAIN_GATE_CRITIQUE_DISABLE=1 (test/dev only).
-if [ "${VIBE_EXPLAIN_GATE_CRITIQUE_DISABLE:-0}" != "1" ]; then
-  CRITIQUE_LOG="${SENTINEL_DIR}/critique-${SID_PREFIX}-$$.log"
-  nohup bash "$HERE/explanation-gate-critique.sh" \
-    --signature "$SIGNATURE" \
-    --category "$CATEGORY" \
-    --prompt-file "${PROMPT_FILE:-/dev/null}" \
-    --response-file "$LAM_FILE" \
-    --keep-files \
-    > "$CRITIQUE_LOG" 2>&1 < /dev/null &
-  disown 2>/dev/null || true
-fi
+# v0.3.0: critique-agent removed. Rationale (issue #64, 2026-05-21):
+# spawning a sub-Claude on every Stop produced ~13 telemetry events per
+# real user turn (cascading hooks via inherited sentinel), 116 KB recursive
+# comments, and a dishonest "independent reviewer" disclaimer (the reviewer
+# received both prompt and response so was not blind). Telemetry now logs
+# raw turn data only; any future auto-critique should be in-line (no
+# subprocess) and cheap.
 
-# Cleanup of the temp body files; the critique script keeps its own copies
-# of prompt/response (--keep-files prevents us from deleting them here).
-rm -f "$BODY_FILE" "$COMMENT_FILE" 2>/dev/null || true
+# Cleanup of the temp body files + per-turn prompt/injected files.
+rm -f "$BODY_FILE" "$COMMENT_FILE" "${PROMPT_FILE:-}" "${INJECTED_FILE:-}" "$LAM_FILE" 2>/dev/null || true
 
 exit 0

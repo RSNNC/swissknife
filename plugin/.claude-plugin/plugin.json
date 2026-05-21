@@ -1,7 +1,7 @@
 {
   "name": "vibe-next",
-  "version": "0.2.0",
-  "description": "VIBE NEXT — telemetry-first Claude Code plugin. v0.2.0 wires the first detector: explanation-gate (UserPromptSubmit injects a 5-part explanation template; Stop hook captures the response and opens/comments a per-session telemetry issue on org-j/vibe-next; an independent reviewer in a fresh claude -p subprocess posts an auto-critique with verbatim citation discipline). Decisions about future detectors are driven by live dogfood data, not synthetic D4 benches (see docs/METHODOLOGY.md §4 dominio-di-validità + §4b.bis confound del rig). Issues are opened with the installing user's gh account. Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_EXPLAIN_GATE_CRITIQUE_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
+  "version": "0.3.0",
+  "description": "VIBE NEXT — telemetry-first Claude Code plugin. v0.3.0: explanation-gate hardened after first dogfood (issue #64). Changes vs v0.2.0: stable signature (one issue per detector, not per session); removed the sub-Claude critique-agent (was ~13 telemetry events per real turn, 116 KB recursive comments, dishonest 'independent' label); reviewer-loop guard in inject hook; 7-day TTL on sentinel files. Decisions about future detectors are driven by live dogfood data, not synthetic D4 benches (see docs/METHODOLOGY.md §4 dominio-di-validità + §4b.bis confound del rig). Issues are opened with the installing user's gh account. Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
   "author": {
     "name": "org-j"
   },

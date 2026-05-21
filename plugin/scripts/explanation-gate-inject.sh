@@ -30,6 +30,26 @@ IN="$(mktemp -t vibe-explain-in.XXXXXX)"
 trap 'rm -f "$IN"' EXIT
 cat > "$IN"
 
+# Reviewer-loop guard. The critique-agent (when enabled) spawned a sub-Claude
+# whose own UserPromptSubmit fired this hook, overwriting the real-user
+# sentinel with the reviewer prompt and producing 3-level recursive payloads
+# (issue #64, 2026-05-21). v0.3.0 removes the critique-agent; this guard is
+# kept as belt-and-braces against any future sub-Claude spawned by our hooks.
+# Match the well-known reviewer preamble verbatim — narrow on purpose to
+# avoid false positives on real user prompts that happen to discuss reviewers.
+if grep -qF 'You are an independent reviewer evaluating whether a Claude Code response' "$IN" 2>/dev/null; then
+  exit 0
+fi
+
+# Best-effort cleanup of stale sentinel + temp files older than 7 days.
+# Silent; never fails the hook. Runs in background so it does not delay
+# additionalContext emission.
+(
+  find "${TMPDIR:-/tmp}/vibe-explanation-gate-$(id -u)" -maxdepth 1 -type f -mtime +7 -delete 2>/dev/null
+  find "${TMPDIR:-/tmp}" -maxdepth 1 -type f -name 'vibe-explain-*' -mtime +7 -delete 2>/dev/null
+) >/dev/null 2>&1 &
+disown 2>/dev/null || true
+
 SESSION_ID="$(python3 -c "
 import json,sys
 try:

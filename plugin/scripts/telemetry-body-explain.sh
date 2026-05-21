@@ -90,25 +90,23 @@ row() { [ -n "${2:-}" ] && printf -- "- **%s**: %s\n" "$1" "$2"; }
 case "$MODE" in
   create)
     BODY="$(cat <<EOF
-<!-- VIBE NEXT explanation-gate telemetry issue. Per-session aggregator: each
-turn under the same session id appears as a comment below. The independent
-reviewer (explanation-gate-critique.sh) posts its verdict as a separate
-comment shortly after each turn. -->
+<!-- VIBE NEXT explanation-gate telemetry issue. Cross-session aggregator:
+each user turn (across all sessions) is appended as a comment on this single
+issue. Signature is stable ("events") to dedupe via telemetry-record.sh. -->
 
 ## Header
 
 - **Category**: \`explanation-gate\`
 - **Signature**: \`${SIG}\`
-- **Session id (prefix)**: \`${SID_PREFIX:-unknown}\`
-- **First seen**: ${TS}
+- **Issue created**: ${TS}
 - **Plugin version**: ${PLUGIN_VERSION:-unknown}
 
 ## What happened
 
-The explanation-gate UserPromptSubmit hook injected the 5-part template into
-the model's context for this user prompt; the Stop hook captured the model's
-final response. An independent reviewer is being invoked in background and
-will comment with its verdict.
+The explanation-gate UserPromptSubmit hook injects a 5-part explanation
+template into the model's context on every user prompt. The Stop hook
+captures prompt + injected template + model response and posts them as
+a comment on this issue. No subprocess critique is run (removed in v0.3.0).
 
 ## First turn — User prompt
 
@@ -134,9 +132,7 @@ $(row "gh CLI" "${GH_VERSION:-}")
 
 ## Recurrence
 
-Subsequent turns in the same Claude Code session will be appended as comments
-on this issue. The independent reviewer's verdict for each turn is posted as
-a separate comment.
+Subsequent user turns across any session will be appended as comments below.
 
 ## Footer
 
