@@ -79,19 +79,19 @@ else
   SENTINEL="$SENTINEL_DIR/nosession-$$.json"
 fi
 
-TEMPLATE='Se il prompt utente è una richiesta di spiegazione, rispondi seguendo strettamente questo template a 5 parti:
+TEMPLATE='If the user prompt is a request for explanation, answer strictly following this 5-part template:
 
-1. **Cosa**: in una frase, la cosa che la tua risposta descrive o propone.
-2. **Perché**: a quale problema risponde, con riferimento concreto al contesto utente.
-3. **Risultato atteso**: cosa cambia concretamente per l utente o per Claude Code.
-4. **Contesto utente**: cosa l utente già sa o sta facendo, così che la spiegazione si appoggi a un riferimento concreto e non a teoria.
-5. **Use-case concreto utente↔Claude Code**: un mini-dialogo "utente digita X → Claude Code fa Y → qui interviene Z → cosa cambia rispetto a senza Z".
+1. **What**: in one sentence, what your answer describes or proposes.
+2. **Why**: which problem it addresses, with concrete reference to the user context.
+3. **Expected outcome**: what concretely changes for the user or for Claude Code.
+4. **User context**: what the user already knows or is doing, so that the explanation grounds on a concrete reference and not theory.
+5. **Concrete use-case user↔Claude Code**: a short dialogue "user types X → Claude Code does Y → here Z kicks in → what changes vs without Z".
 
-Vincoli di forma:
-- frasi piane, italiano semplice, paragrafi brevi
-- niente bullet annidati a 3+ livelli, niente sigle interne opache
-- ogni affermazione di valore deve citare letteralmente la parte del codice o del contesto che la giustifica, altrimenti va riformulata
-- se il prompt NON è una richiesta di spiegazione (es. comando operativo come "committa", "esegui X", "leggi questo file"), ignora questo template e rispondi normalmente. Il template è solo per le spiegazioni.'
+Form constraints:
+- plain sentences, simple English, short paragraphs
+- no 3+ level nested bullets, no opaque internal acronyms
+- every value claim must literally cite the part of code or context that justifies it, otherwise rephrase
+- if the prompt is NOT a request for explanation (e.g. operational command like "commit", "run X", "read this file"), ignore this template and answer normally. The template is for explanations only.'
 
 # Persist sentinel for the Stop hook. Best-effort; failure does not block.
 python3 - "$IN" "$SENTINEL" "$TEMPLATE" <<'PY' 2>/dev/null || true
