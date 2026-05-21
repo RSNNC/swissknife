@@ -1,4 +1,25 @@
 {
-  "_doc": "VIBE NEXT v2 — DEFAULT-EMPTY. Hooks land here one at a time after explanation-gate + Worth-Analysis + dogfood-live ratification. See docs/METHODOLOGY.md.",
-  "hooks": {}
+  "_doc": "VIBE NEXT v2 — first detector wired 2026-05-21: explanation-gate. Default-empty principle preserved at file-creation; this entry follows discussion-based explanation-gate (METHODOLOGY §0 conversationally satisfied) and is wired specifically to enable live-dogfood evaluation, which is the only way to judge its value (METHODOLOGY §4). Kill switch: VIBE_EXPLAIN_GATE_DISABLE=1.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/explanation-gate-inject.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/explanation-gate-record.sh"
+          }
+        ]
+      }
+    ]
+  }
 }

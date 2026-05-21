@@ -6,12 +6,17 @@
 
 ## Status
 
-**Pre-alpha.** This repo currently contains:
+**Pre-alpha, v0.2.0.** This repo currently contains:
 - Methodology + findings carried over from v1
-- Plugin scaffold (empty hooks)
-- Telemetry recorder base script (`plugin/scripts/telemetry-record.sh`) — used by future detectors; **no detectors wired yet**
+- Plugin scaffold with the **first detector wired**: `explanation-gate`
+- Telemetry recorder base script (`plugin/scripts/telemetry-record.sh`) + category-specific composer (`telemetry-body-explain.sh`)
 
-No hooks are wired by default. Installing the plugin in its current state does nothing observable; no telemetry is generated. Detectors are added one at a time, each with its own `explanation-gate` and dogfood verdict.
+The `explanation-gate` detector injects a 5-part explanation template on every user prompt (`UserPromptSubmit` hook), captures the model's response on `Stop`, opens or comments a per-session telemetry issue, and spawns an independent reviewer in a fresh `claude -p` subprocess that posts an auto-critique (with verbatim citation discipline) as a comment. Future detectors will be added one at a time on the same pattern.
+
+Kill switches:
+- `VIBE_EXPLAIN_GATE_DISABLE=1` — disables only the explanation-gate detector
+- `VIBE_EXPLAIN_GATE_CRITIQUE_DISABLE=1` — keeps the detector but skips the reviewer subprocess
+- `VIBE_TELEMETRY_DISABLE=1` — disables all telemetry plugin-wide
 
 ## What is telemetry, here
 

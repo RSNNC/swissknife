@@ -1,7 +1,7 @@
 {
   "name": "vibe-next",
-  "version": "0.1.0",
-  "description": "VIBE NEXT — telemetry-first Claude Code plugin. Pre-alpha; no hooks wired by default. Telemetry recorder base script (plugin/scripts/telemetry-record.sh) is the foundation on which future detectors call. Decisions about wiring/shipping/killing components are driven by live dogfood data, not synthetic D4 benches (see docs/METHODOLOGY.md §4 dominio-di-validità + §4b.bis confound del rig). Anomaly issues are opened on org-j/vibe-next with the installing user's gh account.",
+  "version": "0.2.0",
+  "description": "VIBE NEXT — telemetry-first Claude Code plugin. v0.2.0 wires the first detector: explanation-gate (UserPromptSubmit injects a 5-part explanation template; Stop hook captures the response and opens/comments a per-session telemetry issue on org-j/vibe-next; an independent reviewer in a fresh claude -p subprocess posts an auto-critique with verbatim citation discipline). Decisions about future detectors are driven by live dogfood data, not synthetic D4 benches (see docs/METHODOLOGY.md §4 dominio-di-validità + §4b.bis confound del rig). Issues are opened with the installing user's gh account. Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_EXPLAIN_GATE_CRITIQUE_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
   "author": {
     "name": "org-j"
   },
