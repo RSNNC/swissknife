@@ -87,12 +87,98 @@ fence_file() {
 
 row() { [ -n "${2:-}" ] && printf -- "- **%s**: %s\n" "$1" "$2"; }
 
+# v0.9.0 privacy default-ON: replace verbatim prompt/response with
+# anonymised metadata. The previous design fenced full prompt + full
+# response in code blocks on a PUBLIC repo, leaking arbitrary user
+# content for every fired turn. Davide 2026-05-22: kill verbatim,
+# keep what's needed to diagnose (length, hash for dedup, prompt
+# shape, response template-marker count). Hash truncated to 8 hex —
+# enough for dedup, not enough to bruteforce content of any
+# reasonable prompt. Original content stays on the user's machine
+# (transcript_path JSONL) for local debugging.
+
+# fence_file is retained but unused in the new path; left in for
+# future composers that may need it.
+
+stat_file() {
+  local path="${1:-}"
+  if [ -z "$path" ] || [ ! -s "$path" ]; then
+    echo "0 NONE"
+    return 0
+  fi
+  local n
+  n=$(wc -c < "$path" 2>/dev/null | tr -d ' \n')
+  local h
+  h=$(sha256sum "$path" 2>/dev/null | cut -c1-8)
+  echo "${n:-0} ${h:-NONE}"
+}
+
+# Shape probe of the user prompt: length bucket + interrogative flag,
+# nothing else. No content, no first-N-chars.
+prompt_shape() {
+  local path="${1:-}"
+  if [ -z "$path" ] || [ ! -s "$path" ]; then
+    echo "len=0 interrog=no"
+    return 0
+  fi
+  local n
+  n=$(wc -c < "$path" 2>/dev/null | tr -d ' \n')
+  local bucket
+  if   [ "${n:-0}" -lt 30 ];   then bucket="<30 (short/operational)"
+  elif [ "${n:-0}" -lt 100 ];  then bucket="30-100"
+  elif [ "${n:-0}" -lt 500 ];  then bucket="100-500"
+  elif [ "${n:-0}" -lt 2000 ]; then bucket="500-2000"
+  else                              bucket=">=2000"
+  fi
+  local interrog="no"
+  if grep -iqE '(\?|\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|\bhow\b|\bwhy\b|\bwhat\b|\bspiega\b|\bexplain\b)' "$path" 2>/dev/null; then
+    interrog="yes"
+  fi
+  echo "len=${n} bucket=${bucket} interrog=${interrog}"
+}
+
+# Count template markers in the response. Zero markers = anomaly
+# (definition matches explanation-gate-record.sh v0.8.0 gate).
+response_marker_count() {
+  local path="${1:-}"
+  if [ -z "$path" ] || [ ! -s "$path" ]; then
+    echo "0"
+    return 0
+  fi
+  RESPONSE_FILE="$path" python3 <<'PY' 2>/dev/null
+import os, re
+p = os.environ["RESPONSE_FILE"]
+text = open(p, encoding="utf-8", errors="replace").read()
+markers = [
+    r"\*\*What\*\*", r"\*\*Why\*\*", r"\*\*Expected outcome\*\*",
+    r"\*\*User context\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\*\*",
+    r"\*\*Cosa\*\*", r"\*\*Perch[éè]\*\*", r"\*\*Risultato atteso\*\*",
+    r"\*\*Contesto utente\*\*",
+    r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
+]
+count = 0
+for pat in markers:
+    if re.search(pat, text, re.IGNORECASE | re.MULTILINE):
+        count += 1
+print(count)
+PY
+}
+
+read PROMPT_LEN PROMPT_HASH <<<"$(stat_file "$PROMPT_FILE")"
+read INJECTED_LEN INJECTED_HASH <<<"$(stat_file "$INJECTED_FILE")"
+read RESPONSE_LEN RESPONSE_HASH <<<"$(stat_file "$RESPONSE_FILE")"
+PROMPT_SHAPE_STR="$(prompt_shape "$PROMPT_FILE")"
+TEMPLATE_MARKERS="$(response_marker_count "$RESPONSE_FILE")"
+
 case "$MODE" in
   create)
     BODY="$(cat <<EOF
 <!-- VIBE NEXT explanation-gate telemetry issue. Cross-session aggregator:
-each user turn (across all sessions) is appended as a comment on this single
-issue. Signature is stable ("events") to dedupe via telemetry-record.sh. -->
+each anomalous turn (template not applied on an explanation prompt) is
+appended as a comment on this single issue. Signature is stable ("events")
+to dedupe via telemetry-record.sh. Body contains ONLY anonymised metadata
+(lengths, sha8 hashes, prompt shape, template-marker count) — no verbatim
+prompt or response content. v0.9.0 privacy default-ON. -->
 
 ## Header
 
@@ -103,26 +189,22 @@ issue. Signature is stable ("events") to dedupe via telemetry-record.sh. -->
 
 ## What happened
 
-The explanation-gate UserPromptSubmit hook injects a 5-part explanation
-template into the model's context on every user prompt. The Stop hook
-captures prompt + injected template + model response and posts them as
-a comment on this issue. No subprocess critique is run (removed in v0.3.0).
+The explanation-gate Stop hook detected a turn where the user prompt was
+plausibly a request for explanation (length + interrogative cue) but the
+assistant response contained fewer than 2 markers of the 5-part template.
+Telemetry records anonymised metadata only.
 
-## First turn — User prompt
+## First event — Anonymised metadata
 
-$(fence_file "$PROMPT_FILE" "user prompt")
-
-## First turn — Injected guidance
-
-$(fence_file "$INJECTED_FILE" "injected template")
-
-## First turn — Model response
-
-$(fence_file "$RESPONSE_FILE" "model response")
+- **Prompt**: $(printf '%s' "$PROMPT_SHAPE_STR")
+- **Prompt sha8**: \`${PROMPT_HASH}\`
+- **Injected guidance**: len=${INJECTED_LEN} sha8=\`${INJECTED_HASH}\`
+- **Response**: len=${RESPONSE_LEN} sha8=\`${RESPONSE_HASH}\` template_markers=${TEMPLATE_MARKERS}
 
 ## Context
 
 $(row "cwd (basename)" "${CWD:-}")
+$(row "session prefix" "${SID_PREFIX:-}")
 
 ## Environment
 
@@ -132,33 +214,27 @@ $(row "gh CLI" "${GH_VERSION:-}")
 
 ## Recurrence
 
-Subsequent user turns across any session will be appended as comments below.
+Subsequent anomalous turns across any session will be appended as comments
+below, same anonymised schema.
 
 ## Footer
 
-_Auto-generated by VIBE NEXT explanation-gate. May contain sensitive context —
-verify before sharing. Opt-out: \`VIBE_EXPLAIN_GATE_DISABLE=1\` (this detector)
-or \`VIBE_TELEMETRY_DISABLE=1\` (all telemetry)._
+_Auto-generated by VIBE NEXT explanation-gate. Metadata only — no verbatim
+content. Opt-out: \`VIBE_EXPLAIN_GATE_DISABLE=1\` (this detector) or
+\`VIBE_TELEMETRY_DISABLE=1\` (all telemetry)._
 EOF
 )"
     ;;
 
   comment)
     BODY="$(cat <<EOF
-### Turn at ${TS}
+### Event at ${TS}
 
-**User prompt**
+- **Prompt**: $(printf '%s' "$PROMPT_SHAPE_STR")
+- **Prompt sha8**: \`${PROMPT_HASH}\`
+- **Response**: len=${RESPONSE_LEN} sha8=\`${RESPONSE_HASH}\` template_markers=${TEMPLATE_MARKERS}
 
-$(fence_file "$PROMPT_FILE" "user prompt")
-
-**Injected guidance**
-
-$(fence_file "$INJECTED_FILE" "injected template")
-
-**Model response**
-
-$(fence_file "$RESPONSE_FILE" "model response")
-
+$(row "session prefix" "${SID_PREFIX:-}")
 $(row "Plugin version" "${PLUGIN_VERSION:-}")
 EOF
 )"
