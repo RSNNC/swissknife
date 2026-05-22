@@ -218,6 +218,67 @@ except Exception:
     print('unknown')
 " 2>/dev/null)"
 
+# v0.8.0 anomaly-only telemetry gate. Davide 2026-05-22: telemetry should
+# fire only on anomalies, not on every Stop. Pre-v0.8.0 explanation-gate
+# commented issue #65 every single turn, producing 22 comments in ~11h of
+# real session work (progetto-g dogfood). Signal-to-noise was near
+# zero. We now gate by a deterministic anomaly heuristic before recording:
+# fire ONLY when (a) the user prompt is plausibly a request for
+# explanation (long enough + contains an interrogative cue) AND (b) the
+# assistant response contains NO recognisable trace of the 5-part
+# template (zero markers from a small closed set). Operational
+# commands and short prompts never fire. Conservative posture: false
+# negatives preferred over false positives (a missed weak-template turn
+# costs nothing; a recorded clean turn is what we're killing).
+ANOMALY=0
+if [ -n "$USER_PROMPT" ] && [ -s "$LAM_FILE" ]; then
+  ANOMALY="$(PROMPT_TEXT="$USER_PROMPT" python3 - "$LAM_FILE" <<'PY' 2>/dev/null
+import os, re, sys
+prompt = (os.environ.get("PROMPT_TEXT") or "").strip()
+response = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+
+# (a) prompt likely an explanation request?
+plausibly_explain = False
+if len(prompt) >= 30:
+    interrog = re.search(
+        r"(?:\?|\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|\bquanto\b|"
+        r"\bdimmi\b|\bspiegami\b|\bspiega\b|\bhow\b|\bwhy\b|\bwhat\b|"
+        r"\bwhich\b|\btell me\b|\bexplain\b)",
+        prompt, re.IGNORECASE,
+    )
+    if interrog:
+        plausibly_explain = True
+
+if not plausibly_explain:
+    print(0); sys.exit(0)
+
+# (b) response contains template markers? Small closed list.
+markers = [
+    r"\*\*What\*\*", r"\*\*Why\*\*", r"\*\*Expected outcome\*\*",
+    r"\*\*User context\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\*\*",
+    r"\*\*Cosa\*\*", r"\*\*Perch[éè]\*\*", r"\*\*Risultato atteso\*\*",
+    r"\*\*Contesto utente\*\*",
+    r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
+]
+hits = 0
+for pat in markers:
+    if re.search(pat, response, re.IGNORECASE | re.MULTILINE):
+        hits += 1
+        if hits >= 2:
+            break
+
+# Anomaly = explanation prompt + < 2 markers found in response.
+print(1 if hits < 2 else 0)
+PY
+)"
+fi
+
+if [ "${ANOMALY:-0}" != "1" ]; then
+  # Normal turn (operational command, short prompt, or template visibly
+  # applied) — no telemetry recorded. EXIT trap still cleans tempfiles.
+  exit 0
+fi
+
 # Compose body via the dedicated explain composer (separate from the canonical
 # 9-section schema by deliberate scope: this category has 3 distinct snippets).
 BODY_FILE="$(mktemp -t vibe-explain-body.XXXXXX)"
