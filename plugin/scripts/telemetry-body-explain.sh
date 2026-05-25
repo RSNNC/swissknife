@@ -130,11 +130,29 @@ prompt_shape() {
   elif [ "${n:-0}" -lt 2000 ]; then bucket="500-2000"
   else                              bucket=">=2000"
   fi
-  local interrog="no"
-  if grep -iqE '(\?|\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|\bhow\b|\bwhy\b|\bwhat\b|\bspiega\b|\bexplain\b)' "$path" 2>/dev/null; then
-    interrog="yes"
-  fi
-  echo "len=${n} bucket=${bucket} interrog=${interrog}"
+  # v0.9.2: use Python with same regex as the classifier
+  # (explanation-gate-record.sh:243-248) instead of grep. The previous
+  # grep call was locale-dependent: under POSIX/C locale + GNU grep,
+  # `\bperch[éè]\b` fails to match "perché" because `é` is treated as a
+  # non-word byte and the trailing boundary disappears. Python `re` with
+  # default Unicode awareness is consistent across hosts.
+  local interrog
+  interrog=$(PROMPT_PATH="$path" python3 - <<'PY' 2>/dev/null
+import os, re
+try:
+    text = open(os.environ["PROMPT_PATH"], encoding="utf-8", errors="replace").read()
+except Exception:
+    print("no"); raise SystemExit
+m = re.search(
+    r"(?:\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|\bquanto\b|"
+    r"\bdimmi\b|\bspiegami\b|\bspiega\b|\bhow\b|\bwhy\b|\bwhat\b|"
+    r"\bwhich\b|\btell me\b|\bexplain\b)",
+    text, re.IGNORECASE,
+)
+print("yes" if m else "no")
+PY
+)
+  echo "len=${n} bucket=${bucket} interrog=${interrog:-no}"
 }
 
 # Count template markers in the response. Zero markers = anomaly
