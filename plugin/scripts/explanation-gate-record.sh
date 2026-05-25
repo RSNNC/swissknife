@@ -241,7 +241,7 @@ response = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 plausibly_explain = False
 if len(prompt) >= 30:
     interrog = re.search(
-        r"(?:\?|\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|\bquanto\b|"
+        r"(?:\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|\bquanto\b|"
         r"\bdimmi\b|\bspiegami\b|\bspiega\b|\bhow\b|\bwhy\b|\bwhat\b|"
         r"\bwhich\b|\btell me\b|\bexplain\b)",
         prompt, re.IGNORECASE,
