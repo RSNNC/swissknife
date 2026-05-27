@@ -1,5 +1,5 @@
 {
-  "_doc": "VIBE NEXT v2 hooks registry. Detectors wired one at a time, each behind a per-detector env kill switch. v0.12.0 adds rhetoric-guard (block+rewrite_hint Stop hook + UserPromptSubmit re-inject): detects push-back-then-concession patterns with zero verification tool_use AND no citation marker in this turn, blocks the turn and forces a regeneration with verification. Conservative posture mirrors read-honesty-gate v0.7.1 (strip_quoted_spans + meta-negation-prefix-reject). Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_READ_HONESTY_GATE_DISABLE=1, VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1, VIBE_AUTOPULL_DISABLE=1, VIBE_RHETORIC_GUARD_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
+  "_doc": "VIBE NEXT v2 hooks registry. Detectors wired one at a time, each behind a per-detector env kill switch. v0.13.0 adds stale-edit (PreToolUse hook, first on this event in the plugin): denies Edit/Write/MultiEdit when the file content on disk has diverged from the most recent Read in transcript AND no self-modification or basename-matching Bash command intervened. Architecturally on PreToolUse because at Stop the filesystem cannot distinguish own vs external modification. Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_READ_HONESTY_GATE_DISABLE=1, VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1, VIBE_AUTOPULL_DISABLE=1, VIBE_RHETORIC_GUARD_DISABLE=1, VIBE_STALE_EDIT_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
   "hooks": {
     "SessionStart": [
       {
@@ -7,6 +7,16 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/auto-pull-main-detect.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/stale-edit-detect.sh"
           }
         ]
       }
