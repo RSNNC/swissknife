@@ -173,11 +173,14 @@ response_marker_count() {
 import os, re
 p = os.environ["RESPONSE_FILE"]
 text = open(p, encoding="utf-8", errors="replace").read()
+# v0.10.2: accept optional trailing period INSIDE the bold — mirrors
+# the relaxation in explanation-gate-record.sh markers list for the
+# cosmetic FP #1 of the 2026-05-27 audit (response wrote `**What.**`).
 markers = [
-    r"\*\*What\*\*", r"\*\*Why\*\*", r"\*\*Expected outcome\*\*",
-    r"\*\*User context\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\*\*",
-    r"\*\*Cosa\*\*", r"\*\*Perch[éè]\*\*", r"\*\*Risultato atteso\*\*",
-    r"\*\*Contesto utente\*\*",
+    r"\*\*What\.?\*\*", r"\*\*Why\.?\*\*", r"\*\*Expected outcome\.?\*\*",
+    r"\*\*User context\.?\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\.?\*\*",
+    r"\*\*Cosa\.?\*\*", r"\*\*Perch[éè]\.?\*\*", r"\*\*Risultato atteso\.?\*\*",
+    r"\*\*Contesto utente\.?\*\*",
     r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
 ]
 count = 0

@@ -286,11 +286,17 @@ if not plausibly_explain:
     print(0); sys.exit(0)
 
 # (b) response contains template markers? Small closed list.
+# v0.10.2: accept optional trailing period INSIDE the bold (e.g.
+# `**What.**` instead of `**What**:`). The 2026-05-27 audit on issue
+# #70 found one cosmetic FP (#1, `tutto ok ... Perché?`) where the
+# response actually applied the 5-part template with periods inside
+# the bold pairs and the strict marker regex missed all 5 markers,
+# recording template_markers=0 as if no template was applied.
 markers = [
-    r"\*\*What\*\*", r"\*\*Why\*\*", r"\*\*Expected outcome\*\*",
-    r"\*\*User context\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\*\*",
-    r"\*\*Cosa\*\*", r"\*\*Perch[éè]\*\*", r"\*\*Risultato atteso\*\*",
-    r"\*\*Contesto utente\*\*",
+    r"\*\*What\.?\*\*", r"\*\*Why\.?\*\*", r"\*\*Expected outcome\.?\*\*",
+    r"\*\*User context\.?\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\.?\*\*",
+    r"\*\*Cosa\.?\*\*", r"\*\*Perch[éè]\.?\*\*", r"\*\*Risultato atteso\.?\*\*",
+    r"\*\*Contesto utente\.?\*\*",
     r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
 ]
 hits = 0
