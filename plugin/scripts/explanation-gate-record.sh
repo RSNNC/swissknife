@@ -238,15 +238,48 @@ prompt = (os.environ.get("PROMPT_TEXT") or "").strip()
 response = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 
 # (a) prompt likely an explanation request?
+# v0.10.1: classifier tightened after the 2026-05-27 audit on the
+# 11-event v0.10.0 sample (project memory): 8-9 of 11 firings were FP
+# because lexical cues like `perché` / `come` / `cosa` matched as
+# causal conjunctions, relative pronouns or manner adverbs inside
+# operational task requests. Three conjunctive conditions now:
+#   (i)   len(prompt) >= 30 AND `?` somewhere in prompt
+#   (ii)  at least one lexical interrogative cue from closed IT+EN list
+#         (NB: `quanto` removed — counting question, not explanation)
+#   (iii) first word of the prompt is NOT in the closed imperative-verb
+#         list (operational task verbs like fai/estrai/analizza/scarica
+#         that anchored the FPs #5/#8/#9 of the 2026-05-27 sample)
 plausibly_explain = False
-if len(prompt) >= 30:
+if len(prompt) >= 30 and "?" in prompt:
     interrog = re.search(
-        r"(?:\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|\bquanto\b|"
+        r"(?:\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|"
         r"\bdimmi\b|\bspiegami\b|\bspiega\b|\bhow\b|\bwhy\b|\bwhat\b|"
         r"\bwhich\b|\btell me\b|\bexplain\b)",
         prompt, re.IGNORECASE,
     )
-    if interrog:
+    first_word_m = re.match(r"\s*[\"'`*_>\-]*\s*([A-Za-zÀ-ÿ']+)", prompt)
+    first_word = first_word_m.group(1).lower() if first_word_m else ""
+    imperative_first = first_word in {
+        # IT imperatives / 2nd-person forms used as commands
+        "fai", "fa", "procedi", "prosegui", "continua", "estrai",
+        "scarica", "analizza", "crea", "genera", "scrivi", "leggi",
+        "esegui", "avvia", "lancia", "mostra", "mostrami", "elenca",
+        "rimuovi", "cancella", "elimina", "sposta", "copia", "aggiorna",
+        "modifica", "cambia", "riscrivi", "aggiungi", "installa",
+        "testa", "verifica", "controlla", "inizializza", "apri",
+        "chiudi", "vai", "salva", "sistema", "aggiusta", "fixa",
+        "prepara", "imposta", "usa", "chiama", "conta", "trova",
+        "cerca", "carica",
+        # EN imperatives commonly used as task verbs
+        "do", "fix", "update", "write", "read", "create", "delete",
+        "remove", "start", "stop", "list", "show", "count", "test",
+        "open", "close", "refactor", "rename", "move", "copy",
+        "install", "deploy", "save", "load",
+        # Git/CLI verbs used imperatively
+        "switch", "commit", "push", "pull", "build", "run", "init",
+        "merge", "rebase", "clone",
+    }
+    if interrog and not imperative_first:
         plausibly_explain = True
 
 if not plausibly_explain:

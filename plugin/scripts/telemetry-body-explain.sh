@@ -143,8 +143,14 @@ try:
     text = open(os.environ["PROMPT_PATH"], encoding="utf-8", errors="replace").read()
 except Exception:
     print("no"); raise SystemExit
+# v0.10.1: cue list aligned with the tightened classifier in
+# explanation-gate-record.sh. `quanto` dropped (counting questions
+# are not explanation requests). The `?` requirement and the
+# imperative-prefix negative cue are NOT applied here — this is the
+# raw lexical-cue probe used for issue-body diagnostics, while the
+# gate itself uses the full conjunctive logic.
 m = re.search(
-    r"(?:\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|\bquanto\b|"
+    r"(?:\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|"
     r"\bdimmi\b|\bspiegami\b|\bspiega\b|\bhow\b|\bwhy\b|\bwhat\b|"
     r"\bwhich\b|\btell me\b|\bexplain\b)",
     text, re.IGNORECASE,
