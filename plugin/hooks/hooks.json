@@ -1,5 +1,5 @@
 {
-  "_doc": "VIBE NEXT v2 hooks registry. Detectors wired one at a time, each behind a per-detector env kill switch. v0.11.0 adds auto-pull-main (SessionStart hook that fetches origin, classifies git state, and either auto-runs `git pull --ff-only` when safe (clean+default+behind only) or injects a directive instructing the model to call AskUserQuestion with closed-list options for every other non-aligned case). Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_READ_HONESTY_GATE_DISABLE=1, VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1, VIBE_AUTOPULL_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
+  "_doc": "VIBE NEXT v2 hooks registry. Detectors wired one at a time, each behind a per-detector env kill switch. v0.12.0 adds rhetoric-guard (block+rewrite_hint Stop hook + UserPromptSubmit re-inject): detects push-back-then-concession patterns with zero verification tool_use AND no citation marker in this turn, blocks the turn and forces a regeneration with verification. Conservative posture mirrors read-honesty-gate v0.7.1 (strip_quoted_spans + meta-negation-prefix-reject). Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_READ_HONESTY_GATE_DISABLE=1, VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1, VIBE_AUTOPULL_DISABLE=1, VIBE_RHETORIC_GUARD_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
   "hooks": {
     "SessionStart": [
       {
@@ -21,6 +21,10 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/claim-without-search-inject.sh"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/rhetoric-guard-inject.sh"
           }
         ]
       }
@@ -43,6 +47,10 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/auto-pull-main-record.sh"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/rhetoric-guard-record.sh"
           }
         ]
       }
