@@ -1,0 +1,214 @@
+#!/usr/bin/env bash
+# vibe-next / auto-pull-main-record.sh
+#
+# Stop hook for AUTO-PULL-MAIN. After the first assistant turn of a
+# session that produced an auto-pull-main sentinel (set by the
+# SessionStart hook auto-pull-main-detect.sh):
+#   1. Read the sentinel.
+#   2. Inspect the transcript JSONL of the current session.
+#   3. Compute three observable outcomes:
+#        - did the model call AskUserQuestion at all this session?
+#        - did the user select an option (and which index)?
+#        - did the model run any git command (count of Bash tool_uses
+#          whose command starts with `git`)?
+#   4. Emit an anonymised telemetry event under
+#      `[auto-pull-main] events` issue, signature 'events'.
+#   5. Mark sentinel as recorded so subsequent Stops in the same session
+#      do not re-record.
+#
+# Telemetry-only by design. No decision: block ever.
+#
+# Kill switches:
+#   VIBE_AUTOPULL_DISABLE=1     -> exit 0 (same kill as detect.sh)
+#   VIBE_TELEMETRY_DISABLE=1    -> honored downstream by telemetry-record.sh
+
+set -u
+
+if [ "${VIBE_AUTOPULL_DISABLE:-0}" = "1" ]; then
+  exit 0
+fi
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+TMPFILES_TO_CLEAN=()
+trap 'rm -f "${TMPFILES_TO_CLEAN[@]}" 2>/dev/null || true' EXIT
+
+IN="$(mktemp -t vibe-autopull-stop-in.XXXXXX)"
+TMPFILES_TO_CLEAN+=("$IN")
+cat > "$IN"
+
+read -r SESSION_ID STOP_ACTIVE TRANSCRIPT_PATH <<<"$(python3 - "$IN" <<'PY' 2>/dev/null
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    d = {}
+print(
+    d.get("session_id") or "-",
+    "1" if d.get("stop_hook_active") else "0",
+    d.get("transcript_path") or "-",
+)
+PY
+)"
+
+[ "${STOP_ACTIVE:-0}" = "1" ] && exit 0
+[ "$SESSION_ID" = "-" ] && exit 0
+
+SID_PREFIX="${SESSION_ID:0:8}"
+SENTINEL_DIR="${TMPDIR:-/tmp}/vibe-auto-pull-main-$(id -u)"
+SENTINEL="$SENTINEL_DIR/${SID_PREFIX}.json"
+
+# No sentinel = this session did not have an auto-pull-main directive
+# (not a git repo, /clear, aligned case, kill switch, etc.). Nothing to record.
+[ -s "$SENTINEL" ] || exit 0
+
+# Already recorded? Detect via the `recorded` flag in the sentinel.
+ALREADY="$(python3 - "$SENTINEL" <<'PY' 2>/dev/null
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    d = {}
+print("1" if d.get("recorded") else "0")
+PY
+)"
+[ "${ALREADY:-0}" = "1" ] && exit 0
+
+# Inspect transcript for AskUserQuestion + Bash(git ...) tool_uses.
+TURN_FACTS="$(python3 - "${TRANSCRIPT_PATH}" <<'PY' 2>/dev/null
+import json, sys
+
+path = sys.argv[1]
+ask_called = False
+ask_option_idx = -1  # 1-based; -1 = no answer captured
+git_cmd_count = 0
+
+if not path or path == "-":
+    print("0 -1 0"); sys.exit(0)
+
+try:
+    lines = list(open(path))
+except Exception:
+    print("0 -1 0"); sys.exit(0)
+
+# Walk every assistant tool_use + corresponding tool_result.
+# Capture FIRST AskUserQuestion call only (the one we directed in
+# additionalContext); count ALL git Bash calls across the session.
+ask_tool_use_id = None
+for line in lines:
+    try:
+        ev = json.loads(line)
+    except Exception:
+        continue
+    if ev.get("type") == "assistant":
+        msg = ev.get("message") or {}
+        for ct in msg.get("content", []) or []:
+            if not isinstance(ct, dict):
+                continue
+            if ct.get("type") != "tool_use":
+                continue
+            name = (ct.get("name") or "").lower()
+            if name == "askuserquestion" and not ask_called:
+                ask_called = True
+                ask_tool_use_id = ct.get("id")
+            elif name == "bash":
+                cmd = ((ct.get("input") or {}).get("command") or "").lstrip()
+                if cmd.startswith("git "):
+                    git_cmd_count += 1
+    elif ev.get("type") == "user" and ask_tool_use_id and ask_option_idx < 0:
+        # User-side messages carry tool_result blocks with the option.
+        msg = ev.get("message") or {}
+        content = msg.get("content")
+        if isinstance(content, list):
+            for ct in content:
+                if not isinstance(ct, dict):
+                    continue
+                if ct.get("type") != "tool_result":
+                    continue
+                if ct.get("tool_use_id") != ask_tool_use_id:
+                    continue
+                # tool_result body is implementation-defined; try to find a 1-based index.
+                body = ct.get("content")
+                text = ""
+                if isinstance(body, list):
+                    for b in body:
+                        if isinstance(b, dict) and b.get("type") == "text":
+                            text += (b.get("text") or "")
+                elif isinstance(body, str):
+                    text = body
+                # Heuristic: a "1." or "2." prefix at the start of the answer.
+                t = text.lstrip()
+                for idx in (1, 2, 3, 4):
+                    if t.startswith(f"{idx}.") or t.startswith(f"({idx})") or t.startswith(f"{idx})"):
+                        ask_option_idx = idx
+                        break
+                # Even if we couldn't decode the index, we know it was answered.
+                if ask_option_idx < 0 and text.strip():
+                    ask_option_idx = 0  # answered but un-parseable index
+
+print(int(ask_called), ask_option_idx, git_cmd_count)
+PY
+)"
+
+ASK_CALLED="$(echo "$TURN_FACTS" | awk '{print $1}')"
+ASK_OPTION="$(echo "$TURN_FACTS" | awk '{print $2}')"
+GIT_CMDS="$(echo "$TURN_FACTS" | awk '{print $3}')"
+ASK_CALLED="${ASK_CALLED:-0}"
+ASK_OPTION="${ASK_OPTION:-_-1}"
+GIT_CMDS="${GIT_CMDS:-0}"
+
+# Versions / env (best-effort, never fail).
+CLAUDE_VERSION="$(claude --version 2>/dev/null || echo unknown)"
+OS_VERSION="$(uname -srm 2>/dev/null || echo unknown)"
+GH_VERSION="$(gh --version 2>/dev/null | head -1 || echo unknown)"
+PLUGIN_VERSION="$(python3 -c "
+import json
+try:
+    print(json.load(open('${HERE}/../.claude-plugin/plugin.json')).get('version','unknown'))
+except Exception:
+    print('unknown')
+" 2>/dev/null)"
+
+SIGNATURE="events"
+CATEGORY="auto-pull-main"
+
+BODY_FILE="$(mktemp -t vibe-autopull-body.XXXXXX)"
+TMPFILES_TO_CLEAN+=("$BODY_FILE")
+COMMENT_FILE="$(mktemp -t vibe-autopull-cmt.XXXXXX)"
+TMPFILES_TO_CLEAN+=("$COMMENT_FILE")
+
+bash "$HERE/telemetry-body-auto-pull-main.sh" --mode create \
+  --signature "$SIGNATURE" \
+  --sentinel "$SENTINEL" \
+  --ask-called "$ASK_CALLED" \
+  --ask-option "$ASK_OPTION" \
+  --git-cmds "$GIT_CMDS" \
+  --plugin-version "$PLUGIN_VERSION" \
+  --claude-version "$CLAUDE_VERSION" \
+  --os "$OS_VERSION" \
+  --gh-version "$GH_VERSION" \
+  > "$BODY_FILE" 2>/dev/null || true
+
+bash "$HERE/telemetry-body-auto-pull-main.sh" --mode comment \
+  --signature "$SIGNATURE" \
+  --sentinel "$SENTINEL" \
+  --ask-called "$ASK_CALLED" \
+  --ask-option "$ASK_OPTION" \
+  --git-cmds "$GIT_CMDS" \
+  --plugin-version "$PLUGIN_VERSION" \
+  > "$COMMENT_FILE" 2>/dev/null || true
+
+bash "$HERE/telemetry-record.sh" "$CATEGORY" "$SIGNATURE" "$BODY_FILE" "$COMMENT_FILE" || true
+
+# Mark sentinel as recorded (so further Stops in this session are no-ops).
+python3 - "$SENTINEL" <<'PY' 2>/dev/null
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    d = {}
+d["recorded"] = True
+open(sys.argv[1], "w").write(json.dumps(d))
+PY
+
+exit 0

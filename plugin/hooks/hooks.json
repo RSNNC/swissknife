@@ -1,6 +1,16 @@
 {
-  "_doc": "VIBE NEXT v2 hooks registry. Detectors wired one at a time, each behind a per-detector env kill switch. v0.10.0 adds claim-without-search-gate (telemetry-only, no block — block doubles generation tokens on triggered turns, excluded by the v0.10.0 token-cost constraint). Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_READ_HONESTY_GATE_DISABLE=1, VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
+  "_doc": "VIBE NEXT v2 hooks registry. Detectors wired one at a time, each behind a per-detector env kill switch. v0.11.0 adds auto-pull-main (SessionStart hook that fetches origin, classifies git state, and either auto-runs `git pull --ff-only` when safe (clean+default+behind only) or injects a directive instructing the model to call AskUserQuestion with closed-list options for every other non-aligned case). Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_READ_HONESTY_GATE_DISABLE=1, VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1, VIBE_AUTOPULL_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/auto-pull-main-detect.sh"
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [
@@ -29,6 +39,10 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/claim-without-search-record.sh"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/auto-pull-main-record.sh"
           }
         ]
       }
