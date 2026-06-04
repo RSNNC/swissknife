@@ -55,7 +55,7 @@ esac
 TS="$(date -u +%FT%TZ)"
 
 # Pull fields from result JSON.
-read -r FILE_BASENAME TOOL_NAME READ_HASH CURR_HASH READ_LEN CURR_LEN RATIO <<<"$(python3 - "$RESULT" <<'PY' 2>/dev/null
+read -r FILE_BASENAME TOOL_NAME READ_HASH CURR_HASH READ_LEN CURR_LEN RATIO DENY_KIND <<<"$(python3 - "$RESULT" <<'PY' 2>/dev/null
 import json, sys
 try:
     d = json.load(open(sys.argv[1]))
@@ -72,6 +72,7 @@ print(
     d.get("read_len", 0),
     d.get("curr_len", 0),
     d.get("similarity_ratio", 0.0),
+    d.get("deny_kind") or "-",
 )
 PY
 )"
@@ -111,6 +112,7 @@ modification; pre-Edit it can.
 ## First event — Anonymised metadata
 
 - **tool denied**: \`${TOOL_NAME}\`
+- **deny kind**: \`${DENY_KIND}\` (region_absent = old_string gone from disk; write_diverged = whole-file overwrite on diverged content)
 - **file basename sha8**: \`${FILE_BASENAME}\`
 - **Read content hash (12)**: \`${READ_HASH}\`
 - **current content hash (12)**: \`${CURR_HASH}\`
@@ -149,6 +151,7 @@ EOF
 ### Event at ${TS}
 
 - **tool denied**: \`${TOOL_NAME}\`
+- **deny kind**: \`${DENY_KIND}\`
 - **file basename sha8**: \`${FILE_BASENAME}\`
 - **Read content hash (12)**: \`${READ_HASH}\`
 - **current content hash (12)**: \`${CURR_HASH}\`

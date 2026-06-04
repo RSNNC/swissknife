@@ -102,7 +102,7 @@ RESULT_FILE="$(mktemp -t vibe-stale-edit-result.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$RESULT_FILE")
 
 TOOL_NAME="$TOOL_NAME" FILE_PATH="$FILE_PATH" ABS_PATH="$ABS_PATH" \
-TRANSCRIPT_PATH="$TRANSCRIPT_PATH" \
+TRANSCRIPT_PATH="$TRANSCRIPT_PATH" IN_FILE="$IN" SESSION_CWD="$CWD" \
 python3 - "$RESULT_FILE" <<'PY' 2>/dev/null
 import json, os, re, sys, hashlib
 
@@ -111,6 +111,31 @@ tool_name = os.environ["TOOL_NAME"]
 file_path_input = os.environ["FILE_PATH"]
 abs_path = os.environ["ABS_PATH"]
 transcript_path = os.environ["TRANSCRIPT_PATH"]
+session_cwd = os.environ.get("SESSION_CWD", "") or ""
+
+# Read the full hook input so we can recover tool_input.old_string / edits
+# (needed for the region-presence decision, patch 1' 2026-06-04).
+try:
+    hook_in = json.load(open(os.environ.get("IN_FILE", "")))
+except Exception:
+    hook_in = {}
+tool_input = hook_in.get("tool_input") or {}
+
+# Resolve any path spelling (relative-to-session-cwd or absolute) to a single
+# normalized absolute path, so the Read-anchor match is by IDENTITY of file,
+# not by basename. Patch 3 (2026-06-04): basename-only matching anchored on a
+# same-named file in a different directory in repos with many +page.svelte /
+# README.md, producing apples-to-oranges comparisons (ratios 0.04-0.35).
+def resolve(p):
+    if not p:
+        return ""
+    if p.startswith("/"):
+        return os.path.normpath(p)
+    if session_cwd and session_cwd != "-":
+        return os.path.normpath(os.path.join(session_cwd, p))
+    return os.path.normpath(p)
+
+target_abs = resolve(abs_path if abs_path.startswith("/") else file_path_input)
 
 def write_result(verdict, **kw):
     payload = {"verdict": verdict}
@@ -136,8 +161,6 @@ except Exception:
 # to cwd) OR the resolved absolute path OR the basename. The Read may
 # have used any of those spellings.
 basename = os.path.basename(file_path_input or abs_path)
-candidate_paths = {file_path_input, abs_path, basename}
-candidate_paths.discard("")
 
 last_read_idx = None
 last_read_tu_id = None
@@ -155,13 +178,9 @@ for i, ev in enumerate(events):
             continue
         inp = c.get("input") or {}
         p = inp.get("file_path") or inp.get("path") or ""
-        # Match by any candidate spelling, also by basename equality.
-        match = False
-        if p in candidate_paths:
-            match = True
-        elif p and os.path.basename(p) == basename:
-            match = True
-        if not match:
+        # Patch 3: match by ABSOLUTE-PATH IDENTITY only. A basename match on a
+        # different directory is a different file and must not anchor here.
+        if not p or resolve(p) != target_abs:
             continue
         # Partial Read? offset or limit set -> we can't full-hash compare.
         offset = inp.get("offset") or 0
@@ -207,7 +226,7 @@ for i in range(last_read_idx + 1, len(events)):
             continue
         inp = c.get("input") or {}
         p = inp.get("file_path") or inp.get("path") or ""
-        if p in candidate_paths or (p and os.path.basename(p) == basename):
+        if p and resolve(p) == target_abs:
             self_modified_after_read = True
             break
     if self_modified_after_read:
@@ -274,6 +293,21 @@ for ev in events:
 if read_content is None:
     write_result("skip_no_read_result"); sys.exit(0)
 
+# Patch 2 (2026-06-04): the "most recent Read" may have returned a CC
+# INJECTION rather than file content. Two confirmed cases (exact strings
+# from real transcripts):
+#   - the dedup stub "Wasted call — file unchanged since your last Read..."
+#     (len 93) — CC itself asserting the file is UNCHANGED, so denying here
+#     is self-contradictory and created an unsatisfiable re-Read loop.
+#   - a "<system-reminder>...</system-reminder>" wrapper prepended to memory
+#     / short-file Reads, which is absent on disk -> false divergence.
+# In both cases we cannot trust read_content as the file's bytes -> allow.
+_rc = read_content.lstrip()
+if _rc.startswith("Wasted call"):
+    write_result("skip_wasted_call_stub"); sys.exit(0)
+if "<system-reminder>" in read_content:
+    write_result("skip_system_reminder"); sys.exit(0)
+
 # Strip line-number prefix `<N>\t` per Read tool output format
 # (verified on real transcript 2026-05-27: `1\t{\n2\t  "env":...`).
 # Each line is `^\d+\t` followed by the actual file content.
@@ -308,8 +342,8 @@ if read_hash == curr_hash:
                  read_hash=read_hash[:12], curr_hash=curr_hash[:12])
     sys.exit(0)
 
-# Hashes differ -> stale.
-# Also count: how many lines changed?  Rough metric for telemetry.
+# Hashes differ: the whole file diverged from the last full Read. Compute the
+# line-similarity ratio (kept for telemetry regardless of the decision below).
 read_lines = normalize(read_stripped).split("\n")
 curr_lines = normalize(current_text).split("\n")
 try:
@@ -319,7 +353,51 @@ try:
 except Exception:
     ratio = 0.0
 
+# Patch 1' (2026-06-04): a whole-file divergence is NOT a reason to block an
+# Edit on its own. The audit (22/22 false denies, 0 real external catches)
+# showed the dominant cause is a sibling edit in the SAME batched turn: the
+# first edit applies and shifts the file, so siblings #2..N hash-mismatch the
+# pre-batch Read. The self-modify shield above cannot see those siblings
+# because they are not yet flushed to the transcript when this hook fires
+# (verified: wrangler.toml edit WRCJ succeeded yet was invisible to sibling
+# d92P's shield). So we decide on the ONLY hazard that actually matters for an
+# Edit: is the specific region this edit replaces still present on disk?
+#   - present  -> the edit will apply correctly regardless of changes
+#                 elsewhere -> ALLOW.
+#   - absent   -> the content this edit targets genuinely changed since the
+#                 Read -> stale where it counts -> DENY + force a full re-Read.
+# Write has no old_string (it overwrites the whole file), so for Write the
+# whole-file divergence remains the signal (subject to patches 2 + 3 above).
+def region_old_strings(tname, tinp):
+    t = (tname or "").lower()
+    if t == "edit":
+        s = tinp.get("old_string")
+        return [s] if isinstance(s, str) and s != "" else []
+    if t == "multiedit":
+        out = []
+        for e in (tinp.get("edits") or []):
+            if isinstance(e, dict):
+                s = e.get("old_string")
+                if isinstance(s, str) and s != "":
+                    out.append(s)
+        return out
+    return None  # Write / unknown -> no region check
+
+regions = region_old_strings(tool_name, tool_input)
+if regions is not None:
+    if regions and all(s in current_text for s in regions):
+        # Every region this edit touches is intact on disk -> safe to apply.
+        write_result("allow_region_present",
+                     read_hash=read_hash[:12], curr_hash=curr_hash[:12],
+                     similarity_ratio=round(ratio, 3),
+                     n_regions=len(regions))
+        sys.exit(0)
+    deny_kind = "region_absent"
+else:
+    deny_kind = "write_diverged"
+
 write_result("deny_stale",
+             deny_kind=deny_kind,
              read_hash=read_hash[:12],
              curr_hash=curr_hash[:12],
              read_len=len(normalize(read_stripped)),
@@ -393,15 +471,23 @@ tool_name = sys.argv[3]
 ratio = d.get("similarity_ratio", 0.0)
 read_len = d.get("read_len", 0)
 curr_len = d.get("curr_len", 0)
+deny_kind = d.get("deny_kind", "write_diverged")
 lines = []
-lines.append(
-    f"STALE-EDIT: your pending {tool_name} on `{file_path}` is based on a "
-    f"stale Read. The file content on disk has diverged from what your "
-    f"most recent Read returned (no self-modification was made between "
-    f"that Read and this call, and no Bash command in this session "
-    f"contained the file's basename — so the change came from outside "
-    f"this conversation)."
-)
+if deny_kind == "region_absent":
+    lines.append(
+        f"STALE-EDIT: the text your pending {tool_name} on `{file_path}` "
+        f"tries to replace (its old_string) is NO LONGER PRESENT in the "
+        f"file on disk. The specific region you are editing changed since "
+        f"your most recent Read — your view of that region is stale."
+    )
+else:
+    lines.append(
+        f"STALE-EDIT: your pending {tool_name} on `{file_path}` would "
+        f"overwrite a file whose on-disk content has diverged from your "
+        f"most recent full Read (no self-modification and no Bash command "
+        f"with the file's basename intervened — the change came from "
+        f"outside this conversation)."
+    )
 lines.append("")
 lines.append(
     f"Diff metrics: read len={read_len} chars, current len={curr_len} chars, "
