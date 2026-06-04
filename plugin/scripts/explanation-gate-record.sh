@@ -251,12 +251,30 @@ response = open(sys.argv[1], encoding="utf-8", errors="replace").read()
 #         that anchored the FPs #5/#8/#9 of the 2026-05-27 sample)
 plausibly_explain = False
 if len(prompt) >= 30 and "?" in prompt:
-    interrog = re.search(
-        r"(?:\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|"
-        r"\bdimmi\b|\bspiegami\b|\bspiega\b|\bhow\b|\bwhy\b|\bwhat\b|"
-        r"\bwhich\b|\btell me\b|\bexplain\b)",
+    # v0.14.x Fix B (audit 2026-06-04 on issue #70: 11/14 FPs were cue
+    # words used NON-interrogatively). Two cue tiers:
+    #   strong = explicit question / explanation-seeking verbs ->
+    #            interrogative wherever they appear. The IT explanation-
+    #            seeking phrases (aiutami a capire / non capisco / mi spieghi /
+    #            fammi capire) were ADDED after the 2026-06-04 replay showed
+    #            the sentence-initial-only weak rule dropped the two clearest
+    #            genuine "explanation request, no template" turns (events
+    #            b4cc2cf7 "aiutami a capire", 46d8f882 "non capisco perché").
+    strong = re.search(
+        r"(?:\bdimmi\b|\bspiegami\b|\bspiega\b|\bmi spieghi\b|"
+        r"\bfammi capire\b|\baiutami a capire\b|\bvorrei capire\b|"
+        r"\bnon (?:ho )?cap|"
+        r"\bhow\b|\bwhy\b|\bwhat\b|\bwhich\b|\btell me\b|\bexplain\b)",
         prompt, re.IGNORECASE,
     )
+    #   weak = come/perché/cosa/quale/quali. These also mean "as" /
+    #          "because" / relative pronoun, so they count ONLY when they
+    #          OPEN a sentence (prompt start, after . ? ! or "ma ").
+    weak = re.search(
+        r"(?:^|[.?!]\s+|\bma\b\s+)\s*(?:perch[éè]|come|cosa|quale|quali)\b",
+        prompt, re.IGNORECASE,
+    )
+    interrog = strong or weak
     first_word_m = re.match(r"\s*[\"'`*_>\-]*\s*([A-Za-zÀ-ÿ']+)", prompt)
     first_word = first_word_m.group(1).lower() if first_word_m else ""
     imperative_first = first_word in {
@@ -279,7 +297,15 @@ if len(prompt) >= 30 and "?" in prompt:
         "switch", "commit", "push", "pull", "build", "run", "init",
         "merge", "rebase", "clone",
     }
-    if interrog and not imperative_first:
+    # Confirmation / ability openers (mi confermi / riesci a / puoi / posso /
+    # hai un / c'è) are decision, lookup or task asks — never a request for a
+    # 5-part explanation (audit 2026-06-04 on issue #70).
+    opener_block = re.match(
+        r"\s*[\"'`*_>\-]*\s*(?:mi\s+confermi|confermami|puoi|riesci|"
+        r"hai\s+un|c'[èe]|ci\s+sono|posso|devo)\b",
+        prompt, re.IGNORECASE,
+    )
+    if interrog and not imperative_first and not opener_block:
         plausibly_explain = True
 
 if not plausibly_explain:
@@ -298,6 +324,16 @@ markers = [
     r"\*\*Cosa\.?\*\*", r"\*\*Perch[éè]\.?\*\*", r"\*\*Risultato atteso\.?\*\*",
     r"\*\*Contesto utente\.?\*\*",
     r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
+    # v0.14.x Fix A (audit 2026-06-04): the model often emits the number
+    # INSIDE the bold — `**1. What**`, `**4. User context — ...:**`. The
+    # `[^*]*` tail absorbs any trailing parenthetical before the closing **.
+    r"\*\*\s*\d+\.\s*What\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Why\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Expected outcome\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*User context\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*(?:Concrete\s+)?[Uu]se[-\s]?case\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Cosa\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Perch[éè]\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Risultato atteso\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Contesto utente\b[^*]*\*\*",
 ]
 hits = 0
 for pat in markers:

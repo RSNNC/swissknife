@@ -182,6 +182,15 @@ markers = [
     r"\*\*Cosa\.?\*\*", r"\*\*Perch[éè]\.?\*\*", r"\*\*Risultato atteso\.?\*\*",
     r"\*\*Contesto utente\.?\*\*",
     r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
+    # v0.14.x Fix A: number-inside-bold form `**1. What**` (mirrors
+    # explanation-gate-record.sh markers list — keep the two in lockstep).
+    r"\*\*\s*\d+\.\s*What\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Why\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Expected outcome\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*User context\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*(?:Concrete\s+)?[Uu]se[-\s]?case\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Cosa\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Perch[éè]\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Risultato atteso\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Contesto utente\b[^*]*\*\*",
 ]
 count = 0
 for pat in markers:
