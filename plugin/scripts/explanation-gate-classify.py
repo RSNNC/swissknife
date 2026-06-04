@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Single source of truth for the explanation-gate anomaly decision.
+
+Both the Stop hook (explanation-gate-record.sh) and the issue-body composer
+(telemetry-body-explain.sh) call this — and so does the regression test
+(plugin/tests/explanation-gate-replay.py). Keeping the cue tiers, the opener
+blocklist and the template-marker list in ONE place ends the classifier-vs-
+composer divergence that bit v0.9.1 / v0.9.2 / v0.10.x (recommended as a
+shared helper in memory project_explanation_gate_audit_2026-05-25 and
+_2026-05-27, finally built v0.15.2).
+
+Logic (frozen at v0.15.1, see plugin.json changelog):
+  is_explanation_request(prompt):
+    len>=30 AND '?' present AND (strong cue anywhere OR weak cue sentence-
+    initial) AND first word not imperative AND not a confirmation/ability
+    opener.
+  count_markers(response): number of distinct 5-part-template marker patterns
+    present (bold headers incl. number-inside-bold, IT+EN, numbered lists).
+  is_anomaly(prompt, response): explanation request AND fewer than 2 markers.
+
+CLI:
+  PROMPT_TEXT=... python3 explanation-gate-classify.py anomaly  <response_file>  -> "1"/"0"
+                python3 explanation-gate-classify.py markers  <response_file>  -> "<int>"
+  PROMPT_TEXT=... python3 explanation-gate-classify.py classify <response_file>  -> JSON
+All failure paths print the conservative value ("0" / "0") and never raise.
+"""
+import os
+import re
+import sys
+
+# --- cue tiers ---------------------------------------------------------------
+# STRONG: explicit question / explanation-seeking verbs -> interrogative
+# wherever they appear. The IT explanation-seeking phrases (aiutami a capire /
+# non capisco / mi spieghi / fammi capire) are load-bearing: without them the
+# 2026-06-04 replay dropped the two clearest genuine no-template misses.
+_STRONG = re.compile(
+    r"(?:\bdimmi\b|\bspiegami\b|\bspiega\b|\bmi spieghi\b|"
+    r"\bfammi capire\b|\baiutami a capire\b|\bvorrei capire\b|"
+    r"\bnon (?:ho )?cap|"
+    r"\bhow\b|\bwhy\b|\bwhat\b|\bwhich\b|\btell me\b|\bexplain\b)",
+    re.IGNORECASE,
+)
+# WEAK: perché/come/cosa/quale/quali also mean "as"/"because"/relative pronoun,
+# so they count ONLY when they open a sentence (start, after .?! or "ma ").
+_WEAK = re.compile(
+    r"(?:^|[.?!]\s+|\bma\b\s+)\s*(?:perch[éè]|come|cosa|quale|quali)\b",
+    re.IGNORECASE,
+)
+_FIRST_WORD = re.compile(r"\s*[\"'`*_>\-]*\s*([A-Za-zÀ-ÿ']+)")
+# Confirmation / ability openers: decision / lookup / task asks, never a
+# request for a 5-part explanation.
+_OPENER = re.compile(
+    r"\s*[\"'`*_>\-]*\s*(?:mi\s+confermi|confermami|puoi|riesci|"
+    r"hai\s+un|c'[èe]|ci\s+sono|posso|devo)\b",
+    re.IGNORECASE,
+)
+_IMPERATIVE_FIRST = {
+    # IT imperatives / 2nd-person command forms
+    "fai", "fa", "procedi", "prosegui", "continua", "estrai",
+    "scarica", "analizza", "crea", "genera", "scrivi", "leggi",
+    "esegui", "avvia", "lancia", "mostra", "mostrami", "elenca",
+    "rimuovi", "cancella", "elimina", "sposta", "copia", "aggiorna",
+    "modifica", "cambia", "riscrivi", "aggiungi", "installa",
+    "testa", "verifica", "controlla", "inizializza", "apri",
+    "chiudi", "vai", "salva", "sistema", "aggiusta", "fixa",
+    "prepara", "imposta", "usa", "chiama", "conta", "trova",
+    "cerca", "carica",
+    # EN imperatives commonly used as task verbs
+    "do", "fix", "update", "write", "read", "create", "delete",
+    "remove", "start", "stop", "list", "show", "count", "test",
+    "open", "close", "refactor", "rename", "move", "copy",
+    "install", "deploy", "save", "load",
+    # Git/CLI verbs used imperatively
+    "switch", "commit", "push", "pull", "build", "run", "init",
+    "merge", "rebase", "clone",
+}
+
+# --- template markers --------------------------------------------------------
+# Each pattern contributes at most +1 to the count. Number-inside-bold forms
+# (**1. What**) added v0.14.x Fix A — the model emits them and the bare-bold
+# regex missed them.
+_MARKERS = [
+    r"\*\*What\.?\*\*", r"\*\*Why\.?\*\*", r"\*\*Expected outcome\.?\*\*",
+    r"\*\*User context\.?\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\.?\*\*",
+    r"\*\*Cosa\.?\*\*", r"\*\*Perch[éè]\.?\*\*", r"\*\*Risultato atteso\.?\*\*",
+    r"\*\*Contesto utente\.?\*\*",
+    r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
+    r"\*\*\s*\d+\.\s*What\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Why\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Expected outcome\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*User context\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*(?:Concrete\s+)?[Uu]se[-\s]?case\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Cosa\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Perch[éè]\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Risultato atteso\b[^*]*\*\*",
+    r"\*\*\s*\d+\.\s*Contesto utente\b[^*]*\*\*",
+]
+_MARKERS = [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in _MARKERS]
+
+ANOMALY_MARKER_THRESHOLD = 2
+
+
+def is_explanation_request(prompt: str) -> bool:
+    prompt = prompt or ""
+    if not (len(prompt) >= 30 and "?" in prompt):
+        return False
+    interrog = _STRONG.search(prompt) or _WEAK.search(prompt)
+    if not interrog:
+        return False
+    m = _FIRST_WORD.match(prompt)
+    first_word = m.group(1).lower() if m else ""
+    if first_word in _IMPERATIVE_FIRST:
+        return False
+    if _OPENER.match(prompt):
+        return False
+    return True
+
+
+def count_markers(response: str) -> int:
+    response = response or ""
+    return sum(1 for pat in _MARKERS if pat.search(response))
+
+
+def is_anomaly(prompt: str, response: str) -> bool:
+    return is_explanation_request(prompt) and count_markers(response) < ANOMALY_MARKER_THRESHOLD
+
+
+def _read(path):
+    try:
+        return open(path, encoding="utf-8", errors="replace").read()
+    except Exception:
+        return ""
+
+
+def main(argv):
+    mode = argv[1] if len(argv) > 1 else ""
+    resp = _read(argv[2]) if len(argv) > 2 else ""
+    prompt = os.environ.get("PROMPT_TEXT", "") or ""
+    if mode == "markers":
+        sys.stdout.write(str(count_markers(resp)))
+    elif mode == "anomaly":
+        sys.stdout.write("1" if is_anomaly(prompt, resp) else "0")
+    elif mode == "classify":
+        import json
+        sys.stdout.write(json.dumps({
+            "explanation_request": is_explanation_request(prompt),
+            "markers": count_markers(resp),
+            "anomaly": is_anomaly(prompt, resp),
+        }))
+    else:
+        sys.stderr.write("usage: explanation-gate-classify.py {anomaly|markers|classify} <response_file>\n")
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv))
+    except Exception:
+        # Conservative: never raise out of the hook path.
+        sys.stdout.write("0")
+        sys.exit(0)

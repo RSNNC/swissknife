@@ -169,35 +169,12 @@ response_marker_count() {
     echo "0"
     return 0
   fi
-  RESPONSE_FILE="$path" python3 <<'PY' 2>/dev/null
-import os, re
-p = os.environ["RESPONSE_FILE"]
-text = open(p, encoding="utf-8", errors="replace").read()
-# v0.10.2: accept optional trailing period INSIDE the bold — mirrors
-# the relaxation in explanation-gate-record.sh markers list for the
-# cosmetic FP #1 of the 2026-05-27 audit (response wrote `**What.**`).
-markers = [
-    r"\*\*What\.?\*\*", r"\*\*Why\.?\*\*", r"\*\*Expected outcome\.?\*\*",
-    r"\*\*User context\.?\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\.?\*\*",
-    r"\*\*Cosa\.?\*\*", r"\*\*Perch[éè]\.?\*\*", r"\*\*Risultato atteso\.?\*\*",
-    r"\*\*Contesto utente\.?\*\*",
-    r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
-    # v0.14.x Fix A: number-inside-bold form `**1. What**` (mirrors
-    # explanation-gate-record.sh markers list — keep the two in lockstep).
-    r"\*\*\s*\d+\.\s*What\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Why\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*Expected outcome\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*User context\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*(?:Concrete\s+)?[Uu]se[-\s]?case\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*Cosa\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Perch[éè]\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*Risultato atteso\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*Contesto utente\b[^*]*\*\*",
-]
-count = 0
-for pat in markers:
-    if re.search(pat, text, re.IGNORECASE | re.MULTILINE):
-        count += 1
-print(count)
-PY
+  # v0.15.2: marker count delegated to the shared module
+  # explanation-gate-classify.py — single source of truth with the anomaly
+  # gate in explanation-gate-record.sh. No local marker list to drift.
+  local here
+  here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  python3 "$here/explanation-gate-classify.py" markers "$path" 2>/dev/null || echo "0"
 }
 
 read PROMPT_LEN PROMPT_HASH <<<"$(stat_file "$PROMPT_FILE")"

@@ -232,120 +232,13 @@ except Exception:
 # costs nothing; a recorded clean turn is what we're killing).
 ANOMALY=0
 if [ -n "$USER_PROMPT" ] && [ -s "$LAM_FILE" ]; then
-  ANOMALY="$(PROMPT_TEXT="$USER_PROMPT" python3 - "$LAM_FILE" <<'PY' 2>/dev/null
-import os, re, sys
-prompt = (os.environ.get("PROMPT_TEXT") or "").strip()
-response = open(sys.argv[1], encoding="utf-8", errors="replace").read()
-
-# (a) prompt likely an explanation request?
-# v0.10.1: classifier tightened after the 2026-05-27 audit on the
-# 11-event v0.10.0 sample (project memory): 8-9 of 11 firings were FP
-# because lexical cues like `perché` / `come` / `cosa` matched as
-# causal conjunctions, relative pronouns or manner adverbs inside
-# operational task requests. Three conjunctive conditions now:
-#   (i)   len(prompt) >= 30 AND `?` somewhere in prompt
-#   (ii)  at least one lexical interrogative cue from closed IT+EN list
-#         (NB: `quanto` removed — counting question, not explanation)
-#   (iii) first word of the prompt is NOT in the closed imperative-verb
-#         list (operational task verbs like fai/estrai/analizza/scarica
-#         that anchored the FPs #5/#8/#9 of the 2026-05-27 sample)
-plausibly_explain = False
-if len(prompt) >= 30 and "?" in prompt:
-    # v0.14.x Fix B (audit 2026-06-04 on issue #70: 11/14 FPs were cue
-    # words used NON-interrogatively). Two cue tiers:
-    #   strong = explicit question / explanation-seeking verbs ->
-    #            interrogative wherever they appear. The IT explanation-
-    #            seeking phrases (aiutami a capire / non capisco / mi spieghi /
-    #            fammi capire) were ADDED after the 2026-06-04 replay showed
-    #            the sentence-initial-only weak rule dropped the two clearest
-    #            genuine "explanation request, no template" turns (events
-    #            b4cc2cf7 "aiutami a capire", 46d8f882 "non capisco perché").
-    strong = re.search(
-        r"(?:\bdimmi\b|\bspiegami\b|\bspiega\b|\bmi spieghi\b|"
-        r"\bfammi capire\b|\baiutami a capire\b|\bvorrei capire\b|"
-        r"\bnon (?:ho )?cap|"
-        r"\bhow\b|\bwhy\b|\bwhat\b|\bwhich\b|\btell me\b|\bexplain\b)",
-        prompt, re.IGNORECASE,
-    )
-    #   weak = come/perché/cosa/quale/quali. These also mean "as" /
-    #          "because" / relative pronoun, so they count ONLY when they
-    #          OPEN a sentence (prompt start, after . ? ! or "ma ").
-    weak = re.search(
-        r"(?:^|[.?!]\s+|\bma\b\s+)\s*(?:perch[éè]|come|cosa|quale|quali)\b",
-        prompt, re.IGNORECASE,
-    )
-    interrog = strong or weak
-    first_word_m = re.match(r"\s*[\"'`*_>\-]*\s*([A-Za-zÀ-ÿ']+)", prompt)
-    first_word = first_word_m.group(1).lower() if first_word_m else ""
-    imperative_first = first_word in {
-        # IT imperatives / 2nd-person forms used as commands
-        "fai", "fa", "procedi", "prosegui", "continua", "estrai",
-        "scarica", "analizza", "crea", "genera", "scrivi", "leggi",
-        "esegui", "avvia", "lancia", "mostra", "mostrami", "elenca",
-        "rimuovi", "cancella", "elimina", "sposta", "copia", "aggiorna",
-        "modifica", "cambia", "riscrivi", "aggiungi", "installa",
-        "testa", "verifica", "controlla", "inizializza", "apri",
-        "chiudi", "vai", "salva", "sistema", "aggiusta", "fixa",
-        "prepara", "imposta", "usa", "chiama", "conta", "trova",
-        "cerca", "carica",
-        # EN imperatives commonly used as task verbs
-        "do", "fix", "update", "write", "read", "create", "delete",
-        "remove", "start", "stop", "list", "show", "count", "test",
-        "open", "close", "refactor", "rename", "move", "copy",
-        "install", "deploy", "save", "load",
-        # Git/CLI verbs used imperatively
-        "switch", "commit", "push", "pull", "build", "run", "init",
-        "merge", "rebase", "clone",
-    }
-    # Confirmation / ability openers (mi confermi / riesci a / puoi / posso /
-    # hai un / c'è) are decision, lookup or task asks — never a request for a
-    # 5-part explanation (audit 2026-06-04 on issue #70).
-    opener_block = re.match(
-        r"\s*[\"'`*_>\-]*\s*(?:mi\s+confermi|confermami|puoi|riesci|"
-        r"hai\s+un|c'[èe]|ci\s+sono|posso|devo)\b",
-        prompt, re.IGNORECASE,
-    )
-    if interrog and not imperative_first and not opener_block:
-        plausibly_explain = True
-
-if not plausibly_explain:
-    print(0); sys.exit(0)
-
-# (b) response contains template markers? Small closed list.
-# v0.10.2: accept optional trailing period INSIDE the bold (e.g.
-# `**What.**` instead of `**What**:`). The 2026-05-27 audit on issue
-# #70 found one cosmetic FP (#1, `tutto ok ... Perché?`) where the
-# response actually applied the 5-part template with periods inside
-# the bold pairs and the strict marker regex missed all 5 markers,
-# recording template_markers=0 as if no template was applied.
-markers = [
-    r"\*\*What\.?\*\*", r"\*\*Why\.?\*\*", r"\*\*Expected outcome\.?\*\*",
-    r"\*\*User context\.?\*\*", r"\*\*(?:Concrete\s+)?[Uu]se[-\s]?case\.?\*\*",
-    r"\*\*Cosa\.?\*\*", r"\*\*Perch[éè]\.?\*\*", r"\*\*Risultato atteso\.?\*\*",
-    r"\*\*Contesto utente\.?\*\*",
-    r"^\s*1\.\s+\*\*", r"^\s*2\.\s+\*\*", r"^\s*3\.\s+\*\*",
-    # v0.14.x Fix A (audit 2026-06-04): the model often emits the number
-    # INSIDE the bold — `**1. What**`, `**4. User context — ...:**`. The
-    # `[^*]*` tail absorbs any trailing parenthetical before the closing **.
-    r"\*\*\s*\d+\.\s*What\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Why\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*Expected outcome\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*User context\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*(?:Concrete\s+)?[Uu]se[-\s]?case\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*Cosa\b[^*]*\*\*", r"\*\*\s*\d+\.\s*Perch[éè]\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*Risultato atteso\b[^*]*\*\*",
-    r"\*\*\s*\d+\.\s*Contesto utente\b[^*]*\*\*",
-]
-hits = 0
-for pat in markers:
-    if re.search(pat, response, re.IGNORECASE | re.MULTILINE):
-        hits += 1
-        if hits >= 2:
-            break
-
-# Anomaly = explanation prompt + < 2 markers found in response.
-print(1 if hits < 2 else 0)
-PY
-)"
+  # v0.15.2: the anomaly decision (cue tiers + opener blocklist + template
+  # markers) now lives in the shared module explanation-gate-classify.py —
+  # single source of truth, also used by telemetry-body-explain.sh and the
+  # regression test, ending the classifier-vs-composer divergence (recommended
+  # in memory 2026-05-25 / 2026-05-27, built v0.15.2). Frozen logic + full
+  # rationale live in that module.
+  ANOMALY="$(PROMPT_TEXT="$USER_PROMPT" python3 "$HERE/explanation-gate-classify.py" anomaly "$LAM_FILE" 2>/dev/null)"
 fi
 
 if [ "${ANOMALY:-0}" != "1" ]; then
