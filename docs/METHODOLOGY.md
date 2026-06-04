@@ -257,6 +257,21 @@ esplicito. Push **solo** su ok esplicito (default: lavoro locale).
 - **Verifica, non assumere** (Filter-6). Mai fidarsi della fonte-vendor per
   un claim di runtime; doc/assunzioni hanno sbagliato. Una doc-lookup-agente
   isolata può mal-leggere: il runtime resta l'arbitro.
+- **Verifica-PRIMA-di-ratificare** (non dopo). L'assunzione di runtime su cui
+  poggia un design va verificata *prima* del 5-parti / della ratifica, non a
+  costruzione iniziata. Caso fondante 2026-06-04: la patch-1 di stale-edit
+  (scan dei sibling via `message.id`) fu ratificata e poi risultò impossibile
+  — i `tool_use` sibling di un batch parallelo non sono ancora nel transcript
+  al fire-time del PreToolUse (race di flush). Corollario operativo di
+  Filter-6 + niente-moonshot. Memoria: `reference_pretooluse_sibling_flush_race`.
+- **Replay-PRIMA-di-shippare** (classificatori / euristiche). Ogni modifica a
+  un classificatore o a un'euristica si *rigioca su un campione etichettato
+  reale prima del commit*: mai fidarsi di un claim qualitativo ("i TP
+  sopravvivono", "gli FP sono eliminati") — né tuo né di un agente-audit. Caso
+  fondante 2026-06-04: il Fix B proposto dall'audit di explanation-gate fu
+  falsificato dal replay (eliminava i 2 veri-positivi più chiari e teneva un
+  FP). È l'uso in-dominio del D4 (§4: precisione/recall del preventore su
+  corpus). Memoria: `project_telemetry_audit_2026-06-04`.
 - **Niente moonshot d'inferenza.** Il modello non deve "capire da solo" cose
   sotto-determinate. Deterministico + conferma esplicita.
 - **Mai valori-segreto** in file committabili/registri. Solo puntatori.
