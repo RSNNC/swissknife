@@ -49,8 +49,9 @@ IN="$(mktemp -t vibe-autopull-in.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$IN")
 cat > "$IN"
 
-# Parse hook input (SessionStart schema: session_id, cwd, source, model,
-# agent_type, transcript_path).
+# Parse hook input (SessionStart schema, runtime-verified 2026-05-29:
+# session_id, cwd, source, agent_type, transcript_path — NO model field;
+# the doc claim that one exists was runtime-falsified, Filter-6).
 read -r SESSION_ID CWD SOURCE AGENT_TYPE <<<"$(python3 - "$IN" <<'PY' 2>/dev/null
 import json, sys
 try:
@@ -139,6 +140,16 @@ if [ "$CASE" = "aligned" ]; then
   exit 0
 fi
 
+# Nothing to pull -> the dirty / non_default interruptions buy nothing:
+# both options of their AskUserQuestion are no-ops when behind=0 (the
+# pull is empty, so stash/checkout serve no purpose). Audit 2026-06-11:
+# 7/13 live events on issue #74 were dirty∧behind=0 forced asks — the
+# dominant FP class. ahead_only keeps its ask (the push decision exists
+# regardless of pulling); diverged implies behind>0 and is unaffected.
+if [ "$BEHIND" = "0" ] && { [ "$CASE" = "dirty" ] || [ "$CASE" = "non_default_branch" ]; }; then
+  exit 0
+fi
+
 # Build the case-specific directive. All directives end with the same
 # safety clause: NO git command without the user's choice (except the
 # behind_only auto-safe case).
@@ -150,7 +161,7 @@ DIRECTIVE_DIVERGED="Your local '${DEFAULT_BRANCH}' has diverged from origin/${DE
 
 DIRECTIVE_NON_DEFAULT="You are on branch '${CURRENT_BRANCH}', not the default '${DEFAULT_BRANCH}'. Local '${DEFAULT_BRANCH}' is ${BEHIND} commit(s) behind origin (working tree clean). YOU MUST call AskUserQuestion BEFORE responding to the user, with EXACTLY these options (no rephrasing): (1) 'Checkout ${DEFAULT_BRANCH}, pull --ff-only, then back to ${CURRENT_BRANCH}' (2) 'Stay on ${CURRENT_BRANCH}, do nothing'. Do not run any git command without the user's explicit choice."
 
-DIRECTIVE_DIRTY="Your working tree has uncommitted changes on '${CURRENT_BRANCH}'. Local '${DEFAULT_BRANCH}' is ${BEHIND} commit(s) behind origin. YOU MUST call AskUserQuestion BEFORE responding to the user, with EXACTLY these options (no rephrasing): (1) 'Stash my changes, pull ${DEFAULT_BRANCH}, return to ${CURRENT_BRANCH} (I will pop the stash manually when ready)' (2) 'Skip — I will sync manually later'. Do not run any git command without the user's explicit choice. Never run \`git stash pop\` automatically; conflict resolution there is destructive."
+DIRECTIVE_DIRTY="Your working tree has uncommitted changes on '${CURRENT_BRANCH}'. Local '${DEFAULT_BRANCH}' is ${BEHIND} commit(s) behind origin. YOU MUST call AskUserQuestion BEFORE responding to the user, with EXACTLY these options (no rephrasing): (1) 'Stash my changes including untracked (git stash --include-untracked), pull ${DEFAULT_BRANCH}, return to ${CURRENT_BRANCH} (I will pop the stash manually when ready)' (2) 'Skip — I will sync manually later'. If the user picks (1), use \`git stash --include-untracked\` — a bare \`git stash\` skips untracked files and would be a no-op on an untracked-only tree. Do not run any git command without the user's explicit choice. Never run \`git stash pop\` automatically; conflict resolution there is destructive."
 
 case "$CASE" in
   behind_only)         DIRECTIVE="$DIRECTIVE_AUTO_BEHIND" ;;

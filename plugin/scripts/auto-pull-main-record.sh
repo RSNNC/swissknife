@@ -136,12 +136,28 @@ for line in lines:
                             text += (b.get("text") or "")
                 elif isinstance(body, str):
                     text = body
-                # Heuristic: a "1." or "2." prefix at the start of the answer.
-                t = text.lstrip()
-                for idx in (1, 2, 3, 4):
-                    if t.startswith(f"{idx}.") or t.startswith(f"({idx})") or t.startswith(f"{idx})"):
-                        ask_option_idx = idx
-                        break
+                # Primary parse: the real AskUserQuestion tool_result shape
+                # (runtime-observed 2026-06-11, audit: the old numeric-prefix
+                # heuristic had a 0% success rate — all 9 live events on #74
+                # were answered_unparseable):
+                #   Your questions have been answered: "<question>"="<answer>".
+                # Extract the last ="..." span and map it onto the CLOSED
+                # option lists from detect.sh: option (2) always starts with
+                # Skip/Stay, option (1) with Stash/Push/Rebase/Checkout.
+                import re as _re
+                answers = _re.findall(r'="([^"]+)"', text)
+                cand = answers[-1].lstrip() if answers else ""
+                if cand.startswith(("Skip", "Stay")):
+                    ask_option_idx = 2
+                elif cand.startswith(("Stash", "Push", "Rebase", "Checkout")):
+                    ask_option_idx = 1
+                # Fallback: a "1." / "(1)" / "1)" prefix at the answer start.
+                if ask_option_idx < 0:
+                    t = text.lstrip()
+                    for idx in (1, 2, 3, 4):
+                        if t.startswith(f"{idx}.") or t.startswith(f"({idx})") or t.startswith(f"{idx})"):
+                            ask_option_idx = idx
+                            break
                 # Even if we couldn't decode the index, we know it was answered.
                 if ask_option_idx < 0 and text.strip():
                     ask_option_idx = 0  # answered but un-parseable index
@@ -154,7 +170,7 @@ ASK_CALLED="$(echo "$TURN_FACTS" | awk '{print $1}')"
 ASK_OPTION="$(echo "$TURN_FACTS" | awk '{print $2}')"
 GIT_CMDS="$(echo "$TURN_FACTS" | awk '{print $3}')"
 ASK_CALLED="${ASK_CALLED:-0}"
-ASK_OPTION="${ASK_OPTION:-_-1}"
+ASK_OPTION="${ASK_OPTION:--1}"
 GIT_CMDS="${GIT_CMDS:-0}"
 
 # Versions / env (best-effort, never fail).

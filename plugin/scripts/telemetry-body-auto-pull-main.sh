@@ -99,8 +99,13 @@ OUTCOME="model_ignored_directive"
 if [ "$ASK_CALLED" = "1" ]; then
   if [ "$ASK_OPTION_STR" = "no_answer" ]; then
     OUTCOME="ask_called_no_answer"
+  elif [ "$ASK_OPTION_STR" = "answered_unparseable" ]; then
+    # Pre-v0.15.4 this fell into the generic branch and rendered the
+    # duplicated 'ask_called_answered_answered_unparseable' seen
+    # verbatim in every live #74 comment.
+    OUTCOME="ask_called_answered_unparseable"
   else
-    OUTCOME="ask_called_answered_${ASK_OPTION_STR}"
+    OUTCOME="ask_called_answered_option_${ASK_OPTION_STR}"
   fi
 elif [ "$CASE" = "behind_only" ]; then
   # The behind_only case directs the model to pull, not to ask.
