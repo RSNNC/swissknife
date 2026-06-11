@@ -2,150 +2,123 @@
 # vibe-next / telemetry-body-rhetoric-guard.sh
 #
 # Category-specific body composer for the `rhetoric-guard` detector
-# (fifth per-category composer). Privacy default-ON: cue patterns ARE
-# rendered verbatim (they come from closed lists in
-# rhetoric-guard-detect.py PUSHBACK_CUES / CONCESSION_CUES, no user
-# content leaks through them). Claim and evidence are length + sha8
-# only (no verbatim quoting).
+# (Feature B, v0.19.0). Reads the Stop hook's RESULT JSON (--result-file)
+# written by rhetoric-guard-record.sh from the shared classifier's
+# decide_turn() output. Two outcomes share the [rhetoric-guard] events
+# aggregator (CHECK-RATE):
+#   gap_found     concession with zero verification tool + no citation in
+#                 window -> the turn was blocked.
+#   checked_clean push-back + concession but exonerated (verification tool
+#                 in turn, Option Y / citation in window).
+# Privacy default-ON: push-back / concession cue tokens are rendered
+# verbatim (they come from the closed lists in rhetoric-guard-classify.py,
+# no user content leaks); outcome + reason + tool count are closed-list
+# scalars. No verbatim user prose.
 #
-# Modes: --mode create | comment.
-#
-# Args (mirror of telemetry-body-read-honesty.sh interface):
-#   --signature, --session-id-prefix, --cwd, --gaps-file,
-#   --plugin-version, --claude-version, --os, --gh-version.
+# Args: --mode create|comment  --result-file <path>
+#       --session-id-prefix <str>  --plugin-version <str>
+# Exit: 0 on success, 2 on usage error.
 
 set -u
 
-MODE=""
-SIG=""
-SID_PREFIX=""
-CWD=""
-GAPS_FILE=""
-PLUGIN_VERSION=""
-CLAUDE_VERSION=""
-OS_VERSION=""
-GH_VERSION=""
+MODE=""; RESULT_FILE=""; SID_PREFIX=""; PLUGIN_VERSION="unknown"
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --mode)              MODE="$2"; shift 2;;
-    --signature)         SIG="$2"; shift 2;;
+    --result-file)       RESULT_FILE="$2"; shift 2;;
     --session-id-prefix) SID_PREFIX="$2"; shift 2;;
-    --cwd)               CWD="$2"; shift 2;;
-    --gaps-file)         GAPS_FILE="$2"; shift 2;;
     --plugin-version)    PLUGIN_VERSION="$2"; shift 2;;
-    --claude-version)    CLAUDE_VERSION="$2"; shift 2;;
-    --os)                OS_VERSION="$2"; shift 2;;
-    --gh-version)        GH_VERSION="$2"; shift 2;;
     *) echo "telemetry-body-rhetoric-guard: unknown arg: $1" >&2; exit 2;;
   esac
 done
 
-case "$MODE" in
-  create|comment) ;;
-  *) echo "telemetry-body-rhetoric-guard: --mode create|comment required" >&2; exit 2;;
-esac
-
-[ -s "$GAPS_FILE" ] || { echo "telemetry-body-rhetoric-guard: empty gaps file" >&2; exit 2; }
+case "$MODE" in create|comment) ;; *) echo "telemetry-body-rhetoric-guard: --mode create|comment required" >&2; exit 2;; esac
+[ -s "$RESULT_FILE" ] || { echo "telemetry-body-rhetoric-guard: empty result file" >&2; exit 2; }
 
 TS="$(date -u +%FT%TZ)"
 
-# Render each gap to a markdown block. Cue tokens verbatim; claim/evidence
-# anonymised as length + sha8 (no user content leaks).
-GAPS_MD="$(python3 - "$GAPS_FILE" <<'PY' 2>/dev/null
-import json, sys, hashlib
+read -r OUTCOME PB CC TOOLS REASON BLOCK <<<"$(python3 - "$RESULT_FILE" <<'PY' 2>/dev/null
+import json, sys
 try:
     d = json.load(open(sys.argv[1]))
 except Exception:
     d = {}
-gaps = d.get("gaps") or []
-def sha8(s: str) -> str:
-    return hashlib.sha256((s or "").encode("utf-8")).hexdigest()[:8]
-out = []
-for i, g in enumerate(gaps, 1):
-    kind = g.get("kind") or "unknown"
-    pb_cue = (g.get("pushback_cue") or "").strip()
-    cc_cue = (g.get("concession_cue") or "").strip()
-    claim = g.get("claim") or ""
-    evidence = g.get("evidence") or ""
-    tools = g.get("tool_uses_this_turn", 0)
-    out.append(f"### Gap {i} — kind=`{kind}`")
-    out.append("")
-    out.append(f"- **push-back cue matched**: `{pb_cue}`")
-    out.append(f"- **concession cue matched**: `{cc_cue}`")
-    out.append(f"- **tool_uses (any) this turn**: {tools}")
-    out.append(f"- **claim**: len={len(claim)} sha8=`{sha8(claim)}`")
-    out.append(f"- **evidence (user push-back)**: len={len(evidence)} sha8=`{sha8(evidence)}`")
-    out.append("")
-print("\n".join(out))
+def s(x):
+    x = (str(x) if x is not None else "-").strip()
+    return x.replace(" ", "_") or "-"
+print(s(d.get("outcome")), s(d.get("pushback_cue")), s(d.get("concession_cue")),
+      d.get("tool_uses_this_turn", 0), s(d.get("reason")),
+      "1" if d.get("block") else "0")
 PY
 )"
+
+EVENT_LINES="- **outcome**: \`${OUTCOME}\`
+- **push-back cue matched**: \`${PB}\`
+- **concession cue matched**: \`${CC}\`
+- **verification tool_uses (any) this turn**: ${TOOLS}
+- **exoneration reason**: \`${REASON}\`
+- **block fired**: $([ "$BLOCK" = "1" ] && echo yes || echo no)
+- **session prefix**: ${SID_PREFIX}
+- **Plugin version**: ${PLUGIN_VERSION}"
 
 case "$MODE" in
   create)
     cat <<EOF
 <!-- VIBE NEXT rhetoric-guard telemetry issue. Cross-session aggregator:
-every Stop-hook block (across all sessions) is appended as a comment on
-this single issue. Signature is stable ("events") to dedupe via
-telemetry-record.sh. Body contains push-back and concession cue tokens
-verbatim (from closed lists in rhetoric-guard-detect.py) and length + sha8
-for claim / evidence. No verbatim user prose. -->
+every Stop-hook checkable turn (across all sessions) is appended as a
+comment. CHECK-RATE: both gap_found (blocked) and checked_clean (push-back
++ concession but exonerated by a verification tool anywhere in the turn —
+Option Y — or by a citation in the +/-120 window) are recorded, so detector
+silence is no longer indistinguishable from a broken detector. Cue tokens
+are verbatim (closed lists in rhetoric-guard-classify.py); no verbatim user
+prose. Signature stable ("events") for telemetry-record.sh dedupe. -->
 
 ## Header
 
 - **Category**: \`rhetoric-guard\`
-- **Signature**: \`${SIG}\`
+- **Signature**: \`events\`
 - **Issue created**: ${TS}
 - **Plugin version**: ${PLUGIN_VERSION}
 
 ## What this detector does
 
-The rhetoric-guard Stop hook parses the turn's transcript_path JSONL,
-finds the most recent user push-back message (closed regex list IT+EN),
-inspects the assistant turn that followed, and fires when the response
-contains a concession cue from a second closed list AND the turn has
-zero verification tool_uses (Read, Bash, Grep, Glob, WebFetch, WebSearch,
-Edit, Write, NotebookEdit) AND no citation marker (backticked path,
-file:line, code fence, "as seen above"). On fire: \`decision: block\`
-with a rewrite_hint reason instructing the model to either verify or
-explicitly declare absence of evidence. Loop-guard via
-stop_hook_active=1 caps to max 1 block per user turn.
+The rhetoric-guard Stop hook parses the turn's transcript via the shared
+module rhetoric-guard-classify.py: it finds the most recent user push-back
+prompt (closed cue list, real register: brutto vizio / non ho capito /
+controlla meglio / magari sbaglio / ti sbagli / you're wrong), inspects the
+assistant turn that followed, and classifies it. It FIRES (decision=block,
+once per turn) only on \`gap_found\`: a concession cue with ZERO
+verification tool_use anywhere in the turn AND no citation marker within
++/-120 chars of the concession. A verification tool anywhere in the turn
+exonerates (Option Y: conceding-then-verifying is not the harm). The block
+reason prescribes verify-then-concede as the ideal order but the
+enforcement punishes only zero-tool turns. The UserPromptSubmit inject is
+cue-gated: zero output unless the prompt carries a push-back cue.
 
-## First event — Gaps
+## First event
 
-${GAPS_MD}
+### Event at ${TS}
 
-## Context
-
-- **cwd (basename)**: ${CWD}
-- **session prefix**: ${SID_PREFIX}
-
-## Environment
-
-- **Claude Code**: ${CLAUDE_VERSION}
-- **OS**: ${OS_VERSION}
-- **gh CLI**: ${GH_VERSION}
+${EVENT_LINES}
 
 ## Recurrence
 
-Subsequent rhetoric-guard events across any session will be appended
-as comments below, same anonymised schema.
+Subsequent rhetoric-guard events (any session) appended as comments, same
+schema.
 
 ## Footer
 
-_Auto-generated by VIBE NEXT rhetoric-guard. Metadata only — no
-verbatim claim/evidence content. Opt-out: \`VIBE_RHETORIC_GUARD_DISABLE=1\`
-(this detector) or \`VIBE_TELEMETRY_DISABLE=1\` (all telemetry)._
+_Auto-generated by VIBE NEXT rhetoric-guard. Metadata only. Opt-out:
+\`VIBE_RHETORIC_GUARD_DISABLE=1\` (this detector) or
+\`VIBE_TELEMETRY_DISABLE=1\` (all telemetry)._
 EOF
     ;;
   comment)
     cat <<EOF
 ### Event at ${TS}
 
-${GAPS_MD}
-
-- **session prefix**: ${SID_PREFIX}
-- **Plugin version**: ${PLUGIN_VERSION}
+${EVENT_LINES}
 EOF
     ;;
 esac

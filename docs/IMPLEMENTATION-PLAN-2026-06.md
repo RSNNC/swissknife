@@ -32,7 +32,9 @@
 
 ## Feature B — Riconversione rhetoric-guard: da inerte a block+check-rate
 
-**Stato**: PROPOSTO (debito più vecchio del progetto: feedback utente 2026-05-24)
+**Stato**: SHIPPED v0.19.0
+
+> Emendamento 2026-06-11 (Opzione Y, ratificata): l'asse «ordine verificato tool-PRIMA-della-concessione» del punto (3) è **sostituito** da «un tool di verifica OVUNQUE nel turno esonera» (`verif_any`). Concedi-prima-verifica-dopo NON è violazione; l'enforcement punisce solo i turni a zero tool. Il testo del block continua a prescrivere l'ordine ideale (verifica prima di concedere) come guida. Scudo-citazioni a finestra ±120 char attorno alla concessione. Replay committato `plugin/tests/rhetoric-guard-replay.py`: 2/2 bersagli raggiungibili a zero tool catturati (`50f319cf`, `df993cb2`), 0 fire sulle 6 evidence-backed; `9147faec:54` documentata fuori-bersaglio (assenso a una proposta, non concessione a una critica).
 
 **Cosa**: riscrittura del detector su tre assi: (1) cue list di push-back sul registro REALE dell'utente (dal replay: "non ho capito nulla", "controlla meglio", "magari sbaglio, ma…" — non "ti sbagli"); (2) scudo-citazioni ristretto a una finestra attorno alla concessione (oggi: qualunque backtick nel turno = 9/9 soppressioni); (3) ordine verificato tool-PRIMA-della-concessione. Più check-rate: registra anche i turni controllati-e-puliti, pattern Feature-shippata v0.17.0.
 

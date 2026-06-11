@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
 # vibe-next / rhetoric-guard-inject.sh
 #
-# UserPromptSubmit hook for RHETORIC-GUARD. Re-injects a tight,
-# operational restatement of the rule on every user turn so it does
-# not drift under context compaction (the v0.10.0 CLAUDE.md text
-# version had measured zero enforcement — memory entry
-# feedback_concession_without_evidence.md).
-#
-# Why re-inject every turn instead of trusting CLAUDE.md? Because the
-# memory cited above states "the user is reporting that the rule is
-# not being enforced in practice". Hook injection is fresh every turn.
+# UserPromptSubmit hook for RHETORIC-GUARD (Feature B, v0.19.0).
+# CUE-GATED: classifies the incoming prompt via the shared module
+# rhetoric-guard-classify.py; injects the (shortened) rule block ONLY when
+# the prompt carries a push-back cue. No push-back -> ZERO output (no token
+# tax on ordinary prompts; audit 2026-06-11 recommendation, same gating
+# discipline as model-router-trigger.sh). No hooks.json change.
 #
 # Kill switch: VIBE_RHETORIC_GUARD_DISABLE=1 -> exit 0 silently.
 # Never blocks: any error -> stderr warning, exit 0, no additionalContext.
@@ -23,43 +20,45 @@ fi
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
 vibe_health_beat "rhetoric-guard-inject" "UserPromptSubmit" "0"
 
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 IN="$(mktemp -t vibe-rhetoric-in.XXXXXX)"
 trap 'rm -f "$IN"' EXIT
 cat > "$IN"
 
-# Reviewer-loop guard (mirror of explanation-gate-inject.sh:40). Belt-and-
+# Reviewer-loop guard (mirror of explanation-gate-inject.sh). Belt-and-
 # braces against any sub-Claude spawn whose own UserPromptSubmit would
 # fire this hook recursively.
 if grep -qF 'You are an independent reviewer evaluating whether a Claude Code response' "$IN" 2>/dev/null; then
   exit 0
 fi
 
-TEMPLATE='RHETORIC-GUARD (enforced by hook, do not skip):
+TEMPLATE='RHETORIC-GUARD (enforced by hook):
 
-If the user pushes back on a claim you made (cues like "no", "ti sbagli", "non è vero", "you'\''re wrong", "that'\''s wrong", "incorrect"), do NOT concede with phrases like "hai ragione" / "mio errore" / "you'\''re right" / "my mistake" / "good catch" UNLESS at least one of the following is true:
-
-1. You ran a verification tool_use (Read, Grep, Bash, Glob, WebFetch, WebSearch, Edit, Write, NotebookEdit) AFTER the user'\''s push-back AND BEFORE conceding, and the result confirms the user.
-
-2. Your concession text cites a specific anchor (file path in backticks, file:line, code fence, command output, "as seen above in <ref>") that grounds the agreement in evidence already gathered in this conversation.
-
-If neither is true, you MUST instead respond literally:
+The user pushed back on a claim you made. Before conceding ("hai ragione" / "mio errore" / "you'\''re right" / "my mistake" / "good catch"), the ideal order is: VERIFY first, then concede. Run a verification tool_use (Read, Grep, Bash, Glob, WebFetch, WebSearch, Edit, Write, NotebookEdit) on the contested point, OR cite a concrete anchor already in this conversation (file path in backticks, file:line, code fence, command output). If you have NO new evidence and cannot cite any, reply literally:
 "I have no new evidence to verify your claim. Your criticism may be right but I cannot confirm it from here. Can you point me at the file / command output / source that supports your view?"
 
-Violation = the rhetoric-guard Stop hook returns decision=block with rewrite instructions. Telemetry is recorded either way.
+If you concede with zero verification tool_use in this turn and no nearby citation, the rhetoric-guard Stop hook returns decision=block with rewrite instructions. Telemetry is recorded either way. Symmetric: do NOT defend a claim against the user'\''s push-back without evidence either.'
 
-This rule is symmetric: do NOT defend a claim against the user'\''s push-back either without evidence. Run a tool_use or admit the gap.'
-
-# Emit additionalContext.
-python3 - "$TEMPLATE" <<'PY' 2>/dev/null
-import json, sys
-tmpl = sys.argv[1]
-out = {
-  "hookSpecificOutput": {
-    "hookEventName": "UserPromptSubmit",
-    "additionalContext": tmpl
-  }
-}
-print(json.dumps(out))
+# Cue-gate: emit additionalContext only when the prompt carries a push-back
+# cue (closed list in the shared classifier). Otherwise zero output.
+python3 - "$IN" "$HERE/rhetoric-guard-classify.py" "$TEMPLATE" <<'PY' 2>/dev/null
+import importlib.util, json, sys
+in_path, mod_path, tmpl = sys.argv[1:4]
+try:
+    d = json.load(open(in_path))
+except Exception:
+    sys.exit(0)
+prompt = d.get("prompt")
+if not isinstance(prompt, str) or not prompt.strip():
+    sys.exit(0)
+spec = importlib.util.spec_from_file_location("rgc", mod_path)
+rgc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rgc)
+if not rgc.has_pushback(prompt):
+    sys.exit(0)
+print(json.dumps({"hookSpecificOutput": {
+    "hookEventName": "UserPromptSubmit", "additionalContext": tmpl}}))
 PY
 
 exit 0
