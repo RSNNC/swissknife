@@ -1414,7 +1414,9 @@ D7. Commit presente su main, working tree pulito, nessun push:
 ```
 cd /workspace/vibe-next && git log --oneline -1 && git rev-parse --abbrev-ref HEAD && git status --porcelain | wc -l && git rev-list --count @{u}..HEAD 2>/dev/null || echo "no-upstream"
 ```
-Atteso: prima riga = hash + `feat(rhetoric-guard): v0.19.0 — Feature B ...`; seconda riga = `main`; terza riga = `0` (working tree pulito); quarta riga = `1` o `no-upstream` (il commit NON è stato pushato).
+Atteso: prima riga = hash + `feat(rhetoric-guard): v0.19.0 — Feature B ...`; seconda riga = `main`; terza riga = `1` (l'unica riga porcelain è la permanente `?? references/`); quarta riga = `≥1` (il commit feature NON è stato pushato; il valore esatto dipende dai commit-emendamento del maintainer accumulati prima del push).
+
+> **[EMENDAMENTO maintainer 2026-06-11]** Valori originali `0` e `1`: stessa classe dei check di status del Passo 12 (riga `?? references/` permanente ignorata) più l'assunzione che l'unico commit non pushato fosse quello della feature — i commit-emendamento del maintainer (legittimi e attesi dal flusso plan→stop→amend→resume) la falsificano. Esito reale a DoD: porcelain=1 (`?? references/`), unpushed=4 (2 emendamenti + docs B + feature). D1–D6 passati esatti.
 
 ---
 
