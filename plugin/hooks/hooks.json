@@ -1,5 +1,5 @@
 {
-  "_doc": "VIBE NEXT v2 hooks registry. Detectors wired one at a time, each behind a per-detector env kill switch. v0.16.0 adds model-router-enforce (PreToolUse, FIRST ACTUATOR): strips any explicit `model` param from Agent/Task calls targeting the planner/executor role agents (plugin/agents/) so their frontmatter-pinned model (planner=opus, executor=sonnet) always governs; never denies, silent on every other call; kill switch VIBE_MODEL_ROUTER_DISABLE=1. v0.15.0 corrects stale-edit deny logic after the 2026-06-04 audit (22/22 FP): Edit/MultiEdit now deny only when the old_string region is ABSENT on disk (not on whole-file divergence), Reads that returned a CC injection (the 'Wasted call' dedup stub or a <system-reminder> wrapper) are skipped, and the Read anchor matches by absolute-path identity (no basename fallback). Write keeps whole-file divergence. See plugin.json changelog. v0.14.0 adds model-guard (SessionStart + Stop, telemetry-only flag): on source=resume only, reads the resumed transcript's last message.model, compares against the max version seen for that family across the user's transcripts (local data only, no hardcoded latest table, no network), and if the resumed session is on an older version injects an additionalContext directive asking the model to tell the user and suggest /model <family>. Never switches the model (no hook output can). Resume-narrowed per Worth-Analysis (the broad always-on variant was Decision-A'd). v0.13.0 adds stale-edit (PreToolUse hook, first on this event in the plugin): denies Edit/Write/MultiEdit when the file content on disk has diverged from the most recent Read in transcript AND no self-modification or basename-matching Bash command intervened. Architecturally on PreToolUse because at Stop the filesystem cannot distinguish own vs external modification. Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_READ_HONESTY_GATE_DISABLE=1, VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1, VIBE_AUTOPULL_DISABLE=1, VIBE_RHETORIC_GUARD_DISABLE=1, VIBE_STALE_EDIT_DISABLE=1, VIBE_MODEL_GUARD_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
+  "_doc": "VIBE NEXT v2 hooks registry. Detectors wired one at a time, each behind a per-detector env kill switch. v0.17.0 adds the model-router Pezzo 2 pair: model-router-trigger (UserPromptSubmit, cue-gated — zero output on non-planning prompts; Tier A explicit planning request -> spawn-planner directive + armed sentinel; Tier B noun-mention/question -> soft suggestion) and model-router-enforce-stop (Stop: blocks the turn ONCE when an armed Tier-A request produced no vibe-next:planner spawn, then records the resolution — complied / complied_after_block / ignored_* — as check-rate telemetry under [model-router] events; strip events from the PreToolUse hook land on the same issue). Shared classifier module model-router-classify.py, corpus-calibrated. Kill switch (router family): VIBE_MODEL_ROUTER_DISABLE=1. v0.16.0 adds model-router-enforce (PreToolUse, FIRST ACTUATOR): strips any explicit `model` param from Agent/Task calls targeting the planner/executor role agents (plugin/agents/) so their frontmatter-pinned model (planner=opus, executor=sonnet) always governs; never denies, silent on every other call; kill switch VIBE_MODEL_ROUTER_DISABLE=1. v0.15.0 corrects stale-edit deny logic after the 2026-06-04 audit (22/22 FP): Edit/MultiEdit now deny only when the old_string region is ABSENT on disk (not on whole-file divergence), Reads that returned a CC injection (the 'Wasted call' dedup stub or a <system-reminder> wrapper) are skipped, and the Read anchor matches by absolute-path identity (no basename fallback). Write keeps whole-file divergence. See plugin.json changelog. v0.14.0 adds model-guard (SessionStart + Stop, telemetry-only flag): on source=resume only, reads the resumed transcript's last message.model, compares against the max version seen for that family across the user's transcripts (local data only, no hardcoded latest table, no network), and if the resumed session is on an older version injects an additionalContext directive asking the model to tell the user and suggest /model <family>. Never switches the model (no hook output can). Resume-narrowed per Worth-Analysis (the broad always-on variant was Decision-A'd). v0.13.0 adds stale-edit (PreToolUse hook, first on this event in the plugin): denies Edit/Write/MultiEdit when the file content on disk has diverged from the most recent Read in transcript AND no self-modification or basename-matching Bash command intervened. Architecturally on PreToolUse because at Stop the filesystem cannot distinguish own vs external modification. Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_READ_HONESTY_GATE_DISABLE=1, VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1, VIBE_AUTOPULL_DISABLE=1, VIBE_RHETORIC_GUARD_DISABLE=1, VIBE_STALE_EDIT_DISABLE=1, VIBE_MODEL_GUARD_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
   "hooks": {
     "SessionStart": [
       {
@@ -43,6 +43,10 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/rhetoric-guard-inject.sh"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/model-router-trigger.sh"
           }
         ]
       }
@@ -73,6 +77,10 @@
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/model-guard-record.sh"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/model-router-enforce-stop.sh"
           }
         ]
       }

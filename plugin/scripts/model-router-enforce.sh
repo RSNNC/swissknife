@@ -33,13 +33,15 @@
 # (= no opinion, the call proceeds untouched). This hook never denies.
 #
 # Kill switch: VIBE_MODEL_ROUTER_DISABLE=1 -> exit 0 silently.
-# Telemetry: none in Pezzo 1. Open dogfood question: strip frequency
-# (how often the main model tries to override) — revisit with its own
-# gate if live use shows the need.
+# Telemetry (v0.17.0): each strip posts a `strip` event to the
+# [model-router] events issue — measures how often the main model tries
+# to override the pin (the Pezzo-1 open dogfood question).
 
 if [ "${VIBE_MODEL_ROUTER_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 TMPFILES_TO_CLEAN=()
 trap 'rm -f "${TMPFILES_TO_CLEAN[@]}" 2>/dev/null || true' EXIT
@@ -48,7 +50,10 @@ IN="$(mktemp -t vibe-modelrouter-in.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$IN")
 cat > "$IN"
 
-python3 - "$IN" <<'PY' 2>/dev/null
+STRIP_INFO="$(mktemp -t vibe-modelrouter-strip.XXXXXX)"
+TMPFILES_TO_CLEAN+=("$STRIP_INFO")
+
+python3 - "$IN" "$STRIP_INFO" <<'PY' 2>/dev/null
 import json, sys
 
 try:
@@ -71,7 +76,20 @@ if role not in ("planner", "executor"):
     sys.exit(0)
 
 updated = dict(ti)
-updated.pop("model", None)
+original_model = updated.pop("model", None)
+
+# Strip-info for the telemetry transport below (model ids are public
+# identifiers; session id reduced to prefix).
+sid = d.get("session_id") or ""
+try:
+    open(sys.argv[2], "w").write(json.dumps({
+        "session_id_prefix": sid[:8] or "unknown0",
+        "role": role,
+        "original_model": original_model if isinstance(original_model, str) else "-",
+    }))
+except Exception:
+    pass
+
 print(json.dumps({
     "hookSpecificOutput": {
         "hookEventName": "PreToolUse",
@@ -80,5 +98,29 @@ print(json.dumps({
     }
 }))
 PY
+
+# Post the strip event (only when the python above actually stripped —
+# i.e. wrote the strip-info file). Failure here never touches the
+# rewrite already emitted on stdout.
+if [ -s "$STRIP_INFO" ]; then
+  PLUGIN_VERSION="$(python3 -c "
+import json
+try:
+    print(json.load(open('${HERE}/../.claude-plugin/plugin.json')).get('version','unknown'))
+except Exception:
+    print('unknown')
+" 2>/dev/null)"
+  BODY_FILE="$(mktemp -t vibe-modelrouter-body.XXXXXX)"
+  TMPFILES_TO_CLEAN+=("$BODY_FILE")
+  COMMENT_FILE="$(mktemp -t vibe-modelrouter-cmt.XXXXXX)"
+  TMPFILES_TO_CLEAN+=("$COMMENT_FILE")
+  bash "$HERE/telemetry-body-model-router.sh" --mode create \
+    --kind strip --strip-info "$STRIP_INFO" \
+    --plugin-version "$PLUGIN_VERSION" > "$BODY_FILE" 2>/dev/null || true
+  bash "$HERE/telemetry-body-model-router.sh" --mode comment \
+    --kind strip --strip-info "$STRIP_INFO" \
+    --plugin-version "$PLUGIN_VERSION" > "$COMMENT_FILE" 2>/dev/null || true
+  bash "$HERE/telemetry-record.sh" "model-router" "events" "$BODY_FILE" "$COMMENT_FILE" || true
+fi
 
 exit 0

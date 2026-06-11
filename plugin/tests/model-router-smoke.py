@@ -26,6 +26,7 @@ BASE_INPUT = {
 def run(hook_input, env_extra=None, raw=None):
     env = dict(os.environ)
     env.pop("VIBE_MODEL_ROUTER_DISABLE", None)
+    env["VIBE_TELEMETRY_DISABLE"] = "1"  # strips post telemetry since v0.17.0
     if env_extra:
         env.update(env_extra)
     data = raw if raw is not None else json.dumps(hook_input)
