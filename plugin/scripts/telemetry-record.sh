@@ -27,7 +27,18 @@
 #
 # Failure mode: telemetry MUST NEVER block the user's session. Any error
 # (gh missing, gh not authenticated, network down, rate limit) prints a
-# single-line warning to stderr and exits 0. Never exit non-zero.
+# single-line warning to stderr — never a prompt, never a retry here.
+#
+# Exit code (v0.15.5, audit 2026-06-11): INFORMATIONAL for callers.
+#   0 = event posted (comment or create confirmed), or telemetry
+#       explicitly disabled (kill switch = event consumed by opt-out)
+#   1 = event NOT posted (missing gh/auth, empty body, network/rate-limit)
+# Sentinel-based callers (auto-pull-main-record.sh, model-guard-record.sh)
+# mark their sentinel `recorded` ONLY on exit 0, so a transient failure is
+# retried at the next Stop instead of being lost forever (pre-v0.15.5 the
+# unconditional marking made every first-Stop failure a permanent loss).
+# ALL callers must isolate the exit code (`|| true` or `if`); never let it
+# propagate to the hook's own exit status.
 #
 # Constraints:
 #   - No prompts to the user (gh runs unattended)
@@ -51,18 +62,18 @@ REPO="${VIBE_NEXT_REPO:-org-j/vibe-next}"
 
 if [ -z "$CATEGORY" ] || [ -z "$SIGNATURE" ] || [ -z "$BODY_FILE" ]; then
   echo "vibe-next-telemetry: missing args (CATEGORY SIGNATURE BODY_FILE [COMMENT_FILE])" >&2
-  exit 0
+  exit 1
 fi
 
 # Preconditions: gh must exist and be authenticated.
 # Failure here is silent (never block the user).
 if ! command -v gh >/dev/null 2>&1; then
   echo "vibe-next-telemetry: gh CLI not installed, skipping" >&2
-  exit 0
+  exit 1
 fi
 if ! gh auth status >/dev/null 2>&1; then
   echo "vibe-next-telemetry: gh not authenticated, skipping" >&2
-  exit 0
+  exit 1
 fi
 
 # Title pattern keeps signature parseable + unique per anomaly class.
@@ -100,17 +111,19 @@ if [ -n "$MATCH_NUM" ]; then
   CMT="${COMMENT_FILE:-$BODY_FILE}"
   if [ ! -s "$CMT" ]; then
     echo "vibe-next-telemetry: empty comment body for issue #${MATCH_NUM}, skipping" >&2
+    exit 1
+  fi
+  if gh issue comment "$MATCH_NUM" --repo "$REPO" -F "$CMT" >/dev/null 2>&1; then
     exit 0
   fi
-  gh issue comment "$MATCH_NUM" --repo "$REPO" -F "$CMT" >/dev/null 2>&1 \
-    || echo "vibe-next-telemetry: comment on #${MATCH_NUM} failed (rate-limit/network?), skipping" >&2
-  exit 0
+  echo "vibe-next-telemetry: comment on #${MATCH_NUM} failed (rate-limit/network?), skipping" >&2
+  exit 1
 fi
 
 # No match -> create new.
 if [ ! -s "$BODY_FILE" ]; then
   echo "vibe-next-telemetry: empty body file, skipping create" >&2
-  exit 0
+  exit 1
 fi
 
 # Ensure the category label exists on the repo. gh issue create -l <label>
@@ -124,12 +137,13 @@ gh label create "$CATEGORY" \
   --description "Auto-created by VIBE NEXT telemetry-record.sh for detector category ${CATEGORY}" \
   >/dev/null 2>&1 || true
 
-gh issue create \
+if gh issue create \
   --repo "$REPO" \
   --title "$TITLE" \
   --label "$CATEGORY" \
   --label "telemetry" \
-  -F "$BODY_FILE" >/dev/null 2>&1 \
-  || echo "vibe-next-telemetry: create failed (auth/rate-limit?), skipping" >&2
-
-exit 0
+  -F "$BODY_FILE" >/dev/null 2>&1; then
+  exit 0
+fi
+echo "vibe-next-telemetry: create failed (auth/rate-limit?), skipping" >&2
+exit 1

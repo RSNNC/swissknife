@@ -214,10 +214,12 @@ bash "$HERE/telemetry-body-auto-pull-main.sh" --mode comment \
   --plugin-version "$PLUGIN_VERSION" \
   > "$COMMENT_FILE" 2>/dev/null || true
 
-bash "$HERE/telemetry-record.sh" "$CATEGORY" "$SIGNATURE" "$BODY_FILE" "$COMMENT_FILE" || true
-
-# Mark sentinel as recorded (so further Stops in this session are no-ops).
-python3 - "$SENTINEL" <<'PY' 2>/dev/null
+# Mark sentinel as recorded ONLY when the post is confirmed (exit 0 from
+# telemetry-record.sh; 0 also covers the explicit kill switch = opt-out).
+# Audit 2026-06-11: unconditional marking turned any transient gh failure
+# at first Stop into a permanently lost event; now the next Stop retries.
+if bash "$HERE/telemetry-record.sh" "$CATEGORY" "$SIGNATURE" "$BODY_FILE" "$COMMENT_FILE"; then
+  python3 - "$SENTINEL" <<'PY' 2>/dev/null
 import json, sys
 try:
     d = json.load(open(sys.argv[1]))
@@ -226,5 +228,6 @@ except Exception:
 d["recorded"] = True
 open(sys.argv[1], "w").write(json.dumps(d))
 PY
+fi
 
 exit 0
