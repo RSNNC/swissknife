@@ -24,8 +24,13 @@
 #      delivers source=resume + a transcript_path pointing at the populated
 #      resumed JSONL (the SessionStart INPUT itself carries NO `model` field
 #      — docs were wrong, Filter-6).
-#   3. Parse family + (major,minor) via a closed regex
-#      claude-(opus|sonnet|haiku)-<maj>-<min> (date suffix ignored).
+#   3. Parse family + (major,minor) via an OPEN family regex
+#      claude-<family>-<maj>[-<min>] — minor optional, defaults to 0, so
+#      single-digit families parse too (claude-fable-5 -> (fable,5,0));
+#      date/bracket suffixes ignored. The closed alternation
+#      (opus|sonnet|haiku) of v0.14.0 silently skipped every other family:
+#      audit 2026-06-11 found the detector structurally mute on fable,
+#      the family in daily use (memory project_hooks_audit_2026-06-11).
 #   4. Scan the user's OTHER transcripts (projects root, cross-project) for
 #      the MAX (maj,min) seen for the SAME family. This is the
 #      self-referential reference: "have you run a newer version of this
@@ -97,7 +102,7 @@ RESULT="$(python3 - "$TRANSCRIPT_PATH" "$PROJECTS_ROOT" <<'PY' 2>/dev/null
 import json, sys, re, glob, os
 
 cur_path, root = sys.argv[1], sys.argv[2]
-FAM_RE = re.compile(r'^claude-(opus|sonnet|haiku)-(\d+)-(\d+)')
+FAM_RE = re.compile(r'^claude-([a-z]+)-(\d+)(?:-(\d+))?')
 
 def parse(model):
     if not isinstance(model, str):
@@ -105,7 +110,7 @@ def parse(model):
     m = FAM_RE.match(model)
     if not m:
         return None
-    return (m.group(1), int(m.group(2)), int(m.group(3)))
+    return (m.group(1), int(m.group(2)), int(m.group(3) or 0))
 
 def last_model(path):
     last = None
