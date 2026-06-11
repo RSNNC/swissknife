@@ -822,13 +822,15 @@ esac
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && bash -n plugin/scripts/telemetry-body-rhetoric-guard.sh && echo SYNTAX_OK && RF=$(mktemp) && printf '%s' '{"outcome":"gap_found","pushback_cue":"non ho capito","concession_cue":"hai ragione","tool_uses_this_turn":0,"reason":"","block":true}' > "$RF" && bash plugin/scripts/telemetry-body-rhetoric-guard.sh --mode comment --result-file "$RF" --session-id-prefix abcd1234 --plugin-version test | grep -q 'gap_found' && bash plugin/scripts/telemetry-body-rhetoric-guard.sh --mode comment --result-file "$RF" --session-id-prefix abcd1234 --plugin-version test | grep -q 'block fired**: yes' && echo COMPOSER_OK && rm -f "$RF"
+cd /workspace/vibe-next && bash -n plugin/scripts/telemetry-body-rhetoric-guard.sh && echo SYNTAX_OK && RF=$(mktemp) && printf '%s' '{"outcome":"gap_found","pushback_cue":"non ho capito","concession_cue":"hai ragione","tool_uses_this_turn":0,"reason":"","block":true}' > "$RF" && bash plugin/scripts/telemetry-body-rhetoric-guard.sh --mode comment --result-file "$RF" --session-id-prefix abcd1234 --plugin-version test | grep -q 'gap_found' && bash plugin/scripts/telemetry-body-rhetoric-guard.sh --mode comment --result-file "$RF" --session-id-prefix abcd1234 --plugin-version test | grep -qF 'block fired**: yes' && echo COMPOSER_OK && rm -f "$RF"
 ```
 Output atteso esatto (2 righe):
 ```
 SYNTAX_OK
 COMPOSER_OK
 ```
+
+> **[EMENDAMENTO maintainer 2026-06-11]** Il check originale usava `grep -q` (regex) su un pattern contenente `**` markdown: in BRE gli asterischi sono quantificatori e il match fallisce sempre (verificato a runtime: `echo "- **block fired**: yes" | grep -q 'block fired**: yes'` → exit 1; con `-F` → exit 0). Difetto del PIANO: l'output del composer era corretto. L'executor si è fermato qui come da contratto al primo giro; corretto in `grep -qF`, ripresa autorizzata. Stessa classe della lezione Feature A: anche i COMANDI dei check vanno provati a runtime in fase di planning, non solo i conteggi.
 
 ### Passo 5 — Creare la nuova smoke suite `rhetoric-guard-smoke.py`
 
