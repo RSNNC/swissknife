@@ -1160,9 +1160,11 @@ e l'ultima riga deve essere esattamente `EXIT=0`. Se `fires (gap_found)` non è 
 
 **Azione:** verificare prima che nessuno script lo referenzi più, poi rimuoverlo. Eseguire:
 ```
-cd /workspace/vibe-next && grep -rln 'rhetoric-guard-detect' plugin/scripts/ plugin/tests/ plugin/hooks/ 2>/dev/null || echo NO_REFS
+cd /workspace/vibe-next && grep -rln 'rhetoric-guard-detect' plugin/scripts/ plugin/tests/ plugin/hooks/ 2>/dev/null | grep -v 'rhetoric-guard-detect.py' || echo NO_REFS
 ```
-Risultato atteso: `NO_REFS` (i Passi 3/5/6 hanno sostituito ogni riferimento col modulo `rhetoric-guard-classify.py`). Se l'output NON è `NO_REFS`: FERMARSI (Stop condition S2). Se è `NO_REFS`, rimuovere il file:
+Risultato atteso: `NO_REFS` (i Passi 3/5/6 hanno sostituito ogni riferimento col modulo `rhetoric-guard-classify.py`). Se l'output NON è `NO_REFS`: FERMARSI (Stop condition S2).
+
+> **[EMENDAMENTO maintainer 2026-06-11]** Il grep originale non escludeva il file da rimuovere, che si auto-matcha sul proprio header (`# vibe-next / rhetoric-guard-detect.py`) — falso positivo strutturale, mai `NO_REFS` possibile. Verificato: con l'esclusione, l'output è `NO_REFS` (nessun riferimento esterno residuo). Executor fermato qui come da contratto; ripresa autorizzata. Se è `NO_REFS`, rimuovere il file:
 ```
 cd /workspace/vibe-next && git rm plugin/scripts/rhetoric-guard-detect.py
 ```
@@ -1313,7 +1315,7 @@ A  plugin/scripts/rhetoric-guard-classify.py
 A  plugin/tests/rhetoric-guard-replay.py
 A  plugin/tests/rhetoric-guard-smoke.py
 ```
-(9 righe; nota: la directory `references/` NON deve comparire — vedi Out of scope.) Se compare un cambiamento a un file NON in questo elenco (incluso qualunque cosa sotto `references/` o `hooks.json`): FERMARSI (Stop condition S4).
+(9 righe di cambiamenti, PIÙ la riga fissa `?? references/` che è untracked e resta visibile in `git status --short` — non deve mai risultare STAGED. **[EMENDAMENTO maintainer 2026-06-11]**: il testo originale diceva che `references/` "non deve comparire", confondendo visibile-in-status con staged; la directory compare sempre come `??`.) Se compare un cambiamento STAGED o MODIFICATO a un file NON in questo elenco (incluso qualunque cosa sotto `references/` o `hooks.json`): FERMARSI (Stop condition S4).
 
 Poi creare il commit con ESATTAMENTE questo messaggio (heredoc):
 ```
@@ -1338,7 +1340,7 @@ EOF
 ```
 cd /workspace/vibe-next && git log --oneline -1 && git rev-parse --abbrev-ref HEAD && git status --short
 ```
-Output atteso: la prima riga inizia con un hash seguito da `feat(rhetoric-guard): v0.19.0 — Feature B`; la seconda riga è `main`; la terza riga (status) è VUOTA (nessun output residuo). Se `git status --short` mostra ancora cambiamenti non committati: FERMARSI.
+Output atteso: la prima riga inizia con un hash seguito da `feat(rhetoric-guard): v0.19.0 — Feature B`; la seconda riga è `main`; lo status mostra ESATTAMENTE `?? references/` e nient'altro. **[EMENDAMENTO maintainer 2026-06-11]**: il testo originale pretendeva status vuoto; `?? references/` è untracked permanente e resta visibile (stessa convenzione del piano Feature A). Se lo status mostra QUALUNQUE altra riga: FERMARSI.
 
 ## 4. Out of scope (NON toccare)
 
