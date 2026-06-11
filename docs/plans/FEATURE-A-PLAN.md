@@ -568,7 +568,9 @@ PY
 
 **Azione**: in `/workspace/vibe-next/docs/IMPLEMENTATION-PLAN-2026-06.md`, sostituire la PRIMA occorrenza di `**Stato**: PROPOSTO` (riga 19, sotto `## Feature A`) con `**Stato**: SHIPPED v0.18.0`. NON toccare le altre (Feature B, E, C, D).
 
-**Verifica**: `grep -n "SHIPPED v0.18.0" docs/IMPLEMENTATION-PLAN-2026-06.md` → esattamente una riga, `19:`; `grep -c "PROPOSTO" docs/IMPLEMENTATION-PLAN-2026-06.md` → `4`. Se diverso, FERMARSI.
+**Verifica**: `grep -n "SHIPPED v0.18.0" docs/IMPLEMENTATION-PLAN-2026-06.md` → esattamente una riga, `19:`; `grep -c "PROPOSTO" docs/IMPLEMENTATION-PLAN-2026-06.md` → `5`. Se diverso, FERMARSI.
+
+> **[EMENDAMENTO maintainer 2026-06-11]** Il valore atteso originale era `4`: difetto del PIANO — la riga-legenda `**Stati**: \`PROPOSTO\` → …` (riga 11 del backlog) contiene anch'essa la stringa e il planner non l'aveva contata. Verificato con `grep -n`: le 5 righe sono legenda + Feature B/E/C/D, e la riga 19 è correttamente `SHIPPED v0.18.0`. L'executor si è fermato qui come da contratto (stop corretto, esecuzione corretta); ripresa autorizzata col valore emendato.
 
 ---
 
@@ -623,7 +625,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 
 - Passo 3: qualunque script con `count≠1` o `syntax=SYNTAXERR` → FERMARSI.
 - Passo 9: `json.load` fallisce dopo l'edit → FERMARSI (incidente v0.17.1; NON committare manifest non parsabile).
-- Passo 10: occorrenze rimaste di `PROPOSTO` ≠ 4 → FERMARSI.
+- Passo 10: occorrenze rimaste di `PROPOSTO` ≠ 5 → FERMARSI. *(emendato: era 4, vedi nota al Passo 10)*
 - Passo 11: anche UNA smoke con `exit≠0` → FERMARSI (niente commit).
 - Passo 12: `references/` nello staging → FERMARSI e rimuoverlo prima del commit.
 - In qualunque momento: file modificati fuori dall'elenco del Passo 12 → FERMARSI e segnalare.
