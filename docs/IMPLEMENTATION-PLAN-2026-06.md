@@ -16,7 +16,7 @@
 
 ## Feature A — Heartbeat dei detector + `/vibe-health`
 
-**Stato**: PROPOSTO
+**Stato**: SHIPPED v0.18.0
 
 **Cosa**: ogni detector lascia un marker locale "sono girato / ero armato" anche quando non scatta; una skill `/vibe-health` riporta per-detector: ultima esecuzione, ultimo fire, versione, kill-switch attivi, installed-vs-repo.
 

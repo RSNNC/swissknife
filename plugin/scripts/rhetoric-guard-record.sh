@@ -25,6 +25,9 @@ if [ "${VIBE_RHETORIC_GUARD_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
+vibe_health_beat "rhetoric-guard-record" "Stop" "0"
+
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 TMPFILES_TO_CLEAN=()

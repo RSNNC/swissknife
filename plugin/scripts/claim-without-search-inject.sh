@@ -34,6 +34,9 @@ if [ "${VIBE_CLAIM_WITHOUT_SEARCH_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
+vibe_health_beat "claim-without-search-inject" "UserPromptSubmit" "0"
+
 # Reviewer-loop guard (belt-and-braces, mirrors explanation-gate-inject.sh
 # lines 33-42). If a sub-Claude is ever spawned by our hooks and inherits
 # this hook, the reviewer preamble would re-fire injection recursively.

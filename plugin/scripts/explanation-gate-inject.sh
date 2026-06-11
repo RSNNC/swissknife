@@ -25,6 +25,9 @@ if [ "${VIBE_EXPLAIN_GATE_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
+vibe_health_beat "explanation-gate-inject" "UserPromptSubmit" "0"
+
 # Read hook stdin (JSON) into a temp file once; we need session_id and prompt.
 IN="$(mktemp -t vibe-explain-in.XXXXXX)"
 trap 'rm -f "$IN"' EXIT
