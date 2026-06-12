@@ -12,6 +12,8 @@
 
 **Ordine raccomandato**: A → B → E → C → D.
 
+> **[EMENDAMENTO maintainer 2026-06-12]** Con A, B, E shippate, C e D sono **posposte**: prima (1) si fixa quello che non funziona ma deve funzionare (coda audit residua sotto, più il contratto del planner), poi (2) si lavora il filone modelli fable/opus/sonnet/haiku (perimetro da definire — vedi sezione dedicata). Nessuna feature nuova prima di questi due passi.
+
 ---
 
 ## Feature A — Heartbeat dei detector + `/vibe-health`
@@ -94,6 +96,14 @@
 
 ---
 
+## Filone modelli — fable/opus/sonnet/haiku
+
+**Stato**: PERIMETRO DA DEFINIRE — il maintainer lo specificherà a voce; NIENTE design né costruzione prima di quella spiegazione + explanation-gate 5-parti.
+
+Slot prioritario deciso dal maintainer 2026-06-12: viene PRIMA di C e D, DOPO la chiusura della coda audit. Contesto già in mano (da non estendere finché il perimetro non è chiaro): router planner/executor con modelli inchiodati (v0.16–0.17), sonde su alias/fallback in `reference_model_selection_aliases`, model-guard v0.15.3.
+
+---
+
 ## PARCHEGGIATI
 
 - **Detector subagent-orfani** (gap 2b): manca la riproduzione della morte silenziosa su pause/resume → nessun osservabile noto → niente design. Riaprire se/quando riprodotto.
@@ -107,6 +117,7 @@
 3. **Iniezioni incondizionate** (explanation-gate template + claim-without-search): condizionarle o spostarle in CLAUDE.md (~450 token/prompt oggi; rhetoric-guard rientra in Feature B).
 4. **Riga di metodologia** in `docs/METHODOLOGY.md`: "un detector o forza/blocca/automatizza/porta fatti nuovi, o non si costruisce" — proposta, da ratificare.
 5. **Heartbeat first-class nel recorder** (assorbito da Feature A).
+6. **Contratto del planner** (debito di esecuzione A/B, non dall'audit): scrivere in `plugin/agents/planner.md` la lezione consolidata dei 3 executor-stop del ciclo A/B — ogni COMANDO di acceptance check va ESEGUITO a runtime in fase di planning (non predetto: conteggi sbagliati in A, grep auto-match in B-Passo7, `grep -q` su pattern `**` markdown in B-Passo4), e i check di status devono tollerare gli untracked permanenti (`?? references/`). Provenienza: memoria `project_hooks_audit_2026-06-11`.
 
 ## Telemetria da monitorare nel frattempo
 
