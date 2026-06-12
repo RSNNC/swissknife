@@ -8,7 +8,7 @@ Hooks today have exactly two powers: **veto** (PreToolUse `permissionDecision: d
 
 ## Concrete, measured use case
 
-We built a deterministic model router as a plugin ([org-j/vibe-next](https://github.com/org-j/vibe-next), v0.16.0–v0.19.0, all runtime-verified on Claude Code 2.1.172):
+We built a deterministic model router as a Claude Code plugin (v0.16.0–v0.19.0, all runtime-verified on Claude Code 2.1.172):
 
 - **Routing itself is fully deterministic today** — this part works and needs nothing: role agents with frontmatter-pinned models (`planner.md` → opus, `executor.md` → sonnet) plus a PreToolUse hook that strips any explicit `model` param via `updatedInput` (probes confirmed: `updatedInput` replaces wholesale; an omitted `model` falls back to the agent frontmatter; an explicit param outranks frontmatter — the hook closes that escape hatch).
 - **Initiation is not deterministic and cannot be**: when the user asks for planning in natural language, a UserPromptSubmit hook injects a directive ("spawn `vibe-next:planner` BEFORE answering") and a Stop hook blocks the turn ONCE (loop-guarded via `stop_hook_active`) if no planner spawn is observed, recording the outcome either way.
@@ -50,4 +50,4 @@ Every "route to a subagent", "always lint after edit", "always read X before Y" 
 ## Environment
 
 - Claude Code 2.1.172 (CLI), Linux
-- All probe details and the working router implementation: https://github.com/org-j/vibe-next (plugin/scripts/model-router-*, docs/plans/)
+- Probe details and the working router implementation live in a private repo (happy to share specifics on request).

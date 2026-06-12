@@ -4,7 +4,7 @@
 
 ## Problem
 
-Hook input/output contracts are documented only on the website, and the docs drift from the binary. Plugin authors discover the real contract by runtime probing, one painful field at a time. Three concrete exhibits from building a telemetry-first plugin ([org-j/vibe-next](https://github.com/org-j/vibe-next)), all on current versions:
+Hook input/output contracts are documented only on the website, and the docs drift from the binary. Plugin authors discover the real contract by runtime probing, one painful field at a time. Three concrete exhibits from building a telemetry-first Claude Code plugin, all on current versions:
 
 1. **Documented field that does not exist.** The hooks doc stated SessionStart input delivers a `model` field. Runtime-falsified (probe 2026-05-29): the actual SessionStart input key set is `cwd, hook_event_name, session_id, source, transcript_path` — no `model`, and no `$CLAUDE_MODEL` env var either. Any plugin trusting the doc reads `undefined` forever, silently.
 
@@ -30,4 +30,4 @@ Benefits:
 ## Environment
 
 - Claude Code 2.1.172 (CLI), Linux
-- Probe write-ups and the affected parser fix: https://github.com/org-j/vibe-next (commit `9ce9816` for the AskUserQuestion parser; plugin/scripts/model-router-enforce.sh header for the updatedInput characterization)
+- Probe write-ups and the affected parser fix live in a private repo (happy to share specifics on request): the AskUserQuestion parser fix, and the `model-router-enforce.sh` header documenting the `updatedInput` characterization.

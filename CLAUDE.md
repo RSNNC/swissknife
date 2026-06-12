@@ -46,4 +46,6 @@ When working in this repo:
 
 ## Telemetry destination
 
-This repo, public. Issues labeled per category (see `gh label list -L 30`). The same user account that installs the plugin opens the issues. Privacy is consent-by-installation.
+**This repo is PRIVATE during development** (verified 2026-06-12: `gh repo view` → `visibility: PRIVATE`). Telemetry issues are opened by the maintainer's own account on this private repo, labeled per category (see `gh label list -L 30`) — so today telemetry is single-account, not multi-user.
+
+The original "public, consent-by-installation" model is **deferred to the eventual public release**. Direction ratified 2026-06-12: the public artifact will be a **clean extract of `plugin/` only** (shippable code), published separately, **with telemetry OFF by default** — the consent-by-installation model only holds while installer = maintainer. Research, analyses, corpus (`corpus/`, gitignored) and these working docs stay in THIS private repo and do not ship. See `docs/IMPLEMENTATION-PLAN-2026-06.md` → "Direzione di lungo periodo".
