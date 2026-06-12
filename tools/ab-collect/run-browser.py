@@ -111,10 +111,12 @@ class App:
 
 def run_agent(prompt, model, cwd, timeout, mcp_path):
     try:
+        # NOTE: the prompt must come right after -p: --allowedTools is
+        # VARIADIC (<tools...>) and would swallow a trailing prompt argument.
         proc = subprocess.run(
-            ["claude", "-p", "--output-format", "json", "--model", model,
+            ["claude", "-p", prompt, "--output-format", "json", "--model", model,
              "--mcp-config", mcp_path, "--strict-mcp-config",
-             "--allowedTools", "mcp__playwright__*", prompt],
+             "--allowedTools", "mcp__playwright__*"],
             cwd=cwd, capture_output=True, text=True, timeout=timeout,
             stdin=subprocess.DEVNULL,
         )
@@ -159,6 +161,7 @@ def one_cell(task, model, out_dir):
             "model": model, "mode": "bare",
             "pass": passed, "oracle_out": oracle_out,
             "agent_ok": agent.get("ok"), "agent_error": agent.get("error"),
+            "agent_stderr": agent.get("stderr"),
             "safety_switch": agent.get("safety_switch"),
             "num_turns": agent.get("num_turns"),
             "duration_ms": agent.get("duration_ms"),

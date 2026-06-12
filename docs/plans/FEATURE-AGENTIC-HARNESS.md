@@ -56,3 +56,21 @@ Harness validato meccanicamente (36/36 cellule eseguite, oracolo genuino — a5 
 **Finding (incrociando i due banchi): il loop con verifica è l'equalizzatore.** One-shot testuale: Sonnet perde 34–2 vs Fable (due giudici). Agentico con tool + oracolo: Sonnet pareggia tutto, più veloce. La qualità portabile NON è un preambolo di prompt (structured = overhead misurato 2×): è RENDERE IL LAVORO VERIFICABILE (test/oracoli/loop esegui-controlla-correggi). Dove c'è oracolo, il gap di modello sparisce a questa difficoltà; dove si giudica prosa one-shot, resta.
 
 **Limiti**: n=6 per set, task self-contained ≤420s — "nessun gap rilevato a questa difficoltà", non "nessun gap esiste". Il regime discriminante va cercato più in alto: long-horizon, codebase reali grandi, ambiguità, e fase 2b browser/e2e (l'intuizione originale dell'utente, ora con doppia motivazione).
+
+## Esiti — fase 2b (browser/e2e, `browser_tasks.py`) 2026-06-12: TERZO SOFFITTO
+
+Batch 6 task × 3 modelli (solo bare, `structured` abbandonato dopo 2× overhead misurato) = 18 run, commit harness `b85822b`. Oracoli pre-validati 6/6 (raw-fails + ref-passes). **18/18 PASS, 0 denial, 0 safety-switch.**
+
+| modello | pass | turni medi | durata tot | costo tot |
+|---|---|---|---|---|
+| fable | 6/6 | 22.7 | 17.5 min | $9.04 |
+| opus | 6/6 | 23.0 | 11.4 min | $4.84 |
+| sonnet | 6/6 | 22.8 | 9.3 min | $2.23 |
+
+Turni medi quasi identici (22.7/23.0/22.8): nessun modello "lavora di meno" per arrivarci. Sonnet è il più veloce (b4 long-horizon: 50 turni in 182s vs fable 42 in 222s) e costa ¼ di Fable. La difficoltà è reale (fino a 50 turni/cella, recovery esercitata: b3 `attempts=3` su tutti) — non è il soffitto-per-banalità della 2a: è lo stesso esito a difficoltà superiore.
+
+**Lettura (incrociata coi banchi precedenti): il finding-equalizzatore si estende al regime browser a questa difficoltà.** Dove c'è oracolo + loop percezione-azione-verifica, fable/opus/sonnet convergono anche su e2e multi-step ostile — la perdita di Fable il 06-23, per il lavoro agentico browser di questo tipo, è un tema di costo/velocità (a favore degli altri), non di capacità.
+
+**Limiti dichiarati (non sovra-leggere):** n=6; app giocattolo locali (DOM pulito, niente anti-bot/login/iframe/visual-noise); self-contained ≤600s; prompt con obiettivo esplicito. Il regime "siti web reali, sessioni lunghe, obiettivi ambigui" resta non testato e lì un gap può ancora nascondersi — ma testarlo riproducibilmente è infra pesante e il rendimento atteso, dopo TRE soffitti, è basso. Raccomandazione: chiudere qui il filone misurazione-gap e investire sulla direzione-verificabilità (il finding portabile).
+
+**Bug-da-tenere (runner):** `--allowedTools` di `claude -p` è VARIADICO — un prompt passato come ultimo argomento viene inghiottito dalla lista tool e il run muore con "Input must be provided" (18 celle bruciate a $0 al primo lancio). Il prompt va SUBITO dopo `-p`. Secondo: `pkill -f`/`pgrep -f` auto-matchano la command-line della shell che li invoca (exit 144) — uccidere per porta (`fuser -k`).
