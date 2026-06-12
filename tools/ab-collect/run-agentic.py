@@ -30,9 +30,10 @@ import sys
 import tempfile
 from collections import defaultdict
 
+import importlib
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from agentic_tasks import TASKS  # noqa: E402
 
 EXPECTED_FAMILY = {"fable": "claude-fable", "opus": "claude-opus",
                    "sonnet": "claude-sonnet", "haiku": "claude-haiku"}
@@ -144,6 +145,9 @@ def one_cell(task, model, mode, keep_failures, out_dir):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tasks-module", default="agentic_tasks",
+                    help="python module exposing TASKS (default agentic_tasks; "
+                         "use agentic_tasks_hard for the discriminating set)")
     ap.add_argument("--models", default="fable,opus,sonnet")
     ap.add_argument("--modes", default="bare,structured")
     ap.add_argument("--limit", type=int, default=0, help="cap tasks (0=all). USE.")
@@ -158,7 +162,7 @@ def main():
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
     modes = [m.strip() for m in args.modes.split(",") if m.strip()]
-    tasks = TASKS
+    tasks = importlib.import_module(args.tasks_module).TASKS
     if args.only:
         subs = [s.strip() for s in args.only.split(",")]
         tasks = [t for t in tasks if any(s in t["id"] for s in subs)]
