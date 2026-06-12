@@ -189,6 +189,8 @@ def run_cell(task, model, passes):
               "num_turns": agent.get("num_turns"),
               "duration_ms": agent.get("duration_ms"), "cost": agent.get("cost")}
         if not agent.get("ok"):
+            # on is_error the CLI envelope's result holds the error message
+            pr["raw_result"] = agent.get("result", "")[-500:]
             pass_recs.append(pr)
             return pass_recs, False
         n_new, n_rep = merge_pass(
