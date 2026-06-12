@@ -87,5 +87,32 @@ subprocess.run(["bash", HELPER, "stale-edit-detect", "PreToolUse", "0"],
 check("kill switch suppresses heartbeat file",
       not os.path.exists(hb_path(t4, "stale-edit-detect")))
 
+# 5. the LITERAL command prescribed by SKILL.md works (v0.19.1 regression:
+#    SKILL.md said `bash .../vibe-health-report.py` -> exit 2; smoke groups
+#    above call the reporter directly and could never catch it)
+SKILL_MD = os.path.join(HERE, "..", "skills", "vibe-health", "SKILL.md")
+PLUGIN_ROOT = os.path.abspath(os.path.join(HERE, ".."))
+fence_cmd = None
+in_fence = False
+for line in open(SKILL_MD):
+    s = line.strip()
+    if s.startswith("```"):
+        in_fence = not in_fence
+        continue
+    if in_fence and s:
+        fence_cmd = s
+        break
+check("SKILL.md has a fenced command", bool(fence_cmd), repr(fence_cmd))
+if fence_cmd:
+    env5 = dict(os.environ)
+    env5["TMPDIR"] = t3  # reuse the populated heartbeat dir from group 3
+    env5["CLAUDE_PLUGIN_ROOT"] = PLUGIN_ROOT
+    lit = subprocess.run(["bash", "-c", fence_cmd], env=env5, capture_output=True,
+                         text=True, timeout=30, cwd=os.path.join(HERE, "..", ".."))
+    check("SKILL.md literal command exits 0", lit.returncode == 0,
+          (lit.stderr or lit.stdout)[-300:])
+    check("SKILL.md literal command prints the report table",
+          "installed version" in lit.stdout, lit.stdout[-300:])
+
 print("\n%s" % ("ALL PASS" if not failures else str(failures) + " FAILURES"))
 sys.exit(1 if failures else 0)

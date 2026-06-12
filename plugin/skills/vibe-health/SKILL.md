@@ -18,7 +18,7 @@ the single source of truth.
 1. Run this Bash command exactly:
 
    ```
-   bash "${CLAUDE_PLUGIN_ROOT}/skills/vibe-health/vibe-health-report.py"
+   python3 "${CLAUDE_PLUGIN_ROOT}/skills/vibe-health/vibe-health-report.py"
    ```
 
    (If `${CLAUDE_PLUGIN_ROOT}` is not set, the plugin root is the directory two
