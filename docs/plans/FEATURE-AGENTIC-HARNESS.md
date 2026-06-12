@@ -48,3 +48,11 @@ Harness validato meccanicamente (36/36 cellule eseguite, oracolo genuino — a5 
 - "structured recupera i fallimenti?" = **non testabile** qui: nessun fallimento a nudo.
 
 **Lezione**: per misurare il gap servono task dove i modelli deboli falliscano a nudo — long-horizon multi-file, bug sottili con test nascosto a molti edge-case, ambiente avverso che richiede recupero. Oppure passare alla fase 2b (browser/e2e, gli esempi reali dell'utente). Tooling pronto per entrambi; serve solo riempire `agentic_tasks.py` con task duri (2a-hard) o costruire l'infra browser (2b).
+
+## Esiti — secondo batch (set DURO, `agentic_tasks_hard.py`) 2026-06-12: SECONDO SOFFITTO + finding
+
+36/36 PASS anche sul set duro (test nascosti multi-edge-case, multi-file, recovery). Turni medi bare: sonnet 4.2 < fable 5.3 ≈ opus 5.5 — Sonnet pareggia in MENO turni. 0 cheat, 0 switch, 0 fail. `structured` di nuovo solo overhead (+1-2 turni, nessun esito cambiato).
+
+**Finding (incrociando i due banchi): il loop con verifica è l'equalizzatore.** One-shot testuale: Sonnet perde 34–2 vs Fable (due giudici). Agentico con tool + oracolo: Sonnet pareggia tutto, più veloce. La qualità portabile NON è un preambolo di prompt (structured = overhead misurato 2×): è RENDERE IL LAVORO VERIFICABILE (test/oracoli/loop esegui-controlla-correggi). Dove c'è oracolo, il gap di modello sparisce a questa difficoltà; dove si giudica prosa one-shot, resta.
+
+**Limiti**: n=6 per set, task self-contained ≤420s — "nessun gap rilevato a questa difficoltà", non "nessun gap esiste". Il regime discriminante va cercato più in alto: long-horizon, codebase reali grandi, ambiguità, e fase 2b browser/e2e (l'intuizione originale dell'utente, ora con doppia motivazione).
