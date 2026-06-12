@@ -93,3 +93,5 @@ Fisher esatto one-sided: fable-sonnet p=0.024; fable-opus p=0.115 (indicativo, n
 **Cosa si perde davvero il 06-23:** profondità di percezione single-pass (review, diagnosi al primo colpo) — NON la capacità agentica oracolata. Ipotesi compensativa da NON costruire senza gate: opus×2-passaggi ≈ fable×1-passaggio sulla review? (testabile sul banco B esistente).
 
 **Limiti:** n=20 bug, 1 run/cella, file di mano mia (stile riconoscibile possibile), task ≤200 righe.
+
+> **RATIFICA maintainer 2026-06-12**: sintesi del filone approvata come sopra. Il filone misurazione-gap si chiude qui; il lavoro prosegue sulle ipotesi compensative (vedi memoria `project_compensation_hypotheses`): forzare la verificabilità dentro vibe-next (H1) e testare la review multi-passaggio sul banco B (H2), entrambe previa gate 5-parti per-pezzo.
