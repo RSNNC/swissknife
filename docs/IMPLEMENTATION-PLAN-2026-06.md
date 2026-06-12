@@ -100,7 +100,7 @@
 
 ## Filone modelli — fable/opus/sonnet/haiku
 
-**Stato**: PERIMETRO SPIEGATO 2026-06-12, scheda da ratificare — NIENTE costruzione prima dell'explanation-gate 5-parti.
+**Stato**: IN COSTRUZIONE — tooling `tools/ab-collect/` costruito e pilota K=3 verde (2026-06-12). Memoria `project_ab_collect_tooling`. Prossimo: layer LLM-judge (qualità) + run scalato in finestra Fable + curatela prompt community per la suite pubblica. Parcheggiato in coda allo stesso slot: replay offline di read-honesty-gate (debito audit, senza deadline).
 
 **Perimetro (dalle parole del maintainer, 2026-06-12)**: analizzare le capability di Fable 5 sul carico reale e portarne il portabile sugli altri modelli, perché **Fable esce dai piani in abbonamento il 2026-06-23** (verificato: annuncio Anthropic, "On June 23, we'll remove Fable 5 from those plans", uso a crediti dopo; ripristino dichiarato "when sufficient capacity allows"). Memoria: `project_fable_removal_deadline`.
 
