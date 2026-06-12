@@ -1,6 +1,6 @@
 # [FEATURE] Machine-readable hook I/O schemas shipped with the binary (`claude hooks schema --json`)
 
-> Target repo: `anthropics/claude-code` · Draft 2026-06-11 · Status: RATIFIED by maintainer 2026-06-12 — cleared for posting.
+> Target repo: `anthropics/claude-code` · Draft 2026-06-11 · Status: POSTED 2026-06-12 as https://github.com/anthropics/claude-code/issues/67815
 
 ## Problem
 

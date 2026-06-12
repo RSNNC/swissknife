@@ -50,7 +50,7 @@
 
 ## Feature E — Issue upstream ben argomentate (anticipata: leva massima, costo minimo)
 
-**Stato**: PROPOSTO
+**Stato**: SHIPPED 2026-06-12 — postate [anthropics/claude-code#67814](https://github.com/anthropics/claude-code/issues/67814) (`requiredToolCalls`) e [anthropics/claude-code#67815](https://github.com/anthropics/claude-code/issues/67815) (`claude hooks schema --json`); testi ratificati in `docs/upstream-issues/`, dato exhibit-2 corretto 9/9→12/12 prima del post. Risposte upstream da triagare al ciclo successivo.
 
 **Cosa**: due issue su `anthropics/claude-code`, armate delle nostre sonde:
 1. **`requiredToolCall` negli output hook** — oggi un hook può solo vietare (deny/block) o informare; non può iniziare una tool call. Evidenza: l'intero design del router v0.16-0.17 è il workaround (direttiva+blocco bounded), con la sonda ostile che mostra il moonshot residuo misurato (`ignored_after_block`).

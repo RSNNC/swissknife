@@ -1,6 +1,6 @@
 # [FEATURE] Hook output primitive to require a tool call (`requiredToolCalls`) — hooks can veto and inform, but cannot initiate
 
-> Target repo: `anthropics/claude-code` · Draft 2026-06-11 · Status: RATIFIED by maintainer 2026-06-12 — cleared for posting.
+> Target repo: `anthropics/claude-code` · Draft 2026-06-11 · Status: POSTED 2026-06-12 as https://github.com/anthropics/claude-code/issues/67814
 
 ## Problem
 
