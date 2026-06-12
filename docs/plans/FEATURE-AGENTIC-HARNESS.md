@@ -74,3 +74,22 @@ Turni medi quasi identici (22.7/23.0/22.8): nessun modello "lavora di meno" per 
 **Limiti dichiarati (non sovra-leggere):** n=6; app giocattolo locali (DOM pulito, niente anti-bot/login/iframe/visual-noise); self-contained ≤600s; prompt con obiettivo esplicito. Il regime "siti web reali, sessioni lunghe, obiettivi ambigui" resta non testato e lì un gap può ancora nascondersi — ma testarlo riproducibilmente è infra pesante e il rendimento atteso, dopo TRE soffitti, è basso. Raccomandazione: chiudere qui il filone misurazione-gap e investire sulla direzione-verificabilità (il finding portabile).
 
 **Bug-da-tenere (runner):** `--allowedTools` di `claude -p` è VARIADICO — un prompt passato come ultimo argomento viene inghiottito dalla lista tool e il run muore con "Input must be provided" (18 celle bruciate a $0 al primo lancio). Il prompt va SUBITO dopo `-p`. Secondo: `pkill -f`/`pgrep -f` auto-matchano la command-line della shell che li invoca (exit 144) — uccidere per porta (`fuser -k`).
+
+## Esiti — esperimento budget (A) + banco percezione (B) 2026-06-12: IL CONFINE DEL GAP, MAPPATO DA ENTRAMBI I LATI
+
+**A — razionare l'equalizzatore (36 run, cap 60%/85% del minimo osservato): NULLO sull'asse modello.** Pass sparsi senza ordinamento (tight: fable 0/6, opus 1/6, sonnet 1/6; near: 2/6, 1/6, 2/6) e incoerenze interne — opus passa b1 a mt=14 ma fallisce a mt=20; sonnet chiude b6 in 5 turni sotto cap 8 e fallisce a cap 12; su b4 TUTTI si fermano allo stesso identico passo a entrambi i livelli. Al margine pass/fail domina la varianza run-to-run, non la capacità. Sottoprodotti: (1) un classifier-block Fable su task pagamento benigno (stocastico: stesso prompt pulito nel batch base e nel livello near) — dato per la colonna frizione; (2) le traiettorie quasi identiche tra modelli rendono visibile la meccanica dell'equalizzatore.
+
+**B — percezione one-shot, 20 bug seminati, matcher oggettivo (riga ±1 o regex; selftest 5/5): IL GAP C'È.**
+| modello | recall seminati | extra (veri) | costo |
+|---|---|---|---|
+| fable | 20/20 (100%) | 9, in gran parte bug REALI non seminati | $1.62 |
+| opus | 17/20 (85%) | 4, idem | $0.78 |
+| sonnet | 15/20 (75%) | 3, idem | $0.42 |
+
+Fisher esatto one-sided: fable-sonnet p=0.024; fable-opus p=0.115 (indicativo, n piccolo). Verifica anti-mitraglia fatta a mano su t3: gli extra di fable sono 5 difetti architetturali GENUINI dello script (estrazione sopra l'app live, snapshot della release sbagliata, cp -a che copia il symlink...) — recall piena CON percezione extra, non volume. Sonnet crolla sulle sottigliezze bash (t3: 1/4). Gli extra di opus/sonnet sono anch'essi veri ma meno numerosi.
+
+**Sintesi del filone (4 banchi + 1 esperimento):** il gap di modello vive DOVE IL LOOP DI VERIFICA NON ESISTE — percezione/giudizio single-pass (banco testuale 34–2, banco percezione 100/85/75) — e sparisce dove c'è oracolo + retry (3 soffitti; il budget-capping non lo fa riemergere, A). Il banco percezione triangola il testuale: con verità oggettiva al posto del giudice-LLM l'ordinamento regge → non era (solo) gusto del giudice.
+
+**Cosa si perde davvero il 06-23:** profondità di percezione single-pass (review, diagnosi al primo colpo) — NON la capacità agentica oracolata. Ipotesi compensativa da NON costruire senza gate: opus×2-passaggi ≈ fable×1-passaggio sulla review? (testabile sul banco B esistente).
+
+**Limiti:** n=20 bug, 1 run/cella, file di mano mia (stile riconoscibile possibile), task ≤200 righe.
