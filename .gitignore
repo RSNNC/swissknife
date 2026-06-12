@@ -26,3 +26,6 @@ build/
 # across all projects (incl. client/legal). Never commit. Publishing a bundle
 # is a separate explicit step. (perimetro: docs/IMPLEMENTATION-PLAN-2026-06.md)
 corpus/
+
+# Vendored prior-art clones for study (own git history, never ours to commit)
+references/
