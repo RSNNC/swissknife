@@ -13,6 +13,8 @@
 **Ordine raccomandato**: A → B → E → C → D.
 
 > **[EMENDAMENTO maintainer 2026-06-12]** Con A, B, E shippate, C e D sono **posposte**: prima (1) si fixa quello che non funziona ma deve funzionare (coda audit residua sotto, più il contratto del planner), poi (2) si lavora il filone modelli fable/opus/sonnet/haiku (perimetro da definire — vedi sezione dedicata). Nessuna feature nuova prima di questi due passi.
+>
+> **Direzione di lungo periodo (maintainer, 2026-06-12)**: rendere vibe-next installabile da chiunque; a quel punto la telemetria verso questo repo va SPENTA di default (il modello di consenso "consent-by-installation" vale solo finché installatore = maintainer). Ogni design nuovo deve restare compatibile con questo switch.
 
 ---
 
