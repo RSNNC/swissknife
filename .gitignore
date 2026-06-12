@@ -1,23 +1,8 @@
-# Python
+# A/B comparative collection — contains real user prompts and model outputs
+# across all projects (incl. client/legal). Never commit. Publishing a bundle
+# is a separate explicit step. (perimetro: docs/IMPLEMENTATION-PLAN-2026-06.md)
+corpus/
+
+# python bytecode
 __pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.venv/
-
-# Bash / OS
-*.swp
-.DS_Store
-
-# Editors
-.vscode/
-.idea/
-
-# VIBE NEXT local state (per-user, not committed)
-.vibe/
-*.telemetry-buffer.jsonl
-*.local
-
-# Build / dist
-dist/
-build/
+*.pyc
