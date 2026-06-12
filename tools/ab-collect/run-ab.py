@@ -67,9 +67,15 @@ def run_one(prompt, model, timeout):
     """One headless call. Returns a normalized record."""
     workdir = tempfile.mkdtemp(prefix="abrun.")
     try:
+        # stdin=DEVNULL: a headless run never needs input. If the safety
+        # classifier pauses the session asking to pick "1. Switch / 2. Edit"
+        # (switchModelsOnFlag off), the interactive read hits EOF and the
+        # process exits instead of hanging until `timeout` (observed on
+        # candidate t002 2026-06-12: a planning prompt hung the full 300s).
         proc = subprocess.run(
             ["claude", "-p", "--output-format", "json", "--model", model, prompt],
             cwd=workdir, capture_output=True, text=True, timeout=timeout,
+            stdin=subprocess.DEVNULL,
         )
         raw = proc.stdout
         try:
@@ -130,7 +136,9 @@ def main():
                     help="cap number of candidates run (0 = all). USE THIS.")
     ap.add_argument("--require-selfcontained", action="store_true",
                     help="skip candidates that reference repo state they won't have")
-    ap.add_argument("--timeout", type=int, default=300, help="per-call seconds")
+    ap.add_argument("--timeout", type=int, default=180, help="per-call seconds "
+                    "(lowered from 300: a classifier-pause hang should be caught "
+                    "fast; with stdin=DEVNULL it usually exits well before this)")
     ap.add_argument("--out-dir", default="corpus/ab/runs",
                     help="bundle dir (must be under corpus/, gitignored)")
     ap.add_argument("--dry-run", action="store_true",
