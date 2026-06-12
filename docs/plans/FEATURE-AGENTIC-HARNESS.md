@@ -39,7 +39,12 @@ Primaria: **oracle_pass** (oggettiva). Secondarie: `num_turns` (efficienza), dur
 
 `tools/ab-collect/agentic_tasks.py` (i 6 task), `run-agentic.py` (setup→run→anti-cheat→oracle→record), report integrato. Riusa i pattern di run-ab.py (subscription non-API, stdin=DEVNULL, cwd isolata).
 
-## Esiti (da compilare dopo il primo batch)
+## Esiti — primo batch 2026-06-12: NULLO per effetto-soffitto
 
-- pass-rate per (modello, modo): TBD
-- dove structured chiude il gap Sonnet/Opus: TBD
+Harness validato meccanicamente (36/36 cellule eseguite, oracolo genuino — a5 oracle_out `OK`, anti-cheat 0 cheat, 0 safety-switch). MA **risultato nullo come misura del gap**: tutti i modelli passano tutti i 6 task, nudi e imbracati, in 3-6 turni. I task fase-2a sono **troppo facili → zero discriminazione**. Difetto del design dei task, non dell'harness.
+
+- pass-rate per (modello, modo): **fable/opus/sonnet = 6/6 in ENTRAMBI i modi**.
+- structured = **solo overhead** su task facili: turni medi fable 4.2→5.0, opus 4.5→6.3, sonnet 4.3→5.2. Nessun cambio di esito.
+- "structured recupera i fallimenti?" = **non testabile** qui: nessun fallimento a nudo.
+
+**Lezione**: per misurare il gap servono task dove i modelli deboli falliscano a nudo — long-horizon multi-file, bug sottili con test nascosto a molti edge-case, ambiente avverso che richiede recupero. Oppure passare alla fase 2b (browser/e2e, gli esempi reali dell'utente). Tooling pronto per entrambi; serve solo riempire `agentic_tasks.py` con task duri (2a-hard) o costruire l'infra browser (2b).
