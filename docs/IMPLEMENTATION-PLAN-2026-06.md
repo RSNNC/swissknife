@@ -98,7 +98,13 @@
 
 ## Filone modelli — fable/opus/sonnet/haiku
 
-**Stato**: PERIMETRO DA DEFINIRE — il maintainer lo specificherà a voce; NIENTE design né costruzione prima di quella spiegazione + explanation-gate 5-parti.
+**Stato**: PERIMETRO SPIEGATO 2026-06-12, scheda da ratificare — NIENTE costruzione prima dell'explanation-gate 5-parti.
+
+**Perimetro (dalle parole del maintainer, 2026-06-12)**: analizzare le capability di Fable 5 sul carico reale e portarne il portabile sugli altri modelli, perché **Fable esce dai piani in abbonamento il 2026-06-23** (verificato: annuncio Anthropic, "On June 23, we'll remove Fable 5 from those plans", uso a crediti dopo; ripristino dichiarato "when sufficient capacity allows"). Memoria: `project_fable_removal_deadline`.
+
+**Vincolo temporale**: corpus passivo gratis fino al 2026-06-22 (ogni sessione su Fable, `message.model` nel transcript identifica retroattivamente); solo l'eventuale raccolta comparativa deliberata (stesso task Fable vs Opus/Sonnet — in dominio D4: cost-quality) deve avvenire in finestra. L'analisi può avvenire dopo.
+
+**Paletti metodologici**: canale validato = decisioni/conoscenza come testo (FINDINGS v1 §2) + struttura deterministica (pattern router); vietato ricostruire le ipotesi falsificate v1 (quality-layer always-on 5+ HEADROOM-NULL, skill-as-procedure-recipe NOT-VALIDATED) sotto etichetta "port Fable".
 
 Slot prioritario deciso dal maintainer 2026-06-12: viene PRIMA di C e D, DOPO la chiusura della coda audit. Contesto già in mano (da non estendere finché il perimetro non è chiaro): router planner/executor con modelli inchiodati (v0.16–0.17), sonde su alias/fallback in `reference_model_selection_aliases`, model-guard v0.15.3.
 
