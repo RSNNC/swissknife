@@ -109,15 +109,20 @@ class App:
         shutil.rmtree(self.state_dir, ignore_errors=True)
 
 
-def run_agent(prompt, model, cwd, timeout, mcp_path):
+def run_agent(prompt, model, cwd, timeout, mcp_path, max_turns=0):
+    cmd = ["claude", "-p", prompt, "--output-format", "json", "--model", model,
+           "--mcp-config", mcp_path, "--strict-mcp-config",
+           "--allowedTools", "mcp__playwright__*"]
+    if max_turns:
+        # runtime-probed 2026-06-12 (CC 2.1.175): not in --help but works;
+        # capped run => is_error=True, subtype=error_max_turns, result=None,
+        # and num_turns may exceed the cap by 1.
+        cmd += ["--max-turns", str(max_turns)]
     try:
         # NOTE: the prompt must come right after -p: --allowedTools is
         # VARIADIC (<tools...>) and would swallow a trailing prompt argument.
         proc = subprocess.run(
-            ["claude", "-p", prompt, "--output-format", "json", "--model", model,
-             "--mcp-config", mcp_path, "--strict-mcp-config",
-             "--allowedTools", "mcp__playwright__*"],
-            cwd=cwd, capture_output=True, text=True, timeout=timeout,
+            cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout,
             stdin=subprocess.DEVNULL,
         )
     except subprocess.TimeoutExpired:
@@ -131,6 +136,7 @@ def run_agent(prompt, model, cwd, timeout, mcp_path):
     fam = EXPECTED_FAMILY.get(model, "")
     return {
         "ok": not d.get("is_error", False),
+        "subtype": d.get("subtype"),
         "resolved": resolved,
         "safety_switch": bool(resolved) and bool(fam)
         and not any(r.startswith(fam) for r in resolved),
@@ -142,23 +148,28 @@ def run_agent(prompt, model, cwd, timeout, mcp_path):
     }
 
 
-def one_cell(task, model, out_dir):
+def one_cell(task, model, out_dir, max_turns=0):
     app = App(task)
     sandbox = tempfile.mkdtemp(prefix="b2sbx.")
     mcp_path = os.path.join(app.app_dir, "mcp.json")
     with open(mcp_path, "w", encoding="utf-8") as f:
         json.dump(mcp_config(task["port"]), f)
     try:
-        agent = run_agent(task["prompt"], model, sandbox, task["timeout"], mcp_path)
+        agent = run_agent(task["prompt"], model, sandbox, task["timeout"],
+                          mcp_path, max_turns)
         app.stop()  # oracle reads state written while the app was alive
+        capped = agent.get("subtype") == "error_max_turns"
         oracle_pass, oracle_out = (False, "skipped (agent not ok)")
-        if agent.get("ok"):
+        if agent.get("ok") or capped:
+            # a capped run may still have completed the task before the cap:
+            # the oracle, not the agent exit status, decides.
             oracle_pass, oracle_out = task["oracle"](app.state_dir)
-        passed = bool(agent.get("ok")) and oracle_pass
+        passed = (bool(agent.get("ok")) or capped) and oracle_pass
 
         rec = {
             "task": task["id"], "category": task["category"],
             "model": model, "mode": "bare",
+            "max_turns": max_turns or None, "capped": capped,
             "pass": passed, "oracle_out": oracle_out,
             "agent_ok": agent.get("ok"), "agent_error": agent.get("error"),
             "agent_stderr": agent.get("stderr"),
@@ -171,7 +182,9 @@ def one_cell(task, model, out_dir):
         }
         bd = os.path.join(out_dir, task["id"])
         os.makedirs(bd, exist_ok=True)
-        with open(os.path.join(bd, "%s-bare.json" % model), "w", encoding="utf-8") as f:
+        suffix = "mt%d" % max_turns if max_turns else "bare"
+        with open(os.path.join(bd, "%s-%s.json" % (model, suffix)), "w",
+                  encoding="utf-8") as f:
             json.dump(rec, f, ensure_ascii=False, indent=2)
         if not passed:
             dest = os.path.join(bd, "state-%s" % model)
@@ -235,6 +248,9 @@ def main():
     ap.add_argument("--out-dir", default="corpus/browser/runs")
     ap.add_argument("--validate", action="store_true",
                     help="no model runs: check every oracle raw-fails + ref-passes")
+    ap.add_argument("--budgets", default="",
+                    help="per-task turn caps, e.g. 'b1:14,b2:7' (substring match "
+                         "on task id); tasks without a match run uncapped")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if "corpus/" not in args.out_dir:
@@ -251,14 +267,26 @@ def main():
         validate(tasks)
         return
 
+    budgets = {}
+    for kv in (args.budgets.split(",") if args.budgets else []):
+        k, v = kv.split(":")
+        budgets[k.strip()] = int(v)
+
+    def budget_for(tid):
+        for k, v in budgets.items():
+            if k in tid:
+                return v
+        return 0
+
     models = [m.strip() for m in args.models.split(",") if m.strip()]
     n = len(tasks) * len(models)
     print("plan: %d tasks x %d models (bare only) = %d agent runs"
           % (len(tasks), len(models), n), file=sys.stderr)
     if args.dry_run:
         for t in tasks:
-            print("  %s [%s] port=%d timeout=%ds"
-                  % (t["id"], t["category"], t["port"], t["timeout"]), file=sys.stderr)
+            print("  %s [%s] port=%d timeout=%ds max_turns=%s"
+                  % (t["id"], t["category"], t["port"], t["timeout"],
+                     budget_for(t["id"]) or "-"), file=sys.stderr)
         print("[dry-run] nothing executed.", file=sys.stderr)
         return
 
@@ -266,14 +294,18 @@ def main():
     cells = []
     for t in tasks:
         for model in models:
-            print("  run %s | %s ..." % (t["id"], model), file=sys.stderr, flush=True)
-            rec = one_cell(t, model, args.out_dir)
-            print("    -> %s (turns=%s, %sms, oracle: %s)"
-                  % ("PASS" if rec["pass"] else "fail", rec["num_turns"],
+            mt = budget_for(t["id"])
+            print("  run %s | %s%s ..." % (t["id"], model,
+                                           " | mt=%d" % mt if mt else ""),
+                  file=sys.stderr, flush=True)
+            rec = one_cell(t, model, args.out_dir, mt)
+            print("    -> %s%s (turns=%s, %sms, oracle: %s)"
+                  % ("PASS" if rec["pass"] else "fail",
+                     "/capped" if rec["capped"] else "", rec["num_turns"],
                      rec["duration_ms"], rec["oracle_out"]), file=sys.stderr)
             cells.append(rec)
 
-    with open(os.path.join(args.out_dir, "..", "summary.jsonl"), "w",
+    with open(os.path.join(args.out_dir, "summary.jsonl"), "w",
               encoding="utf-8") as f:
         for c in cells:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")
