@@ -14,10 +14,11 @@ solo analisi + questo piano.**
   verifiche, a un **riposizionamento architetturale**: il pezzo-nuovo di valore non è
   ri-mirare i detector che ascoltano le PAROLE dell'utente, ma un detector che ascolta
   gli EVENTI-codice (`PostToolUse`) e inietta un fatto **calcolato** (§3).
-- **Decisione immediata = D-direzione (§8)**: il meccanismo §3 (PostToolUse) è giusto, ma
-  il CONTENUTO è in bivio (vedi §3bis): **H1 gate-oracolo (ratificato dall'analisi Fable)**
-  vs **iniettore-latent-state (compensazione nuova, contro-corrente)**. Da chiudere PRIMA
-  di qualunque gate 5-parti / Worth-Analysis, perché decide cosa si costruisce.
+- **D-direzione CHIUSA il 2026-06-13 (vedi §12, esito Track 0.1).** Ramo iniettore-latent-state
+  **ucciso** (sonda runtime); ramo H1 **vince ma riformulato** dai dati della sonda:
+  trigger = «esiste un linter rilevante per questo file e non è stato eseguito su questo edit»
+  (PostToolUse). Il meccanismo §3 (PostToolUse) resta giusto. **Prossimo passo = Track A: A1
+  (prior-art superpowers) → A2 (Worth-Analysis 7-punti, può uccidere a tavolino) → A3 (5-parti).**
 - Decisioni che ASPETTANO (con innesco): D-claudemd (serve al test clean-room, quando ci
   sarà un pezzo da testare); D-privacy (serve ai pezzi minori P-triage/P-block→record).
 - **Sequenza ordinata completa: §11.** Resume: leggere memoria
@@ -291,3 +292,58 @@ con innesco esplicito.
 Prima del context-clear: committare `IMPLEMENTATION-PLAN-2026-06-13.md` +
 `read-honesty-gate-replay.py` (commit semantico; push = passo separato). Su disco
 sopravvivono comunque al clear; il commit è solo per sicurezza/versionamento.
+**FATTO 2026-06-13** (commit `4a77df6` + `d792632`).
+
+---
+
+## 12. ESITO TRACK 0.1 (2026-06-13) — D-direzione CHIUSA
+
+Eseguite **entrambe** le sonde di fattibilità-detection, con **arbitro runtime**
+(verify-not-assume), non a ragionamento. Nessun codice di prodotto scritto.
+
+### Sonda iniettore — UCCISA
+Test: ruff 0.15.17 `--select ALL` sui file Python del `corpus/perception` (dove vive il
+bug fable-discriminante `t1-naive-aware`).
+- **2/8 bug Python colti**, e sono esattamente i 2 mappati su regole-con-nome esistenti:
+  `t1-naive-aware` → **DTZ003** (`utcnow()` naive), `t1-mutable-default` → **B006**.
+  Mancati: `t1-month-mod` (boundary), `t1-delta-seconds` (api), e **0/4 concorrenza**
+  (`runner.py`) — la classe che richiede *giudizio*.
+- Precisione ~4% (2 reali su ~45 finding, sommersi da ANN/D/PLR).
+- Verdetto: per catturare `t1-naive-aware` deterministicamente serve la conoscenza
+  «utcnow→naive» = **esattamente DTZ003**. Un iniettore data-flow bespoke o re-implementa
+  quella regola-di-linter (→ è un linter), oppure flagga ogni def-use cross-riga (→ rumore).
+  Dove il contenuto è deterministico **collassa in "esegui un linter esistente"** (oracolo,
+  già invocabile dal modello) e **non tocca il gap di percezione** (il modello non falliva
+  per mancanza di linter). Dove toccherebbe il gap, la detection non è deterministica =
+  moonshot vietato. → **ramo morto.**
+
+### Sonda H1 — detection deterministica sì, ma NON misurabile sul corpus disponibile
+Test: scanner (`/tmp/h1_probe.py`) sui 90 transcript locali. 114 edit di codice (101 su
+sorgente, 40 file distinti).
+- **sibling-test su disco (proxy A): 0% dei 101 edit sorgente** (repo-di-ricerca senza
+  suite) → il segnale edit-local è costante → l'H1 "broad" sparerebbe su ~ogni edit = nag.
+- **sub-condizione netta «toccato codice testato, non ri-eseguito il test»: 0/101** → zero
+  istanze, FP-rate non stimabile.
+- proxy B (sessione ha lanciato un test) 69% ma session-level e inquinato dai run
+  ab-collect/replay → inutilizzabile come trigger a edit-time.
+- Verdetto: H1-classico «dov'è il test?» **non sdoganato** — precisione di trigger
+  inmisurabile su questi dati (confound §2 realizzato).
+
+### La convergenza che decide + il riformulato
+La sonda iniettore **converge su H1**: l'unica leva deterministica che cattura
+`t1-naive-aware` è *«esegui l'oracolo (linter)»*. Un linter È un oracolo. Da qui il
+**riformulato emerso dai dati** (non dall'argomentazione):
+
+> **H1' = trigger «esiste un linter rilevante per questo file e NON è stato eseguito su
+> questo edit»** (PostToolUse su `.py`/ecc.). Event-driven, deterministico,
+> capacità-non-esortazione, scavalca il muro "0% sibling-test" (i linter non chiedono un
+> file-test gemello), con **prova runtime** che coglie il bug-bersaglio (DTZ003).
+
+Caveat ora *misurato*: l'evidenza ratificata è sul *regime* oracolo+retry; H1-come-iniezione
+"ricordati l'oracolo" = esortazione falsificata; H1-come-block = frizione. La variante
+"linter-non-eseguito" è **azione/capacità**, dal lato giusto della distinzione §2.4.
+
+### Decisione ratificata dall'utente (2026-06-13)
+D-direzione = **H1' (linter-non-eseguito)**. Iniettore ucciso. **Prossimo gate = A1
+(prior-art superpowers: come forzano/eseguono l'oracolo) → A2 (Worth-Analysis 7-punti, può
+uccidere a tavolino) → A3 (5-parti).** Nessun codice prima di A2+A3.
