@@ -216,9 +216,11 @@ Ognuno richiede **gate 5-parti** prima di toccare codice. Default-OFF alla nasci
   NON eseguito (distruttivo, load-bearing; e superpowers lo tiene come #1). Opzioni:
   (a) clean-room di test a CLAUDE.md spento via `--plugin-dir` *(raccomandato)*;
   (b) rimuoverlo davvero dal repo *(serve conferma esplicita)*. **Aperta.**
-- **D-privacy**: telemetria triagiabile — testo grezzo su GitHub vs puntatore
-  (transcript_path+turno, può restare orfano) vs restare hash-only. Da affrontare con
-  gate dedicato, dopo i pezzi minori.
+- **D-privacy**: ~~testo grezzo vs puntatore vs hash-only~~ **RISOLTA 2026-06-13** via
+  ragionamento 5-D (B4): scelta = **snippet capped (~200 char) dietro `VIBE_TELEMETRY_RAW`,
+  default-OFF in codice + opt-in maintainer + strippato dal pubblico** (il pubblico spedisce
+  telemetria OFF). Né testo-grezzo-sempre (viola default-OFF), né puntatore-orfano. Il
+  safety-net credenziali gira comunque su tutto il body.
 
 ---
 
@@ -303,8 +305,12 @@ Ordine sensato per dipendenze, non per importanza. **Track 0 sblocca tutto.**
   (a) cue-tightening; (b) esonero se il turno usa tool locali sostanziali (rischio FN /
   Bash-spoof, la ragione v0.10.0 dell'esclusione di Bash); (c) accettare (telemetry-only,
   basso danno, triage umano). NON costruito.
-- **B3** P-block→record (read-honesty); dipende da B4.
-- **B4** P-triage (telemetria triagiabile) → risolve **D-privacy**.
+- **B3** P-block→record (read-honesty); dipende da B4. **SBLOCCATO** (B4 fatto), ancora aperto.
+- **B4** P-triage (telemetria triagiabile) → risolve **D-privacy**. **FATTO 2026-06-13**
+  (commit pending). `VIBE_TELEMETRY_RAW=1` (default-OFF) aggiunge snippet capped: claim/
+  evidence in read-honesty, response in claim-without-search (distingue fabbricazione da
+  hedge / verifica-locale = classe B2b). Telemetria invariata a env spento (hash-only).
+  Test `telemetry-raw-cases.sh` 8/8. Design da ragionamento 5-D (vedi D-privacy §8).
 - **B5** P-inject: iniezioni condizionali. **FATTO 2026-06-13** (commit pending). Le 2
   iniezioni UserPromptSubmit ancora incondizionate sono ora cue-gated (rhetoric-guard era
   già gated da v0.19.0): `explanation-gate-inject` emette il template solo se

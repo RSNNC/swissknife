@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# B4/P-triage: VIBE_TELEMETRY_RAW gate regression for the triageable composers.
+#
+# Hard rule is default-OFF: with no env, the body stays hash-only (current
+# behaviour, no regression). With VIBE_TELEMETRY_RAW=1 (maintainer opt-in) a
+# capped raw snippet is added so events become TP/FP-triageable from the issue.
+# This runs the real composers and inspects their stdout.
+#
+# Run: bash telemetry-raw-cases.sh   (exit 0 = all pass)
+set -u
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPTS="$HERE/../scripts"
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+pass=0; fail=0
+assert() { if [ "$2" = 1 ]; then echo "[PASS] $1"; pass=$((pass+1)); else echo "[FAIL] $1"; fail=$((fail+1)); fi; }
+has() { printf '%s' "$1" | grep -q "$2" && echo 1 || echo 0; }
+hasnt() { [ "$(has "$1" "$2")" = 0 ] && echo 1 || echo 0; }
+
+# --- read-honesty ---
+RH_GAPS="$TMP/rh.json"
+printf '{"gaps":[{"kind":"missing_tool_use","claim":"SENTINEL_CLAIM_RH","claimed_path":"a/b.py","evidence":"SENTINEL_EVID_RH"}]}' > "$RH_GAPS"
+RH_OFF="$(bash "$SCRIPTS/telemetry-body-read-honesty.sh" --mode comment --signature events --gaps-file "$RH_GAPS" 2>/dev/null)"
+RH_ON="$(VIBE_TELEMETRY_RAW=1 bash "$SCRIPTS/telemetry-body-read-honesty.sh" --mode comment --signature events --gaps-file "$RH_GAPS" 2>/dev/null)"
+assert "RH default: hash present"        "$(has "$RH_OFF" 'sha8=')"
+assert "RH default: NO raw claim"        "$(hasnt "$RH_OFF" 'SENTINEL_CLAIM_RH')"
+assert "RH raw=1: raw claim present"     "$(has "$RH_ON" 'SENTINEL_CLAIM_RH')"
+assert "RH raw=1: hash still present"    "$(has "$RH_ON" 'sha8=')"
+
+# --- claim-without-search ---
+CWS_GAPS="$TMP/cws.json"
+printf '{"gaps":[{"kind":"claim_without_search","cue":"ultima versione","fact_shape_hit":"4.2.0","evidence":"ev"}]}' > "$CWS_GAPS"
+CWS_RESP="$TMP/resp.txt"; printf 'SENTINEL_RESP_CWS not verified now' > "$CWS_RESP"
+CWS_OFF="$(bash "$SCRIPTS/telemetry-body-claim-without-search.sh" --mode comment --signature events --gaps-file "$CWS_GAPS" --response-file "$CWS_RESP" 2>/dev/null)"
+CWS_ON="$(VIBE_TELEMETRY_RAW=1 bash "$SCRIPTS/telemetry-body-claim-without-search.sh" --mode comment --signature events --gaps-file "$CWS_GAPS" --response-file "$CWS_RESP" 2>/dev/null)"
+assert "CWS default: hash present"       "$(has "$CWS_OFF" 'sha8=')"
+assert "CWS default: NO raw response"    "$(hasnt "$CWS_OFF" 'SENTINEL_RESP_CWS')"
+assert "CWS raw=1: raw response present" "$(has "$CWS_ON" 'SENTINEL_RESP_CWS')"
+assert "CWS raw=1: cue still verbatim"   "$(has "$CWS_ON" 'ultima versione')"
+
+echo; echo "$pass passed, $fail failed"; [ "$fail" = 0 ]
