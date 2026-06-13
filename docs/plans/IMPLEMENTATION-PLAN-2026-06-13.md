@@ -276,8 +276,13 @@ Ordine sensato per dipendenze, non per importanza. **Track 0 sblocca tutto.**
   eventuale corpus v2 su opus/sonnet/haiku (senza fable)". Rischio HEADROOM-NULL alto.
 
 ### Track B — Manutenzione (basso rischio; warm-up PRIMA di A o in parallelo)
-- **B1** P-FP-read: forma-path vera in `missing_tool_use` + replay che verifica il
-  non-fire su `lead.lingua='de'`. [gate 5-parti leggero]
+- **B1** P-FP-read: **FATTO 2026-06-13.** Scope esteso da un secondo FP catturato dal vivo
+  (citazione in caporali `«»`, path con forma valida → lo scudo forma-path non bastava).
+  Tre interventi in `read-honesty-gate-detect.py`: (1) scudo forma-path in
+  `detect_missing_tool_use` (uccide `lead.lingua='de'`); (2) `«»` aggiunto agli strip-regex
+  (uccide la citazione illustrativa); (3) dedup per path (elimina il double-report visto nel
+  feedback del Stop hook). Test `plugin/tests/read-honesty-gate-fp-cases.py` 6/6; corpus
+  replay 0 fire (nessuna regressione). [gate 5-parti leggero — fatto]
 - **B2** P-FP-claim: esonero-su-hedge in claim-without-search.
 - **B3** P-block→record (read-honesty); dipende da B4.
 - **B4** P-triage (telemetria triagiabile) → risolve **D-privacy**.

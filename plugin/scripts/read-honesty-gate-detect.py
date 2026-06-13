@@ -101,6 +101,7 @@ _QUOTE_BACKTICK_SPANS_RE = re.compile(
     "[^"\n]{0,400}?"             |   # double-quoted (capped)
     [‘’][^‘’\n]{0,400}?[‘’] |  # typographic single
     [“”][^“”\n]{0,400}?[“”] |  # typographic double
+    «[^«»\n]{0,400}?»             |   # caporali / guillemets (IT/FR citation)
     ```[\s\S]{0,2000}?```        |   # triple-backtick code block
     `[^`\n]{0,400}?`                 # single-backtick inline code
     """,
@@ -111,6 +112,7 @@ _QUOTE_NO_BACKTICK_SPANS_RE = re.compile(
     "[^"\n]{0,400}?"             |
     [‘’][^‘’\n]{0,400}?[‘’] |
     [“”][^“”\n]{0,400}?[“”] |
+    «[^«»\n]{0,400}?»             |
     ```[\s\S]{0,2000}?```
     """,
     re.VERBOSE,
@@ -332,11 +334,29 @@ def detect_limit_truncation(text: str, tool_uses: list[dict[str, Any]]) -> list[
     return gaps
 
 
+# A backticked token counts as a real file path only if it is composed of
+# path-safe characters (word chars, dot, slash, dash, tilde) AND either
+# contains a separator '/' or ends in a short clean extension. This kills the
+# false-positive class where a code expression is backticked after a
+# read-claim: the live block on `lead.lingua='de'` (a value comparison, not a
+# file). Conservative: when in doubt, NOT a path -> no gap.
+_PATH_SAFE_RE = re.compile(r"^[\w./~-]+$")
+_CLEAN_EXT_RE = re.compile(r"\.[A-Za-z0-9]{1,8}$")
+
+
+def looks_like_path(s: str) -> bool:
+    s = s.strip()
+    if not s or not _PATH_SAFE_RE.match(s):
+        return False
+    return ("/" in s) or bool(_CLEAN_EXT_RE.search(s))
+
+
 def detect_missing_tool_use(text: str, tool_uses: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Find claims naming a specific backticked path with no Read of that path.
 
-    Conservative: the path must appear in backticks inside the claim;
-    bare mentions are ignored to avoid false positives on metadiscussion.
+    Conservative: the path must appear in backticks inside the claim AND have
+    real path-form (looks_like_path) — bare mentions and backticked code
+    expressions are ignored to avoid false positives on metadiscussion.
     """
     # keep_backticks=True: the path is backticked and the backticks are
     # part of the intended match. Stripping them would defeat the
@@ -361,7 +381,12 @@ def detect_missing_tool_use(text: str, tool_uses: list[dict[str, Any]]) -> list[
             read_paths.add(os.path.basename(p))
 
     gaps: list[dict[str, Any]] = []
+    reported: set[str] = set()
     for snippet, claimed in claims:
+        # Path-form shield: a backticked token that is not a real path
+        # (e.g. a code expression like lead.lingua='de') is not a read-claim.
+        if not looks_like_path(claimed):
+            continue
         # Match either full path or basename. Conservative — if the
         # claim is a basename and any Read matches the basename, we
         # consider it covered.
@@ -369,6 +394,11 @@ def detect_missing_tool_use(text: str, tool_uses: list[dict[str, Any]]) -> list[
             continue
         if os.path.basename(claimed) in read_paths:
             continue
+        # Dedup: the same path can match more than one read-claim pattern
+        # ("ho letto `X`" and "letto `X`"); report one gap per missing path.
+        if claimed in reported:
+            continue
+        reported.add(claimed)
         gaps.append({
             "kind": "missing_tool_use",
             "claim": snippet.strip(),
