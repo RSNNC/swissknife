@@ -291,7 +291,10 @@ Ordine sensato per dipendenze, non per importanza. **Track 0 sblocca tutto.**
   fire, post-fix 1 fire): l'unico fire locale #71 (`41ddb64a#3`) è una classe-FP DIVERSA,
   non un hedge → vedi B2b. B2 resta corretto (il sistema CHIEDE l'hedge col proprio hook),
   ma il suo valore sui 2 eventi #71 non-locali è non verificato.
-- **B2b (NUOVO, aperto — flag-don't-fix)** FP "claim verificato da tool LOCALE, non web":
+- **B2b ACCETTATO (c) 2026-06-13 — accept + triage umano** (telemetry-only, 1 FP/90
+  sessioni locali, alternative con costo FN; rivedere se la telemetria NON-locale mostra
+  questa classe come dominante → allora re-aim profondo o ritiro, non patch). FP
+  "claim verificato da tool LOCALE, non web":
   `41ddb64a#3` ha cue `ultima versione` (domanda project-local: quale modello usa il
   plugin, 4.7 vs 4.8), nessun WebSearch, ma l'assistente HA verificato via Bash+transcript
   (`message.model`) → i numeri sono letti dal repo, non da training. Conferma l'audit
@@ -302,7 +305,14 @@ Ordine sensato per dipendenze, non per importanza. **Track 0 sblocca tutto.**
   basso danno, triage umano). NON costruito.
 - **B3** P-block→record (read-honesty); dipende da B4.
 - **B4** P-triage (telemetria triagiabile) → risolve **D-privacy**.
-- **B5** P-inject: iniezioni condizionali (taglia ~500 tok/prompt).
+- **B5** P-inject: iniezioni condizionali. **FATTO 2026-06-13** (commit pending). Le 2
+  iniezioni UserPromptSubmit ancora incondizionate sono ora cue-gated (rhetoric-guard era
+  già gated da v0.19.0): `explanation-gate-inject` emette il template solo se
+  `is_explanation_request(prompt)` (riuso `explanation-gate-classify.py`); `claim-without-
+  search-inject` solo se `CUE_REGEX.search(prompt)` (riuso il detector). Sentinel scritto
+  ogni turno invariato → recorder invariato (anomaly-gate = is_explanation_request AND
+  markers<2, verificato). Test `inject-cue-gate-cases.sh` 4/4; nessuna regressione su B1/B2.
+  Su prompt operativi (es. "committa e procedi") ora zero token-tax da entrambi.
 
 ### Parcheggiato (non perso)
 Resto del backlog audit 11/06 (altri detector, voci Passo-2 oltre read-honesty/claim/

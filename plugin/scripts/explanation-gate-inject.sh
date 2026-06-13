@@ -28,6 +28,8 @@ fi
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
 vibe_health_beat "explanation-gate-inject" "UserPromptSubmit" "0"
 
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # Read hook stdin (JSON) into a temp file once; we need session_id and prompt.
 IN="$(mktemp -t vibe-explain-in.XXXXXX)"
 trap 'rm -f "$IN"' EXIT
@@ -70,6 +72,30 @@ try:
 except Exception:
     pass
 " 2>/dev/null)"
+
+# Cue-gate (B5/P-inject): the 5-part template helps only when the prompt is
+# actually an explanation request. Reuse the shared classifier's
+# is_explanation_request — the SAME predicate the Stop recorder gates anomaly
+# on (explanation-gate-record.sh) — so injection fires exactly on the turns
+# telemetry would evaluate. Every other prompt: no additionalContext (no token
+# tax), mirroring rhetoric-guard-inject.sh / model-router-trigger.sh. The
+# sentinel below is still written every turn (local file, zero token cost) so
+# the recorder is unchanged.
+IS_EXPL="$(python3 - "$IN" "$HERE/explanation-gate-classify.py" <<'PY' 2>/dev/null
+import importlib.util, json, sys
+in_path, mod_path = sys.argv[1:3]
+try:
+    prompt = (json.load(open(in_path)).get("prompt") or "")
+except Exception:
+    print("0"); sys.exit(0)
+try:
+    spec = importlib.util.spec_from_file_location("egc", mod_path)
+    egc = importlib.util.module_from_spec(spec); spec.loader.exec_module(egc)
+    print("1" if egc.is_explanation_request(prompt) else "0")
+except Exception:
+    print("0")
+PY
+)"
 
 # Sentinel for cross-hook stitching. One file per session_id prefix.
 SENTINEL_DIR="${TMPDIR:-/tmp}/vibe-explanation-gate-$(id -u)"
@@ -118,8 +144,9 @@ with open(tmp, "w") as f:
 os.replace(tmp, sentinel_path)
 PY
 
-# Emit additionalContext to be added to the model's context.
-# 10_000 char cap per docs — our template is ~1.5 KB, well under.
+# Emit additionalContext to the model's context — ONLY when the prompt is an
+# explanation request (cue-gate above). 10_000 char cap per docs; template ~1.5KB.
+if [ "${IS_EXPL:-0}" = "1" ]; then
 python3 - "$TEMPLATE" <<'PY' 2>/dev/null
 import json, sys
 tmpl = sys.argv[1]
@@ -131,5 +158,6 @@ out = {
 }
 print(json.dumps(out))
 PY
+fi
 
 exit 0
