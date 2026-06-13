@@ -283,7 +283,23 @@ Ordine sensato per dipendenze, non per importanza. **Track 0 sblocca tutto.**
   (uccide la citazione illustrativa); (3) dedup per path (elimina il double-report visto nel
   feedback del Stop hook). Test `plugin/tests/read-honesty-gate-fp-cases.py` 6/6; corpus
   replay 0 fire (nessuna regressione). [gate 5-parti leggero — fatto]
-- **B2** P-FP-claim: esonero-su-hedge in claim-without-search.
+- **B2** P-FP-claim: esonero-su-hedge in claim-without-search. **FATTO 2026-06-13**
+  (commit pending). Passo (d) in `detect()`: marcatore-hedge esplicito (`from training
+  knowledge`/`not verified`/`non verificato`/… closed list) → niente gap, anche con
+  cue+numero+no-web. Test `claim-without-search-fp-cases.py` 7/7; replay harness
+  `claim-without-search-replay.py` aggiunto. **MA effetto locale misurato = 0** (pre-fix 1
+  fire, post-fix 1 fire): l'unico fire locale #71 (`41ddb64a#3`) è una classe-FP DIVERSA,
+  non un hedge → vedi B2b. B2 resta corretto (il sistema CHIEDE l'hedge col proprio hook),
+  ma il suo valore sui 2 eventi #71 non-locali è non verificato.
+- **B2b (NUOVO, aperto — flag-don't-fix)** FP "claim verificato da tool LOCALE, non web":
+  `41ddb64a#3` ha cue `ultima versione` (domanda project-local: quale modello usa il
+  plugin, 4.7 vs 4.8), nessun WebSearch, ma l'assistente HA verificato via Bash+transcript
+  (`message.model`) → i numeri sono letti dal repo, non da training. Conferma l'audit
+  "claim-without-search mis-aimed". Causa-radice: il detector equipara verifica=web; la cue
+  `ultima versione` è ambigua (internet-latest vs project-pinned). Opzioni da decidere:
+  (a) cue-tightening; (b) esonero se il turno usa tool locali sostanziali (rischio FN /
+  Bash-spoof, la ragione v0.10.0 dell'esclusione di Bash); (c) accettare (telemetry-only,
+  basso danno, triage umano). NON costruito.
 - **B3** P-block→record (read-honesty); dipende da B4.
 - **B4** P-triage (telemetria triagiabile) → risolve **D-privacy**.
 - **B5** P-inject: iniezioni condizionali (taglia ~500 tok/prompt).

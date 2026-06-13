@@ -15,6 +15,13 @@
 #       confident factual claim was actually made — a response that
 #       hedges ("I don't know, please check the docs") produces no
 #       fact-shape token and is correctly NOT flagged.
+#   (d) the assistant text does NOT contain an explicit unverified-
+#       disclosure ("from training knowledge, not verified now", "non
+#       verificato", ...). A claim flagged as unverified was not passed
+#       off as a confident fact, so it is exonerated — the detector
+#       captures only UNHEDGED fabrication. This is the case (b)+(c) miss:
+#       hedge + version number TOGETHER (telemetry #71). D2 re-aim
+#       2026-06-13: re-aim the detector, do not kill it.
 #
 # Invocation:
 #   python3 claim-without-search-detect.py <transcript_path> [<session_id_prefix>]
@@ -82,6 +89,31 @@ FACT_SHAPE_PATTERNS_SRC = [
     r"\b(?:19|20)\d{2}\b",                                   # 4-digit year
 ]
 FACT_SHAPE_REGEX = re.compile("|".join(FACT_SHAPE_PATTERNS_SRC))
+
+
+# Unverified-disclosure (hedge) markers. When the assistant explicitly flags
+# a claim as from-training / not-verified, the version number was NOT passed
+# off as a confident fact: exonerate, so the detector records only UNHEDGED
+# fabrication. Narrow on purpose — only intentional disclosure phrasings,
+# not soft words like "maybe" (those would let real fabrication dodge). The
+# canonical phrase is the one the UserPromptSubmit guidance asks for:
+# "from training knowledge, not verified now".
+HEDGE_PATTERNS_SRC = [
+    # English
+    r"\bfrom\s+training\s+knowledge\b",
+    r"\bnot\s+verified(?:\s+(?:now|right\s+now|yet))?\b",
+    r"\b(?:have|has|did|do)\s*n'?t\s+verif\w+",
+    r"\b(?:cannot|can'?t|could\s*n'?t)\s+verif\w+",
+    r"\bwithout\s+verif\w+",
+    r"\bunverified\b",
+    # Italian
+    r"\bnon\s+verificat[oaie]\b",
+    r"\bsenza\s+verificare\b",
+    r"\bnon\s+ho\s+(?:verificat\w*|controllat\w*\s+online)",
+    r"\bda\s+(?:training|memoria|conoscenza\s+di\s+training)\b",
+    r"\bpotrebbe\s+(?:non\s+essere\s+aggiornat\w+|essere\s+(?:cambiat\w+|obsolet\w+|datat\w+))",
+]
+HEDGE_REGEX = re.compile("|".join(HEDGE_PATTERNS_SRC), re.IGNORECASE)
 
 
 # Tool names that count as "fresh-data verification". Read on local
@@ -166,6 +198,10 @@ def detect(prompt: str, response: str, tool_uses: list[dict[str, Any]]) -> list[
     # (c) confident factual claim in response?
     shape_match = FACT_SHAPE_REGEX.search(response or "")
     if not shape_match:
+        return []
+    # (d) explicit unverified-disclosure? Then the claim was not passed off
+    # as a confident fact -> exonerate (capture only UNHEDGED fabrication).
+    if HEDGE_REGEX.search(response or ""):
         return []
     return [{
         "kind": "claim_without_search",
