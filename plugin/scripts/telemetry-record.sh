@@ -79,17 +79,34 @@ fi
 # Title pattern keeps signature parseable + unique per anomaly class.
 TITLE="[${CATEGORY}] ${SIGNATURE}"
 
-# Search for an OPEN issue with the exact title-signature.
-# We use --search with `in:title` so we don't match body text by accident.
-# `--limit 5` is a small cap; signatures should be unique enough that
-# multiple matches imply a signature design bug, not a real ambiguity.
+# Find an OPEN issue for this category whose title carries the SIGNATURE.
+# We DELIBERATELY do NOT use `--search`: the GitHub Search API is
+# eventually-consistent and separately rate-limited, and on a transient
+# miss the old `... || echo "[]"` path made an empty result
+# indistinguishable from "no existing issue" -> the recorder CREATED a
+# duplicate aggregator (diagnosed 2026-06-15 from the stale-edit #73/#75
+# split: #73 was never closed, signatures identical, so a search miss is
+# the only explanation). The core `issue list` API is strongly consistent;
+# we enumerate the (few) open issues for the label and match the title
+# verbatim in python below. One aggregator per signature, so --limit 50 is
+# generous.
 EXISTING="$(gh issue list \
     --repo "$REPO" \
     --label "$CATEGORY" \
     --state open \
-    --search "in:title \"${SIGNATURE}\"" \
-    --limit 5 \
-    --json number,title 2>/dev/null || echo "[]")"
+    --limit 50 \
+    --json number,title 2>/dev/null)"
+LIST_RC=$?
+
+# Fail-CLOSED on a list error: if we cannot reliably enumerate existing
+# aggregators (network / rate-limit / auth), skip this event rather than
+# risk creating a duplicate. Losing one transient event is recoverable; a
+# split aggregator silently corrupts every later count. Telemetry never
+# blocks the user session, so a skip is safe.
+if [ "$LIST_RC" -ne 0 ]; then
+  echo "vibe-next-telemetry: issue list failed (rc=${LIST_RC}; rate-limit/network/auth?), skipping event to avoid duplicate aggregator" >&2
+  exit 1
+fi
 
 # Pick the first issue whose title contains the SIGNATURE verbatim.
 MATCH_NUM="$(printf '%s' "$EXISTING" | python3 -c "

@@ -37,4 +37,18 @@ assert "CWS default: NO raw response"    "$(hasnt "$CWS_OFF" 'SENTINEL_RESP_CWS'
 assert "CWS raw=1: raw response present" "$(has "$CWS_ON" 'SENTINEL_RESP_CWS')"
 assert "CWS raw=1: cue still verbatim"   "$(has "$CWS_ON" 'ultima versione')"
 
+# --- explanation-gate ---
+# Dominant FP class is an interrogative prompt that was not an explanation
+# request, so the PROMPT snippet is the load-bearing triage signal; assert both.
+EG_PROMPT="$TMP/eg_prompt.txt"; printf 'SENTINEL_PROMPT_EG come funziona questo?' > "$EG_PROMPT"
+EG_RESP="$TMP/eg_resp.txt";     printf 'SENTINEL_RESP_EG una risposta senza template' > "$EG_RESP"
+EG_OFF="$(bash "$SCRIPTS/telemetry-body-explain.sh" --mode comment --signature events --prompt-file "$EG_PROMPT" --response-file "$EG_RESP" 2>/dev/null)"
+EG_ON="$(VIBE_TELEMETRY_RAW=1 bash "$SCRIPTS/telemetry-body-explain.sh" --mode comment --signature events --prompt-file "$EG_PROMPT" --response-file "$EG_RESP" 2>/dev/null)"
+assert "EG default: hash present"        "$(has "$EG_OFF" 'sha8=')"
+assert "EG default: NO raw prompt"       "$(hasnt "$EG_OFF" 'SENTINEL_PROMPT_EG')"
+assert "EG default: NO raw response"     "$(hasnt "$EG_OFF" 'SENTINEL_RESP_EG')"
+assert "EG raw=1: raw prompt present"    "$(has "$EG_ON" 'SENTINEL_PROMPT_EG')"
+assert "EG raw=1: raw response present"  "$(has "$EG_ON" 'SENTINEL_RESP_EG')"
+assert "EG raw=1: hash still present"    "$(has "$EG_ON" 'sha8=')"
+
 echo; echo "$pass passed, $fail failed"; [ "$fail" = 0 ]
