@@ -58,6 +58,16 @@ CASES = [
     ("NEG-too-short", "perché?", "Perché sì.", False, False),
     ("NEG-no-question", "spiegami il funzionamento del modulo di pagamento per favore",
      "Il modulo funziona così...", False, False),
+
+    # --- FP-system-wrapper (v0.22.0): task-notification re-invocation, NOT a
+    # user prompt. Carries '?' + cue ('What'/'how'/'why') inside the agent
+    # result; pre-guard the predicate read it as an explanation request (9/12 of
+    # the #70 RAW sample on 2026-06-20). Must classify False.
+    ("FP-system-wrapper-tasknotif",
+     "<task-notification> <summary>Agent \"Map editor\" completed</summary> "
+     "<result>Now I have enough info. What changes vs the old flow? Here is how "
+     "the edges render and why.</result> </task-notification>",
+     "Ho i punti esatti, procedo a leggere il file.", False, False),
 ]
 
 

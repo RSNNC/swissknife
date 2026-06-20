@@ -9,11 +9,11 @@ composer divergence that bit v0.9.1 / v0.9.2 / v0.10.x (recommended as a
 shared helper in memory project_explanation_gate_audit_2026-05-25 and
 _2026-05-27, finally built v0.15.2).
 
-Logic (frozen at v0.15.1, see plugin.json changelog):
+Logic (v0.15.1 core + v0.22.0 system-wrapper guard, see plugin.json changelog):
   is_explanation_request(prompt):
-    len>=30 AND '?' present AND (strong cue anywhere OR weak cue sentence-
-    initial) AND first word not imperative AND not a confirmation/ability
-    opener.
+    NOT a system wrapper (e.g. <task-notification>) AND len>=30 AND '?' present
+    AND (strong cue anywhere OR weak cue sentence-initial) AND first word not
+    imperative AND not a confirmation/ability opener.
   count_markers(response): number of distinct 5-part-template marker patterns
     present (bold headers incl. number-inside-bold, IT+EN, numbered lists).
   is_anomaly(prompt, response): explanation request AND fewer than 2 markers.
@@ -75,6 +75,16 @@ _IMPERATIVE_FIRST = {
     "merge", "rebase", "clone",
 }
 
+# --- system wrappers ---------------------------------------------------------
+# Re-invocations that arrive through UserPromptSubmit but are NOT user prompts:
+# a completed background task posts a <task-notification> whose embedded agent
+# result routinely carries '?' + a cue word, so the predicate below would read
+# it as an explanation request. 9/12 of the #70 RAW sample (2026-06-20) were
+# exactly this misfire. str.startswith accepts a tuple; lowercase entries,
+# matched case-insensitively on the lstripped head. Anchored to the one proven
+# wrapper — add others only on their own evidence.
+_SYSTEM_WRAPPER_PREFIXES = ("<task-notification>",)
+
 # --- template markers --------------------------------------------------------
 # Each pattern contributes at most +1 to the count. Number-inside-bold forms
 # (**1. What**) added v0.14.x Fix A — the model emits them and the bare-bold
@@ -100,6 +110,11 @@ ANOMALY_MARKER_THRESHOLD = 2
 
 def is_explanation_request(prompt: str) -> bool:
     prompt = prompt or ""
+    # System-wrapper guard (v0.22.0): never an explanation request, whatever the
+    # wrapped payload contains. A real user prompt never begins with the literal
+    # tag, so this only narrows — no false-negative risk.
+    if prompt.lstrip()[:32].lower().startswith(_SYSTEM_WRAPPER_PREFIXES):
+        return False
     if not (len(prompt) >= 30 and "?" in prompt):
         return False
     interrog = _STRONG.search(prompt) or _WEAK.search(prompt)
