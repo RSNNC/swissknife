@@ -48,7 +48,7 @@ Each inject-hook is improved along the same three axes, in this dependency order
 - **Fire-only blindness:** `record.sh:247-251` records ONLY anomalies (markers<2); template-applied turns are never recorded → #70 can show misfire, is structurally **blind to value**.
 - **Success metric wrong:** marker-count<2 flags good prose as failure (demonstrated live).
 - **Cost caveat (fix #8):** fire-only also hides the *total* injection count, so the wasted-token figure is under-measured — A's saving is real but not precisely quantifiable from #70.
-- **Data-quality crack (unverified):** 06-18 event shows `interrog=no` yet recorded — body field vs gating predicate disagree; verify in `telemetry-body-explain.sh`.
+- **Data-quality crack (RESOLVED v0.23.1, item D):** the body's `interrog` field used a subset regex divergent from the SSOT, printing `interrog=no` on genuinely-recorded events. Verified 2026-06-20; flag dropped (redundant post-B — every recorded event is is_explanation_request=true).
 - **Missing test:** `classify.py:7` cites `plugin/tests/explanation-gate-replay.py` — it does **not** exist (only `explanation-gate-smoke.py`).
 
 ### A — system-wrapper guard · STATUS: DEPLOYED + LIVE v0.22.0 (2026-06-20) — installed=repo=0.22.0 (vibe-health match, 0 STALE); dogfood validation predicate still open
@@ -96,7 +96,7 @@ Stubs only — no detailed plan until each has a fresh #-issue triage like §3. 
 
 ## §6 — Open questions / parking lot
 - C3 feasibility: deterministic trigger for reasoning-discipline injection.
-- `interrog=no` body-vs-predicate disagreement — verify `telemetry-body-explain.sh`.
+- ~~`interrog=no` body-vs-predicate disagreement~~ — RESOLVED v0.23.1 (item D): flag dropped (redundant post-B + divergent subset regex).
 - Whether B should retro-fit every fire-only hook in §4 (likely yes; sequence after explanation-gate proves the pattern).
 
 ## §7 — Status log
@@ -105,3 +105,4 @@ Stubs only — no detailed plan until each has a fresh #-issue triage like §3. 
 - 2026-06-20 — **item A DEPLOYED + LIVE (v0.22.0)**: committed `867f1ed`, pushed `origin/main`; `/plugin` update + `/reload-plugins` + `/vibe-health` → installed=repo=0.22.0, **match**, **0 STALE**, 15/15 detectors ran. Dogfood window for A open (predicate: 0 new task-notification events on #70).
 - 2026-06-20 — **item B BUILT (v0.23.0)**: check-rate telemetry — recorder records `kind=anomaly`+`kind=complied`; `outcome_kind` in the shared classifier; composer `--kind` (complied lightweight). smoke 14/14 (kind), manifest 21/21, replay PASS, composer eyeballed. Decision-rule SET.
 - 2026-06-20 — **item B DEPLOYED + LIVE (v0.23.0)**: committed `e98bfcf`, pushed `origin/main`; `/plugin`+`/reload-plugins`+`/vibe-health` → installed=repo=0.23.0, **match, 0 STALE**, 15/15 ran. **Compliance denominator now accruing on #70.** **C is gated on the first real denominator** — read it at the next telemetry-check before opening C.
+- 2026-06-20 — **item D BUILT (v0.23.1)**: dropped the self-contradicting `interrog` flag from `telemetry-body-explain.sh` (redundant post-B + divergent subset regex; verified). bash -n ok, manifest 21/21, smoke 14/14, replay PASS, composer eyeballed (Prompt row = len+bucket only). Validated locally, awaiting commit/push/deploy.

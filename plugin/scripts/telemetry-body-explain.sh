@@ -118,12 +118,13 @@ stat_file() {
   echo "${n:-0} ${h:-NONE}"
 }
 
-# Shape probe of the user prompt: length bucket + interrogative flag,
-# nothing else. No content, no first-N-chars.
+# Shape probe of the user prompt: length bucket only (the interrogative flag was
+# dropped in v0.23.1 — redundant post-check-rate, and divergent from the SSOT).
+# No content, no first-N-chars.
 prompt_shape() {
   local path="${1:-}"
   if [ -z "$path" ] || [ ! -s "$path" ]; then
-    echo "len=0 interrog=no"
+    echo "len=0"
     return 0
   fi
   local n
@@ -135,35 +136,15 @@ prompt_shape() {
   elif [ "${n:-0}" -lt 2000 ]; then bucket="500-2000"
   else                              bucket=">=2000"
   fi
-  # v0.9.2: use Python with same regex as the classifier
-  # (explanation-gate-record.sh:243-248) instead of grep. The previous
-  # grep call was locale-dependent: under POSIX/C locale + GNU grep,
-  # `\bperch[éè]\b` fails to match "perché" because `é` is treated as a
-  # non-word byte and the trailing boundary disappears. Python `re` with
-  # default Unicode awareness is consistent across hosts.
-  local interrog
-  interrog=$(PROMPT_PATH="$path" python3 - <<'PY' 2>/dev/null
-import os, re
-try:
-    text = open(os.environ["PROMPT_PATH"], encoding="utf-8", errors="replace").read()
-except Exception:
-    print("no"); raise SystemExit
-# v0.10.1: cue list aligned with the tightened classifier in
-# explanation-gate-record.sh. `quanto` dropped (counting questions
-# are not explanation requests). The `?` requirement and the
-# imperative-prefix negative cue are NOT applied here — this is the
-# raw lexical-cue probe used for issue-body diagnostics, while the
-# gate itself uses the full conjunctive logic.
-m = re.search(
-    r"(?:\bcome\b|\bperch[éè]\b|\bcosa\b|\bquale\b|"
-    r"\bdimmi\b|\bspiegami\b|\bspiega\b|\bhow\b|\bwhy\b|\bwhat\b|"
-    r"\bwhich\b|\btell me\b|\bexplain\b)",
-    text, re.IGNORECASE,
-)
-print("yes" if m else "no")
-PY
-)
-  echo "len=${n} bucket=${bucket} interrog=${interrog:-no}"
+  # v0.23.1 (item D): the interrogative flag was dropped. Post-check-rate (B),
+  # every recorded #70 event is is_explanation_request=true by construction, so
+  # the flag was redundant; and it was computed from a SUBSET of the classifier
+  # cues (missing the strong cues such as "non cap"/"mi spieghi"), so it printed
+  # interrog=no on genuinely-recorded events — a self-contradicting field. Shape
+  # is now length-only; the gate's verdict is implied by the event existing, and
+  # the raw snippet (VIBE_TELEMETRY_RAW=1) carries the prompt text for triage.
+  # Removing the probe also drops a per-body python subprocess.
+  echo "len=${n} bucket=${bucket}"
 }
 
 # Count template markers in the response. Zero markers = anomaly
