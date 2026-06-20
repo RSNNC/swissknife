@@ -17,10 +17,14 @@ Logic (v0.15.1 core + v0.22.0 system-wrapper guard, see plugin.json changelog):
   count_markers(response): number of distinct 5-part-template marker patterns
     present (bold headers incl. number-inside-bold, IT+EN, numbered lists).
   is_anomaly(prompt, response): explanation request AND fewer than 2 markers.
+  outcome_kind(prompt, response): '' if not an explanation request, else
+    'anomaly' (markers<2) or 'complied' (markers>=2) — the v0.23.0 check-rate
+    decision the Stop recorder branches on (records BOTH, skips '').
 
 CLI:
   PROMPT_TEXT=... python3 explanation-gate-classify.py anomaly  <response_file>  -> "1"/"0"
                 python3 explanation-gate-classify.py markers  <response_file>  -> "<int>"
+  PROMPT_TEXT=... python3 explanation-gate-classify.py kind     <response_file>  -> ""/"anomaly"/"complied"
   PROMPT_TEXT=... python3 explanation-gate-classify.py classify <response_file>  -> JSON
 All failure paths print the conservative value ("0" / "0") and never raise.
 """
@@ -138,6 +142,17 @@ def is_anomaly(prompt: str, response: str) -> bool:
     return is_explanation_request(prompt) and count_markers(response) < ANOMALY_MARKER_THRESHOLD
 
 
+def outcome_kind(prompt: str, response: str) -> str:
+    """Check-rate decision (v0.23.0, B). '' when the prompt is not an explanation
+    request (not in the gated population -> the Stop recorder stays silent),
+    'anomaly' when it is but the template is missing (<2 markers), 'complied' when
+    the template was applied (>=2 markers). The recorder records BOTH 'anomaly'
+    and 'complied' so #70 carries a denominator, not only failures."""
+    if not is_explanation_request(prompt):
+        return ""
+    return "anomaly" if count_markers(response) < ANOMALY_MARKER_THRESHOLD else "complied"
+
+
 def _read(path):
     try:
         return open(path, encoding="utf-8", errors="replace").read()
@@ -153,15 +168,18 @@ def main(argv):
         sys.stdout.write(str(count_markers(resp)))
     elif mode == "anomaly":
         sys.stdout.write("1" if is_anomaly(prompt, resp) else "0")
+    elif mode == "kind":
+        sys.stdout.write(outcome_kind(prompt, resp))
     elif mode == "classify":
         import json
         sys.stdout.write(json.dumps({
             "explanation_request": is_explanation_request(prompt),
             "markers": count_markers(resp),
             "anomaly": is_anomaly(prompt, resp),
+            "kind": outcome_kind(prompt, resp),
         }))
     else:
-        sys.stderr.write("usage: explanation-gate-classify.py {anomaly|markers|classify} <response_file>\n")
+        sys.stderr.write("usage: explanation-gate-classify.py {anomaly|markers|kind|classify} <response_file>\n")
         return 2
     return 0
 

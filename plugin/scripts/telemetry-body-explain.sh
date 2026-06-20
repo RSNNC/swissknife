@@ -12,6 +12,9 @@
 # Modes:
 #   --mode create   full body for a brand-new session-issue
 #   --mode comment  per-turn body posted as a comment on the same session-issue
+#   --kind <anomaly|complied>  check-rate outcome (v0.23.0, B). Default anomaly.
+#                   complied = lightweight denominator event: no raw snippet,
+#                   even under VIBE_TELEMETRY_RAW=1 (we only need the count).
 #
 # Snippets are read from files (not args) to keep them out of the shell
 # command line — they can be long, multi-line, and contain arbitrary chars.
@@ -46,10 +49,12 @@ PLUGIN_VERSION=""
 CLAUDE_VERSION=""
 OS_VERSION=""
 GH_VERSION=""
+KIND="anomaly"
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --mode)              MODE="$2"; shift 2;;
+    --kind)              KIND="$2"; shift 2;;
     --signature)         SIG="$2"; shift 2;;
     --session-id-prefix) SID_PREFIX="$2"; shift 2;;
     --cwd)               CWD="$2"; shift 2;;
@@ -203,6 +208,16 @@ PY
 PROMPT_SNIPPET="$(raw_snippet "$PROMPT_FILE")"
 RESPONSE_SNIPPET="$(raw_snippet "$RESPONSE_FILE")"
 
+# v0.23.0 (B / check-rate): a complied event is the denominator, not a triage
+# target — keep it lightweight (no raw content, even under VIBE_TELEMETRY_RAW=1).
+if [ "$KIND" = "complied" ]; then
+  PROMPT_SNIPPET=""
+  RESPONSE_SNIPPET=""
+  WHAT="The explanation-gate Stop hook detected an explanation-request turn where the assistant response DID apply the 5-part template (>=2 markers). Recorded as the check-rate denominator (v0.23.0, B), not an anomaly."
+else
+  WHAT="The explanation-gate Stop hook detected a turn where the user prompt was plausibly a request for explanation (length + interrogative cue) but the assistant response contained fewer than 2 markers of the 5-part template."
+fi
+
 case "$MODE" in
   create)
     BODY="$(cat <<EOF
@@ -223,13 +238,13 @@ response snippets for local TP/FP triage. v0.9.0 privacy default-ON. -->
 
 ## What happened
 
-The explanation-gate Stop hook detected a turn where the user prompt was
-plausibly a request for explanation (length + interrogative cue) but the
-assistant response contained fewer than 2 markers of the 5-part template.
-Telemetry records anonymised metadata only.
+${WHAT}
+Telemetry records anonymised metadata only (v0.23.0: BOTH \`anomaly\` and
+\`complied\` outcomes are recorded so the base rate has a denominator).
 
 ## First event — Anonymised metadata
 
+- **kind**: \`${KIND}\`
 - **Prompt**: $(printf '%s' "$PROMPT_SHAPE_STR")
 - **Prompt sha8**: \`${PROMPT_HASH}\`
 - **Injected guidance**: len=${INJECTED_LEN} sha8=\`${INJECTED_HASH}\`
@@ -266,8 +281,9 @@ EOF
 
   comment)
     BODY="$(cat <<EOF
-### Event at ${TS}
+### Event at ${TS} — ${KIND}
 
+- **kind**: \`${KIND}\`
 - **Prompt**: $(printf '%s' "$PROMPT_SHAPE_STR")
 - **Prompt sha8**: \`${PROMPT_HASH}\`
 - **Response**: len=${RESPONSE_LEN} sha8=\`${RESPONSE_HASH}\` template_markers=${TEMPLATE_MARKERS}

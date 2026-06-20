@@ -76,13 +76,18 @@ def main():
     for cid, prompt, resp, exp_req, exp_anom in CASES:
         got_req = egc.is_explanation_request(prompt)
         got_anom = egc.is_anomaly(prompt, resp)
-        ok = (got_req == exp_req) and (got_anom == exp_anom)
-        results.append((ok, cid, got_req, exp_req, got_anom, exp_anom))
+        got_kind = egc.outcome_kind(prompt, resp)
+        # v0.23.0 (B): check-rate kind derived from the labelled req/anomaly —
+        # "" when not an explanation request, else anomaly/complied by markers.
+        exp_kind = "" if not exp_req else ("anomaly" if exp_anom else "complied")
+        ok = (got_req == exp_req) and (got_anom == exp_anom) and (got_kind == exp_kind)
+        results.append((ok, cid, got_req, exp_req, got_anom, exp_anom, got_kind, exp_kind))
     print("=== explanation-gate classifier smoke ===")
     allok = True
-    for ok, cid, gr, er, ga, ea in results:
+    for ok, cid, gr, er, ga, ea, gk, ek in results:
         allok = allok and ok
-        print(f"  [{'PASS' if ok else 'FAIL'}] {cid:24} req={gr}/{er} anomaly={ga}/{ea}")
+        print(f"  [{'PASS' if ok else 'FAIL'}] {cid:24} req={gr}/{er} anomaly={ga}/{ea} "
+              f"kind={gk or '-'}/{ek or '-'}")
     print("ALL PASS" if allok else "SOME FAILED")
     return 0 if allok else 1
 

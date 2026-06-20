@@ -61,12 +61,12 @@ Each inject-hook is improved along the same three axes, in this dependency order
   - [x] full suite green (manifest-valid 21/21, explanation smoke 14/14, replay PASS); version bump 0.22.0 + changelog.
   - [ ] *Validation predicate (post-deploy, still open):* over the next dogfood window, the task-notification misfire class → 0 new #70 events, no new misfire class. Else revert via `VIBE_EXPLAIN_GATE_DISABLE`.
 
-### B — check-rate telemetry · STATUS: design TBD, 5-parti required
-- **What:** record explanation-request turns with markers≥2 too (compliant), giving a denominator.
-- **Why:** §3-evidence proves #70 can't measure even compliance base-rate. Prerequisite for any value read.
-- **B's 5-parti MUST output a decision-rule (fix #4):** state, before building, what a given compliance rate would make us *do* (e.g. very-low compliance on genuine requests → the content/trigger is wrong → escalate to C; high compliance → move the question to value/dogfood). A number without a decision rule is just data.
-- **Open design Qs:** `kind: complied|anomaly` field vs separate aggregate; volume/privacy/token cost of recording every gated turn (incl. `VIBE_TELEMETRY_RAW`), default-OFF posture.
-- **Acceptance:** a compliance rate over a known denominator, on plugin-attributable (external-repo) turns only; **explicitly labelled "compliance, not value"** per §0.
+### B — check-rate telemetry · STATUS: BUILT v0.23.0 (2026-06-20) — validated locally, NOT pushed/deployed
+- **What (built):** the Stop recorder now records BOTH outcomes on explanation-request turns — `kind=anomaly` (markers<2) AND `kind=complied` (markers≥2) — on #70, giving a denominator. Decision in the shared classifier (`outcome_kind` + CLI `kind`); recorder branches + passes `--kind`; composer renders `complied` lightweight (no raw snippet even under `VIBE_TELEMETRY_RAW=1`). Telemetry-only, no model-behaviour change.
+- **Why:** §3-evidence — #70 could not measure even the compliance base-rate (fire-only). Prerequisite for any value read.
+- **Decision-rule (SET, per fix #4):** the **external-repo (plugin-attributable)** compliance rate routes C — ~<20% = injection ignored on genuine requests → open **C1**; ~>60% = behaviour changes → question becomes does-compliance-equal-value (**dogfood**, not telemetry); in between = keep measuring. Thresholds provisional, fixed on the first real denominator.
+- **Design choice (resolved):** per-turn recording (model-router style), `kind` field on the same #70 aggregator; compliant events lightweight. Sampling/rollup deferred unless dogfood shows spam.
+- **Acceptance:** [x] mechanism built + validated (smoke 14/14 w/ kind, composer eyeball complied=lightweight / anomaly=full, manifest 21/21, replay PASS). [ ] *post-deploy:* read the first compliance rate at the next telemetry-check, **labelled "compliance, not value"**, split external-vs-vibe-next per §1.1.
 
 ### C — content value (split into 3 distinct strands, all gated on B) · STATUS: OPEN
 - **C1 — purpose/metric rethink.** Decide what the gate should *induce* (goal-first), not what template to format. Candidate: induce reasoning discipline before deciding (causal attribution; goal-first; tool-limit≠idea-limit; attempt-before-critique — memory `feedback_goal_first_not_tool_first`). Replaces marker-count as the notion of "success."
@@ -102,4 +102,5 @@ Stubs only — no detailed plan until each has a fresh #-issue triage like §3. 
 ## §7 — Status log
 - 2026-06-20 — spec created (hybrid scope). Principles §1 + pattern §2 ratified this session. A: 5-parti done, awaiting build go. B/C scoped; C split into C1/C2/C3. §4 stubs listed.
 - 2026-06-20 — **item A BUILT (v0.22.0)**: system-wrapper guard in `explanation-gate-classify.py`; new `explanation-gate-replay.py`; smoke +`FP-system-wrapper-tasknotif` (14/14). Local validation green; real-data before/after **7→0** on progetto-a-backoffice.
-- 2026-06-20 — **item A DEPLOYED + LIVE (v0.22.0)**: committed `867f1ed`, pushed `origin/main`; `/plugin` update + `/reload-plugins` + `/vibe-health` → installed=repo=0.22.0, **match**, **0 STALE**, 15/15 detectors ran. Dogfood window for A open (predicate: 0 new task-notification events on #70). Next: B (check-rate) 5-parti.
+- 2026-06-20 — **item A DEPLOYED + LIVE (v0.22.0)**: committed `867f1ed`, pushed `origin/main`; `/plugin` update + `/reload-plugins` + `/vibe-health` → installed=repo=0.22.0, **match**, **0 STALE**, 15/15 detectors ran. Dogfood window for A open (predicate: 0 new task-notification events on #70).
+- 2026-06-20 — **item B BUILT (v0.23.0)**: check-rate telemetry — recorder records `kind=anomaly`+`kind=complied`; `outcome_kind` in the shared classifier; composer `--kind` (complied lightweight). smoke 14/14 (kind), manifest 21/21, replay PASS, composer eyeballed. Decision-rule SET. **Validated locally, NOT pushed/deployed.** Next: commit+push+deploy B, then C is gated on B's first real denominator.

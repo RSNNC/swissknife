@@ -221,32 +221,27 @@ except Exception:
     print('unknown')
 " 2>/dev/null)"
 
-# v0.8.0 anomaly-only telemetry gate. Davide 2026-05-22: telemetry should
-# fire only on anomalies, not on every Stop. Pre-v0.8.0 explanation-gate
-# commented issue #65 every single turn, producing 22 comments in ~11h of
-# real session work (progetto-g dogfood). Signal-to-noise was near
-# zero. We now gate by a deterministic anomaly heuristic before recording:
-# fire ONLY when (a) the user prompt is plausibly a request for
-# explanation (long enough + contains an interrogative cue) AND (b) the
-# assistant response contains NO recognisable trace of the 5-part
-# template (zero markers from a small closed set). Operational
-# commands and short prompts never fire. Conservative posture: false
-# negatives preferred over false positives (a missed weak-template turn
-# costs nothing; a recorded clean turn is what we're killing).
-ANOMALY=0
+# v0.8.0 anomaly-only telemetry gate, EXTENDED to check-rate in v0.23.0 (B).
+# Davide 2026-05-22: telemetry should fire only on anomalies, not on every Stop
+# (pre-v0.8.0 this issue got a comment every single turn — 22 in ~11h, near-zero
+# signal). We still gate by the deterministic classifier, so non-explanation
+# turns (operational commands, short prompts, system wrappers) never record.
+# What changes in v0.23.0: WITHIN the explanation-request population we now record
+# BOTH outcomes — kind=anomaly (template missing) AND kind=complied (template
+# applied) — so #70 carries a DENOMINATOR and is no longer blind to the base rate
+# (the fire-only blindness; the value question can't even be asked without it).
+KIND=""
 if [ -n "$USER_PROMPT" ] && [ -s "$LAM_FILE" ]; then
-  # v0.15.2: the anomaly decision (cue tiers + opener blocklist + template
-  # markers) now lives in the shared module explanation-gate-classify.py —
-  # single source of truth, also used by telemetry-body-explain.sh and the
-  # regression test, ending the classifier-vs-composer divergence (recommended
-  # in memory 2026-05-25 / 2026-05-27, built v0.15.2). Frozen logic + full
-  # rationale live in that module.
-  ANOMALY="$(PROMPT_TEXT="$USER_PROMPT" python3 "$HERE/explanation-gate-classify.py" anomaly "$LAM_FILE" 2>/dev/null)"
+  # v0.15.2: the decision (cue tiers + opener blocklist + template markers) lives
+  # in the shared module explanation-gate-classify.py — single source of truth,
+  # also used by telemetry-body-explain.sh and the regression test. v0.23.0 adds
+  # the `kind` mode (''/anomaly/complied) over the very same predicate.
+  KIND="$(PROMPT_TEXT="$USER_PROMPT" python3 "$HERE/explanation-gate-classify.py" kind "$LAM_FILE" 2>/dev/null)"
 fi
 
-if [ "${ANOMALY:-0}" != "1" ]; then
-  # Normal turn (operational command, short prompt, or template visibly
-  # applied) — no telemetry recorded. EXIT trap still cleans tempfiles.
+if [ "${KIND:-}" != "anomaly" ] && [ "${KIND:-}" != "complied" ]; then
+  # Not an explanation-request turn (kind="") — outside the gated population,
+  # no telemetry recorded. EXIT trap still cleans tempfiles.
   exit 0
 fi
 
@@ -258,6 +253,7 @@ COMMENT_FILE="$(mktemp -t vibe-explain-cmt.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$COMMENT_FILE")
 
 bash "$HERE/telemetry-body-explain.sh" --mode create \
+  --kind "$KIND" \
   --signature "$SIGNATURE" \
   --session-id-prefix "$SID_PREFIX" \
   --cwd "$(basename "${CWD:-unknown}")" \
@@ -271,6 +267,7 @@ bash "$HERE/telemetry-body-explain.sh" --mode create \
   > "$BODY_FILE" 2>/dev/null || true
 
 bash "$HERE/telemetry-body-explain.sh" --mode comment \
+  --kind "$KIND" \
   --signature "$SIGNATURE" \
   --session-id-prefix "$SID_PREFIX" \
   --prompt-file "${PROMPT_FILE:-/dev/null}" \
