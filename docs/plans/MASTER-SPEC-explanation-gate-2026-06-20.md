@@ -51,7 +51,7 @@ Each inject-hook is improved along the same three axes, in this dependency order
 - **Data-quality crack (unverified):** 06-18 event shows `interrog=no` yet recorded — body field vs gating predicate disagree; verify in `telemetry-body-explain.sh`.
 - **Missing test:** `classify.py:7` cites `plugin/tests/explanation-gate-replay.py` — it does **not** exist (only `explanation-gate-smoke.py`).
 
-### A — system-wrapper guard · STATUS: BUILT v0.22.0 (2026-06-20) — validated locally, shipped-provisional, NOT yet pushed/deployed
+### A — system-wrapper guard · STATUS: DEPLOYED + LIVE v0.22.0 (2026-06-20) — installed=repo=0.22.0 (vibe-health match, 0 STALE); dogfood validation predicate still open
 - **What:** in `explanation-gate-classify.py:101` (`is_explanation_request`, shared SSOT for inject+record+body), early-return `False` when the stripped prompt starts with a system-wrapper tag — anchored to `<task-notification>` only (proven case; more wrappers need their own evidence).
 - **Why:** 9/12 #70 events; the imperative guard (`classify.py:57-76`) can't catch it (first-word on `<task-notification>` is empty — `<` not in `_FIRST_WORD:49` strip set). Runtime-verified.
 - **Result:** one point in the shared predicate fixes BOTH the wasted injection (`inject.sh:149`, gated on `IS_EXPL`) AND the false record (`record.sh:247-251`). No false-negative risk: a real prompt never begins with the literal tag (runtime controprova holds). It is a narrowing — the conservative direction the recorder already prefers (`record.sh:230-235`).
@@ -101,4 +101,5 @@ Stubs only — no detailed plan until each has a fresh #-issue triage like §3. 
 
 ## §7 — Status log
 - 2026-06-20 — spec created (hybrid scope). Principles §1 + pattern §2 ratified this session. A: 5-parti done, awaiting build go. B/C scoped; C split into C1/C2/C3. §4 stubs listed.
-- 2026-06-20 — **item A BUILT (v0.22.0)**: system-wrapper guard in `explanation-gate-classify.py`; new `explanation-gate-replay.py`; smoke +`FP-system-wrapper-tasknotif` (14/14). Local validation green; real-data before/after **7→0** on progetto-a-backoffice. **Shipped-provisional, NOT pushed/deployed.** Dogfood validation predicate still open. Next: push+deploy A (separate step) and/or B (check-rate) 5-parti.
+- 2026-06-20 — **item A BUILT (v0.22.0)**: system-wrapper guard in `explanation-gate-classify.py`; new `explanation-gate-replay.py`; smoke +`FP-system-wrapper-tasknotif` (14/14). Local validation green; real-data before/after **7→0** on progetto-a-backoffice.
+- 2026-06-20 — **item A DEPLOYED + LIVE (v0.22.0)**: committed `867f1ed`, pushed `origin/main`; `/plugin` update + `/reload-plugins` + `/vibe-health` → installed=repo=0.22.0, **match**, **0 STALE**, 15/15 detectors ran. Dogfood window for A open (predicate: 0 new task-notification events on #70). Next: B (check-rate) 5-parti.
