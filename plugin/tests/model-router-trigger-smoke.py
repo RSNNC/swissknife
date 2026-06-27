@@ -52,13 +52,17 @@ def classifier_suite():
     return ok_all
 
 
-def run_trigger(prompt, root, disable=False):
+def run_trigger(prompt, root, disable=False, tooltip_disable=False):
     env = dict(os.environ)
     env["TMPDIR"] = root
     env["VIBE_TELEMETRY_DISABLE"] = "1"
     env.pop("VIBE_MODEL_ROUTER_DISABLE", None)
+    # Hermetic: don't let an inherited tooltip kill switch flip expectations.
+    env.pop("VIBE_MODEL_ROUTER_TOOLTIP_DISABLE", None)
     if disable:
         env["VIBE_MODEL_ROUTER_DISABLE"] = "1"
+    if tooltip_disable:
+        env["VIBE_MODEL_ROUTER_TOOLTIP_DISABLE"] = "1"
     p = subprocess.run(["bash", TRIGGER],
                        input=json.dumps({"session_id": "trgsmoke-1234",
                                          "prompt": prompt, "cwd": root}),
@@ -67,16 +71,25 @@ def run_trigger(prompt, root, disable=False):
     return p.stdout.strip(), (json.load(open(sentinel)) if os.path.exists(sentinel) else None)
 
 
+def has_tooltip(out):
+    """True iff the hook emitted a top-level user-facing systemMessage."""
+    try:
+        return isinstance(json.loads(out).get("systemMessage"), str)
+    except Exception:
+        return False
+
+
 def trigger_suite():
     results = []
     root = tempfile.mkdtemp(prefix="rt-smoke.")
     try:
         out, sent = run_trigger("pianifichiamo il refactor del recorder", root)
         ok = ("DIRECTIVE" in out and "vibe-next:planner" in out
+              and has_tooltip(out)  # v0.26.0: Tier A also emits a user tooltip
               and sent and sent["armed"] and sent["tier"] == "A"
               and sent["prompt_sha8"] == hashlib.sha256(
                   "pianifichiamo il refactor del recorder".encode()).hexdigest()[:8])
-        print(f"[{'PASS' if ok else 'FAIL'}] trigger A: directive + armed sentinel")
+        print(f"[{'PASS' if ok else 'FAIL'}] trigger A: directive + tooltip + armed sentinel")
         results.append(ok)
     finally:
         shutil.rmtree(root, ignore_errors=True)
@@ -84,8 +97,15 @@ def trigger_suite():
     root = tempfile.mkdtemp(prefix="rt-smoke.")
     try:
         out, sent = run_trigger("serve un piano di implementazione per il retry", root)
-        ok = "suggestion" in out and sent is None
-        print(f"[{'PASS' if ok else 'FAIL'}] trigger B: suggestion, no sentinel")
+        ok = "suggestion" in out and has_tooltip(out) and sent is None
+        print(f"[{'PASS' if ok else 'FAIL'}] trigger B: suggestion + tooltip, no sentinel")
+        results.append(ok)
+
+        # v0.26.0 granular kill switch: tooltip dropped, model nudge kept.
+        out_nt, _ = run_trigger("serve un piano di implementazione per il retry",
+                                root, tooltip_disable=True)
+        ok = "suggestion" in out_nt and not has_tooltip(out_nt)
+        print(f"[{'PASS' if ok else 'FAIL'}] trigger B + TOOLTIP_DISABLE: nudge kept, no tooltip")
         results.append(ok)
 
         out2, _ = run_trigger("commit e push", root)

@@ -25,7 +25,17 @@
 # the Stop hook closes the loop with a mechanical block + telemetry, so
 # non-compliance is bounded (one retry) and measured, never silent.
 #
-# Kill switch: VIBE_MODEL_ROUTER_DISABLE=1 (whole router family).
+# v0.26.0: BOTH tiers also emit a USER-facing `systemMessage` tooltip (the
+# documented user channel) next to the model-facing additionalContext —
+# Tier A: "routing through the planner"; Tier B: "you can ask for the
+# planner". The model nudge is unchanged; the tooltip just surfaces it to
+# the user. First live deploy doubles as the runtime check that
+# systemMessage delivers to the UI (docs say yes; 2026-05-29 headless probe
+# was inconclusive).
+#
+# Kill switches: VIBE_MODEL_ROUTER_DISABLE=1 (whole router family);
+#   VIBE_MODEL_ROUTER_TOOLTIP_DISABLE=1 (drop only the user tooltip, keep
+#   the model nudge + the Tier-A enforcement).
 
 if [ "${VIBE_MODEL_ROUTER_DISABLE:-0}" = "1" ]; then
   exit 0
@@ -47,7 +57,7 @@ SENTINEL_DIR="${TMPDIR:-/tmp}/vibe-model-router-$(id -u)"
 mkdir -p "$SENTINEL_DIR" 2>/dev/null || true
 
 python3 - "$IN" "$HERE/model-router-classify.py" "$SENTINEL_DIR" <<'PY' 2>/dev/null
-import hashlib, importlib.util, json, sys
+import hashlib, importlib.util, json, os, sys
 
 in_path, mod_path, sentinel_dir = sys.argv[1:4]
 
@@ -68,6 +78,24 @@ tier, cue = mrc.classify(prompt)
 if tier is None:
     sys.exit(0)
 
+# v0.26.0: emit a USER-facing systemMessage tooltip ALONGSIDE the model
+# additionalContext. Top-level `systemMessage` is the documented user
+# channel (CC hooks reference, fetched 2026-06-27); additionalContext stays
+# the model channel. The tooltip is suppressible on its own via
+# VIBE_MODEL_ROUTER_TOOLTIP_DISABLE=1 (keeps the model nudge). Runtime UI
+# delivery is being confirmed by this first live deploy — the 2026-05-29
+# headless probe was inconclusive; docs say user-facing on every event.
+tooltip_off = os.environ.get("VIBE_MODEL_ROUTER_TOOLTIP_DISABLE", "0") == "1"
+
+
+def emit(ctx, tooltip):
+    out = {"hookSpecificOutput": {
+        "hookEventName": "UserPromptSubmit", "additionalContext": ctx}}
+    if tooltip and not tooltip_off:
+        out["systemMessage"] = tooltip
+    print(json.dumps(out))
+
+
 if tier == "B":
     ctx = (
         "[vibe-next model-router] The prompt mentions an implementation "
@@ -76,8 +104,10 @@ if tier == "B":
         "pinned to the planning tier) instead of writing the plan "
         "inline. This is a suggestion, not an obligation."
     )
-    print(json.dumps({"hookSpecificOutput": {
-        "hookEventName": "UserPromptSubmit", "additionalContext": ctx}}))
+    emit(ctx,
+         "vibe-next ▸ this looks plan-shaped — you can ask me to run "
+         "the 'planner' agent for an executor-ready spec (Opus writes it "
+         "idiot-proof, Sonnet executes it literally).")
     sys.exit(0)
 
 # Tier A: directive + armed sentinel for the Stop enforcer.
@@ -110,8 +140,10 @@ ctx = (
     "After it returns, relay its plan to the user. The Stop hook will "
     "block this turn once if no planner spawn is observed."
 )
-print(json.dumps({"hookSpecificOutput": {
-    "hookEventName": "UserPromptSubmit", "additionalContext": ctx}}))
+emit(ctx,
+     f"vibe-next ▸ planning request detected (cue: '{cue}') — I'll route it "
+     "through the 'planner' agent: Opus writes the full executor-ready spec, "
+     "Sonnet executes it literally, instead of me planning inline.")
 PY
 
 exit 0
