@@ -8,6 +8,13 @@
 #
 # Run: bash telemetry-raw-cases.sh   (exit 0 = all pass)
 set -u
+# Hermetic: the default-OFF cases assert the ABSENCE of raw content, which
+# only holds when VIBE_TELEMETRY_RAW is not "1". The maintainer exports
+# VIBE_TELEMETRY_RAW=1 in ~/.bashrc (for the live #70 raw collection), so an
+# inherited value would make the OFF cases emit raw and falsely fail. Unset
+# it here so the test controls its own environment; the raw=1 cases below
+# re-set it inline (per-command), unaffected by this unset.
+unset VIBE_TELEMETRY_RAW
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPTS="$HERE/../scripts"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
