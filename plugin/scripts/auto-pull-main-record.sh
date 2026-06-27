@@ -78,13 +78,20 @@ PY
 [ "${ALREADY:-0}" = "1" ] && exit 0
 
 # Inspect transcript for AskUserQuestion + Bash(git ...) tool_uses.
-TURN_FACTS="$(python3 - "${TRANSCRIPT_PATH}" <<'PY' 2>/dev/null
+# v0.24.0: the parser also writes the diagnostic answer text (the off-menu
+# answer, or the unparsed tool_result text) to ASK_ANSWER_FILE; the body
+# composer renders it only under VIBE_TELEMETRY_RAW=1 (default-OFF).
+ASK_ANSWER_FILE="$(mktemp -t vibe-autopull-ans.XXXXXX)"
+TMPFILES_TO_CLEAN+=("$ASK_ANSWER_FILE")
+TURN_FACTS="$(python3 - "${TRANSCRIPT_PATH}" "${ASK_ANSWER_FILE}" <<'PY' 2>/dev/null
 import json, sys
 
 path = sys.argv[1]
+raw_out = sys.argv[2] if len(sys.argv) > 2 else None
 ask_called = False
-ask_option_idx = -1  # 1-based; -1 = no answer captured
+ask_option_idx = -1  # 1-based; -1 = no answer; 0 = unparseable; -2 = off-menu
 git_cmd_count = 0
+ask_answer_raw = ""  # diagnostic text for the two non-mapped outcomes
 
 if not path or path == "-":
     print("0 -1 0"); sys.exit(0)
@@ -118,8 +125,10 @@ for line in lines:
                 cmd = ((ct.get("input") or {}).get("command") or "").lstrip()
                 if cmd.startswith("git "):
                     git_cmd_count += 1
-    elif ev.get("type") == "user" and ask_tool_use_id and ask_option_idx < 0:
+    elif ev.get("type") == "user" and ask_tool_use_id and ask_option_idx == -1:
         # User-side messages carry tool_result blocks with the option.
+        # Guard is `== -1` (not `< 0`) so the new off-menu sentinel `-2`
+        # is stable once set and not overwritten by a later user event.
         msg = ev.get("message") or {}
         content = msg.get("content")
         if isinstance(content, list):
@@ -161,9 +170,32 @@ for line in lines:
                         if t.startswith(f"{idx}.") or t.startswith(f"({idx})") or t.startswith(f"{idx})"):
                             ask_option_idx = idx
                             break
-                # Even if we couldn't decode the index, we know it was answered.
-                if ask_option_idx < 0 and text.strip():
-                    ask_option_idx = 0  # answered but un-parseable index
+                # Still not a closed-list option. v0.24.0: split the old
+                # catch-all `0` into two deterministically-separable classes
+                # so #74's answered_unparseable stops conflating two things:
+                #   -2 off-menu  -> we DID extract an `="..."` answer span but
+                #      it maps to no closed option => user answered via "Other"
+                #      / free-text (working-as-intended; live-proven 2026-06-27
+                #      with `="2 poi 1"`). Diagnostic = the answer itself.
+                #    0 unparseable -> a user tool_result exists but no `="..."`
+                #      span at all => genuine format miss. Diagnostic = the
+                #      whole tool_result text, to see the unrecognised shape.
+                if ask_option_idx < 0:
+                    if answers:
+                        ask_option_idx = -2
+                        ask_answer_raw = cand
+                    elif text.strip():
+                        ask_option_idx = 0
+                        ask_answer_raw = text.strip()
+
+# Persist the diagnostic answer text. Gating to VIBE_TELEMETRY_RAW happens
+# in the body composer; here it is written only to a local temp (cleaned on
+# EXIT), never posted directly.
+if raw_out and ask_answer_raw:
+    try:
+        open(raw_out, "w", encoding="utf-8").write(ask_answer_raw)
+    except Exception:
+        pass
 
 print(int(ask_called), ask_option_idx, git_cmd_count)
 PY
@@ -201,6 +233,7 @@ bash "$HERE/telemetry-body-auto-pull-main.sh" --mode create \
   --sentinel "$SENTINEL" \
   --ask-called "$ASK_CALLED" \
   --ask-option "$ASK_OPTION" \
+  --ask-answer-file "$ASK_ANSWER_FILE" \
   --git-cmds "$GIT_CMDS" \
   --plugin-version "$PLUGIN_VERSION" \
   --claude-version "$CLAUDE_VERSION" \
@@ -213,6 +246,7 @@ bash "$HERE/telemetry-body-auto-pull-main.sh" --mode comment \
   --sentinel "$SENTINEL" \
   --ask-called "$ASK_CALLED" \
   --ask-option "$ASK_OPTION" \
+  --ask-answer-file "$ASK_ANSWER_FILE" \
   --git-cmds "$GIT_CMDS" \
   --plugin-version "$PLUGIN_VERSION" \
   > "$COMMENT_FILE" 2>/dev/null || true

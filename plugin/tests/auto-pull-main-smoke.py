@@ -30,6 +30,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 DETECT = os.path.join(HERE, "..", "scripts", "auto-pull-main-detect.sh")
 RECORD = os.path.join(HERE, "..", "scripts", "auto-pull-main-record.sh")
+BODY = os.path.join(HERE, "..", "scripts", "telemetry-body-auto-pull-main.sh")
 
 GIT_ENV = {
     "GIT_AUTHOR_NAME": "smoke", "GIT_AUTHOR_EMAIL": "smoke@test",
@@ -114,29 +115,40 @@ def parser_cases():
     transcripts carrying the runtime-observed AskUserQuestion
     tool_result shape."""
     src = open(RECORD).read()
-    m = re.search(r'TURN_FACTS="\$\(python3 - "\$\{TRANSCRIPT_PATH\}" <<\'PY\'[^\n]*\n(.*?)\nPY\n', src, re.S)
+    m = re.search(r'TURN_FACTS="\$\(python3 - "\$\{TRANSCRIPT_PATH\}".*?<<\'PY\'[^\n]*\n(.*?)\nPY\n', src, re.S)
     if not m:
         print("[FAIL] parser: cannot extract TURN_FACTS heredoc")
         return False
     code = m.group(1)
+
+    def write_transcript(path, tool_result_content):
+        with open(path, "w") as f:
+            f.write(json.dumps({"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "id": "toolu_1", "name": "AskUserQuestion", "input": {}}]}}) + "\n")
+            f.write(json.dumps({"type": "user", "message": {"content": [
+                {"type": "tool_result", "tool_use_id": "toolu_1",
+                 "content": tool_result_content}]}}) + "\n")
+
+    def answered(answer):
+        return (f'Your questions have been answered: "Come vuoi procedere?"="{answer}". '
+                f'You can now continue with these answers in mind.')
+
     results = []
-    for label, answer, want_idx in [
-        ("skip answer -> option 2", "Skip — I will sync manually later", 2),
-        ("stay answer -> option 2", "Stay on feature, do nothing", 2),
+    # v0.24.0: the terminal catch-all `0` is split. An answer span that maps
+    # to no closed option => -2 (off-menu/answered_other); a tool_result with
+    # NO `="..."` span at all => 0 (genuine format miss).
+    for label, content, want_idx in [
+        ("skip answer -> option 2", answered("Skip — I will sync manually later"), 2),
+        ("stay answer -> option 2", answered("Stay on feature, do nothing"), 2),
         ("stash answer -> option 1",
-         "Stash my changes including untracked (git stash --include-untracked), pull main, return to main (I will pop the stash manually when ready)", 1),
-        ("push answer -> option 1", "Push to origin/main now, then continue", 1),
-        ("free-text answer -> unparseable 0", "boh, fai tu", 0),
+         answered("Stash my changes including untracked (git stash --include-untracked), pull main, return to main (I will pop the stash manually when ready)"), 1),
+        ("push answer -> option 1", answered("Push to origin/main now, then continue"), 1),
+        ("off-menu free-text -> answered_other -2", answered("2 poi 1"), -2),
+        ("no answer span -> unparseable 0", "User picked: the second one (no quoted span)", 0),
     ]:
         with tempfile.TemporaryDirectory(prefix="apm-parse.") as d:
             t = os.path.join(d, "t.jsonl")
-            with open(t, "w") as f:
-                f.write(json.dumps({"type": "assistant", "message": {"content": [
-                    {"type": "tool_use", "id": "toolu_1", "name": "AskUserQuestion", "input": {}}]}}) + "\n")
-                f.write(json.dumps({"type": "user", "message": {"content": [
-                    {"type": "tool_result", "tool_use_id": "toolu_1",
-                     "content": f'Your questions have been answered: "Come vuoi procedere?"="{answer}". '
-                                f'You can now continue with these answers in mind.'}]}}) + "\n")
+            write_transcript(t, content)
             cf = os.path.join(d, "code.py")
             open(cf, "w").write(code)
             p = subprocess.run([sys.executable, cf, t],
@@ -145,6 +157,77 @@ def parser_cases():
             got = (len(out) == 3 and out[0] == "1" and int(out[1]) == want_idx)
             print(f"[{'PASS' if got else 'FAIL'}] parser: {label}: got={out}")
             results.append(got)
+
+    # v0.24.0: diagnostic raw-write. argv[2] receives the off-menu answer for
+    # -2 (and the full tool_result text for 0); mapped options write nothing.
+    with tempfile.TemporaryDirectory(prefix="apm-raw.") as d:
+        cf = os.path.join(d, "code.py"); open(cf, "w").write(code)
+        # off-menu -> raw file carries the answer text
+        t = os.path.join(d, "other.jsonl"); write_transcript(t, answered("2 poi 1"))
+        raw = os.path.join(d, "other.raw")
+        subprocess.run([sys.executable, cf, t, raw], capture_output=True, text=True, timeout=30)
+        got_other = os.path.exists(raw) and open(raw).read() == "2 poi 1"
+        print(f"[{'PASS' if got_other else 'FAIL'}] parser: off-menu raw-write carries answer")
+        results.append(got_other)
+        # mapped option -> no raw written (file stays absent)
+        t2 = os.path.join(d, "map.jsonl"); write_transcript(t2, answered("Push to origin/main now, then continue"))
+        raw2 = os.path.join(d, "map.raw")
+        subprocess.run([sys.executable, cf, t2, raw2], capture_output=True, text=True, timeout=30)
+        got_map = not os.path.exists(raw2)
+        print(f"[{'PASS' if got_map else 'FAIL'}] parser: mapped option writes no raw")
+        results.append(got_map)
+
+    return all(results)
+
+
+def body_cases():
+    """Composer (v0.24.0): the new answered_other outcome and the
+    VIBE_TELEMETRY_RAW gating of the diagnostic answer snippet."""
+    results = []
+    with tempfile.TemporaryDirectory(prefix="apm-body.") as d:
+        sentinel = os.path.join(d, "s.json")
+        json.dump({
+            "session_id_prefix": "apmbody0", "cwd_basename": "backoffice",
+            "default_branch_is_main": True, "on_default": False,
+            "behind": 38, "ahead": 0, "dirty": False,
+            "case": "non_default_branch", "directive_sha8": "deadbeef",
+        }, open(sentinel, "w"))
+        ansfile = os.path.join(d, "ans.txt"); open(ansfile, "w").write("2 poi 1")
+
+        def run(opt, raw):
+            env = dict(os.environ)
+            if raw:
+                env["VIBE_TELEMETRY_RAW"] = "1"
+            else:
+                env.pop("VIBE_TELEMETRY_RAW", None)
+            return subprocess.run(
+                ["bash", BODY, "--mode", "comment", "--signature", "events",
+                 "--sentinel", sentinel, "--ask-called", "1",
+                 "--ask-option", str(opt), "--ask-answer-file", ansfile,
+                 "--git-cmds", "0", "--plugin-version", "0.24.0"],
+                capture_output=True, text=True, env=env, timeout=30).stdout
+
+        o = run(-2, True)
+        c1 = ("ask_called_answered_other" in o and "answer (raw, capped)" in o
+              and "2 poi 1" in o)
+        print(f"[{'PASS' if c1 else 'FAIL'}] body: answered_other + raw under RAW=1")
+        results.append(c1)
+
+        o = run(-2, False)
+        c2 = "ask_called_answered_other" in o and "answer (raw, capped)" not in o
+        print(f"[{'PASS' if c2 else 'FAIL'}] body: answered_other, raw suppressed when RAW unset")
+        results.append(c2)
+
+        o = run(0, True)
+        c3 = "ask_called_answered_unparseable" in o and "answer (raw, capped)" in o
+        print(f"[{'PASS' if c3 else 'FAIL'}] body: unparseable + raw under RAW=1")
+        results.append(c3)
+
+        o = run(1, True)
+        c4 = "ask_called_answered_option_1" in o and "answer (raw, capped)" not in o
+        print(f"[{'PASS' if c4 else 'FAIL'}] body: mapped option renders no raw row")
+        results.append(c4)
+
     return all(results)
 
 
@@ -178,6 +261,7 @@ def main():
                       sh(["git", "-C", k, "commit", "-m", "local"])),
         ["AskUserQuestion", "Push to origin/main"]))
     results.append(parser_cases())
+    results.append(body_cases())
 
     passed = sum(1 for r in results if r)
     print(f"\n{passed}/{len(results)} groups passed")

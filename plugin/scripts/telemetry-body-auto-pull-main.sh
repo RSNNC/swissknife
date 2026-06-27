@@ -9,7 +9,10 @@
 # already contains only anonymised fields (cwd basename, branch name
 # sha8, default-is-main boolean, counts, case label, directive sha8) —
 # this composer just renders them. Nothing here is reconstructible to
-# verbatim user content.
+# verbatim user content UNLESS the maintainer opts in with
+# VIBE_TELEMETRY_RAW=1, which (v0.24.0) adds a capped raw snippet of the
+# AskUserQuestion answer for the two non-mapped outcomes only
+# (answered_other / answered_unparseable) — to diagnose the #74 parse gap.
 #
 # Modes:
 #   --mode create   full body for a brand-new auto-pull-main issue
@@ -19,8 +22,13 @@
 #   --signature <str>          stable "events"
 #   --sentinel <path>          sentinel JSON written by detect.sh
 #   --ask-called <0|1>         did the model call AskUserQuestion?
-#   --ask-option <int>         1-based option index, 0 if answered with
-#                              un-parseable index, -1 if no answer
+#   --ask-option <int>         1-based option index; 0 = answered but no
+#                              `="..."` answer span (genuine format miss);
+#                              -2 = off-menu/free-text answer ("Other");
+#                              -1 = no answer captured
+#   --ask-answer-file <path>   optional; capped diagnostic answer text for
+#                              the -2/0 outcomes, rendered only under
+#                              VIBE_TELEMETRY_RAW=1 (default-OFF)
 #   --git-cmds <int>           count of `git ...` Bash tool_uses this session
 #   --plugin-version <str>
 #   --claude-version <str>     create mode only
@@ -36,6 +44,7 @@ SIG=""
 SENTINEL=""
 ASK_CALLED=""
 ASK_OPTION=""
+ASK_ANSWER_FILE=""
 GIT_CMDS=""
 PLUGIN_VERSION=""
 CLAUDE_VERSION=""
@@ -49,6 +58,7 @@ while [ $# -gt 0 ]; do
     --sentinel)          SENTINEL="$2"; shift 2;;
     --ask-called)        ASK_CALLED="$2"; shift 2;;
     --ask-option)        ASK_OPTION="$2"; shift 2;;
+    --ask-answer-file)   ASK_ANSWER_FILE="$2"; shift 2;;
     --git-cmds)          GIT_CMDS="$2"; shift 2;;
     --plugin-version)    PLUGIN_VERSION="$2"; shift 2;;
     --claude-version)    CLAUDE_VERSION="$2"; shift 2;;
@@ -92,6 +102,7 @@ PY
 ASK_OPTION_STR="$ASK_OPTION"
 case "$ASK_OPTION" in
   -1) ASK_OPTION_STR="no_answer" ;;
+  -2) ASK_OPTION_STR="answered_other" ;;
   0)  ASK_OPTION_STR="answered_unparseable" ;;
 esac
 
@@ -99,10 +110,16 @@ OUTCOME="model_ignored_directive"
 if [ "$ASK_CALLED" = "1" ]; then
   if [ "$ASK_OPTION_STR" = "no_answer" ]; then
     OUTCOME="ask_called_no_answer"
+  elif [ "$ASK_OPTION_STR" = "answered_other" ]; then
+    # v0.24.0: an answer span WAS extracted but maps to no closed option =>
+    # user answered off-menu / "Other". Working-as-intended, de-conflated
+    # from answered_unparseable (which is now a true format miss only).
+    OUTCOME="ask_called_answered_other"
   elif [ "$ASK_OPTION_STR" = "answered_unparseable" ]; then
     # Pre-v0.15.4 this fell into the generic branch and rendered the
     # duplicated 'ask_called_answered_answered_unparseable' seen
-    # verbatim in every live #74 comment.
+    # verbatim in every live #74 comment. v0.24.0: now a true format
+    # miss only (no `="..."` answer span at all).
     OUTCOME="ask_called_answered_unparseable"
   else
     OUTCOME="ask_called_answered_option_${ASK_OPTION_STR}"
@@ -115,6 +132,32 @@ elif [ "$CASE" = "behind_only" ]; then
     OUTCOME="auto_pull_skipped"
   fi
 fi
+
+# v0.24.0 (#74 diagnosability): under VIBE_TELEMETRY_RAW=1 (maintainer
+# opt-in, default-OFF) surface the answer text for the two non-mapped
+# outcomes — so a residual format miss (answered_unparseable) shows its
+# unrecognised shape, and an off-menu answer (answered_other) is visibly
+# what it is. Same cap as the other triageable composers (400 head +
+# 180 tail, threshold 620). No snippet for mapped options or no_answer.
+raw_snippet() {
+  local path="${1:-}"
+  [ "${VIBE_TELEMETRY_RAW:-0}" = "1" ] || return 0
+  [ -n "$path" ] && [ -s "$path" ] || return 0
+  python3 - "$path" <<'PY' 2>/dev/null
+import sys
+t = open(sys.argv[1], encoding="utf-8", errors="replace").read().replace("\n", " ").strip()
+print(t[:400] + " … " + t[-180:] if len(t) > 620 else t)
+PY
+}
+ASK_ANSWER_SNIPPET=""
+case "$ASK_OPTION_STR" in
+  answered_other|answered_unparseable) ASK_ANSWER_SNIPPET="$(raw_snippet "$ASK_ANSWER_FILE")" ;;
+esac
+answer_raw_line() {
+  # Leading newline, no trailing: appended to the prior heredoc line so an
+  # empty result leaves the list intact (no blank-line list break).
+  [ -n "$ASK_ANSWER_SNIPPET" ] && printf -- "\n- **answer (raw, capped)**: %s" "$ASK_ANSWER_SNIPPET"
+}
 
 case "$MODE" in
   create)
@@ -158,7 +201,7 @@ option did the user pick, how many git commands ran.
 - **ahead origin/default**: ${AHEAD}
 - **current branch sha8** (anonymised): see sentinel
 - **AskUserQuestion called**: $([ "$ASK_CALLED" = "1" ] && echo yes || echo no)
-- **picked option**: \`${ASK_OPTION_STR}\`
+- **picked option**: \`${ASK_OPTION_STR}\`$(answer_raw_line)
 - **git Bash tool_uses this session**: ${GIT_CMDS}
 - **outcome**: \`${OUTCOME}\`
 - **directive sha8**: \`${DIRECTIVE_SHA8}\`
@@ -194,7 +237,7 @@ EOF
 - **case**: \`${CASE}\`
 - **on default**: $([ "$ON_DEFAULT" = "1" ] && echo yes || echo no), **default is main**: $([ "$DEFAULT_IS_MAIN" = "1" ] && echo yes || echo no), **dirty**: $([ "$DIRTY" = "1" ] && echo yes || echo no)
 - **behind**: ${BEHIND}, **ahead**: ${AHEAD}
-- **AskUserQuestion called**: $([ "$ASK_CALLED" = "1" ] && echo yes || echo no), **picked option**: \`${ASK_OPTION_STR}\`
+- **AskUserQuestion called**: $([ "$ASK_CALLED" = "1" ] && echo yes || echo no), **picked option**: \`${ASK_OPTION_STR}\`$(answer_raw_line)
 - **git tool_uses**: ${GIT_CMDS}
 - **outcome**: \`${OUTCOME}\`
 
