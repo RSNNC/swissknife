@@ -7,11 +7,22 @@
 # characterization of subagent model routing (memory
 # reference_model_selection_aliases + project_hooks_audit_2026-06-11).
 #
-# Behavior: when the main model spawns the 'planner' or 'executor' role
-# agent (shipped in plugin/agents/) WITH an explicit `model` param, the
-# hook STRIPS that param so the model pinned in the agent frontmatter
-# (planner=opus, executor=sonnet) always governs. Without an explicit
-# param the hook stays silent — the frontmatter already governs.
+# Behavior — two actions on Task/Agent spawns:
+#   STRIP: when the main model spawns the 'planner' or 'executor' role
+#     agent (shipped in plugin/agents/) WITH an explicit `model` param, the
+#     hook removes that param so the agent frontmatter pin (planner=opus,
+#     executor=sonnet) governs. Without the param it stays silent.
+#   FORCE (v0.25.0): every OTHER Task/Agent spawn (Explore, general-purpose,
+#     any non-allowlisted custom agent, or a Task with no subagent_type) is
+#     rewritten to model=sonnet AND gets a fixed Sonnet-execution contract
+#     appended to its prompt. Rationale: CC's spontaneous multi-agent
+#     searches otherwise inherit the (Opus) main model and carry Opus-authored,
+#     under-specified prompts that Sonnet needs spelled out. 'fork' is skipped
+#     (CC ignores `model` on fork — it inherits the parent). Opus allowlist =
+#     {planner}; extend OPUS_ALLOWLIST to keep another agent off Sonnet. The
+#     force is idempotent: it acts only when it actually changes the model or
+#     appends the contract. NOTE: by design this overrides a non-allowlisted
+#     custom agent's OWN frontmatter model too (default-Sonnet-on-all).
 #
 # Why STRIP instead of FORCE: the model choice lives in exactly one place
 # (the agent .md frontmatter). Runtime-verified semantics this relies on
@@ -32,10 +43,12 @@
 # Fail-safe: any parse error / unexpected shape -> exit 0 with no output
 # (= no opinion, the call proceeds untouched). This hook never denies.
 #
-# Kill switch: VIBE_MODEL_ROUTER_DISABLE=1 -> exit 0 silently.
-# Telemetry (v0.17.0): each strip posts a `strip` event to the
-# [model-router] events issue — measures how often the main model tries
-# to override the pin (the Pezzo-1 open dogfood question).
+# Kill switches: VIBE_MODEL_ROUTER_DISABLE=1 -> whole hook off (strip+force).
+#   VIBE_MODEL_ROUTER_FORCE_DISABLE=1 -> force off, strip still active
+#   (granular rollback for the v0.25.0 force without losing the pin enforce).
+# Telemetry: each strip posts a `strip` event and each force posts a
+# `force` event to the [model-router] events issue — measuring how often
+# the main model would have over-spawned on Opus / a non-Sonnet model.
 
 if [ "${VIBE_MODEL_ROUTER_DISABLE:-0}" = "1" ]; then
   exit 0
@@ -57,7 +70,43 @@ STRIP_INFO="$(mktemp -t vibe-modelrouter-strip.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$STRIP_INFO")
 
 python3 - "$IN" "$STRIP_INFO" <<'PY' 2>/dev/null
-import json, sys
+import json, os, sys
+
+# vibe-next role agents: their frontmatter pin governs -> STRIP an override.
+STRIP_ROLES = ("planner", "executor")
+# Opus allowlist (documentation anchor; planner is the only frontmatter-opus
+# role today). Extend to keep another agent off the default-Sonnet force.
+OPUS_ALLOWLIST = ("planner",)
+# CC ignores `model` on a fork (it inherits the parent) -> forcing is a no-op
+# that would only emit false telemetry; skip it.
+SKIP_ROLES = ("fork",)
+
+CONTRACT_MARKER = "[vibe-next·sonnet-exec-contract]"
+CONTRACT = (
+    "\n\n---\n" + CONTRACT_MARKER + "\n"
+    "You are running on Claude Sonnet, not Opus. This task spec was likely "
+    "authored by Opus and may assume inference you should NOT make. Therefore: "
+    "(1) be literal and exhaustive — do exactly what is asked; do not narrow "
+    "scope or skip steps. (2) Where the spec is ambiguous or underspecified, do "
+    "NOT guess silently — state your assumptions explicitly in your output and "
+    "proceed with the most conservative reading. (3) Prefer completeness over "
+    "brevity; verify claims against the actual files and cite file:line. (4) If "
+    "a required input is genuinely missing, say so explicitly rather than "
+    "inventing it."
+)
+
+
+def emit(updated, info):
+    try:
+        open(sys.argv[2], "w").write(json.dumps(info))
+    except Exception:
+        pass
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": "allow",
+        "updatedInput": updated,
+    }}))
+
 
 try:
     d = json.load(open(sys.argv[1]))
@@ -68,44 +117,70 @@ if d.get("tool_name") not in ("Task", "Agent"):
     sys.exit(0)
 
 ti = d.get("tool_input")
-if not isinstance(ti, dict) or "model" not in ti:
+if not isinstance(ti, dict):
     sys.exit(0)
 
 subtype = ti.get("subagent_type")
-if not isinstance(subtype, str):
+role = subtype.rsplit(":", 1)[-1].strip().lower() if isinstance(subtype, str) else ""
+sid = d.get("session_id") or ""
+sid_prefix = sid[:8] or "unknown0"
+
+# --- STRIP: vibe-next role agents keep their frontmatter pin ---
+if role in STRIP_ROLES:
+    if "model" not in ti:
+        sys.exit(0)  # nothing to strip; frontmatter already governs
+    updated = dict(ti)
+    original_model = updated.pop("model", None)
+    emit(updated, {
+        "kind": "strip",
+        "session_id_prefix": sid_prefix,
+        "role": role,
+        "original_model": original_model if isinstance(original_model, str) else "-",
+    })
     sys.exit(0)
-role = subtype.rsplit(":", 1)[-1].strip().lower()
-if role not in ("planner", "executor"):
+
+# --- SKIP: fork inherits the parent model; model param is ignored by CC ---
+if role in SKIP_ROLES:
+    sys.exit(0)
+
+# --- FORCE: every other Task/Agent spawn -> sonnet + Sonnet-exec contract ---
+if os.environ.get("VIBE_MODEL_ROUTER_FORCE_DISABLE", "0") == "1":
     sys.exit(0)
 
 updated = dict(ti)
-original_model = updated.pop("model", None)
+original_model = updated.get("model")
+changed = False
 
-# Strip-info for the telemetry transport below (model ids are public
-# identifiers; session id reduced to prefix).
-sid = d.get("session_id") or ""
-try:
-    open(sys.argv[2], "w").write(json.dumps({
-        "session_id_prefix": sid[:8] or "unknown0",
-        "role": role,
-        "original_model": original_model if isinstance(original_model, str) else "-",
-    }))
-except Exception:
-    pass
+# The Agent/Task model field is an alias (sonnet/opus/haiku/fable); compare
+# case-insensitively so an already-sonnet spawn is not needlessly rewritten.
+if not (isinstance(original_model, str) and original_model.strip().lower() == "sonnet"):
+    updated["model"] = "sonnet"
+    changed = True
 
-print(json.dumps({
-    "hookSpecificOutput": {
-        "hookEventName": "PreToolUse",
-        "permissionDecision": "allow",
-        "updatedInput": updated,
-    }
-}))
+prompt = updated.get("prompt")
+contract_appended = False
+if isinstance(prompt, str) and CONTRACT_MARKER not in prompt:
+    updated["prompt"] = prompt + CONTRACT
+    contract_appended = True
+    changed = True
+
+if not changed:
+    sys.exit(0)  # already sonnet AND contract present -> nothing to do
+
+emit(updated, {
+    "kind": "force",
+    "session_id_prefix": sid_prefix,
+    "role": role or "(none)",
+    "original_model": original_model if isinstance(original_model, str) else "-",
+    "contract_appended": contract_appended,
+})
 PY
 
-# Post the strip event (only when the python above actually stripped —
-# i.e. wrote the strip-info file). Failure here never touches the
-# rewrite already emitted on stdout.
+# Post the event (only when the python above actually acted — i.e. wrote
+# the info file). `kind` (strip|force) is read from that file. Failure here
+# never touches the rewrite already emitted on stdout.
 if [ -s "$STRIP_INFO" ]; then
+  KIND="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('kind','strip'))" "$STRIP_INFO" 2>/dev/null || echo strip)"
   PLUGIN_VERSION="$(python3 -c "
 import json
 try:
@@ -118,10 +193,10 @@ except Exception:
   COMMENT_FILE="$(mktemp -t vibe-modelrouter-cmt.XXXXXX)"
   TMPFILES_TO_CLEAN+=("$COMMENT_FILE")
   bash "$HERE/telemetry-body-model-router.sh" --mode create \
-    --kind strip --strip-info "$STRIP_INFO" \
+    --kind "$KIND" --strip-info "$STRIP_INFO" \
     --plugin-version "$PLUGIN_VERSION" > "$BODY_FILE" 2>/dev/null || true
   bash "$HERE/telemetry-body-model-router.sh" --mode comment \
-    --kind strip --strip-info "$STRIP_INFO" \
+    --kind "$KIND" --strip-info "$STRIP_INFO" \
     --plugin-version "$PLUGIN_VERSION" > "$COMMENT_FILE" 2>/dev/null || true
   bash "$HERE/telemetry-record.sh" "model-router" "events" "$BODY_FILE" "$COMMENT_FILE" || true
 fi

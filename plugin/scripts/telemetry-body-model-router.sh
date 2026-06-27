@@ -18,9 +18,9 @@
 # the shared classifier; model ids are public identifiers; the prompt
 # appears as sha8+length only; no verbatim user content.
 #
-# Args: --mode create|comment  --kind trigger_outcome|strip
+# Args: --mode create|comment  --kind trigger_outcome|strip|force
 #       --sentinel <path>      (trigger_outcome: router sentinel JSON)
-#       --strip-info <path>    (strip: JSON written by enforce hook)
+#       --strip-info <path>    (strip/force: JSON written by enforce hook)
 #       --plugin-version <str>
 # Exit: 0 on success, 2 on usage error.
 
@@ -40,7 +40,7 @@ while [ $# -gt 0 ]; do
 done
 
 case "$MODE" in create|comment) ;; *) echo "telemetry-body-model-router: --mode create|comment required" >&2; exit 2;; esac
-case "$KIND" in trigger_outcome|strip) ;; *) echo "telemetry-body-model-router: --kind trigger_outcome|strip required" >&2; exit 2;; esac
+case "$KIND" in trigger_outcome|strip|force) ;; *) echo "telemetry-body-model-router: --kind trigger_outcome|strip|force required" >&2; exit 2;; esac
 
 TS="$(date -u +%FT%TZ)"
 
@@ -71,7 +71,7 @@ PY
 - **Plugin version**: ${PLUGIN_VERSION}"
 else
   [ -s "$STRIP_INFO" ] || { echo "telemetry-body-model-router: empty strip-info" >&2; exit 2; }
-  read -r SID_PREFIX ROLE ORIGINAL_MODEL <<<"$(python3 - "$STRIP_INFO" <<'PY' 2>/dev/null
+  read -r SID_PREFIX ROLE ORIGINAL_MODEL CONTRACT_APPENDED <<<"$(python3 - "$STRIP_INFO" <<'PY' 2>/dev/null
 import json, sys
 try:
     d = json.load(open(sys.argv[1]))
@@ -81,14 +81,24 @@ print(
     d.get("session_id_prefix") or "-",
     d.get("role") or "-",
     d.get("original_model") or "-",
+    "1" if d.get("contract_appended") else "0",
 )
 PY
 )"
-  EVENT_LINES="- **kind**: \`strip\`
+  if [ "$KIND" = "force" ]; then
+    EVENT_LINES="- **kind**: \`force\`
+- **subagent_type**: \`${ROLE}\`
+- **forced model**: \`sonnet\` (was \`${ORIGINAL_MODEL}\`)
+- **Sonnet-exec contract appended**: $([ "$CONTRACT_APPENDED" = "1" ] && echo yes || echo no)
+- **session prefix**: ${SID_PREFIX}
+- **Plugin version**: ${PLUGIN_VERSION}"
+  else
+    EVENT_LINES="- **kind**: \`strip\`
 - **role**: \`${ROLE}\`
 - **stripped model param**: \`${ORIGINAL_MODEL}\` (frontmatter pin governs)
 - **session prefix**: ${SID_PREFIX}
 - **Plugin version**: ${PLUGIN_VERSION}"
+  fi
 fi
 
 case "$MODE" in
