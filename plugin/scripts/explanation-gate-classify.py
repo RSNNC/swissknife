@@ -13,7 +13,8 @@ Logic (v0.15.1 core + v0.22.0 system-wrapper guard, see plugin.json changelog):
   is_explanation_request(prompt):
     NOT a system wrapper (e.g. <task-notification>) AND len>=30 AND '?' present
     AND (strong cue anywhere OR weak cue sentence-initial) AND first word not
-    imperative AND not a confirmation/ability opener.
+    imperative AND not a confirmation/ability opener AND not a brevity-bounded
+    ask (one word / yes-no, v0.28.0 — a 5-part template cannot fit).
   count_markers(response): number of distinct 5-part-template marker patterns
     present (bold headers incl. number-inside-bold, IT+EN, numbered lists).
   is_anomaly(prompt, response): explanation request AND fewer than 2 markers.
@@ -56,6 +57,20 @@ _FIRST_WORD = re.compile(r"\s*[\"'`*_>\-]*\s*([A-Za-zÀ-ÿ']+)")
 _OPENER = re.compile(
     r"\s*[\"'`*_>\-]*\s*(?:mi\s+confermi|confermami|puoi|riesci|"
     r"hai\s+un|c'[èe]|ci\s+sono|posso|devo)\b",
+    re.IGNORECASE,
+)
+# Brevity directives (v0.28.0): explicit output-size constraints that make the
+# 5-part template structurally IMPOSSIBLE, so the prompt is not an explanation
+# request however interrogative its surface. Live FP that motivated this:
+# "What is 2+2? Answer in one word." -> "Four." was recorded as a #70 anomaly
+# (2026-06-28). HARD-only by design: a soft "briefly"/"in breve" can co-occur
+# with a genuine (short) explanation request, so it is deliberately EXCLUDED —
+# the shield fires only where a 5-part template cannot fit by construction.
+# Closed list, IT+EN, matched anywhere (the constraint usually trails the '?').
+_BREVITY = re.compile(
+    r"(?:\bin\s+(?:one|a|a\s+single|just\s+one)\s+word\b|\bone[-\s]word\b|"
+    r"\bsingle\s+word\b|\bin\s+(?:una|una\s+sola)\s+parola\b|\buna\s+parola\b|"
+    r"\byes\s*(?:or|/)\s*no\b|\bs[iì]\s*(?:o|/)\s*no\b|\by/n\b)",
     re.IGNORECASE,
 )
 _IMPERATIVE_FIRST = {
@@ -129,6 +144,12 @@ def is_explanation_request(prompt: str) -> bool:
     if first_word in _IMPERATIVE_FIRST:
         return False
     if _OPENER.match(prompt):
+        return False
+    # Brevity guard (v0.28.0): the user bounded the answer to a size in which a
+    # 5-part template cannot fit (one word / yes-no) -> not an explanation
+    # request. Purely subtractive; a genuine no-template miss never carries one
+    # of these constraints. See _BREVITY.
+    if _BREVITY.search(prompt):
         return False
     return True
 

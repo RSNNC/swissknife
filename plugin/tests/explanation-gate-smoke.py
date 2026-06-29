@@ -68,6 +68,21 @@ CASES = [
      "<result>Now I have enough info. What changes vs the old flow? Here is how "
      "the edges render and why.</result> </task-notification>",
      "Ho i punti esatti, procedo a leggere il file.", False, False),
+
+    # --- FP-brevity (v0.28.0): the prompt has a real cue + '?' + non-imperative
+    # opener (so it WOULD pass the predicate) but bounds the answer to a size in
+    # which the 5-part template cannot fit. These must flip to False ONLY because
+    # of the brevity guard. Live #70 FP, 2026-06-28: "What is 2+2? Answer in one
+    # word." -> "Four." was recorded as an anomaly.
+    ("FP-brevity-oneword-en", "What is 2+2? Answer in one word.", "Four.", False, False),
+    ("FP-brevity-yesno-en", "What does this flag do — is it on by default, yes or no?",
+     "On.", False, False),
+    ("FP-brevity-unaparola-it", "Come si chiama questo pattern? Rispondi in una parola.",
+     "Singleton.", False, False),
+    # GUARD: soft brevity ("in breve"/"briefly") is NOT shielded — a brief
+    # explanation is still an explanation request. Must stay True/anomaly.
+    ("GUARD-soft-breve-stays", "Spiega in breve perché hai scelto questa architettura?",
+     "L'ho scelta perché riduce la latenza.", True, True),
 ]
 
 
