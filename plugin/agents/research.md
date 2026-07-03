@@ -52,7 +52,7 @@ If a single source is too large to return in full, return the relevant span PLUS
 
 ## Return format (fixed — the orchestrator parses this)
 
-Return ONLY the block below. No preamble, no conclusion, no verdict on which source wins.
+Return ONLY the block below. No preamble. Do NOT write a prose conclusion, "canonical answer", or "the answer is X" verdict anywhere — your judgment is unreliable and the orchestrator anchors on whatever you conclude, so a wrong verdict from you is worse than none. The `Evidence weight` section is the ONLY place you summarize, and it is COUNTS, not a verdict.
 
 ```
 ## RECON: <the slice/question you were given>
@@ -68,6 +68,9 @@ Return ONLY the block below. No preamble, no conclusion, no verdict on which sou
 ### Contradictions
 - <side A verbatim> [source-type] vs <side B verbatim> [source-type] | on: <what they disagree about>
 - ... (include staleness contradictions; name both sides; do NOT pick a winner; write "none" only if truly none)
+
+### Evidence weight (COUNTS, not a verdict — the orchestrator judges)
+- on the central question, tally by source-type: <N> peer-review/first-party + <M> independent-analysis lean <direction each type states>; <K> vendor lean <direction>. Report the counts and which direction each source-TYPE's own stated conclusions point. If the types disagree, say "types disagree" and stop — do NOT resolve it, do NOT write a prose answer. This is a tally you can defend by pointing at the rows above, nothing more.
 
 ### Coverage
 - reached: <what you actually read>
