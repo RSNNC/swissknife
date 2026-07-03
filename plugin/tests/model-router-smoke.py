@@ -126,6 +126,16 @@ def main():
         expect_strip("Agent + namespaced planner -> stripped", "Agent", "vibe-next:planner"),
         expect_strip("Agent + executor + model -> stripped", "Agent", "executor", model="opus"),
         expect_strip("Task tool name variant -> stripped", "Task", "executor"),
+        # research=haiku: override stripped (frontmatter haiku governs), and
+        # crucially NOT force-rewritten to sonnet — regression guard for the
+        # pin the FORCE path would otherwise defeat.
+        expect_strip("Agent + research + opus override -> stripped (haiku pin)",
+                     "Agent", "research", model="opus"),
+        expect_strip("Agent + namespaced research -> stripped", "Agent", "vibe-next:research"),
+        expect_silent("research WITHOUT model param -> silent (frontmatter haiku governs)",
+                      {"tool_name": "Agent",
+                       "tool_input": {"description": "d", "subagent_type": "research",
+                                      "prompt": "recon the latest stable version of X"}}),
         expect_silent("planner WITHOUT model param -> silent",
                       {"tool_name": "Agent",
                        "tool_input": {k: v for k, v in BASE_INPUT.items() if k != "model"}}),

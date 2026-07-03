@@ -8,10 +8,12 @@
 # reference_model_selection_aliases + project_hooks_audit_2026-06-11).
 #
 # Behavior — two actions on Task/Agent spawns:
-#   STRIP: when the main model spawns the 'planner' or 'executor' role
-#     agent (shipped in plugin/agents/) WITH an explicit `model` param, the
-#     hook removes that param so the agent frontmatter pin (planner=opus,
-#     executor=sonnet) governs. Without the param it stays silent.
+#   STRIP: when the main model spawns a role agent shipped in plugin/agents/
+#     (planner, executor, research) WITH an explicit `model` param, the hook
+#     removes that param so the agent frontmatter pin governs (planner=opus,
+#     executor=sonnet, research=haiku). Without the param it stays silent.
+#     STRIP returns BEFORE the FORCE path, so these roles are also immune to
+#     the default force-to-Sonnet — that is how research keeps its Haiku pin.
 #   FORCE (v0.25.0): every OTHER Task/Agent spawn (Explore, general-purpose,
 #     any non-allowlisted custom agent, or a Task with no subagent_type) is
 #     rewritten to model=sonnet AND gets a fixed Sonnet-execution contract
@@ -73,9 +75,14 @@ python3 - "$IN" "$STRIP_INFO" <<'PY' 2>/dev/null
 import json, os, sys
 
 # vibe-next role agents: their frontmatter pin governs -> STRIP an override.
-STRIP_ROLES = ("planner", "executor")
-# Opus allowlist (documentation anchor; planner is the only frontmatter-opus
-# role today). Extend to keep another agent off the default-Sonnet force.
+# Roles whose frontmatter model pin governs -> STRIP any per-call override,
+# and (because STRIP returns before FORCE) keep them OFF the default-Sonnet
+# force. planner=opus, executor=sonnet, research=haiku. `research` MUST be
+# here: without it the FORCE path would rewrite model=sonnet and defeat the
+# frontmatter haiku pin (research is a Haiku transport agent by design).
+STRIP_ROLES = ("planner", "executor", "research")
+# Non-Sonnet frontmatter pins (documentation anchor): planner=opus,
+# research=haiku. Everything not in STRIP_ROLES is forced to Sonnet.
 OPUS_ALLOWLIST = ("planner",)
 # CC ignores `model` on a fork (it inherits the parent) -> forcing is a no-op
 # that would only emit false telemetry; skip it.
