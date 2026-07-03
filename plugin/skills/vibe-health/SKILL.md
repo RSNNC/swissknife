@@ -40,7 +40,7 @@ the single source of truth.
 
 ## What "stale" means
 
-A detector is STALE when it is in the expected detector set (the 16 wired hook
+A detector is STALE when it is in the expected detector set (the 17 wired hook
 scripts) but has NO heartbeat file, meaning it never ran this session. A
 deliberately broken (syntax-error) detector aborts before its heartbeat write,
 so it shows up as STALE — that is the Feature A acceptance signal.

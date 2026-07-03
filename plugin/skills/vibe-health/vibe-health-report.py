@@ -27,6 +27,7 @@ DETECTORS = [
     ("model-guard-record", "VIBE_MODEL_GUARD_DISABLE"),
     ("model-router-enforce-stop", "VIBE_MODEL_ROUTER_DISABLE"),
     ("done-gate", "VIBE_DONE_GATE_DISABLE"),
+    ("research-sweep-suggest", "VIBE_RESEARCH_SWEEP_DISABLE"),
 ]
 
 INSTALLED_MANIFEST = os.path.expanduser(
