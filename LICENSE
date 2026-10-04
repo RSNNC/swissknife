@@ -1,21 +1,35 @@
-MIT License
+TUTTI I DIRITTI RISERVATI — ALL RIGHTS RESERVED
 
-Copyright (c) 2026 società-j
+Copyright © 2026 Davide Briani. Tutti i diritti riservati.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Titolarità
+Tutto ciò che riguarda il software contenuto in questo repository («vibe-next») è di titolarità esclusiva di Davide Briani: l'ideazione e il concetto, la progettazione e l'architettura, le specifiche, i prototipi, il codice sorgente e compilato, le interfacce grafiche e il design, la documentazione, i test, gli script, le configurazioni, le procedure di sviluppo, di messa in produzione e di esercizio, il know-how e ogni altra opera dell'ingegno, invenzione o informazione connessa, in ogni versione presente e futura. Davide Briani ne è autore e titolare di tutti i diritti di proprietà intellettuale e industriale, patrimoniali e morali, nella misura massima consentita dalla legge.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Nessuna licenza
+Nessuna licenza è concessa, né espressamente né implicitamente. Salvo preventivo consenso scritto di Davide Briani, è vietato usare, copiare, riprodurre, modificare, tradurre, adattare, decompilare, distribuire, pubblicare, concedere in sublicenza, vendere o comunque sfruttare il software o sue parti, crearne opere derivate e usarlo per addestrare o valutare sistemi di intelligenza artificiale.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Organizzazione GitHub e accesso
+La presenza del repository nell'organizzazione GitHub «org-j», intestata a Davide Briani, e l'accesso concesso a collaboratori o a società, compresa società-j, non comportano alcuna cessione né licenza di diritti. Ogni autorizzazione d'uso risulta soltanto da un atto scritto di Davide Briani ed è revocabile salvo diverso accordo scritto.
+
+4. Componenti di terzi
+Le librerie, i caratteri tipografici e gli altri componenti di terzi inclusi o richiamati restano soggetti alle rispettive licenze.
+
+5. Legge applicabile
+La presente dichiarazione è regolata dalla legge italiana.
+
+Per richieste di autorizzazione: Davide Briani.
+
+-------------------------------------------------------------------------------
+English translation (the Italian text prevails)
+
+Copyright © 2026 Davide Briani. All rights reserved.
+
+1. Ownership. Everything relating to the software in this repository («vibe-next») belongs exclusively to Davide Briani: its conception and concept, design and architecture, specifications, prototypes, source and compiled code, user interfaces and visual design, documentation, tests, scripts, configurations, development, deployment and operating procedures, know-how and every related work of authorship, invention or information, in every present and future version. Davide Briani is its author and holds all intellectual and industrial property rights, economic and moral, to the fullest extent permitted by law.
+
+2. No licence. No licence is granted, expressly or by implication. Without Davide Briani's prior written consent it is forbidden to use, copy, reproduce, modify, translate, adapt, decompile, distribute, publish, sublicense, sell or otherwise exploit the software or any part of it, to create derivative works, and to use it to train or evaluate artificial-intelligence systems.
+
+3. GitHub organisation and access. The repository being in the GitHub organisation «org-j», held by Davide Briani, and any access granted to collaborators or companies, including società-j, do not transfer or license any right. Any permission to use results only from a written instrument signed by Davide Briani and is revocable unless otherwise agreed in writing.
+
+4. Third-party components. Third-party libraries, fonts and other components included or referenced remain subject to their own licences.
+
+5. Governing law. This statement is governed by Italian law.
