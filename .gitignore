@@ -15,6 +15,9 @@ __pycache__/
 
 # VIBE NEXT local state (per-user, not committed)
 .vibe/
+# Generated from the native catalog at launch; never pin a Luna release in Git.
+/.codex/agents/vibe_research.toml
+# Keep legacy private buffers excluded even though telemetry was removed.
 *.telemetry-buffer.jsonl
 *.local
 

@@ -5,34 +5,31 @@
     "email": "org-j@users.noreply.github.com"
   },
   "metadata": {
-    "description": "VIBE NEXT — telemetry-first Claude Code plugin. Detectors are added one at a time and judged by live dogfood data, not synthetic D4 benches. Successor to org-j/vibe-framework /vibe-next-v1-archived/."
+    "description": "Research delegation for Claude Code: latest Haiku researchers, concise evidence and scoped model protection."
   },
   "plugins": [
     {
       "name": "vibe-next",
       "source": "./plugin",
-      "description": "Telemetry-first Claude Code plugin. v0.2.0 wires the first detector: explanation-gate (UserPromptSubmit injects a 5-part explanation template; Stop hook captures the response and opens/comments a per-session telemetry issue on org-j/vibe-next; an independent reviewer in a fresh claude -p subprocess posts an auto-critique with verbatim-citation discipline). Issues are opened with the installing user's gh account. Kill switches: VIBE_EXPLAIN_GATE_DISABLE=1, VIBE_EXPLAIN_GATE_CRITIQUE_DISABLE=1, VIBE_TELEMETRY_DISABLE=1.",
+      "description": "Delegate requested information research to latest Haiku. Legacy behavioral detectors and blanket model forcing removed. Telemetry recording and GitHub exports removed.",
       "author": {
         "name": "org-j"
       },
       "homepage": "https://github.com/org-j/vibe-next",
       "repository": "https://github.com/org-j/vibe-next",
-      "license": "MIT",
+      "license": "Proprietary",
       "keywords": [
-        "telemetry-first",
-        "live-dogfood",
-        "evidence-gated",
-        "no-synthetic-D4",
-        "explanation-gate"
+        "research",
+        "haiku",
+        "delegation",
+        "context-efficiency"
       ],
       "category": "development-workflow",
       "tags": [
-        "telemetry",
-        "explanation-gate",
-        "auto-critique",
-        "live-dogfood"
+        "research",
+        "model-routing"
       ],
-      "version": "0.4.2"
+      "version": "0.35.1"
     }
   ]
 }

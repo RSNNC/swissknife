@@ -1,0 +1,12 @@
+# Managed by VIBE NEXT. Generated from the current native model catalog.
+name = "vibe_research"
+description = "Gather sources for any requested information research, including research inside mixed tasks. All parallel research workers use this role on latest Luna."
+model = "__LATEST_LUNA__"
+model_reasoning_effort = "__REASONING_EFFORT__"
+web_search = "live"
+sandbox_mode = "read-only"
+
+developer_instructions = __RESEARCH_INSTRUCTIONS__
+
+[agents]
+enabled = false

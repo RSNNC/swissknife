@@ -16,9 +16,6 @@
 #      the model to call AskUserQuestion BEFORE responding, with closed-list
 #      options. The model decision is the moonshot we accept here — if it
 #      ignores the directive, no git operation is performed (fail-safe).
-#   6. Write sentinel file so the companion Stop hook can record a
-#      telemetry event with the outcome (case, ask-was-called?, option
-#      picked, git-commands-observed).
 #
 # Source filter: only fires on source=startup (not on /clear, /compact,
 # or resume — the user is already in flow there and a menu would surprise).
@@ -40,10 +37,6 @@ if [ "${VIBE_AUTOPULL_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
-. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
-vibe_health_beat "auto-pull-main-detect" "SessionStart" "0"
-
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 TMPFILES_TO_CLEAN=()
 trap 'rm -f "${TMPFILES_TO_CLEAN[@]}" 2>/dev/null || true' EXIT
@@ -55,14 +48,13 @@ cat > "$IN"
 # Parse hook input (SessionStart schema, runtime-verified 2026-05-29:
 # session_id, cwd, source, agent_type, transcript_path — NO model field;
 # the doc claim that one exists was runtime-falsified, Filter-6).
-read -r SESSION_ID CWD SOURCE AGENT_TYPE <<<"$(python3 - "$IN" <<'PY' 2>/dev/null
+read -r CWD SOURCE AGENT_TYPE <<<"$(python3 - "$IN" <<'PY' 2>/dev/null
 import json, sys
 try:
     d = json.load(open(sys.argv[1]))
 except Exception:
     d = {}
 print(
-    d.get("session_id") or "-",
     d.get("cwd") or "-",
     d.get("source") or "-",
     d.get("agent_type") or "-",
@@ -174,39 +166,10 @@ case "$CASE" in
   dirty)               DIRECTIVE="$DIRECTIVE_DIRTY" ;;
 esac
 
-# Write sentinel for the Stop hook to find. Anonymised payload — no
-# verbatim cwd, no verbatim branch names (sha8 instead). Default branch
-# is rendered as a tiny binary 'default-is-main' marker rather than the
-# literal: even 'main' vs 'master' vs 'trunk' leaks org convention.
-SENTINEL_DIR="${TMPDIR:-/tmp}/vibe-auto-pull-main-$(id -u)"
-mkdir -p "$SENTINEL_DIR" 2>/dev/null || true
-SID_PREFIX="${SESSION_ID:0:8}"
-SENTINEL="$SENTINEL_DIR/${SID_PREFIX}.json"
+# Keep the directive in a temporary file for JSON encoding.
 DIRECTIVE_FILE="$(mktemp -t vibe-autopull-dir.XXXXXX)"
 TMPFILES_TO_CLEAN+=("$DIRECTIVE_FILE")
 printf '%s' "$DIRECTIVE" > "$DIRECTIVE_FILE"
-
-CWD_BASE="$(basename "$CWD")"
-
-python3 - "$SENTINEL" "$DIRECTIVE_FILE" <<PY 2>/dev/null
-import json, sys, hashlib
-sentinel_path, directive_path = sys.argv[1:3]
-directive = open(directive_path, "r", encoding="utf-8", errors="replace").read()
-payload = {
-    "session_id_prefix": "${SID_PREFIX}",
-    "cwd_basename": "${CWD_BASE}",
-    "default_branch_is_main": ${DEFAULT_BRANCH@Q} == "main",
-    "current_branch_sha8": hashlib.sha256("${CURRENT_BRANCH}".encode("utf-8")).hexdigest()[:8],
-    "on_default": "${CURRENT_BRANCH}" == "${DEFAULT_BRANCH}",
-    "behind": int("${BEHIND}") if "${BEHIND}".isdigit() else -1,
-    "ahead": int("${AHEAD}") if "${AHEAD}".isdigit() else -1,
-    "dirty": "${DIRTY}" == "yes",
-    "case": "${CASE}",
-    "directive_sha8": hashlib.sha256(directive.encode("utf-8")).hexdigest()[:8],
-    "recorded": False,
-}
-open(sentinel_path, "w").write(json.dumps(payload))
-PY
 
 # Emit JSON additionalContext for the model.
 python3 - "$DIRECTIVE_FILE" <<PY 2>/dev/null

@@ -20,17 +20,11 @@
 #                             output in `reason` (the only Stop channel
 #                             that reaches the model, probe 2026-05-25);
 #                             on stop_hook_active or already-blocked ->
-#                             allow + record rearm_red_allowed.
+#                             allow without another block.
 #   Single-block per turn-chain: stop_hook_active==true never re-blocks
 #   (CC anti-loop contract, runtime-verified 2026-07-02 probe V3).
 #
-# Telemetry [done-gate] events records outcomes for BOTH sides
-# (block / rearm_green / rearm_red_allowed / pass / infra_skip) — the
-# check-rate lesson from the 2026-06-11 audit. The value metric of this
-# detector is block -> rearm_green within the same chain.
-#
-# Kill switches: VIBE_DONE_GATE_DISABLE=1, VIBE_TELEMETRY_DISABLE=1
-# (transport only — gating still works without telemetry).
+# Kill switch: VIBE_DONE_GATE_DISABLE=1.
 
 set -u
 
@@ -38,10 +32,6 @@ if [ "${VIBE_DONE_GATE_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
-. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
-vibe_health_beat "done-gate" "Stop" "0"
-
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 TMPFILES_TO_CLEAN=()
 trap 'rm -f "${TMPFILES_TO_CLEAN[@]}" 2>/dev/null || true' EXIT
@@ -145,21 +135,9 @@ TMPFILES_TO_CLEAN+=("$OUT")
 ( cd "$CWD" && timeout 120 bash -c "$CMD" ) > "$OUT" 2>&1
 RC=$?
 
-KIND=""
-if [ "$RC" -eq 0 ]; then
-  if [ "$BLOCKED_THIS_CHAIN" = "1" ]; then KIND="rearm_green"; else KIND="pass"; fi
-elif [ "$RC" -eq 124 ] || [ "$RC" -eq 127 ]; then
-  KIND="infra_skip"
-else
-  if [ "$STOP_ACTIVE" = "1" ] || [ "$BLOCKED_THIS_CHAIN" = "1" ]; then
-    KIND="rearm_red_allowed"
-  else
-    KIND="block"
-  fi
-fi
-
 # — block output (single-block per chain) —
-if [ "$KIND" = "block" ]; then
+if [ "$RC" -ne 0 ] && [ "$RC" -ne 124 ] && [ "$RC" -ne 127 ] && \
+   [ "$STOP_ACTIVE" != "1" ] && [ "$BLOCKED_THIS_CHAIN" != "1" ]; then
   python3 - "$SENTINEL" "$PROMPT_ID" "$OUT" "$CMD" "$RC" <<'PY' 2>/dev/null
 import json, sys
 sentinel, prompt_id, out_path, cmd, rc = sys.argv[1:6]
@@ -181,56 +159,5 @@ print(json.dumps({
 }))
 PY
 fi
-
-# — telemetry (transport only; never affects gating) —
-if [ "${VIBE_TELEMETRY_DISABLE:-0}" = "1" ]; then
-  exit 0
-fi
-
-INFO="$(mktemp -t vibe-done-gate-info.XXXXXX)"
-TMPFILES_TO_CLEAN+=("$INFO")
-python3 - "$INFO" "$KIND" "$CMD" "$RC" "$OUT" "$SID_PREFIX" "$PROMPT_ID" "$MUTATIONS" <<'PY' 2>/dev/null
-import hashlib, json, os, sys
-info, kind, cmd, rc, out_path, sid8, prompt_id, mutations = sys.argv[1:9]
-try:
-    out = open(out_path, encoding="utf-8", errors="replace").read()
-except Exception:
-    out = ""
-d = {
-    "kind": kind,
-    "cmd_sha8": hashlib.sha256(cmd.encode()).hexdigest()[:8],
-    "exit_code": int(rc),
-    "out_len": len(out),
-    "mutations": int(mutations),
-    "sid8": sid8,
-    "prompt_id8": prompt_id[:8],
-}
-if os.environ.get("VIBE_TELEMETRY_RAW") == "1":
-    d["raw_tail"] = "\n".join(out.splitlines()[-15:])[-1200:]
-    d["raw_cmd"] = cmd[:200]
-json.dump(d, open(info, "w"))
-PY
-
-PLUGIN_VERSION="$(python3 -c "
-import json
-try:
-    print(json.load(open('${HERE}/../.claude-plugin/plugin.json')).get('version','unknown'))
-except Exception:
-    print('unknown')
-" 2>/dev/null)"
-
-BODY_FILE="$(mktemp -t vibe-done-gate-body.XXXXXX)"
-TMPFILES_TO_CLEAN+=("$BODY_FILE")
-COMMENT_FILE="$(mktemp -t vibe-done-gate-cmt.XXXXXX)"
-TMPFILES_TO_CLEAN+=("$COMMENT_FILE")
-
-bash "$HERE/telemetry-body-done-gate.sh" --mode create \
-  --info "$INFO" --plugin-version "$PLUGIN_VERSION" > "$BODY_FILE" 2>/dev/null || true
-bash "$HERE/telemetry-body-done-gate.sh" --mode comment \
-  --info "$INFO" --plugin-version "$PLUGIN_VERSION" > "$COMMENT_FILE" 2>/dev/null || true
-
-# stdout MUST stay clean: it is the Stop-decision channel (the block JSON
-# above); telemetry transport is stderr-only by contract but belt+braces.
-bash "$HERE/telemetry-record.sh" "done-gate" "events" "$BODY_FILE" "$COMMENT_FILE" >/dev/null 2>&1 || true
 
 exit 0

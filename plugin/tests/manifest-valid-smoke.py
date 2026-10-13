@@ -20,6 +20,7 @@ Checks, all hard requirements:
 import json
 import os
 import re
+import shlex
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,8 +57,9 @@ try:
                 ok_type = h.get("type") == "command"
                 cmd = (h.get("command") or "").replace(
                     "${CLAUDE_PLUGIN_ROOT}", PLUGIN_ROOT)
-                ok_exec = os.path.isfile(cmd) and os.access(cmd, os.X_OK)
-                check(f"{event}: {os.path.basename(cmd)} exists+executable",
+                executable = shlex.split(cmd)[0] if cmd else ""
+                ok_exec = os.path.isfile(executable) and os.access(executable, os.X_OK)
+                check(f"{event}: {os.path.basename(executable)} exists+executable",
                       ok_type and ok_exec, cmd)
 except Exception as e:
     check("hooks.json parses", False, str(e))

@@ -1,0 +1,183 @@
+{
+  "date": "2026-10-12",
+  "repository_commit": "8c4a651c28dbde8cd65b0945b28eb01b45074f5f",
+  "plugin_version": "0.34.0",
+  "scope": "Local script verification; no live Claude Code or Codex session and no GitHub issue publication.",
+  "verification": {
+    "local_test_scripts": [
+      {
+        "name": "auto-pull-main-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "claim-without-search-fp-cases",
+        "status": "passed"
+      },
+      {
+        "name": "done-gate-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "explanation-gate-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "inject-cue-gate-cases",
+        "status": "passed"
+      },
+      {
+        "name": "manifest-valid-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "model-guard-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "model-router-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "model-router-trigger-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "read-honesty-gate-fp-cases",
+        "status": "passed"
+      },
+      {
+        "name": "research-sweep-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "rhetoric-guard-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "stale-edit-smoke",
+        "status": "passed"
+      },
+      {
+        "name": "telemetry-raw-cases",
+        "status": "passed"
+      },
+      {
+        "name": "telemetry-record-dedup-cases",
+        "status": "passed"
+      },
+      {
+        "name": "vibe-health-smoke",
+        "status": "passed"
+      }
+    ],
+    "shell_syntax_files": 32,
+    "python_syntax_files": 38,
+    "syntax_failures": 0,
+    "recorder_test_note": "The recorder regression uses its own gh stub; VIBE_TELEMETRY_DISABLE was unset for the successful rerun."
+  },
+  "additional_cases": [
+    {
+      "case": "explanation-gate-inject.sh",
+      "internal_wrapper_injected": false
+    },
+    {
+      "case": "model-router-trigger.sh",
+      "internal_wrapper_injected": true
+    },
+    {
+      "case": "research-sweep-suggest.sh",
+      "internal_wrapper_injected": true
+    },
+    {
+      "case": "claim-without-search-inject.sh",
+      "internal_wrapper_injected": true
+    },
+    {
+      "case": "stale_plain",
+      "denied": true
+    },
+    {
+      "case": "stale_space",
+      "denied": false
+    },
+    {
+      "case": "dependent_multiedit",
+      "denied": true,
+      "sequential_replacements_applicable": true
+    },
+    {
+      "case": "done_edit",
+      "blocked": true
+    },
+    {
+      "case": "done_heartbeat",
+      "last_fire_after_real_block": null
+    },
+    {
+      "case": "done_bash",
+      "blocked": false
+    },
+    {
+      "case": "done_list_prompt",
+      "blocked": true
+    },
+    {
+      "case": "malformed_successful_list",
+      "recorder_rc": 0,
+      "created_issue": true
+    },
+    {
+      "case": "quoted_signature",
+      "existing_aggregator_was_commented": false,
+      "duplicate_created": true
+    },
+    {
+      "case": "foreign_planner_role",
+      "model_override_stripped": true,
+      "explicit_permission_allow": true
+    },
+    {
+      "case": "marker_metric",
+      "empty_headings_outcome": "complied",
+      "prose_explanation_outcome": "anomaly"
+    },
+    {
+      "case": "done_raw_redaction",
+      "synthetic_credential_still_present": true
+    }
+  ],
+  "concurrency_example": {
+    "invocations": 32,
+    "recorded_runs": 15,
+    "last_fire_preserved": false,
+    "scope": "One observed run, not an estimated loss rate."
+  },
+  "research_trigger_examples": [
+    {
+      "prompt": "Fai una ricerca sulle ultime versioni di React",
+      "triggered": false
+    },
+    {
+      "prompt": "Cerca le best practice per autenticazione OAuth",
+      "triggered": false
+    },
+    {
+      "prompt": "Sviluppa il backend con lo stack più aggiornato",
+      "triggered": true
+    },
+    {
+      "prompt": "Implementa questa API seguendo la specifica locale",
+      "triggered": true
+    },
+    {
+      "prompt": "Non sviluppare nulla: spiegami quale stack usi",
+      "triggered": true
+    }
+  ],
+  "limitations": [
+    "No Claude Code or Codex executable in this environment.",
+    "Default replay directory has no JSONL transcripts; all five default replay commands report NO CORPUS.",
+    "Historical live event rates are from the July dossier, not a new October measurement.",
+    "Counterexamples exercise script behavior, not frequency or overall user value."
+  ]
+}

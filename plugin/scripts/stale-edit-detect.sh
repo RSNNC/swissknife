@@ -36,7 +36,6 @@
 # Contract:
 #   - Pure bash + python3 stdlib.
 #   - Conservative (FN > FP): any uncertainty -> allow (no deny output).
-#   - Telemetry recorded BEFORE emitting deny (in-line, optional).
 #   - Kill switch: VIBE_STALE_EDIT_DISABLE=1 -> exit 0 silently.
 
 set -u
@@ -45,10 +44,6 @@ if [ "${VIBE_STALE_EDIT_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
-. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
-vibe_health_beat "stale-edit-detect" "PreToolUse" "0"
-
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 TMPFILES_TO_CLEAN=()
 trap 'rm -f "${TMPFILES_TO_CLEAN[@]}" 2>/dev/null || true' EXIT
@@ -58,8 +53,8 @@ TMPFILES_TO_CLEAN+=("$IN")
 cat > "$IN"
 
 # Parse hook input. We need tool_name, tool_input.file_path, cwd,
-# transcript_path, session_id.
-read -r TOOL_NAME FILE_PATH CWD TRANSCRIPT_PATH SESSION_ID <<<"$(python3 - "$IN" <<'PY' 2>/dev/null
+# transcript_path.
+read -r TOOL_NAME FILE_PATH CWD TRANSCRIPT_PATH <<<"$(python3 - "$IN" <<'PY' 2>/dev/null
 import json, sys
 try:
     d = json.load(open(sys.argv[1]))
@@ -73,7 +68,6 @@ print(
     fp or "-",
     d.get("cwd") or "-",
     d.get("transcript_path") or "-",
-    d.get("session_id") or "-",
 )
 PY
 )"
@@ -346,7 +340,7 @@ if read_hash == curr_hash:
     sys.exit(0)
 
 # Hashes differ: the whole file diverged from the last full Read. Compute the
-# line-similarity ratio (kept for telemetry regardless of the decision below).
+# line-similarity ratio used in the correction message if denied.
 read_lines = normalize(read_stripped).split("\n")
 curr_lines = normalize(current_text).split("\n")
 try:
@@ -422,45 +416,6 @@ except Exception:
 if [ "$VERDICT" != "deny_stale" ]; then
   exit 0
 fi
-
-# Telemetry FIRST (record the event under [stale-edit] events).
-CLAUDE_VERSION="$(claude --version 2>/dev/null || echo unknown)"
-OS_VERSION="$(uname -srm 2>/dev/null || echo unknown)"
-GH_VERSION="$(gh --version 2>/dev/null | head -1 || echo unknown)"
-PLUGIN_VERSION="$(python3 -c "
-import json
-try:
-    print(json.load(open('${HERE}/../.claude-plugin/plugin.json')).get('version','unknown'))
-except Exception:
-    print('unknown')
-" 2>/dev/null)"
-CWD_BASENAME="$(basename "${CWD:-unknown}")"
-SID_PREFIX="${SESSION_ID:0:8}"
-
-BODY_FILE="$(mktemp -t vibe-stale-edit-body.XXXXXX)"
-TMPFILES_TO_CLEAN+=("$BODY_FILE")
-COMMENT_FILE="$(mktemp -t vibe-stale-edit-cmt.XXXXXX)"
-TMPFILES_TO_CLEAN+=("$COMMENT_FILE")
-
-bash "$HERE/telemetry-body-stale-edit.sh" --mode create \
-  --signature "events" \
-  --session-id-prefix "$SID_PREFIX" \
-  --cwd "$CWD_BASENAME" \
-  --result-file "$RESULT_FILE" \
-  --plugin-version "$PLUGIN_VERSION" \
-  --claude-version "$CLAUDE_VERSION" \
-  --os "$OS_VERSION" \
-  --gh-version "$GH_VERSION" \
-  > "$BODY_FILE" 2>/dev/null || true
-
-bash "$HERE/telemetry-body-stale-edit.sh" --mode comment \
-  --signature "events" \
-  --session-id-prefix "$SID_PREFIX" \
-  --result-file "$RESULT_FILE" \
-  --plugin-version "$PLUGIN_VERSION" \
-  > "$COMMENT_FILE" 2>/dev/null || true
-
-bash "$HERE/telemetry-record.sh" "stale-edit" "events" "$BODY_FILE" "$COMMENT_FILE" || true
 
 # Compose the deny reason and emit the deny JSON.
 REASON="$(python3 - "$RESULT_FILE" "$FILE_PATH" "$TOOL_NAME" <<'PY' 2>/dev/null

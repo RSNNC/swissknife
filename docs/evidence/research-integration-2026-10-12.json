@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-12",
+  "plugin_version": "0.35.0",
+  "verification": "Local functional integration checks, not a cost or quality benchmark and not runtime telemetry.",
+  "removed_legacy_files": 45,
+  "active_hook_entries": 6,
+  "native_cli_versions": {
+    "claude_code": "2.1.296",
+    "codex": "0.162.1"
+  },
+  "parallel_research": {
+    "claude": {
+      "status": "completed",
+      "workers": [
+        {
+          "role": "vibe-next:research",
+          "response_models": [
+            "claude-haiku-5-5"
+          ],
+          "tools": [
+            "WebFetch"
+          ]
+        },
+        {
+          "role": "vibe-next:research",
+          "response_models": [
+            "claude-haiku-5-5"
+          ],
+          "tools": [
+            "WebFetch"
+          ]
+        }
+      ],
+      "local_trace": ".vibe/analysis/research-claude-parallel.jsonl"
+    },
+    "codex": {
+      "status": "completed",
+      "workers": [
+        {
+          "role": "vibe_research",
+          "response_models": [
+            "gpt-6-luna"
+          ],
+          "nested_spawns": 0,
+          "tools": [
+            "mcp__codex_apps__search_service_web_run"
+          ]
+        },
+        {
+          "role": "vibe_research",
+          "response_models": [
+            "gpt-6-luna"
+          ],
+          "nested_spawns": 0,
+          "tools": [
+            "mcp__codex_apps__search_service_web_run"
+          ]
+        }
+      ],
+      "local_trace": ".vibe/analysis/research-codex-parallel.jsonl"
+    }
+  },
+  "correction_from_initial_probe": "Coordinator-only wording was added after an initial Codex worker delegated again. Final parallel workers performed source gathering directly.",
+  "claude_default_settings": {
+    "loaded_plugin": "vibe-next@inline",
+    "version": "0.35.0",
+    "research_spawn_observed": true,
+    "result": "success",
+    "models_observed": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "bounds": [
+    "Observed cases include direct research, research embedded in a larger prompt and two parallel workers per runtime.",
+    "Natural-language intent is interpreted by the main model; hooks do not themselves create agents.",
+    "Latest model selection is refreshed when launching the current CLI; an existing session requires restart to adopt a new release.",
+    "Native hosted search and Claude WebSearch/WebFetch protections do not form a universal shell/MCP network boundary.",
+    "Global installed plugin copies were not updated; launch the local implementation through tools/vibe.py."
+  ],
+  "github_telemetry_sent": false,
+  "commit_or_push": false
+}

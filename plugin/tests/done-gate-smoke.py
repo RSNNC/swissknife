@@ -3,8 +3,8 @@
 
 Each case builds a throwaway cwd (+ optional .claude/done-gate.cmd) and a
 synthetic transcript, feeds a Stop payload on stdin, and asserts on stdout
-(block JSON or silence) and exit code. Telemetry disabled; sentinel dir
-isolated per case via TMPDIR.
+(block JSON or silence) and exit code. Sentinel dir isolated per case
+via TMPDIR.
 """
 import json
 import os
@@ -56,7 +56,6 @@ def run_case(name, *, cmd_file, mutate, stop_active=False, mutate_path=None,
         "hook_event_name": "Stop",
     })
     env = dict(os.environ)
-    env["VIBE_TELEMETRY_DISABLE"] = "1"
     env["TMPDIR"] = tmp  # isolate the sentinel per case (unless reuse_tmp)
     env.pop("VIBE_DONE_GATE_DISABLE", None)
     env.update(env_extra or {})
@@ -135,7 +134,7 @@ def main():
         for line in transcript_lines(cwd):
             fh.write(json.dumps(line) + "\n")
     env = dict(os.environ)
-    env.update({"VIBE_TELEMETRY_DISABLE": "1", "TMPDIR": tmp})
+    env["TMPDIR"] = tmp
     r = subprocess.run(["bash", SCRIPT], input=json.dumps({
         "session_id": "deadbeef-0000-0000-0000-000000000000",
         "transcript_path": tp, "cwd": cwd, "prompt_id": "p1",

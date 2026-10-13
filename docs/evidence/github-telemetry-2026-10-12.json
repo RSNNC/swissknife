@@ -1,0 +1,356 @@
+{
+  "fetched_on": "2026-10-12",
+  "repository": "org-j/vibe-next",
+  "issue_count": 10,
+  "downloaded_comment_count": 1947,
+  "post_dossier_cutoff": "2026-07-16T23:59:59Z",
+  "post_dossier_comment_count": 1123,
+  "counts_are": "Comments, not confirmed model failures. First events inside issue bodies are excluded.",
+  "pagination_checked": true,
+  "issues": [
+    {
+      "number": 70,
+      "comments": 546,
+      "recent_comments": 191,
+      "kind": {
+        "(no kind field)": 219,
+        "anomaly": 182,
+        "complied": 145
+      },
+      "recent_kind": {
+        "anomaly": 105,
+        "complied": 86
+      },
+      "outcome": {},
+      "recent_outcome": {},
+      "raw_comments": 200,
+      "versions": {
+        "0.9.0": 50,
+        "0.10.0": 16,
+        "0.13.0": 14,
+        "0.14.0": 54,
+        "0.17.1": 1,
+        "0.15.2": 2,
+        "0.19.0": 57,
+        "0.20.0": 7,
+        "0.21.0": 18,
+        "0.23.1": 32,
+        "0.24.0": 1,
+        "0.26.0": 19,
+        "0.29.0": 10,
+        "0.30.1": 3,
+        "0.32.0": 2,
+        "0.34.0": 260
+      },
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/70"
+    },
+    {
+      "number": 71,
+      "comments": 47,
+      "recent_comments": 17,
+      "kind": {
+        "(no kind field)": 47
+      },
+      "recent_kind": {
+        "(no kind field)": 17
+      },
+      "outcome": {},
+      "recent_outcome": {},
+      "raw_comments": 43,
+      "versions": {
+        "0.10.0": 1,
+        "0.13.0": 1,
+        "0.14.0": 1,
+        "0.20.0": 1,
+        "0.23.1": 2,
+        "0.24.0": 1,
+        "0.26.0": 4,
+        "0.30.1": 1,
+        "0.34.0": 35
+      },
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/71",
+      "recent_gap_types": {
+        "claim_without_search": 17
+      }
+    },
+    {
+      "number": 72,
+      "comments": 30,
+      "recent_comments": 24,
+      "kind": {
+        "(no kind field)": 30
+      },
+      "recent_kind": {
+        "(no kind field)": 24
+      },
+      "outcome": {},
+      "recent_outcome": {},
+      "raw_comments": 26,
+      "versions": {
+        "0.10.0": 1,
+        "0.14.0": 2,
+        "0.19.0": 1,
+        "0.23.1": 1,
+        "0.34.0": 25
+      },
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/72",
+      "recent_gap_types": {
+        "corpus_overclaim": 22,
+        "missing_tool_use": 3
+      }
+    },
+    {
+      "number": 73,
+      "comments": 89,
+      "recent_comments": 0,
+      "kind": {
+        "(no kind field)": 89
+      },
+      "recent_kind": {},
+      "outcome": {},
+      "recent_outcome": {},
+      "raw_comments": 0,
+      "versions": {
+        "0.13.0": 29,
+        "0.14.0": 60
+      },
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/73"
+    },
+    {
+      "number": 74,
+      "comments": 20,
+      "recent_comments": 0,
+      "kind": {
+        "(no kind field)": 20
+      },
+      "recent_kind": {},
+      "outcome": {
+        "ask_called_answered_answered_unparseable": 12,
+        "auto_pull_executed": 3,
+        "ask_called_answered_unparseable": 4,
+        "ask_called_answered_option_2": 1
+      },
+      "recent_outcome": {},
+      "raw_comments": 0,
+      "versions": {
+        "0.13.0": 3,
+        "0.14.0": 10,
+        "0.15.2": 1,
+        "0.19.0": 1,
+        "0.21.0": 3,
+        "0.23.1": 2
+      },
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/74"
+    },
+    {
+      "number": 75,
+      "comments": 14,
+      "recent_comments": 0,
+      "kind": {
+        "(no kind field)": 14
+      },
+      "recent_kind": {},
+      "outcome": {},
+      "recent_outcome": {},
+      "raw_comments": 0,
+      "versions": {
+        "0.14.0": 13,
+        "unknown": 1
+      },
+      "nonstandard_count": 1,
+      "url": "https://github.com/org-j/vibe-next/issues/75"
+    },
+    {
+      "number": 76,
+      "comments": 1125,
+      "recent_comments": 838,
+      "kind": {
+        "trigger_outcome": 8,
+        "force": 1111,
+        "strip": 6
+      },
+      "recent_kind": {
+        "force": 838
+      },
+      "outcome": {
+        "complied": 4,
+        "ignored_after_block": 4
+      },
+      "recent_outcome": {},
+      "raw_comments": 0,
+      "versions": {
+        "0.21.0": 2,
+        "0.23.1": 1,
+        "0.26.0": 69,
+        "0.29.0": 13,
+        "0.30.1": 20,
+        "0.34.0": 1020
+      },
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/76",
+      "recent_original_model": {
+        "-": 736,
+        "opus": 16,
+        "sonnet": 86
+      }
+    },
+    {
+      "number": 77,
+      "comments": 29,
+      "recent_comments": 16,
+      "kind": {
+        "(no kind field)": 29
+      },
+      "recent_kind": {
+        "(no kind field)": 16
+      },
+      "outcome": {
+        "checked_clean": 28,
+        "gap_found": 1
+      },
+      "recent_outcome": {
+        "checked_clean": 15,
+        "gap_found": 1
+      },
+      "raw_comments": 0,
+      "versions": {
+        "0.19.0": 2,
+        "0.23.1": 5,
+        "0.26.0": 2,
+        "0.30.1": 1,
+        "0.34.0": 19
+      },
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/77"
+    },
+    {
+      "number": 78,
+      "comments": 47,
+      "recent_comments": 37,
+      "kind": {
+        "(no kind field)": 47
+      },
+      "recent_kind": {
+        "(no kind field)": 37
+      },
+      "outcome": {
+        "ask_called_answered_other": 8,
+        "ask_called_answered_option_1": 22,
+        "auto_pull_executed": 12,
+        "ask_called_answered_option_2": 5
+      },
+      "recent_outcome": {
+        "ask_called_answered_option_1": 17,
+        "ask_called_answered_other": 6,
+        "auto_pull_executed": 9,
+        "ask_called_answered_option_2": 5
+      },
+      "raw_comments": 8,
+      "versions": {
+        "0.26.0": 1,
+        "0.29.0": 1,
+        "0.34.0": 45
+      },
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/78"
+    },
+    {
+      "number": 79,
+      "comments": 0,
+      "recent_comments": 0,
+      "kind": {},
+      "recent_kind": {},
+      "outcome": {},
+      "recent_outcome": {},
+      "raw_comments": 0,
+      "versions": {},
+      "nonstandard_count": 0,
+      "url": "https://github.com/org-j/vibe-next/issues/79"
+    }
+  ],
+  "rhetoric_gap_events": [
+    {
+      "url": "https://github.com/org-j/vibe-next/issues/77#issuecomment-5104358415",
+      "created_at": "2026-07-28T12:50:13Z",
+      "outcome": "gap_found",
+      "block_fired": true
+    }
+  ],
+  "manual_request": {
+    "issue": 79,
+    "url": "https://github.com/org-j/vibe-next/issues/79",
+    "summary": "Use up-to-date configured model versions; investigate CLI freshness and API routing, with a related Reasonance startup requirement."
+  },
+  "review_scope": {
+    "all_comments": "Structured metadata inspected; not 1947 manually validated failures.",
+    "explanation_raw": "12 stratified anomaly snippets inspected across July through October.",
+    "read_honesty_raw": "All 24 post-dossier comments inspected; 25 gap entries, including a comment with two missing-tool gaps.",
+    "claim_raw": "Seven latest post-dossier response snippets inspected; several explicitly reference arrived or delegated research.",
+    "rhetoric": "The single gap_found comment inspected; no raw text supplied by that event.",
+    "limitations": "Capped excerpts and metadata do not establish true/false positive status without the supporting transcript."
+  },
+  "completed_recent_triage": {
+    "record_file": "github-triage-2026-10-12.json",
+    "report_file": "../GITHUB-TRIAGE-2026-10-12.md",
+    "comment_count": 1123,
+    "summary": {
+      "70": {
+        "format_signal_with_substantive_text": 102,
+        "format_compliance_event": 86,
+        "answer_pending_or_missing": 3
+      },
+      "71": {
+        "candidate_false_positive": 6,
+        "detector_false_positive": 11
+      },
+      "72": {
+        "insufficient_evidence": 13,
+        "detector_false_positive": 11
+      },
+      "76": {
+        "mechanical_model_policy_event": 838
+      },
+      "77": {
+        "recorded_check_without_violation": 15,
+        "insufficient_evidence": 1
+      },
+      "78": {
+        "git_workflow_observation": 37
+      }
+    },
+    "trace_coverage": {
+      "explanation": {
+        "matched_prefixes": 73,
+        "exact_response_hash_matches": 70,
+        "hash_mismatches": 3
+      },
+      "claim_without_search": {
+        "exact_response_hash_matches": 11,
+        "linked_workers": 7,
+        "workers_with_non_error_web_results": 6,
+        "vibe_next_research_workers_on_haiku": 4
+      },
+      "read_honesty": {
+        "matching_local_transcripts": 12,
+        "diagnostic_signature_replays": 12,
+        "confirmed_detector_false_positives": 11,
+        "local_case_still_unresolved": 1
+      },
+      "rhetoric_guard": {
+        "matching_local_transcripts": 6,
+        "block_event_trace_available": false
+      },
+      "auto_pull": {
+        "matching_local_transcripts": 14,
+        "full_synchronization_not_verified": true
+      }
+    },
+    "note": "The earlier review_scope records the initial partial reading; completed_recent_triage records the subsequent authorized triage.",
+    "behavioral_observation_count": 16
+  }
+}

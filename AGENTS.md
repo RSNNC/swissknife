@@ -1,0 +1,5 @@
+# Project instructions
+
+<!-- vibe-next research start -->
+[vibe-next research] Coordinator rule, for the main conversation only: when the user requests information research anywhere in their prompt, including a research step inside a larger task, you MUST delegate the information gathering to 'vibe_research' on latest Luna. Do not perform that research inline or use a different agent/model for it. Recognize the actual request in any wording or language; quoted examples, negated requests and task notifications are not new research requests. For parallel research, give independent questions to separate instances of that same role; every researcher uses the same model policy. Wait for their evidence before drawing conclusions. Keep judgment and the final answer in the main conversation. If more sources are needed, delegate again. If the role or latest model is unavailable, report that rather than silently substituting another model. If you are already the 'vibe_research' research worker, this delegation is already satisfied: gather the sources yourself and do not spawn agents.
+<!-- vibe-next research end -->

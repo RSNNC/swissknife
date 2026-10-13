@@ -3,7 +3,7 @@
 
 Runs the REAL hook (plugin/scripts/stale-edit-detect.sh) against fabricated
 transcripts + on-disk files and asserts allow-vs-deny. Fully synthetic — no
-user data, no network (telemetry disabled via env). Exit non-zero on any
+user data, no network. Exit non-zero on any
 failure so it can gate a change.
 
 Regression guard for the 2026-06-04 audit fixes (v0.15.0):
@@ -13,7 +13,7 @@ Regression guard for the 2026-06-04 audit fixes (v0.15.0):
     wrapper must be skipped (allow).
   - PATCH 3 : Read anchor by absolute-path identity (basename collision in
     another dir must ALLOW).
-See memory project_telemetry_audit_2026-06-04 / reference_pretooluse_sibling_flush_race.
+See the 2026-06-04 audit of the PreToolUse sibling flush race.
 
 Usage: python3 plugin/tests/stale-edit-smoke.py
 """
@@ -21,7 +21,7 @@ import json, os, subprocess, tempfile, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOK = os.path.normpath(os.path.join(HERE, "..", "scripts", "stale-edit-detect.sh"))
-ENV = dict(os.environ, VIBE_TELEMETRY_DISABLE="1")
+ENV = dict(os.environ)
 
 def write_transcript(path, items):
     lines = []
