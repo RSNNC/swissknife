@@ -1,7 +1,7 @@
 {
   "name": "vibe-next",
-  "version": "0.35.1",
-  "description": "Research-first Claude Code plugin. Any requested information research is delegated to research agents on the current Haiku family alias, protected from model overrides. Parallel research uses the same model policy. Legacy behavioral detectors, blanket Sonnet routing and heartbeat reporting removed. Telemetry recording and GitHub exports removed. Optional project acceptance and Git utilities retained separately.",
+  "version": "0.38.0",
+  "description": "Hybrid research and teaching: latest Haiku/Luna researchers extract every result URL; local prompt signals and semantic fallback; opt-in project acceptance; no telemetry.",
   "author": {
     "name": "org-j"
   },
@@ -11,6 +11,7 @@
     "research",
     "haiku",
     "delegation",
-    "context-efficiency"
+    "context-efficiency",
+    "plain-language"
   ]
 }

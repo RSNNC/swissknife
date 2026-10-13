@@ -1,0 +1,23 @@
+{
+  "version": "0.38.0",
+  "date": "2026-10-13",
+  "kind": "local functional verification; no runtime telemetry",
+  "checks": {
+    "acceptance_regressions": {"passed": 9, "failed": 0},
+    "routing_and_native_preparation_regressions": {"passed": 12, "failed": 0},
+    "prompt_routing_groups": {"passed": 5, "failed": 0},
+    "manifest_and_active_hook_validation": "passed",
+    "claude_native_plugin_validation": "passed",
+    "codex_native_hook_discovery_and_exact_hash_trust": "passed for prompt and Stop handlers",
+    "codex_native_prompt_callbacks": "three synthetic cases passed with a test-only prompt guard; no model response",
+    "active_python_shell_json_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "active_handlers": {"claude": 4, "codex": 2},
+  "archived_components": ["stale-edit", "planner", "executor", "auto-pull-main", "old done-gate"],
+  "bounds": [
+    "Acceptance behavior was verified with local subprocesses and synthetic native-event inputs. Native discovery and trust were verified, but a live model-driven Stop repair cycle was not run.",
+    "The all-result-URL extraction contract is model guidance, not a deterministic extraction validator; no research-quality or savings benchmark was performed.",
+    "Additional automatic project memory/handoff was excluded by user decision. The explicitly requested shared update note is a manual artifact; no periodic autosave was added."
+  ]
+}

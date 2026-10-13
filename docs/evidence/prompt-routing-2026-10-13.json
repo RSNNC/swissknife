@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-13",
+  "plugin_version": "0.37.0",
+  "verification": "Local functional checks of prompt routing; no behavioral quality benchmark or runtime telemetry.",
+  "native_codex_cli": "0.162.1",
+  "native_callback_cases": [
+    {
+      "case": 0,
+      "expected_context_delivered": true,
+      "model_response_started": false
+    },
+    {
+      "case": 1,
+      "expected_context_delivered": true,
+      "model_response_started": false
+    },
+    {
+      "case": 2,
+      "expected_context_delivered": true,
+      "model_response_started": false
+    }
+  ],
+  "confirmed": [
+    "Broad/worldwide research context requires distinct queries and briefs on latest family role.",
+    "Clarification context targets the previous assistant reply and loads teaching guidance directly.",
+    "Ordinary prompts produce no additional prompt context.",
+    "Project trust and exact generated-hook hash are scoped to a launch; foreign state is preserved."
+  ],
+  "bounds": [
+    "Known phrase recognition and hook context delivery are deterministic.",
+    "Unlisted or ambiguous wording uses semantic fallback.",
+    "Planning queries, agent spawning and explanation quality remain model responsibilities.",
+    "Latest family resolution is refreshed at launcher startup.",
+    "This check validated native hook delivery with a test-only blocking hook; it did not start research workers or evaluate answer quality."
+  ]
+}

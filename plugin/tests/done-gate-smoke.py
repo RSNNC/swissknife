@@ -1,163 +1,113 @@
 #!/usr/bin/env python3
-"""Smoke tests for done-gate.sh (v0.30.0) — hermetic, no gh/network.
-
-Each case builds a throwaway cwd (+ optional .claude/done-gate.cmd) and a
-synthetic transcript, feeds a Stop payload on stdin, and asserts on stdout
-(block JSON or silence) and exit code. Sentinel dir isolated per case
-via TMPDIR.
-"""
+"""Acceptance regressions: native outputs, shell changes, retries and timeouts."""
+import importlib.util
 import json
 import os
 import subprocess
 import sys
 import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPT = os.path.join(HERE, "..", "scripts", "done-gate.sh")
-
-FAILURES = []
-
-
-def transcript_lines(cwd, mutate=True, path=None):
-    """A minimal chain: user string prompt -> assistant Edit tool_use."""
-    lines = [
-        {"type": "user", "message": {"content": "fixa il parser"}},
-    ]
-    if mutate:
-        lines.append({
-            "type": "assistant",
-            "message": {"content": [{
-                "type": "tool_use", "name": "Edit",
-                "input": {"file_path": path or os.path.join(cwd, "src", "a.ts")},
-            }]},
-        })
-    return lines
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "plugin/scripts/done_gate.py"
+spec = importlib.util.spec_from_file_location("done_gate", SCRIPT)
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
 
 
-def run_case(name, *, cmd_file, mutate, stop_active=False, mutate_path=None,
-             env_extra=None, expect_block, prompt_id="p1", reuse_tmp=None,
-             expect_rc=0):
-    tmp = reuse_tmp or tempfile.mkdtemp(prefix="done-gate-smoke-")
-    cwd = os.path.join(tmp, "proj")
-    os.makedirs(os.path.join(cwd, ".claude"), exist_ok=True)
-    if cmd_file is not None:
-        with open(os.path.join(cwd, ".claude", "done-gate.cmd"), "w") as fh:
-            fh.write(cmd_file + "\n")
-    tp = os.path.join(tmp, "transcript.jsonl")
-    with open(tp, "w") as fh:
-        for line in transcript_lines(cwd, mutate=mutate, path=mutate_path):
-            fh.write(json.dumps(line) + "\n")
-    payload = json.dumps({
-        "session_id": "cafebabe-0000-0000-0000-000000000000",
-        "transcript_path": tp,
-        "cwd": cwd,
-        "prompt_id": prompt_id,
-        "stop_hook_active": stop_active,
-        "hook_event_name": "Stop",
-    })
-    env = dict(os.environ)
-    env["TMPDIR"] = tmp  # isolate the sentinel per case (unless reuse_tmp)
-    env.pop("VIBE_DONE_GATE_DISABLE", None)
-    env.update(env_extra or {})
-    r = subprocess.run(["bash", SCRIPT], input=payload, capture_output=True,
-                       text=True, env=env, timeout=150)
-    blocked = False
-    if r.stdout.strip():
-        try:
-            out = json.loads(r.stdout)
-            blocked = out.get("decision") == "block"
-        except json.JSONDecodeError:
-            FAILURES.append(f"{name}: stdout is not valid JSON: {r.stdout[:200]!r}")
-            print(f"[FAIL] {name} (bad stdout)")
-            return tmp
-    ok = blocked == expect_block and r.returncode == expect_rc
-    if ok:
-        print(f"[PASS] {name}")
-    else:
-        FAILURES.append(
-            f"{name}: blocked={blocked} (want {expect_block}) "
-            f"rc={r.returncode} (want {expect_rc}) stdout={r.stdout[:200]!r} "
-            f"stderr={r.stderr[-200:]!r}")
-        print(f"[FAIL] {name}")
-    return tmp
+class DoneGate(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(prefix="gate project with spaces ")
+        self.addCleanup(self.directory.cleanup)
+        self.cwd = Path(self.directory.name)
+        self.config = self.cwd / ".vibe-next/check.cmd"
 
+    def declare(self, command):
+        self.config.parent.mkdir(exist_ok=True)
+        self.config.write_text(command, encoding="utf-8")
 
-def main():
-    # 1. no config file -> inert
-    run_case("no-config -> silent", cmd_file=None, mutate=True, expect_block=False)
+    def hook(self, runtime="claude", **fields):
+        environment = dict(os.environ)
+        environment.pop("VIBE_DONE_GATE_DISABLE", None)
+        result = subprocess.run([sys.executable, str(SCRIPT), "--runtime", runtime],
+                                input=json.dumps({"cwd": str(self.cwd), **fields}),
+                                text=True, capture_output=True, env=environment,
+                                timeout=10, check=True)
+        return json.loads(result.stdout) if result.stdout.strip() else None
 
-    # 2. config but no mutations in the chain -> inert
-    run_case("no-mutations -> silent", cmd_file="false", mutate=False, expect_block=False)
+    def test_undeclared_check_is_silent(self):
+        self.assertIsNone(self.hook())
 
-    # 3. red oracle + mutations -> block with reason
-    tmp3 = run_case("red -> block", cmd_file="echo FAILING LINE; exit 1",
-                    mutate=True, expect_block=True)
+    def test_shell_edits_and_missing_transcript_do_not_bypass_check(self):
+        subprocess.run(["bash", "-c", 'echo broken > "source file.txt"'],
+                       cwd=self.cwd, check=True)
+        self.declare('grep -q fixed "source file.txt"')
+        result = self.hook()
+        self.assertEqual(result["decision"], "block")
+        self.assertIn("failed: exit 1", result["reason"])
 
-    # 4. same chain already blocked (same TMPDIR sentinel, same prompt_id)
-    #    -> allow (rearm_red_allowed), no second block
-    run_case("red again same chain -> no re-block",
-             cmd_file="echo STILL RED; exit 1", mutate=True,
-             expect_block=False, reuse_tmp=tmp3, prompt_id="p1")
+    def test_failed_retry_ends_with_visible_unresolved_result_on_both_runtimes(self):
+        self.declare("echo FAILURE_EVIDENCE; exit 3")
+        for runtime in ("claude", "codex"):
+            first = self.hook(runtime)
+            self.assertEqual(first["decision"], "block")
+            self.assertIn("FAILURE_EVIDENCE", first["reason"])
+            retry = self.hook(runtime, stop_hook_active=True)
+            self.assertFalse(retry["continue"])
+            self.assertNotIn("decision", retry)
+            self.assertIn("unresolved", retry["stopReason"])
+            self.assertEqual(retry["systemMessage"], retry["stopReason"])
 
-    # 5. new chain (new prompt_id) resets the sentinel -> blocks again
-    run_case("red new chain -> block again",
-             cmd_file="echo RED; exit 1", mutate=True,
-             expect_block=True, reuse_tmp=tmp3, prompt_id="p2")
+    def test_repaired_check_passes_without_a_continuation(self):
+        self.declare('grep -q fixed "source file.txt"')
+        (self.cwd / "source file.txt").write_text("broken")
+        self.assertEqual(self.hook()["decision"], "block")
+        (self.cwd / "source file.txt").write_text("fixed")
+        result = self.hook(stop_hook_active=True)
+        self.assertIn("passed", result["systemMessage"])
+        self.assertNotIn("decision", result)
+        self.assertNotIn("hookSpecificOutput", result)
 
-    # 6. green oracle -> pass, silent
-    run_case("green -> silent", cmd_file="true", mutate=True, expect_block=False)
+    def test_multiline_and_pipeline_failures_cannot_be_masked_by_last_success(self):
+        for command in ("false\necho SHOULD_NOT_PASS", "false | cat\necho SHOULD_NOT_PASS"):
+            self.declare(command)
+            result = self.hook()
+            self.assertEqual(result["decision"], "block")
+            self.assertNotIn("SHOULD_NOT_PASS", result["reason"])
 
-    # 7. stop_hook_active -> never blocks even on red
-    run_case("stop_hook_active -> no block", cmd_file="exit 1", mutate=True,
-             stop_active=True, expect_block=False)
+    def test_legacy_command_and_new_config_precedence(self):
+        legacy = self.cwd / ".claude/done-gate.cmd"
+        legacy.parent.mkdir()
+        legacy.write_text("# legacy\nexit 4\nexit 0\n")
+        self.assertIn("exit 4", self.hook()["reason"])
+        self.declare("true")
+        self.assertIn("passed", self.hook()["systemMessage"])
 
-    # 8. infra: command not found (127) -> never blocks
-    run_case("infra 127 -> no block", cmd_file="definitely-not-a-command-xyz",
-             mutate=True, expect_block=False)
+    def test_missing_command_and_empty_config_are_not_success(self):
+        self.declare("missing_check_command_928372")
+        self.assertIn("command unavailable", self.hook()["reason"])
+        self.assertFalse(self.hook(stop_hook_active=True)["continue"])
+        self.declare("# no command\n")
+        result = self.hook()
+        self.assertFalse(result["continue"])
+        self.assertIn("not executed", result["systemMessage"])
 
-    # 9. mutations outside cwd only -> inert
-    run_case("outside-cwd mutation -> silent", cmd_file="exit 1", mutate=True,
-             mutate_path="/tmp/elsewhere/b.ts", expect_block=False)
+    def test_timeout_kills_background_children_and_reports_incomplete(self):
+        self.declare("(sleep .3; touch escaped) & wait")
+        result = gate.handle({"cwd": str(self.cwd)}, timeout=.05)
+        self.assertIn("not completed", result["reason"])
+        time.sleep(.4)
+        self.assertFalse((self.cwd / "escaped").exists())
 
-    # 10. kill switch -> inert even on red
-    run_case("kill switch -> silent", cmd_file="exit 1", mutate=True,
-             env_extra={"VIBE_DONE_GATE_DISABLE": "1"}, expect_block=False)
-
-    # 11. block reason carries the output tail + command
-    tmp = tempfile.mkdtemp(prefix="done-gate-smoke-")
-    cwd = os.path.join(tmp, "proj")
-    os.makedirs(os.path.join(cwd, ".claude"))
-    open(os.path.join(cwd, ".claude", "done-gate.cmd"), "w").write(
-        "echo UNIQUE_MARKER_42; exit 3\n")
-    tp = os.path.join(tmp, "t.jsonl")
-    with open(tp, "w") as fh:
-        for line in transcript_lines(cwd):
-            fh.write(json.dumps(line) + "\n")
-    env = dict(os.environ)
-    env["TMPDIR"] = tmp
-    r = subprocess.run(["bash", SCRIPT], input=json.dumps({
-        "session_id": "deadbeef-0000-0000-0000-000000000000",
-        "transcript_path": tp, "cwd": cwd, "prompt_id": "p1",
-        "stop_hook_active": False}), capture_output=True, text=True, env=env,
-        timeout=150)
-    try:
-        reason = json.loads(r.stdout).get("reason", "")
-    except Exception:
-        reason = ""
-    if "UNIQUE_MARKER_42" in reason and "exited 3" in reason and "done-gate" in reason:
-        print("[PASS] reason carries tail + exit code")
-    else:
-        FAILURES.append(f"reason content: {reason[:300]!r}")
-        print("[FAIL] reason carries tail + exit code")
-
-    print()
-    if FAILURES:
-        print(f"{len(FAILURES)} FAILURE(S):")
-        for f in FAILURES:
-            print(" -", f)
-        sys.exit(1)
-    print("ALL PASS")
+    def test_workers_and_explicit_disable_are_silent(self):
+        self.declare("false")
+        self.assertIsNone(self.hook(agent_type="vibe_research"))
+        with patch.dict(os.environ, {"VIBE_DONE_GATE_DISABLE": "1"}):
+            self.assertIsNone(gate.handle({"cwd": str(self.cwd)}))
 
 
 if __name__ == "__main__":
-    main()
+    unittest.main(verbosity=2)

@@ -2,7 +2,9 @@
 
 Research delegation for Claude Code and Codex. Whenever a user requests
 information research anywhere in a prompt, the main agent delegates collection
-to the research role and keeps judgment and the final answer.
+to the research role and keeps judgment and the final answer. When the user asks for
+clarification, a local hook loads teaching guidance for the previous reply.
+The model handles wording beyond the local signals through a semantic fallback.
 
 | Runtime | Research role | Model policy |
 |---|---|---|
@@ -10,8 +12,9 @@ to the research role and keeps judgment and the final answer.
 | Codex | `vibe_research` | Latest Luna exposed by the native model catalog |
 
 Independent parallel research uses multiple instances of the same role. Every
-researcher follows the same model policy and returns sources, relevant passages,
-contradictions and coverage gaps. The research feature is an explicit user
+researcher follows the same model policy and extracts data from every unique URL
+returned by its searches, recording supporting passages, contradictions and
+coverage gaps. The research feature is an explicit user
 requirement; it has no telemetry or comparative benchmark gate.
 
 ## Start
@@ -45,20 +48,37 @@ python3 tools/vibe.py claude -- -p "Research the current alternatives, then expl
 
 ## How delegation works
 
-Claude receives a coordinator instruction on real user prompts, covering
-research-only requests and research steps inside larger tasks without a keyword
-classifier. The model interprets the request; hooks do not themselves spawn an
-agent. A scoped tool hook protects `vibe-next:research` from model overrides and
-redirects native WebSearch/WebFetch calls outside that role to the researcher.
-Other agents keep their intentional model choices. The native Haiku route
-requires the direct Anthropic configuration; family/provider overrides are
-rejected rather than assumed to mean latest.
+Both runtimes use the same local Italian/English prompt matcher in
+`plugin/scripts/prompt_signals.py`. A `UserPromptSubmit` command checks each real
+user prompt without calling a model. Recognized research requests receive an
+explicit delegation instruction, including research embedded in a larger task.
+Broad/worldwide or parallel scope adds at least three distinct research briefs
+unless the user specifies another count, with different queries, geographic
+coverage and independent sources. The main model assigns briefs to the research
+role and combines the returned evidence.
+
+Ordinary prompts, recognized negations, quoted examples, code blocks and internal
+notifications produce no extra prompt context. Common phrase recognition and
+instruction delivery are deterministic; arbitrary language understanding, query
+planning and actual agent spawning remain model work. A short coordinator rule
+covers requests beyond the matcher rather than treating a finite phrase list as
+complete understanding.
+
+Claude loads that short fallback at SessionStart. Its scoped tool hook protects
+`vibe-next:research` from model overrides and redirects native WebSearch/WebFetch
+outside that role to the researcher. Other agents keep their intentional model
+choices. The native Haiku route requires direct Anthropic configuration;
+family/provider overrides are rejected rather than assumed to mean latest.
 
 Codex preparation queries `model/list` through app-server without starting a
 model turn, chooses the highest supported Luna version and writes the native
 custom-agent configuration. The role's model takes precedence over an explicit
 spawn override. The main conversation receives the coordinator rule through a
 managed block in `AGENTS.md`; the research worker performs collection directly.
+The launcher installs prompt routing and project acceptance in `.codex/hooks.json`. It resolves
+the hooks’ native hashes and trusts only those generated definitions for the current
+invocation, preserving existing foreign hook-state settings. It stops if the
+required routing hook is missing or disabled, and does not use a blanket trust bypass.
 
 The launcher configures parent hosted web search as disabled and enables live
 web search in the research role. This uses native configuration rather than
@@ -69,7 +89,9 @@ Codex preparation maintains only:
 
 - `.codex/agents/vibe_research.toml`, regenerated from the native catalog;
 - the project `web_search` default in `.codex/config.toml`;
-- the marked research block in `AGENTS.md`.
+- the marked coordinator block in `AGENTS.md`;
+- generated prompt and Stop handlers in `.codex/hooks.json`, preserving foreign hooks;
+- `.agents/skills/vibe-explain/SKILL.md`, copied from the shared skill source.
 
 Other project settings and existing guidance are preserved. An existing
 unmanaged agent with the same name is not overwritten. Discovery failure or no
@@ -84,6 +106,120 @@ python3 tools/vibe.py codex --prepare-only
 The `--cli /absolute/path` option is for integration checks with an explicit
 installed CLI; it bypasses automatic CLI package updating.
 
+## Extraction from every research URL
+
+Each researcher opens every unique URL returned by its searches and extracts
+the data relevant to its assigned question. The returned inventory accounts for
+every result: original URL, redirect destination if any, access outcome,
+extracted facts and supporting passages, dates/versions and missing data.
+Pages without relevant data are recorded after inspection. Blocked or partial
+pages remain explicit gaps; snippets are not represented as page extraction.
+
+The coordinator combines a concise synthesis with the complete inventories.
+Duplicate URLs can reuse an extraction within the same task; distinct URLs and
+contradictory evidence stay visible. This covers URLs returned by the queries
+and additional sources opened for the brief, without recursively crawling every
+link on the web. Extraction is research-worker model work, not a deterministic
+hook guarantee. Full HTML and intermediate tool logs need not enter the main
+conversation, but the data inventory must not be silently truncated.
+
+## Optional project acceptance
+
+Declare the project's check command in `.vibe-next/check.cmd`, for example:
+
+```bash
+npm run build
+npm test
+```
+
+The Stop hook runs the complete file with Bash, stopping on failed commands or
+pipelines. It runs at every main-conversation completion in an opted-in project,
+regardless of editing tool or transcript shape. Without a declaration it is
+silent. `.claude/done-gate.cmd` remains a compatibility fallback, using its first
+non-comment command; the new file takes precedence.
+
+Passed checks produce a visible result without continuing the conversation.
+A failed or incomplete check requests one correction attempt. If the next Stop
+still fails, the hook ends the continuation with an explicit unresolved result;
+it neither loops indefinitely nor treats that result as a pass. Empty config,
+missing commands and timeouts are reported. The check timeout is 120 seconds;
+timed-out process groups are terminated. `VIBE_DONE_GATE_DISABLE=1` disables it;
+the launcher also respects native disabling of the optional Codex Stop handler.
+
+The hook uses no transcript scanning, persistent sentinel, telemetry or model
+call. Only the checks declared by the project establish acceptance; a passing
+build does not establish untested user flows or visual behavior.
+Native contracts: [Codex Stop hooks](https://learn.chatgpt.com/docs/hooks),
+[Claude Code Stop hooks](https://code.claude.com/docs/en/hooks).
+
+## Optional Git status
+
+Git checks are outside session startup. Inspect the local state explicitly:
+
+```bash
+python3 tools/git-status.py
+python3 tools/git-status.py --cwd /path/to/project --fetch
+```
+
+Only `--fetch` refreshes origin refs. The utility reports branch, working-tree
+state and ahead/behind against the configured upstream. It does not pull or
+inject a question menu into the conversation.
+
+## Session continuity
+
+The plugin does not currently maintain an automatically updated project-status
+file. Older planning documents refer to manually written handoff notes and
+external memory files; they are not an installed autosave feature.
+
+An additional automatic project handoff or autosave system is excluded from this
+version by user decision (2026-10-13): no demonstrated remaining problem justifies
+its context and maintenance cost. Write a short manual handoff only when a
+specific task needs one; there is no extra automatic writer or periodic update.
+
+Native session transcripts, context compaction and optional memories serve
+different purposes: resuming a chat, shortening its active context, and recalling
+selected prior information. They do not guarantee an up-to-date shared project
+status. Codex documents [saved-session commands](https://learn.chatgpt.com/docs/learn/best-practices)
+and [local memories](https://learn.chatgpt.com/docs/customization/memories);
+local memories are off by default and can be generated asynchronously when enabled.
+
+## Explanations on request
+
+`vibe-explain` applies to real clarification requests in Italian and English.
+Representative examples:
+
+| Intent | Italian | English |
+|---|---|---|
+| Express confusion | "non ho capito", "non mi è chiaro", "non ci arrivo" | "I don't understand", "I don't get it", "I'm lost" |
+| Ask for another explanation | "spiegami", "spiegami meglio", "me lo rispieghi?" | "explain this", "clarify", "explain that again" |
+| Ask for simpler language | "in parole semplici", "spiegamelo più semplicemente" | "plain English", "explain in simpler terms" |
+| Learn a definition or process | "cosa significa", "spiegamelo passo passo" | "what does this mean", "break it down", "walk me through it" |
+
+The hook recognizes these common signals and injects the teaching guide directly;
+skill selection is not required on that path. Merely quoting the phrases or
+recognized negations do not activate it. The matcher is conservative and finite:
+it cannot resolve every ambiguous sentence. Other formulations are handled by
+the short fallback rule and the native `vibe-explain` skill.
+
+For a clarification such as "non ho capito", the instruction targets the most
+recent assistant reply unless the user explicitly names another subject. The
+main model explains meanings, unfamiliar product/business/technical terms,
+prerequisites and acronyms, then ties them to a concrete example. It should build
+understanding and teach vocabulary, using a different example or simpler
+foundation when a follow-up still expresses confusion.
+
+The hook reads the shared body in `plugin/skills/vibe-explain/SKILL.md` only when
+needed. The body is never put into SessionStart or a permanent `AGENTS.md` block.
+The native skill remains available as a semantic fallback and for manual use;
+Codex receives a generated copy in `.agents/skills/vibe-explain/SKILL.md`.
+No explanation agent, response-format detector, automatic approval pause or
+telemetry is added. Loaded context can remain in conversation history.
+
+Codex hook discovery, context injection and trust follow the
+[official hook contract](https://learn.chatgpt.com/docs/hooks). Launch through
+`tools/vibe.py` to get invocation-scoped trust. If you use the prepared project
+with Codex directly, review/trust the hook through `/hooks` as required by Codex.
+
 ## Refoundation status
 
 Version **0.35.1** removes the explanation-format detector, read-honesty blocker,
@@ -93,15 +229,18 @@ heartbeat dashboard. Their historical evidence remains in Git and the audit
 documents. The research instructions are substantially shorter and shared
 between the two runtime definitions.
 
-Planner and executor definitions remain available for explicit use. Existing
-project acceptance, stale-edit and Git utilities are retained separately pending
-their next review; they are not prerequisites for research. Telemetry recorders,
+Version **0.38.0** archives planner/executor, stale-edit and the old auto-pull
+detector outside plugin discovery. Project acceptance is rewritten for both
+runtimes; Git status is an explicit utility. Research requires extraction from
+every returned result URL. Telemetry recorders,
 body composers, GitHub issue/comment exports and their recording state have been
-removed from the active code. The plugin has five active hook commands. Historical
-audits and evidence remain available in the documentation.
+removed from the active code. Hybrid prompt routing remains in place: four Claude
+hook commands and two Codex handlers. Historical audits and archived components
+remain available in the documentation.
 
 ## Documentation
 
+- [Current decisions and install/update commands](docs/UPDATE-0.38.0.md)
 - [Refoundation decisions](docs/plans/REFOUNDATION-2026-10-12.md)
 - [Research model policy](docs/plans/RESEARCH-MODEL-POLICY-2026-10-12.md)
 - [Research evidence contract](docs/plans/RESEARCH-EVIDENCE-CONTRACT.md)

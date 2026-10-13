@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Functional routing checks: actual hook output, no model calls or telemetry."""
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
+from prompt_signals import classify_prompt
+from research_policy import routing_context
+
+
+def hook(runtime, data):
+    result = subprocess.run([
+        sys.executable, str(ROOT / "plugin" / "scripts" / "research_policy.py"),
+        "--runtime", runtime, "--event", "prompt",
+    ], input=json.dumps(data), text=True, capture_output=True, check=True)
+    return json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"] if result.stdout else ""
+
+
+class PromptRouting(unittest.TestCase):
+    def test_clarification_variants_in_both_languages_load_previous_reply_guidance(self):
+        for runtime in ["claude", "codex"]:
+            for prompt in ["Non ho capito", "non mi è chiaro", "non ci arrivo", "spiegami",
+                           "spiegami meglio", "me lo rispieghi?", "in parole semplici",
+                           "cosa significa retention?", "cos’è una API?", "I don't understand",
+                           "I don’t get it", "I'm lost", "explain this", "clarify",
+                           "break it down", "walk me through it", "plain English",
+                           "explain in simpler terms", "what does retention mean?"]:
+                with self.subTest(runtime=runtime, prompt=prompt):
+                    context = hook(runtime, {"prompt": prompt})
+                    self.assertIn("[vibe-next explanation: matched]", context)
+                    self.assertIn("most recent assistant reply", context)
+                    self.assertIn("prerequisite concepts", context)
+                    self.assertNotIn("[vibe-next research: matched]", context)
+
+    def test_broad_worldwide_research_requires_distinct_queries_and_workers(self):
+        for runtime, family in [("claude", "Haiku"), ("codex", "Luna")]:
+            for prompt in ["Sistema xyz e fai una ricerca in merito, broad, worldwide",
+                           "Please research xyz globally", "Conduct broad research on xyz",
+                           "Cerca informazioni su xyz a livello mondiale"]:
+                with self.subTest(runtime=runtime, prompt=prompt):
+                    context = hook(runtime, {"prompt": prompt})
+                    self.assertIn("latest " + family, context)
+                    self.assertIn("at least three", context)
+                    self.assertIn("different search queries", context)
+                    self.assertIn("geographic scope", context)
+
+    def test_ordinary_prompts_negations_examples_and_internal_messages_are_silent(self):
+        prompts = ["Implementa il form", "Run the tests", "Research completed yesterday",
+                   'Aggiungi il trigger "spiegami"', "Aggiungi ‘non ho capito’ ai trigger",
+                   "Non fare una ricerca sul web", "Don't do research", "Do not explain this",
+                   "Non voglio che tu fai una ricerca", "Modifica research.md ed explain.py",
+                   "Aggiorna vibe-explain e research-policy.py", "Research-policy.py va aggiornato",
+                   '> non ho capito\nAggiorna la lista.', '```\nexplain this\n```',
+                   '<task-notification>fai una ricerca</task-notification>']
+        for runtime in ["claude", "codex"]:
+            for prompt in prompts:
+                with self.subTest(runtime=runtime, prompt=prompt):
+                    self.assertEqual(hook(runtime, {"prompt": prompt}), "")
+            self.assertEqual(hook(runtime, {"prompt": "spiegami", "isMeta": True}), "")
+            self.assertEqual(hook(runtime, {"prompt": "research xyz", "agent_type": "worker"}), "")
+
+    def test_negation_is_local_and_both_workflows_can_be_requested_together(self):
+        for prompt in ["Non fare una ricerca; spiegami il risultato precedente",
+                       "Don't do research; explain this", "Spiegami la ricerca su xyz",
+                       "Spiegami come fare una ricerca", "Explain how to do research",
+                       "Explain why you conduct research"]:
+            signals = classify_prompt(prompt)
+            self.assertTrue(signals["explanation"])
+            self.assertFalse(signals["research"])
+        for prompt in ["Non ho capito. Fai una ricerca sul web worldwide e spiegami meglio",
+                       "Look up xyz worldwide and explain it in simpler terms"]:
+            context = hook("codex", {"prompt": prompt})
+            self.assertIn("[vibe-next research: matched]", context)
+            self.assertIn("[vibe-next explanation: matched]", context)
+        self.assertFalse(classify_prompt("Do research on xyz, not worldwide")["wide"])
+
+    def test_unlisted_wording_retains_semantic_fallback_without_per_prompt_injection(self):
+        self.assertEqual(hook("codex", {"prompt": "调查一下这个框架的最新资料"}), "")
+        self.assertIn("Recognize requests beyond", routing_context("codex"))
+        payload = {"prompt": "non ho capito"}
+        self.assertEqual(hook("codex", payload), hook("codex", payload))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

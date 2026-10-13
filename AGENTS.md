@@ -1,5 +1,8 @@
 # Project instructions
 
+Current decisions and update/install commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.38.0.md).
+Read this for refoundation or deployment work; it supersedes historical plans and memory.
+
 <!-- vibe-next research start -->
-[vibe-next research] Coordinator rule, for the main conversation only: when the user requests information research anywhere in their prompt, including a research step inside a larger task, you MUST delegate the information gathering to 'vibe_research' on latest Luna. Do not perform that research inline or use a different agent/model for it. Recognize the actual request in any wording or language; quoted examples, negated requests and task notifications are not new research requests. For parallel research, give independent questions to separate instances of that same role; every researcher uses the same model policy. Wait for their evidence before drawing conclusions. Keep judgment and the final answer in the main conversation. If more sources are needed, delegate again. If the role or latest model is unavailable, report that rather than silently substituting another model. If you are already the 'vibe_research' research worker, this delegation is already satisfied: gather the sources yourself and do not spawn agents.
+[vibe-next routing] Main conversation: requested information research, including research inside a larger task, MUST delegate to 'vibe_research' on latest Luna. Broad/worldwide research needs distinct queries across multiple workers of that same role. Wait for evidence; keep judgment here. If unavailable, report it; never substitute another model. Recognize requests beyond the local hook's phrase list. For unmatched clarification requests, use vibe-explain to teach the previous reply's concepts. Quotes, negations and notifications are not requests. Inside 'vibe_research', collect evidence directly; do not spawn agents.
 <!-- vibe-next research end -->

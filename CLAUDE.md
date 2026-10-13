@@ -2,9 +2,12 @@
 
 **For Claude Code working in this repo: read this first.**
 
+Current decisions and install/update commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.38.0.md).
+This shared note supersedes historical plans and local memories for deployment.
+
 ## What this repo is
 
-**Research-first plugin, v0.35.1 refoundation.** Information research requested
+**Research-first plugin, v0.38.0 refoundation.** Information research requested
 anywhere in a user prompt must be delegated to the research role: latest Haiku
 on Claude Code, latest Luna on Codex. Independent parallel research uses the
 same role and model policy. The main agent retains judgment and the final answer.
@@ -19,28 +22,52 @@ methodology and historical findings remain useful for other components.
 These are carried over from v1 METHODOLOGY (`docs/METHODOLOGY.md`). They survived the v1 closure because they are methodological, not technical:
 
 - **Default-OFF for undecided components**. Research delegation is explicitly required by the user.
-- **Explanation-gate 5-parti** before constructing anything (cosa/perché/risultato/contesto-utente/use-case concreto utente↔CC). Wait for explicit OK. One piece at a time.
 - **Worth-Analysis 7-punti** before D4. Can kill by reasoning alone.
 - **RHETORIC-GUARD**: the user disagreeing is not proof they're right. Verify with evidence before conceding. Equally: do not concede to defend the project either.
 - **Verify-not-assume (Filter-6)**: never trust vendor source for a runtime claim; runtime is the arbiter.
-- **Niente moonshot d'inferenza**: deterministic + explicit confirmation, never *"the model will figure it out"*.
+- **No speculative automation for undecided components**. The user explicitly
+  authorized hybrid prompt routing: local signals are deterministic; semantic
+  interpretation, query planning and explanations remain model work.
 - **Flag-don't-fix**: out of scope → flag and ASK, never silently fix.
 - **Single-maintainer**: linear semantic commits on `main`, no feature branches / PR. Push is a separate explicit step.
 - **No-risk-hedging**: the design eliminates risk, doesn't mention it as escape clause.
 
 ## Current implementation
 
+- Hybrid prompt routing: `plugin/scripts/prompt_signals.py` recognizes common
+  Italian/English research and clarification requests locally. UserPromptSubmit
+  injects only the relevant turn instructions. Ordinary prompts are silent.
+- Broad/worldwide research receives distinct briefs and queries on the research
+  role, with requested geographic coverage and concurrency within runtime limits.
+- Every unique search-result URL is opened for data extraction or recorded as
+  an explicit access gap. Return a complete per-URL inventory plus a synthesis;
+  do not save context by omitting discovered URLs.
+- Clarification hooks load the shared `vibe-explain` body directly and target the
+  previous assistant reply. Teach unfamiliar definitions and prerequisites.
+  Native skill selection is a fallback, not required for recognized signals.
+  No always-loaded explanation body, extra explanation agent or format detector.
+- Claude SessionStart and Codex AGENTS.md carry a short fallback for other wording.
+  Recognizing known signals is deterministic; understanding arbitrary wording,
+  planning queries, spawning agents and writing explanations remain model work.
+
 - Claude plugin hooks: `plugin/hooks/hooks.json`. Research policy:
   `plugin/scripts/research_policy.py`; role: `plugin/agents/research.md`.
 - Launch through `python3 tools/vibe.py claude` or `python3 tools/vibe.py codex`.
   The launcher uses the current published CLI. Codex reads its native model
   catalog before launch and generates the researcher configuration for Luna.
-- Research is mandatory once requested; there is no word-list classifier or
-  requirement that the prompt also request a code change.
+- Research is mandatory once requested, including inside mixed tasks. The local
+  matcher covers common signals; the coordinator rule covers other wording.
 - Explanation/read-honesty/claim/rhetoric detectors, old model-router, old
   model-guard, research-sweep and heartbeat dashboard have been removed.
-- Existing stale-edit, project acceptance and Git utilities remain separately
-  pending review. Their retained tests validate mechanisms, not research value.
+- Planner/executor, stale-edit, old auto-pull and old done-gate are archived under
+  `docs/archive/components-2026-10-13/`, outside native plugin discovery.
+- Acceptance is opt-in through `.vibe-next/check.cmd`, with a legacy
+  `.claude/done-gate.cmd` fallback. Main Stop runs the declared check regardless
+  of editing tool. Failure requests one correction; unresolved retry stops with
+  a visible failure result. Passing never triggers another model continuation.
+- Git inspection is explicit: `python3 tools/git-status.py [--fetch]`. No startup
+  fetch or Git menu. Additional automatic project memory/handoff is excluded
+  by user decision (2026-10-13); use task-specific manual notes only when needed.
 - All plugin telemetry and GitHub exports were removed on user request
   (2026-10-13). Do not reintroduce event collection or exports. Research does
   not start reviewer processes.
@@ -62,8 +89,8 @@ These are carried over from v1 METHODOLOGY (`docs/METHODOLOGY.md`). They survive
 ## Historical evidence
 
 Telemetry recorders, body composers and the auto-pull Stop recorder have been
-removed, including telemetry-only state writes. The done-gate sentinel still
-prevents repeated blocks; it is operational state, not event collection.
+removed, including telemetry-only state writes. The rewritten done-gate uses
+the native stop_hook_active input and keeps no persistent sentinel or event log.
 
 Historical audits, GitHub references and the private local analysis corpus are
 retained as evidence of earlier decisions. Their telemetry instructions are

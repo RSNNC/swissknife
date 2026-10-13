@@ -2,11 +2,17 @@
 
 VIBE NEXT va rivalutato a partire dai risultati che deve produrre: fornire evidenze utili prima delle decisioni e rendere visibile l'esito dei controlli del progetto. La ricerca deve essere sempre delegata: Haiku latest su Claude Code, Luna latest su Codex. Gli altri componenti vanno rivalutati rispetto alle capacità native dell'ambiente in cui girano.
 
-**Stato:** proposta di rifondazione, avviata su richiesta dell'utente. La delega obbligatoria della ricerca a Haiku latest su Claude Code e Luna latest su Codex è una decisione dell'utente del 2026-10-12, descritta nel [requisito research](RESEARCH-MODEL-POLICY-2026-10-12.md). Non richiede telemetria, benchmark o test per decidere se mantenerla. Le altre disposizioni restano raccomandazioni. La prima fase è applicata localmente: detector bocciati e vecchio routing rimossi, ricerca obbligatoria configurata per i due runtime. Su richiesta dell’utente del 2026-10-13, v0.35.1 elimina anche tutta la telemetria del plugin, senza sostituirla con un recorder locale. Gli hook attivi sono cinque; le utility rimaste attendono la revisione successiva.
+**Stato:** proposta di rifondazione, avviata su richiesta dell'utente. La delega obbligatoria della ricerca a Haiku latest su Claude Code e Luna latest su Codex è una decisione dell'utente del 2026-10-12, descritta nel [requisito research](RESEARCH-MODEL-POLICY-2026-10-12.md). Non richiede telemetria, benchmark o test per decidere se mantenerla. Le altre disposizioni restano raccomandazioni. La prima fase è applicata localmente: detector bocciati e vecchio routing rimossi, ricerca obbligatoria configurata per i due runtime. Su richiesta dell’utente del 2026-10-13, v0.35.1 elimina anche tutta la telemetria del plugin, senza sostituirla con un recorder locale. Il 2026-10-13, dopo il chiarimento finale dell’utente, v0.37.0 usa instradamento ibrido: segnali locali riconosciuti da UserPromptSubmit, istruzioni solo nel turno pertinente e supporto semantico per altre formulazioni. Le ricerche broad/worldwide richiedono filoni e query distinti su Haiku/Luna latest; i chiarimenti caricano direttamente la guida didattica sulla risposta precedente. La selezione della skill non è necessaria sul percorso riconosciuto. Nessuna telemetria o guida didattica a ogni sessione. Gli hook Claude sono sei; Codex ha un handler sul prompt; le utility rimaste attendono la revisione successiva.
 
 **Base esaminata:** v0.34.0, commit `8c4a651`. Valutazione e verifiche locali del 2026-10-12. Le statistiche del dossier del 2026-07-16 sono storiche: non rappresentano nuove misure live di ottobre.
 
 **Aggiornamento della base di evidenza:** il 2026-10-12 sono state lette direttamente le issue GitHub, dopo che l'utente ha segnalato l'omissione nella prima analisi. Su autorizzazione dell'utente è stato completato il triage dei 1.123 commenti recenti, collegando i transcript disponibili. Il [rapporto completo](../GITHUB-TRIAGE-2026-10-12.md) e il [registro per commento](../evidence/github-triage-2026-10-12.json) sostengono le disposizioni aggiornate sotto. Le disposizioni iniziali erano proposte; la prima fase di rimozione e research è stata successivamente autorizzata e applicata localmente.
+
+La revisione successiva autorizzata del 2026-10-13 è applicata in v0.38.0:
+stale-edit e planner/executor archiviati, Git esplicito, acceptance riscritto per
+entrambi i runtime ed estrazione richiesta per ogni URL trovato. Gli hook attivi
+sono ora quattro su Claude e due su Codex. I dettagli sono nell'aggiornamento
+v0.38.0 sotto; la tabella di disposizioni conserva le raccomandazioni iniziali.
 
 ## Aggiornamento dalle issue GitHub
 
@@ -69,7 +75,7 @@ Conservare questi risultati non implica riutilizzare gli script attuali.
 | `model-router` FORCE | Escludere dal primo rilascio | La forzatura indiscriminata sovrascrive scelte intenzionali e agenti altrui. Eventuali politiche future saranno esplicite e circoscritte. |
 | `model-router` trigger e Stop enforcement | Escludere dal primo rilascio | Le parole relative alla pianificazione non dimostrano la necessità del planner. Valutare prima una richiesta esplicita di delega. |
 | `planner` e `executor` | Parcheggiare come workflow separato | La restrizione anti-delegazione risolve un difetto specifico, ma non dimostra il vantaggio della catena completa. Confrontare con esecuzione nativa sullo stesso compito. |
-| `explanation-gate` | Ritirare il detector di formato dalla nuova base | Il conteggio dei marcatori non misura una spiegazione utile. Conservare la preferenza di spiegazione come istruzione, senza presentarla come metrica di qualità. |
+| `explanation-gate` | Detector di formato ritirato; attivazione ibrida in v0.37.0 | UserPromptSubmit riconosce i chiarimenti comuni in italiano/inglese e carica direttamente la guida sulla risposta precedente. La skill copre formulazioni ulteriori. Il principale introduce significato, termini, prerequisiti ed esempi. Riconoscimento dei segnali e consegna della guida sono deterministici; la qualità didattica resta responsabilità del modello. |
 | `claim-without-search` | Ritirare l'attuale predicato | 11 falsi positivi recenti verificati: ignora worker, riepiloghi e versioni locali. Il bisogno di ricerca rimane; la sostituzione dovrà usare evidenza positiva e osservabile. |
 | `read-honesty` | Parcheggiare il blocker | 11 falsi positivi verificati su 12 casi locali riprodotti: otto frasi non dichiarano lettura, tre letture avvengono via Bash. Rientro solo su dichiarazioni realmente contraddette dalla copertura osservata. |
 | `rhetoric-guard` | Parcheggiare il blocker | Qualunque tool di verifica nel turno, inclusi strumenti di scrittura, esonera la concessione. Non dimostra il nesso fra verifica e risposta. |
@@ -177,6 +183,33 @@ Per i componenti ancora da valutare, i test locali verificano i meccanismi e i c
 Il corpus privato rimane fuori dagli artefatti pubblici. Commit e push non fanno parte della presente proposta. Il primo ambiente da supportare è una scelta aperta sottoposta all'utente nella conversazione.
 
 ## Decisioni aperte
+
+### Aggiornamento autorizzato: v0.38.0, 2026-10-13
+
+L'utente ha approvato rimozione di stale-edit, archiviazione di planner/executor,
+revisione di acceptance e Git opzionale. Le vecchie implementazioni e i relativi
+test sono conservati in `docs/archive/components-2026-10-13/`, fuori dal plugin.
+
+Acceptance è ora condiviso fra Claude e Codex e opt-in per progetto attraverso
+`.vibe-next/check.cmd` (compatibilità con `.claude/done-gate.cmd`). Il controllo
+viene eseguito a ogni Stop principale del progetto configurato, senza dedurre le
+modifiche da Edit o dalla forma del transcript. Un fallimento chiede un tentativo
+di correzione; un secondo esito irrisolto termina con `continue:false` e un
+messaggio visibile. Successo, errore infrastrutturale e timeout non sono confusi.
+Nessuno stato persistente, telemetria o classificatore aggiuntivo.
+
+Gli hook attivi sono quattro su Claude e due su Codex. Git è una utility esplicita
+(`tools/git-status.py`, con fetch solo se richiesto). Il contratto research è
+precisato: estrazione dei dati da ogni URL unico restituito dalle query, con
+inventario completo di letture, dati e lacune; sintesi breve senza perdita di
+copertura. Le istruzioni non certificano deterministicamente la qualità delle
+estrazioni del modello.
+
+Il punto 6 (memoria/stato di ripresa automatico) è escluso da questa versione,
+su indicazione dell'utente del 2026-10-13. Non è stato dimostrato un problema
+residuo che giustifichi un ulteriore sistema di aggiornamento e il suo costo di
+contesto e manutenzione. Eventuali note manuali restano legate al bisogno del
+singolo lavoro. Nessun autosave periodico o scrittore automatico aggiuntivo.
 
 - Packaging definitivo dei due runtime: questa prima fase include entrambi attraverso il launcher locale.
 - Eventuale distribuzione oltre il launcher locale. L'avvio locale aggiorna la CLI e risolve Luna dal catalogo nativo; Haiku usa l'alias della CLI corrente.

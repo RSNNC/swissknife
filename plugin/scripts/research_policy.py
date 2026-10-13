@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+from prompt_signals import classify_prompt, explanation_context
 
 CLAUDE_ROLE = "vibe-next:research"
 CODEX_ROLE = "vibe_research"
@@ -13,22 +14,51 @@ def routing_context(runtime):
     role = CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE
     family = "Haiku" if runtime == "claude" else "Luna"
     return (
-        "[vibe-next research] Coordinator rule, for the main conversation only: "
-        f"when the user requests information research anywhere "
-        f"in their prompt, including a research step inside a larger task, you MUST "
-        f"delegate the information gathering to '{role}' on latest {family}. "
-        "Do not perform that research inline or use a different agent/model for it. "
-        "Recognize the actual request in any wording or language; quoted examples, "
-        "negated requests and task notifications are not new research requests. "
-        "For parallel research, give independent questions to separate instances "
-        "of that same role; every researcher uses the same model policy. Wait for "
-        "their evidence before drawing conclusions. Keep judgment and the final "
-        "answer in the main conversation. If more sources are needed, delegate "
-        "again. If the role or latest model is unavailable, report that rather "
-        "than silently substituting another model. "
-        f"If you are already the '{role}' research worker, this delegation is "
-        "already satisfied: gather the sources yourself and do not spawn agents."
+        "[vibe-next routing] Main conversation: requested information research, "
+        f"including research inside a larger task, MUST delegate to '{role}' on latest "
+        f"{family}. Broad/worldwide research needs distinct queries across multiple "
+        "workers of that same role. Wait for evidence; keep judgment here. If unavailable, "
+        "report it; never substitute another model. Recognize requests beyond the local "
+        "hook's phrase list. For unmatched clarification requests, use vibe-explain to "
+        "teach the previous reply's concepts. Quotes, negations and notifications are "
+        f"not requests. Inside '{role}', collect evidence directly; do not spawn agents."
     )
+
+
+def prompt_context(data, runtime):
+    if not real_prompt(data) or data.get("agent_type"):
+        return None
+    signals = classify_prompt(data["prompt"])
+    parts = []
+    if signals["research"]:
+        role = CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE
+        family = "Haiku" if runtime == "claude" else "Luna"
+        parts.append(
+            "[vibe-next research: matched] This turn requests information research. "
+            f"You MUST delegate source gathering to '{role}' on latest {family}, "
+            "including any research step inside a larger task. Every research worker "
+            "uses that role/model. Wait for evidence before answering. If the role or "
+            "model is unavailable, report it instead of doing the research inline. "
+            "Require page extraction and an accounted-for inventory for every unique "
+            "search-result URL; summaries and snippet checks alone are insufficient. "
+            "Give workers distinct queries and share already-extracted URLs to avoid "
+            "duplicate reads without dropping URL coverage. "
+            f"If you are already '{role}', gather directly without spawning agents."
+        )
+        if signals["wide"]:
+            parts.append(
+                "[vibe-next research scope: broad] Main conversation only: split the topic into at least three "
+                "distinct research briefs with different search queries, unless the user "
+                "specified another count. Cover the requested geographic scope and "
+                "independent sources. Assign each brief to a separate instance of the "
+                "research role; parallelize independent work within runtime limits, "
+                "queuing remaining briefs if needed. Do not merely repeat one query. "
+                "Combine findings, contradictions, gaps and per-URL inventories after all briefs return. "
+                "Research workers cover their assigned brief directly and never fan out."
+            )
+    if signals["explanation"]:
+        parts.append(explanation_context())
+    return "\n\n".join(parts) or None
 
 
 def output(event, **fields):
@@ -52,9 +82,17 @@ def real_prompt(data):
 
 
 def handle(data, runtime, event):
+    if event == "session":
+        if not data.get("agent_type"):
+            return output("SessionStart", additionalContext=routing_context(runtime))
+        return None
     if event == "prompt":
-        if real_prompt(data):
-            return output("UserPromptSubmit", additionalContext=routing_context(runtime))
+        context = prompt_context(data, runtime)
+        if context:
+            return output("UserPromptSubmit", additionalContext=context)
+        return None
+
+    if runtime != "claude":
         return None
 
     tool = data.get("tool_name")
@@ -87,8 +125,8 @@ def handle(data, runtime, event):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runtime", choices=["claude"], required=True)
-    parser.add_argument("--event", choices=["prompt", "tool"], required=True)
+    parser.add_argument("--runtime", choices=["claude", "codex"], required=True)
+    parser.add_argument("--event", choices=["session", "prompt", "tool"], required=True)
     options = parser.parse_args()
     try:
         data = json.load(sys.stdin)

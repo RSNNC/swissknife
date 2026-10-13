@@ -17,6 +17,10 @@ __pycache__/
 .vibe/
 # Generated from the native catalog at launch; never pin a Luna release in Git.
 /.codex/agents/vibe_research.toml
+# Generated prompt hook contains the local checkout path.
+/.codex/hooks.json
+# Shared on-demand skill copied by the launcher.
+/.agents/skills/vibe-explain/SKILL.md
 # Keep legacy private buffers excluded even though telemetry was removed.
 *.telemetry-buffer.jsonl
 *.local

@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -11,10 +12,73 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
-from research_models import latest_luna, model_catalog
+from research_models import latest_luna, model_catalog, metadata_session
 from research_policy import routing_context
 
 MARKER = "# Managed by VIBE NEXT."
+
+
+def codex_prompt_command():
+    return shlex.join([sys.executable, str(ROOT / "plugin" / "scripts" / "research_policy.py"),
+                       "--runtime", "codex", "--event", "prompt"])
+
+
+def codex_stop_command():
+    return shlex.join([sys.executable, str(ROOT / "plugin" / "scripts" / "done_gate.py"),
+                       "--runtime", "codex"])
+
+
+def codex_hook_trust(command, target):
+    # Trust only our exact generated definition for this invocation. Preserve
+    # every existing hook-state setting; never bypass trust for foreign hooks.
+    with metadata_session(command, cwd=target) as request:
+        listing = request(2, "hooks/list", {"cwds": [str(target)]})
+        matches = []
+        for owned_command in (codex_prompt_command(), codex_stop_command()):
+            found = [h for entry in listing["data"] for h in entry.get("hooks", [])
+                     if h.get("command") == owned_command
+                     and h.get("sourcePath") == str(target / ".codex" / "hooks.json")]
+            if len(found) != 1 or (owned_command == codex_prompt_command()
+                                   and not found[0].get("enabled")):
+                raise RuntimeError("A VIBE hook is missing or disabled; no session started")
+            # Native disabling of optional acceptance remains an explicit choice.
+            matches.extend(hook for hook in found if hook.get("enabled"))
+        config = request(3, "config/read", {"cwd": str(target), "includeLayers": True})
+    states = {}
+    for layer in reversed(config.get("layers") or []):
+        if layer.get("disabledReason"):
+            continue
+        for key, settings in ((layer["config"].get("hooks") or {}).get("state") or {}).items():
+            states.setdefault(key, {}).update(settings)
+    for hook in matches:
+        states.setdefault(hook["key"], {})["trusted_hash"] = hook["currentHash"]
+    encoded = []
+    for key, settings in states.items():
+        fields = []
+        for field, value in settings.items():
+            if value is None:
+                continue
+            if not isinstance(value, (str, bool)):
+                raise RuntimeError("Unsupported hook-state setting; refusing to overwrite it")
+            fields.append(f"{json.dumps(field)}={json.dumps(value)}")
+        encoded.append(f"{json.dumps(key)}={{" + ",".join(fields) + "}")
+    return ["-c", "hooks.state={" + ",".join(encoded) + "}"]
+
+
+def managed_guidance(guidance, name, context):
+    start = f"<!-- vibe-next {name} start -->"
+    end = f"<!-- vibe-next {name} end -->"
+    if start in guidance:
+        if end not in guidance:
+            raise RuntimeError(f"Incomplete existing VIBE NEXT {name} guidance block")
+        before, remainder = guidance.split(start, 1)
+        _, after = remainder.split(end, 1)
+        guidance = before.rstrip() + after
+    if context is None:
+        return guidance
+    if not guidance.strip():
+        guidance = "# Project instructions\n"
+    return guidance.rstrip() + "\n\n" + start + "\n" + context + "\n" + end + "\n"
 
 
 def atomic_write(path, content):
@@ -58,13 +122,34 @@ def prepare_codex(target, command):
         raise RuntimeError("Updating web_search would change unrelated project settings")
     guidance_path = target / "AGENTS.md"
     guidance = guidance_path.read_text() if guidance_path.exists() else "# Project instructions\n"
-    start, end = "<!-- vibe-next research start -->", "<!-- vibe-next research end -->"
-    if start in guidance:
-        if end not in guidance:
-            raise RuntimeError("Incomplete existing VIBE NEXT guidance block")
-        before, remainder = guidance.split(start, 1)
-        _, after = remainder.split(end, 1)
-        guidance = before.rstrip() + after
+    guidance = managed_guidance(guidance, "research", routing_context("codex"))
+    # Migrate the former always-loaded explanation policy to an on-demand skill.
+    guidance = managed_guidance(guidance, "explanations", None)
+    skill = target / ".agents" / "skills" / "vibe-explain" / "SKILL.md"
+    skill_text = (ROOT / "plugin" / "skills" / "vibe-explain" / "SKILL.md").read_text()
+    if skill.exists() and "<!-- Managed by VIBE NEXT. -->" not in skill.read_text():
+        raise RuntimeError("vibe-explain already exists and is not managed by VIBE NEXT")
+    hooks_path = target / ".codex" / "hooks.json"
+    hooks = json.loads(hooks_path.read_text()) if hooks_path.exists() else {"hooks": {}}
+    scripts = [str(ROOT / "plugin" / "scripts" / name)
+               for name in ("research_policy.py", "done_gate.py")]
+    for event, groups in list(hooks.get("hooks", {}).items()):
+        kept = []
+        for group in groups:
+            handlers = [handler for handler in group.get("hooks", []) if
+                        not any(script in handler.get("command", "") for script in scripts)]
+            if handlers:
+                kept.append({**group, "hooks": handlers})
+        if kept:
+            hooks["hooks"][event] = kept
+        else:
+            hooks["hooks"].pop(event)
+    hooks.setdefault("hooks", {}).setdefault("UserPromptSubmit", []).append({"hooks": [{
+        "type": "command", "command": codex_prompt_command(), "timeout": 10,
+    }]})
+    hooks["hooks"].setdefault("Stop", []).append({"hooks": [{
+        "type": "command", "command": codex_stop_command(), "timeout": 135,
+    }]})
     template = (ROOT / "codex" / "agents" / "vibe_research.toml.in").read_text()
     instructions = (ROOT / "plugin" / "agents" / "research.md").read_text().split("---", 2)[2].strip()
     agent_text = template.replace("__LATEST_LUNA__", model).replace(
@@ -73,31 +158,10 @@ def prepare_codex(target, command):
     tomllib.loads(agent_text)
     atomic_write(agent, agent_text)
     atomic_write(config_path, config_text)
-    # Native custom-agent model precedence protects Luna without an extra hook.
-    # Remove only research hooks generated by earlier local preparation.
-    hooks_path = target / ".codex" / "hooks.json"
-    if hooks_path.exists():
-        hooks = json.loads(hooks_path.read_text())
-        script = str(ROOT / "plugin" / "scripts" / "research_policy.py")
-        for event, groups in list(hooks.get("hooks", {}).items()):
-            kept = []
-            for group in groups:
-                handlers = [handler for handler in group.get("hooks", []) if
-                            script not in handler.get("command", "")]
-                if handlers:
-                    kept.append({**group, "hooks": handlers})
-            if kept:
-                hooks["hooks"][event] = kept
-            else:
-                hooks["hooks"].pop(event)
-        if hooks.get("hooks"):
-            atomic_write(hooks_path, json.dumps(hooks, indent=2) + "\n")
-        else:
-            hooks_path.unlink()
-    block = start + "\n" + routing_context("codex") + "\n" + end
-    if not guidance.strip():
-        guidance = "# Project instructions\n"
-    atomic_write(guidance_path, guidance.rstrip() + "\n\n" + block + "\n")
+    atomic_write(skill, skill_text)
+    # Native roles protect Luna; hooks route prompts and run opt-in acceptance.
+    atomic_write(hooks_path, json.dumps(hooks, indent=2) + "\n")
+    atomic_write(guidance_path, guidance)
     return model
 
 
@@ -120,7 +184,7 @@ def main():
         if options.runtime == "codex":
             # The user explicitly launches this integration for this directory.
             # Scope project trust to this invocation, preserving user config.
-            command += ["-c", f'projects.{json.dumps(str(target))}.trust_level="trusted"']
+            command += ["-c", 'projects={' + json.dumps(str(target)) + '={trust_level="trusted"}}']
             model = prepare_codex(target, command)
             print(f"vibe-next researcher: {model}", file=sys.stderr)
         else:
@@ -130,11 +194,12 @@ def main():
                 "ANTHROPIC_BASE_URL",
             )):
                 raise RuntimeError("Remove Claude model/provider overrides before using native Haiku latest")
-            extra = ["--plugin-dir", str(ROOT / "plugin"), "--append-system-prompt",
-                     routing_context("claude"), *extra]
+            extra = ["--plugin-dir", str(ROOT / "plugin"), *extra]
         if options.prepare_only:
             print("Research configured; no model session started.")
             return 0
+        if options.runtime == "codex":
+            command += codex_hook_trust(command, target)
         os.chdir(target)
         os.execvp(command[0], [*command, *extra])
     except (OSError, RuntimeError, ValueError) as error:

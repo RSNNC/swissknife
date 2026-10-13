@@ -1,13 +1,13 @@
 {
-  "description": "Research requests are delegated to latest Haiku. Legacy behavioral detectors and blanket model forcing removed. Existing project utilities remain independent.",
+  "description": "Local prompt signals route research and clarification; semantic fallback covers other wording. No telemetry.",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/auto-pull-main-detect.sh\"",
-            "timeout": 15
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" session",
+            "timeout": 10
           }
         ]
       }
@@ -30,16 +30,6 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" tool",
-            "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/stale-edit-detect.sh\"",
             "timeout": 15
           }
         ]

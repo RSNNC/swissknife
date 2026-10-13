@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Read Codex's native model catalog without starting a model turn."""
+"""Read native Codex model/hook metadata without starting a model turn."""
 import json
 import re
 import selectors
 import subprocess
 import time
+from contextlib import contextmanager
 
 
 def luna_version(model):
@@ -33,7 +34,8 @@ def latest_luna(models):
     return max(candidates)[1]
 
 
-def model_catalog(command, timeout=30, cwd=None):
+@contextmanager
+def metadata_session(command, timeout=30, cwd=None):
     process = subprocess.Popen(
         [*command, "app-server"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL, text=True, cwd=cwd,
@@ -61,13 +63,29 @@ def model_catalog(command, timeout=30, cwd=None):
             if message.get("id") != request_id:
                 continue
             if "error" in message:
-                raise RuntimeError("Codex rejected a model metadata request")
+                raise RuntimeError(f"Codex rejected {method} metadata")
             return message["result"]
-        raise RuntimeError("Codex model discovery timed out")
+        raise RuntimeError(f"Codex {method} metadata timed out")
 
     try:
-        request(1, "initialize", {"clientInfo": {"name": "vibe_next", "version": "0.35.0"}})
+        request(1, "initialize", {"clientInfo": {"name": "vibe_next", "version": "0.38.0"},
+                                  "capabilities": {"experimentalApi": True}})
         send({"method": "initialized", "params": {}})
+        yield request
+    finally:
+        selector.close()
+        process.terminate()
+        try:
+            process.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+        for stream in (process.stdin, process.stdout):
+            stream.close()
+
+
+def model_catalog(command, timeout=30, cwd=None):
+    with metadata_session(command, timeout, cwd) as request:
         models, cursor, seen = [], None, set()
         for page in range(100):
             params = {"limit": 100, "includeHidden": False}
@@ -84,13 +102,3 @@ def model_catalog(command, timeout=30, cwd=None):
                 raise RuntimeError("Codex repeated a model catalog cursor")
             seen.add(cursor)
         raise RuntimeError("Codex model catalog exceeded the pagination limit")
-    finally:
-        selector.close()
-        process.terminate()
-        try:
-            process.wait(timeout=3)
-        except subprocess.TimeoutExpired:
-            process.kill()
-            process.wait()
-        for stream in (process.stdin, process.stdout):
-            stream.close()

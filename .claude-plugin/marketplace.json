@@ -5,13 +5,13 @@
     "email": "org-j@users.noreply.github.com"
   },
   "metadata": {
-    "description": "Research delegation for Claude Code: latest Haiku researchers, concise evidence and scoped model protection."
+    "description": "Hybrid prompt routing for research and teaching explanations."
   },
   "plugins": [
     {
       "name": "vibe-next",
       "source": "./plugin",
-      "description": "Delegate requested information research to latest Haiku. Legacy behavioral detectors and blanket model forcing removed. Telemetry recording and GitHub exports removed.",
+      "description": "Hybrid research and teaching: latest Haiku/Luna researchers extract every result URL; local prompt signals and semantic fallback; opt-in project acceptance; no telemetry.",
       "author": {
         "name": "org-j"
       },
@@ -22,14 +22,15 @@
         "research",
         "haiku",
         "delegation",
-        "context-efficiency"
+        "context-efficiency",
+        "plain-language"
       ],
       "category": "development-workflow",
       "tags": [
         "research",
         "model-routing"
       ],
-      "version": "0.35.1"
+      "version": "0.38.0"
     }
   ]
 }

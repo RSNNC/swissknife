@@ -36,3 +36,5 @@ La configurazione del ricercatore deve selezionare esplicitamente Luna; il model
 ## Stato della rifondazione
 
 La prima implementazione è presente in v0.35.0. `tools/vibe.py` avvia la CLI corrente: Haiku usa il suo alias nativo; Luna viene selezionata dal catalogo Codex e configurata nel ruolo nativo. La selezione latest è aggiornata a ogni avvio del launcher. Il modello interpreta l'intento di ricerca attraverso la regola del coordinatore; gli hook non effettuano lo spawn da soli. Sono state eseguite verifiche di integrazione, senza benchmark o telemetria come condizioni di mantenimento. Le installazioni globali non sono state aggiornate; per usare il nuovo percorso seguire il README.
+
+Aggiornamento v0.37.0: segnali comuni in italiano/inglese attivano UserPromptSubmit nei due runtime. Le richieste broad/worldwide ricevono istruzioni per filoni e query distinti; ogni worker mantiene Haiku/Luna latest. Una regola breve copre formulazioni fuori dal matcher. Il codice consegna le istruzioni; lo spawn e la pianificazione sono eseguiti dal coordinatore.

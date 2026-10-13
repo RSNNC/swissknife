@@ -10,6 +10,7 @@ import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
@@ -40,7 +41,7 @@ def catalog(model="gpt-6-luna"):
 class ResearchPolicy(unittest.TestCase):
     def test_request_inside_mixed_prompt_does_not_need_a_build_cue(self):
         for prompt in ["Fai una ricerca sul web", "Prima sistema il testo, poi cerca informazioni aggiornate",
-                       "Look up the alternatives and then explain them", "调查一下这个框架的最新资料"]:
+                       "Look up the alternatives and then explain them"]:
             result = hook("prompt", {"prompt": prompt})
             self.assertIn("MUST delegate", result["hookSpecificOutput"]["additionalContext"])
 
@@ -85,9 +86,16 @@ class ResearchPolicy(unittest.TestCase):
     def test_native_configuration_is_repeatable_and_preserves_existing_guidance(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
-            (target / "AGENTS.md").write_text("# Existing guidance\nPreserve the API contract.\n")
+            (target / "AGENTS.md").write_text(
+                "# Existing guidance\nPreserve the API contract.\n\n"
+                "<!-- vibe-next explanations start -->\nOld always-on explanation guide.\n"
+                "<!-- vibe-next explanations end -->\n")
             (target / ".codex").mkdir()
             (target / ".codex" / "config.toml").write_text('model = "gpt-6.1-sol"\nweb_search = "cached"\n[agents]\nmax_concurrent_threads_per_session = 3\n')
+            (target / ".codex" / "hooks.json").write_text(json.dumps({"hooks": {
+                "Stop": [{"hooks": [{"type": "command", "command": "echo foreign-stop"}]}],
+                "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "echo foreign-prompt"}]}],
+            }}))
             for model in ["gpt-6-luna", "gpt-6.1-luna"]:
                 with patch.object(launcher, "model_catalog", return_value=catalog(model)):
                     self.assertEqual(launcher.prepare_codex(target, ["codex"]), model)
@@ -102,8 +110,18 @@ class ResearchPolicy(unittest.TestCase):
             guidance = (target / "AGENTS.md").read_text()
             self.assertIn("Preserve the API contract.", guidance)
             self.assertEqual(guidance.count("<!-- vibe-next research start -->"), 1)
+            self.assertNotIn("<!-- vibe-next explanations start -->", guidance)
+            self.assertNotIn("Old always-on explanation guide.", guidance)
+            self.assertEqual((target / ".agents" / "skills" / "vibe-explain" / "SKILL.md").read_text(),
+                             (ROOT / "plugin" / "skills" / "vibe-explain" / "SKILL.md").read_text())
             self.assertIn("latest Luna", guidance)
-            self.assertFalse((target / ".codex" / "hooks.json").exists())
+            hooks = json.loads((target / ".codex" / "hooks.json").read_text())["hooks"]
+            prompt_commands = [h["command"] for group in hooks["UserPromptSubmit"] for h in group["hooks"]]
+            self.assertEqual(prompt_commands.count(launcher.codex_prompt_command()), 1)
+            self.assertIn("echo foreign-prompt", prompt_commands)
+            self.assertEqual(hooks["Stop"][0]["hooks"][0]["command"], "echo foreign-stop")
+            stop_commands = [h["command"] for group in hooks["Stop"] for h in group["hooks"]]
+            self.assertEqual(stop_commands.count(launcher.codex_stop_command()), 1)
 
     def test_unmanaged_research_role_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -115,6 +133,72 @@ class ResearchPolicy(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     launcher.prepare_codex(target, ["codex"])
             self.assertIn('model = "custom"', path.read_text())
+
+    def test_unmanaged_explanation_skill_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            path = target / ".agents" / "skills" / "vibe-explain" / "SKILL.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("Existing project skill.\n")
+            with patch.object(launcher, "model_catalog", return_value=catalog()):
+                with self.assertRaises(RuntimeError):
+                    launcher.prepare_codex(target, ["codex"])
+            self.assertEqual(path.read_text(), "Existing project skill.\n")
+            self.assertFalse((target / "AGENTS.md").exists())
+            self.assertFalse((target / ".codex" / "config.toml").exists())
+
+    def test_scoped_trust_preserves_foreign_hashes_and_disabled_settings(self):
+        target = Path("/project with spaces")
+        original = {"foreign": {"enabled": False, "trusted_hash": "old-hash"}}
+
+        @contextmanager
+        def session(*args, **kwargs):
+            def request(i, method, params):
+                if method == "hooks/list":
+                    return {"data": [{"hooks": [{"command": launcher.codex_prompt_command(),
+                        "sourcePath": str(target / ".codex" / "hooks.json"), "enabled": True,
+                        "key": "our.project:prompt", "currentHash": "our-current-hash"},
+                        {"command": launcher.codex_stop_command(),
+                         "sourcePath": str(target / ".codex" / "hooks.json"), "enabled": True,
+                         "key": "our.project:stop", "currentHash": "our-stop-hash"}]}]}
+                return {"layers": [{"config": {"hooks": {"state": original}}}]}
+            yield request
+
+        with patch.object(launcher, "metadata_session", session):
+            flags = launcher.codex_hook_trust(["codex"], target)
+        state = tomllib.loads(flags[1])["hooks"]["state"]
+        self.assertEqual(state["foreign"], original["foreign"])
+        self.assertEqual(state["our.project:prompt"]["trusted_hash"], "our-current-hash")
+        self.assertEqual(state["our.project:stop"]["trusted_hash"], "our-stop-hash")
+        self.assertEqual(original, {"foreign": {"enabled": False, "trusted_hash": "old-hash"}})
+
+    def test_optional_native_acceptance_disable_is_preserved_but_routing_is_required(self):
+        target = Path("/project")
+        for prompt_enabled in (True, False):
+            @contextmanager
+            def session(*args, **kwargs):
+                def request(i, method, params):
+                    if method == "hooks/list":
+                        return {"data": [{"hooks": [
+                            {"command": launcher.codex_prompt_command(),
+                             "sourcePath": str(target / ".codex/hooks.json"),
+                             "enabled": prompt_enabled, "key": "our:prompt", "currentHash": "p"},
+                            {"command": launcher.codex_stop_command(),
+                             "sourcePath": str(target / ".codex/hooks.json"),
+                             "enabled": False, "key": "our:stop", "currentHash": "s"}]}]}
+                    return {"layers": [{"config": {"hooks": {"state": {
+                        "our:stop": {"enabled": False, "trusted_hash": "old-stop-hash"}}}}}]}
+                yield request
+            with patch.object(launcher, "metadata_session", session):
+                if not prompt_enabled:
+                    with self.assertRaises(RuntimeError):
+                        launcher.codex_hook_trust(["codex"], target)
+                else:
+                    flags = launcher.codex_hook_trust(["codex"], target)
+                    state = tomllib.loads(flags[1])["hooks"]["state"]
+                    self.assertEqual(state["our:stop"],
+                                     {"enabled": False, "trusted_hash": "old-stop-hash"})
+                    self.assertEqual(state["our:prompt"]["trusted_hash"], "p")
 
 
 if __name__ == "__main__":

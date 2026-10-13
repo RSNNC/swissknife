@@ -74,20 +74,13 @@ if os.path.isdir(agents_dir):
         m = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
         ok = bool(m) and "name:" in m.group(1) and "description:" in m.group(1)
         check(f"agents/{fn} frontmatter", ok)
-        # v0.29.0: the executor must NOT be able to spawn subagents. Root cause of
-        # the "executor morto dopo 1 sola azione" hang (2026-06-29, session
-        # reasonance-next/253499be): Sonnet delegated to a nested background Agent
-        # then went idle waiting for a completion notification that never reaches a
-        # background parent. The deterministic fix (not a prompt plea) is a tools
-        # allowlist that excludes Agent/Task; this guards against a regression to
-        # all-tools or a re-added Agent. See memory project_executor_nested_agent_hang.
-        if fn == "executor.md" and m:
-            fm = m.group(1)
-            tools_line = next((l for l in fm.splitlines() if l.strip().startswith("tools:")), "")
-            tools = {t.strip() for t in tools_line.split(":", 1)[1].split(",")} if ":" in tools_line else set()
-            check("agents/executor.md has a tools allowlist", bool(tools), tools_line)
-            check("agents/executor.md tools exclude Agent/Task",
-                  bool(tools) and not (tools & {"Agent", "Task"}), tools_line)
+
+check("only research is installed as a plugin agent",
+      set(os.listdir(agents_dir)) == {"research.md"})
+active_commands = [h["command"] for groups in hooks.get("hooks", {}).values()
+                   for group in groups for h in group.get("hooks", [])]
+check("retired file/Git detectors are outside active hooks",
+      not any("stale-edit" in cmd or "auto-pull" in cmd for cmd in active_commands))
 
 print(f"\n{'ALL PASS' if not failures else str(len(failures)) + ' FAILURES'}")
 sys.exit(1 if failures else 0)
