@@ -63,6 +63,37 @@ class PromptRouting(unittest.TestCase):
             self.assertEqual(hook(runtime, {"prompt": "spiegami", "isMeta": True}), "")
             self.assertEqual(hook(runtime, {"prompt": "research xyz", "agent_type": "worker"}), "")
 
+    def test_design_work_loads_the_design_system_skill_in_both_runtimes(self):
+        prompts = ["sistema l'impaginazione della home", "aggiungi un popup di conferma",
+                   "controlla su tutti i device", "manca l'animazione", "rendilo più elegante",
+                   "Fammi il design system completo", "Fix the layout on mobile",
+                   "the button looks off", "Rifai la UI della dashboard", "make it more elegant"]
+        for runtime, load in [("claude", "Skill tool (vibe-next:design-system-generator)"),
+                              ("codex", ".agents/skills/design-system-generator/SKILL.md")]:
+            for prompt in prompts:
+                with self.subTest(runtime=runtime, prompt=prompt):
+                    context = hook(runtime, {"prompt": prompt})
+                    self.assertIn("[vibe-next design: matched]", context)
+                    self.assertIn(load, context)
+                    self.assertNotIn("[vibe-next research: matched]", context)
+
+    def test_design_signal_ignores_file_names_quotes_negations_and_other_work(self):
+        for prompt in ["Modifica button.js e layout.py", "Aggiorna `layout.css`", "Run the tests",
+                       "Non toccare l'interfaccia, sistema solo il backend", "Don't touch the UI",
+                       'Aggiungi il trigger "popup"', "Pusha la nuova versione", "Implementa il form"]:
+            with self.subTest(prompt=prompt):
+                self.assertFalse(classify_prompt(prompt)["design"])
+                self.assertNotIn("[vibe-next design: matched]", hook("claude", {"prompt": prompt}))
+        self.assertEqual(hook("claude", {"prompt": "sistema il layout", "agent_type": "worker"}), "")
+        self.assertEqual(hook("claude", {"prompt": "<task-notification>sistema il layout</task-notification>"}), "")
+
+    def test_design_and_research_can_be_requested_together_and_fallback_names_the_skill(self):
+        context = hook("claude", {"prompt": "Fai una ricerca sui vincitori Webby e poi rifai il layout"})
+        self.assertIn("[vibe-next research: matched]", context)
+        self.assertIn("[vibe-next design: matched]", context)
+        for runtime in ["claude", "codex"]:
+            self.assertIn("design-system-generator", routing_context(runtime))
+
     def test_negation_is_local_and_both_workflows_can_be_requested_together(self):
         for prompt in ["Non fare una ricerca; spiegami il risultato precedente",
                        "Don't do research; explain this", "Spiegami la ricerca su xyz",

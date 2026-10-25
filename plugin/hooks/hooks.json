@@ -1,5 +1,5 @@
 {
-  "description": "Local prompt signals route research and clarification; semantic fallback covers other wording. No telemetry.",
+  "description": "Local prompt signals route research, clarification and design work; semantic fallback covers other wording. No telemetry.",
   "hooks": {
     "SessionStart": [
       {

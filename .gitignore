@@ -36,3 +36,5 @@ corpus/
 
 # Vendored prior-art clones for study (own git history, never ours to commit)
 references/
+# Shared on-demand skill folders copied by the launcher.
+/.agents/skills/design-system-generator/

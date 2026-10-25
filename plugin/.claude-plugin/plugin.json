@@ -1,7 +1,7 @@
 {
   "name": "vibe-next",
-  "version": "0.38.0",
-  "description": "Hybrid research and teaching: latest Haiku/Luna researchers extract every result URL; local prompt signals and semantic fallback; opt-in project acceptance; no telemetry.",
+  "version": "0.39.0",
+  "description": "Hybrid research and teaching: latest Haiku/Luna researchers extract every result URL; local prompt signals and semantic fallback; opt-in project acceptance; no telemetry; design-system-generator skill.",
   "author": {
     "name": "org-j"
   },
@@ -12,6 +12,7 @@
     "haiku",
     "delegation",
     "context-efficiency",
-    "plain-language"
+    "plain-language",
+    "design-system"
   ]
 }

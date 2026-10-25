@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officina Verdi — Prenota un intervento</title>
+<link rel="stylesheet" href="stile.css">
+<style>
+  .pagina { display: grid; grid-template-columns: 1fr 340px; gap: 32px; max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .lato .riquadro { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 16px; }
+  .badge { display: inline-block; padding: 2px 10px; border: 1px solid #1f6f50; border-radius: 999px; color: #1f6f50; font-size: 12px; }
+  .barra-prenota { position: fixed; bottom: 0; left: 0; right: 0; background: #1f6f50; color: #fff; padding: 12px; text-align: center; }
+  @media (min-width: 800px) { .barra-prenota { display: none; } }
+  @media (max-width: 800px) { .pagina { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="testata">
+  <b class="logo">Officina Verdi</b>
+  <nav><a href="#servizi">Servizi</a> <a href="#orari">Orari</a> <a href="#dove">Dove siamo</a></nav>
+</header>
+<div class="pagina">
+  <main>
+    <h1>Prenota un intervento</h1>
+    <p>Scegli il servizio e il giorno: ti confermiamo l'orario entro 2 ore lavorative.</p>
+    <section id="servizi">
+      <h2>Servizi <span class="badge">Novità: ricarica auto elettriche</span></h2>
+      <ul class="servizi">
+        <li><b>Tagliando</b> <span>da 120 €</span> <span>durata 90 minuti</span></li>
+        <li><b>Cambio gomme</b> <span>da 40 €</span> <span>durata 45 minuti</span></li>
+        <li><b>Revisione</b> <span>79 €</span> <span>durata 60 minuti</span></li>
+        <li><b>Climatizzatore</b> <span>da 65 €</span> <span>durata 30 minuti</span></li>
+      </ul>
+    </section>
+    <section id="orari">
+      <h2>Orari</h2>
+      <p>Dal lunedì al venerdì 08:30–12:30 e 14:00–18:30, il sabato 08:30–12:00. Chiusi dal 10 agosto al 24 agosto.</p>
+    </section>
+    <button class="prenota" type="button" data-apri>Prenota</button>
+  </main>
+  <aside class="lato">
+    <div class="riquadro"><b>Hai domande?</b><p>Chiamaci allo 0444 000000.</p></div>
+  </aside>
+</div>
+<div class="barra-prenota"><button type="button" data-apri>Prenota ora</button></div>
+<dialog id="prenota">
+  <h2>Prenota</h2>
+  <label>Servizio <select><option>Tagliando</option><option>Cambio gomme</option><option>Revisione</option></select></label>
+  <label>Giorno <input type="date"></label>
+  <div class="azioni"><button type="button" data-chiudi>Annulla</button><button type="button" data-chiudi>Conferma la prenotazione</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

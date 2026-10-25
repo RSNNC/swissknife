@@ -1,0 +1,84 @@
+// Controprove del confine fra metodo e scelte del progetto: pagine e fogli di stile temporanei, nessun progetto toccato.
+// Gli strumenti devono trovare il difetto messo apposta, e le scelte di progetto-a non devono scattare fuori da progetto-a.
+// Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/profili-test.mjs
+// (senza PLAYWRIGHT si fanno solo le prove dei sorgenti, che non aprono un browser)
+import {mkdtempSync, writeFileSync, rmSync, readFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, resolve, dirname} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const qui = dirname(fileURLToPath(import.meta.url));
+const root = mkdtempSync(join(tmpdir(), 'metodo-profili-')); let n = 0;
+const lancia = (strumento, config, args = []) => {
+  writeFileSync(join(root, 'config.mjs'), `export default ${JSON.stringify(config)}`);
+  return spawnSync(process.execPath, [resolve(qui, strumento), ...args], {encoding: 'utf8', cwd: root, env: {...process.env, METODO_CONFIG: join(root, 'config.mjs')}});
+};
+const prova = (nome, fatto) => { fatto(); n++; console.log(`ok  ${nome}`); };
+try {
+  // ---------- controlla-sorgenti: la fonte unica sempre, i vincoli estetici solo se dichiarati ----------
+  writeFileSync(join(root, 'tokens.css'), ':root{--font:serif;--font-titoli:sans-serif;--sfoca:8px;--ink:#123456}');
+  writeFileSync(join(root, 'index.html'), '<meta name="text-scale" content="scale"><main>Catalogo</main>');
+  const buono = '.a{font-family:var(--font-titoli);backdrop-filter:blur(var(--sfoca));color:var(--ink)}.b{font-family:var(--font)}';
+  const sorgenti = (profilo, css, vincoli) => { writeFileSync(join(root, 'stile.css'), css); return lancia('controlla-sorgenti.mjs', {profilo, sorgenti: {token: join(root, 'tokens.css'), css: [join(root, 'stile.css')], html: [join(root, 'index.html')], pagine: [], script: [], ...(vincoli ? {vincoli} : {})}}); };
+  prova('sorgenti: due caratteri e una sfocatura dai token passano in un progetto qualsiasi', () => { const r = sorgenti('progetto', buono); assert.equal(r.status, 0, r.stdout); });
+  prova('sorgenti: con il profilo progetto-a gli stessi fogli no (sfocatura, secondo carattere)', () => { const r = sorgenti('progetto-a', buono); assert.equal(r.status, 1); assert.match(r.stdout, /sfocatura/); assert.match(r.stdout, /un carattere solo/); });
+  prova('sorgenti: un colore scritto a mano è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{color:#abcdef}'); assert.equal(r.status, 1); assert.match(r.stdout, /colore scritto a mano/); });
+  prova('sorgenti: un carattere scritto a mano è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{font-family:Georgia,serif}'); assert.equal(r.status, 1); assert.match(r.stdout, /carattere scritto a mano/); });
+  prova('sorgenti: un vincolo dichiarato dal progetto scatta da solo, senza gli altri di progetto-a', () => { const r = sorgenti('progetto', buono, {effettiVietati: true}); assert.equal(r.status, 1); assert.match(r.stdout, /sfocatura/); assert.doesNotMatch(r.stdout, /un carattere/); });
+  prova('sorgenti: una variabile che non esiste nei token è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{color:var(--inesistente)}'); assert.equal(r.status, 1); assert.match(r.stdout, /non definita/); });
+
+  // ---------- controlla-lingue: forma, chiavi, link ed e-mail uguali alla lingua di partenza ----------
+  const diz = (cartella, it, en) => { const d = join(root, cartella); spawnSync('mkdir', ['-p', d]); writeFileSync(join(d, 'it.mjs'), `export default ${it}`); writeFileSync(join(d, 'en.mjs'), `export default ${en}`); return spawnSync(process.execPath, [resolve(qui, 'controlla-lingue.mjs'), d], {encoding: 'utf8'}); };
+  const itDiz = `{id: 'stato', testo: 'Leggi [la guida](/guida) o scrivi a aiuto@esempio.it', conta: n => n + ' giorni'}`;
+  prova('lingue: una traduzione fedele passa', () => { const r = diz('l1', itDiz, `{id: 'stato', testo: 'Read [the guide](/guida) or write to aiuto@esempio.it', conta: n => n + ' days'}`); assert.equal(r.status, 0, r.stdout); });
+  prova('lingue: chiave tradotta, link cambiato, e-mail persa e numero ignorato sono errori', () => { const r = diz('l2', itDiz, `{id: 'status', testo: 'Read [the guide](/guide)', conta: n => 'days'}`); assert.equal(r.status, 1); assert.match(r.stdout, /non si traduce/); assert.match(r.stdout, /i link/); assert.match(r.stdout, /e-mail/); assert.match(r.stdout, /non usa n/); });
+
+  if (!process.env.PLAYWRIGHT) { console.log('PLAYWRIGHT non indicato: saltate le prove nel browser'); }
+  else {
+    const base = pathToFileURL(root + '/').href;
+    const pagina = (nome, html) => writeFileSync(join(root, nome), `<!doctype html><html lang="it"><meta charset="utf-8"><body>${html}</body></html>`);
+    // ---------- pulsanti-finti: l'aspetto si impara dai pulsanti veri ----------
+    const pieno = 'background:#224466;color:#fff;border:0;border-radius:4px;padding:8px 16px;font:16px sans-serif';
+    const progetto-a = 'border:1px solid #333;border-radius:999px;padding:6px 14px;font:16px sans-serif';
+    pagina('finti-si.html', `<button style="${pieno}">Salva</button><p><span style="${pieno};display:inline-block">Continua</span></p>`);
+    pagina('finti-no.html', `<button style="${pieno}">Salva</button><p><span style="display:inline-block;padding:8px">Continua</span></p>`);
+    pagina('finti-capsula.html', `<button style="${pieno}">Salva</button><p><span style="${progetto-a};display:inline-block">Stato</span></p>`);
+    const finti = (file, profilo) => lancia('pulsanti-finti-qa.mjs', {base, profilo, pagine: [{nome: file, url: file}], attesa: 50});
+    prova('pulsanti finti: trova la scritta con l\'aspetto dei pulsanti veri del progetto (pieni, senza bordo)', () => { const r = finti('finti-si.html', 'progetto'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Continua/); });
+    prova('pulsanti finti: niente da dire se la scritta non ha quell\'aspetto', () => { const r = finti('finti-no.html', 'progetto'); assert.equal(r.status, 0, r.stdout + r.stderr); });
+    prova('pulsanti finti: la capsula con il bordo non è un pulsante in un progetto che fa i pulsanti pieni', () => { const r = finti('finti-capsula.html', 'progetto'); assert.equal(r.status, 0, r.stdout + r.stderr); });
+    prova('pulsanti finti: con il profilo progetto-a la stessa capsula sì', () => { const r = finti('finti-capsula.html', 'progetto-a'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Stato/); });
+    // ---------- sopra-qa: il generale sempre, lo spegnersi solo se dichiarato ----------
+    const corpo = '<main><section><h1>Pagina</h1><p>Testo</p></section><nav style="position:fixed;bottom:0;left:0;right:0;background:#eee">Barra</nav></main>';
+    pagina('sopra-semplice.html', corpo);
+    pagina('sopra-spegne.html', `<style>:root:has(dialog:modal) body > :not(dialog) > :not(dialog){filter:grayscale(1)}</style>${corpo}`);
+    pagina('sopra-resta.html', `${corpo}<script>new MutationObserver(m=>{if(document.querySelector('dialog'))document.querySelector('section').style.opacity='.5'}).observe(document.body,{childList:true})</script>`);
+    const sopra = (file, extra) => lancia('sopra-qa.mjs', {base, pagine: [{nome: file, url: file}], attesa: 50, ...extra}, ['chromium']);
+    prova('sopra: una pagina senza spegnersi passa in un progetto che non l\'ha scelto', () => { const r = sopra('sopra-semplice.html', {profilo: 'progetto'}); assert.equal(r.status, 0, r.stdout + r.stderr); });
+    prova('sopra: la stessa pagina non passa se il progetto ha scelto di spegnere il resto', () => { const r = sopra('sopra-semplice.html', {dietro: 'filtro'}); assert.equal(r.status, 1, r.stdout); assert.match(r.stdout, /pezzi spenti 0/); });
+    prova('sopra: con lo spegnersi fatto bene passa anche con il profilo progetto-a', () => { const r = sopra('sopra-spegne.html', {profilo: 'progetto-a'}); assert.equal(r.status, 0, r.stdout + r.stderr); });
+    prova('sopra: una pagina che non torna com\'era dopo la chiusura è un difetto ovunque', () => { const r = sopra('sopra-resta.html', {profilo: 'progetto'}); assert.equal(r.status, 1, r.stdout); assert.match(r.stdout, /torna com'era/); });
+    // ---------- misura-vincitori e aggrega: valori noti su una pagina di prova ----------
+    pagina('vincitore.html', `<style>body{margin:0;background:#f5efe3;font:18px/1.5 sans-serif}header{position:sticky;top:0;height:60px;background:#fff}h1{font-size:48px}p{width:600px}
+      .pill{background:#3355ee;color:#fff;border:0;border-radius:999px;height:48px;padding:0 24px;transition:background .2s,transform .4s}.sq{background:#3355ee;color:#fff;border:0;border-radius:6px;height:48px;padding:0 24px}
+      .prima{position:relative;display:inline-block;height:40px;padding:0 20px;line-height:40px;color:#fff}.prima::before{content:"";position:absolute;inset:0;z-index:-1;background:#072929;border-radius:100000px}
+      .scheda{width:300px;height:200px;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.15)}.vetro{backdrop-filter:blur(10px);background-image:linear-gradient(#fff8,#fff2);width:300px;height:100px}
+      .barra{position:fixed;bottom:0;left:0;right:0;height:64px;background:#fff}</style>
+      <header>Testata</header><main><h1>Titolo</h1><p>Un paragrafo abbastanza lungo da contare come testo corrente, con più di ottanta lettere dentro, per la misura.</p>
+      <button class="pill">Avanti</button><button class="pill">Ancora</button><button class="sq">Quadrato</button><a class="prima" href="#">Prenota</a>
+      <div class="scheda"></div><div class="vetro"></div></main><div class="barra"><a href="#">Vai</a></div>`);
+    writeFileSync(join(root, 'vincitori.json'), JSON.stringify([{nome: 'prova', url: base + 'vincitore.html', attesa: 200}]));
+    const mv = spawnSync(process.execPath, [resolve(qui, 'misura-vincitori.mjs'), join(root, 'vincitori.json'), join(root, 'misure'), '--rifai'], {encoding: 'utf8', cwd: root});
+    const m = JSON.parse(readFileSync(join(root, 'misure', 'prova.json'), 'utf8'));
+    prova('misura-vincitori: pillole (anche disegnate con ::before), raggi di pulsanti e schede', () => { assert.equal(mv.status, 0, mv.stderr); assert.equal(m.computer.forme.pulsanti, 4); assert.equal(m.computer.forme.quotaPillole, 0.75); assert.equal(m.computer.forme.raggioPulsanti, 6); assert.equal(m.computer.forme.raggioSchede, 12); });
+    prova('misura-vincitori: materiali, colore, tipografia, impaginazione, movimento', () => { const c = m.computer;
+      assert.deepEqual([c.materiali.sfocature, c.materiali.gradienti, c.materiali.ombreMorbide], [1, 1, 1]); assert.equal(c.colore.fondo, '#f5efe3'); assert.equal(c.colore.fondoCaldo, true); assert.equal(c.colore.accento, '#3355ee');
+      assert.equal(c.tipografia.h1, 48); assert.equal(c.tipografia.testo, 18); assert.equal(c.impaginazione.sticky, 1); assert.equal(c.impaginazione.larghezzaTesto, 600); assert.equal(c.movimento.durataMediana, 300); assert.equal(m.telefono.impaginazione.azioneFermaInBasso, true); });
+    prova('aggrega: dalle misure dei siti alle tendenze e alle misure dell\'edizione', () => { const r = spawnSync(process.execPath, [resolve(qui, 'storico.mjs'), 'aggrega', join(root, 'misure'), '2027'], {encoding: 'utf8'}); assert.equal(r.status, 0, r.stderr);
+      const a = JSON.parse(r.stdout); assert.equal(a.tendenze.find(x => x.id === 'pulsanti-a-pillola').siti, 1); assert.equal(a.tendenze.find(x => x.id === 'fondo-caldo-color-carta').siti, 1); assert.equal(a.misure.find(x => x.id === 'raggio-delle-schede').valore, 12); });
+    pagina('finti-prima.html', `<style>.p{position:relative;display:inline-block;height:40px;padding:0 20px;line-height:40px}.p::before{content:"";position:absolute;inset:0;z-index:-1;background:#072929;border-radius:999px}</style><a class="p" href="#">Vero</a><p><span class="p">Finto</span></p>`);
+    prova('pulsanti finti: riconosce l\'aspetto anche quando il fondo lo disegna ::before', () => { const r = finti('finti-prima.html', 'progetto'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Finto/); assert.doesNotMatch(r.stdout, /Vero/); });
+  }
+  console.log(`${n} controprove passate: le scelte di progetto-a valgono solo dove sono dichiarate, la fonte unica e il ritorno com'era sempre.`);
+} finally { rmSync(root, {recursive: true, force: true}); }

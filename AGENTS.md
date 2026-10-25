@@ -1,6 +1,6 @@
 # Project instructions
 
-Current decisions and update/install commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.38.0.md).
+Current decisions and update/install commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.38.0.md); the design system skill added in [0.39.0](docs/UPDATE-0.39.0.md).
 Read this for refoundation or deployment work; it supersedes historical plans and memory.
 
 <!-- vibe-next research start -->

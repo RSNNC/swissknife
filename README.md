@@ -238,9 +238,17 @@ removed from the active code. Hybrid prompt routing remains in place: four Claud
 hook commands and two Codex handlers. Historical audits and archived components
 remain available in the documentation.
 
+Version **0.39.0** adds the `design-system-generator` skill: the method for creating and
+maintaining a complete design system in any project, with its test tools and a yearly
+history of Webby winner trends. It is routed like research: the local matcher
+recognizes interface and design requests and tells the model to load the skill; a
+SessionStart rule covers other wording. Codex projects receive a managed copy from
+the launcher.
+
 ## Documentation
 
 - [Current decisions and install/update commands](docs/UPDATE-0.38.0.md)
+- [The design system skill (0.39.0)](docs/UPDATE-0.39.0.md)
 - [Refoundation decisions](docs/plans/REFOUNDATION-2026-10-12.md)
 - [Research model policy](docs/plans/RESEARCH-MODEL-POLICY-2026-10-12.md)
 - [Research evidence contract](docs/plans/RESEARCH-EVIDENCE-CONTRACT.md)

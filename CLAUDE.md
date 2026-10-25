@@ -2,7 +2,7 @@
 
 **For Claude Code working in this repo: read this first.**
 
-Current decisions and install/update commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.38.0.md).
+Current decisions and install/update commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.38.0.md); the design system skill added in [0.39.0](docs/UPDATE-0.39.0.md).
 This shared note supersedes historical plans and local memories for deployment.
 
 ## What this repo is
@@ -46,6 +46,11 @@ These are carried over from v1 METHODOLOGY (`docs/METHODOLOGY.md`). They survive
   previous assistant reply. Teach unfamiliar definitions and prerequisites.
   Native skill selection is a fallback, not required for recognized signals.
   No always-loaded explanation body, extra explanation agent or format detector.
+- Design skill routing (user decision 2026-10-25): the same matcher recognizes
+  interface/design work in Italian and English (UI, UX, layout, popup, components,
+  motion, design system…), skipping file names, quotes and negations, and injects
+  the instruction to load `design-system-generator` (Claude: Skill tool; Codex:
+  `.agents/skills/design-system-generator/SKILL.md`). The model judges relevance.
 - Claude SessionStart and Codex AGENTS.md carry a short fallback for other wording.
   Recognizing known signals is deterministic; understanding arbitrary wording,
   planning queries, spawning agents and writing explanations remain model work.

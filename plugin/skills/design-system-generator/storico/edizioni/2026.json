@@ -1,0 +1,1342 @@
+{
+ "edizione": 2026,
+ "consultato": "2026-10-20/21",
+ "fonte": "winners.webbyawards.com/2026 e l'API che la alimenta (api.recogmedia.net), schede aperte una per una",
+ "campione": {
+  "descrizione": "Le categorie di mestiere dei gruppi Features & Design e Mobile Features & Design (Websites and Mobile Sites) e App Excellence (Apps, Software & Immersive): Webby Winner della giuria e People's Voice del pubblico. 33 categorie, 55 progetti unici.",
+  "gruppi": [
+   "Features & Design",
+   "Mobile Features & Design",
+   "App Excellence"
+  ],
+  "progetti_unici": 55,
+  "nelle_schede": "30 progetti di 17 categorie visitati da persona con le schede degli elementi (622 righe); gli altri 25 visitati in una seconda passata, senza schede (progetto-a/design-system docs/ricerca-webby-2026/categorie-complete.md)",
+  "chi_ha_raccolto": "ricerca per il design system progetto-a, 20-21 ottobre 2026; ricalcoli e storico il 25 ottobre 2026"
+ },
+ "metodi": [
+  "schede",
+  "visita-progetto-a",
+  "misura-motion-progetto-a"
+ ],
+ "metodi_descritti": {
+  "schede": "visita da persona e scheda degli elementi con le famiglie fisse (riferimenti.md, sezione 3); ricorrenze raggruppate per meccanismo",
+  "visita-progetto-a": "ispezione tecnica della pagina a 1440 e 390 px (progetto-a/design-system docs/ricerca-webby-2026/strumenti/visita.mjs)",
+  "misura-motion-progetto-a": "misura del movimento a 1440 px, con e senza «riduci il movimento» (progetto-a/design-system docs/movimento-misure/misura-motion.mjs)"
+ },
+ "categorie": [
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Data Visualization",
+   "webby": "WWF - Blue Corridors",
+   "pubblico": "Searching for Birds",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Home Page",
+   "webby": "The Renaissance Edition",
+   "pubblico": "Jesko Jets",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Individual Editorial Feature - Ind/Brand/Org",
+   "webby": "The Blue Desert",
+   "pubblico": "2025 Pictures of the Year",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Individual Editorial Feature - Media Company",
+   "webby": "The Age of Incarceration",
+   "pubblico": "Cozy Comfort",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Navigation/Structure",
+   "webby": "Ottografie",
+   "pubblico": "Netflix Ads",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Practices",
+   "webby": "Docusign",
+   "pubblico": null,
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Trend, Insights or Impact Report",
+   "webby": "Pinterest Predicts 2026",
+   "pubblico": null,
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Use of AI",
+   "webby": "Suno Studio",
+   "pubblico": "Google Cloud: A Generative Web Experience",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Use of Animation or Motion Graphics",
+   "webby": "Aether 1",
+   "pubblico": "The Spark",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Use of Photography",
+   "webby": "Foam Talent 2024-2025",
+   "pubblico": "2025 Pictures of the Year",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Use of Video or Moving Image",
+   "webby": "iPhone 17 Pro / 17 Pro Max Product Site",
+   "pubblico": "A Closer Look: The Boteti River",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best User Experience",
+   "webby": "Pentagram Archive",
+   "pubblico": "The Wildlife Society",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best User Interface",
+   "webby": "DICH Fashion",
+   "pubblico": "Google Store",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Visual Design - Aesthetic",
+   "webby": "Igloo Inc",
+   "pubblico": "The Renaissance Edition",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Visual Design - Function",
+   "webby": "FOLLOW.ART",
+   "pubblico": "Affinity Studio Website",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Best Writing (Editorial)",
+   "webby": "Chronically Online Magazine by Manychat",
+   "pubblico": "Lonely Planet's guide to overtourism in Venice",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Features & Design",
+   "nome": "Technical Achievement",
+   "webby": "Bruno's Portfolio",
+   "pubblico": null,
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "nome": "Best Mobile User Experience",
+   "webby": "Beats: Mobile Product Experience",
+   "pubblico": "Wrapped Product Experience",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "nome": "Best Mobile Visual Design - Aesthetic",
+   "webby": "Dunes & Stars",
+   "pubblico": "Lady Gaga - A Digital Home for a Pop Icon",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "nome": "Best Mobile Visual Design - Function",
+   "webby": "LISA",
+   "pubblico": "Google Store",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "nome": "Best Responsive/Adaptive Design for Mobile",
+   "webby": "Pixis",
+   "pubblico": "Lady Gaga",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "nome": "Mobile Innovation & Emerging Tech",
+   "webby": "Keebler \"Meet the Elves\"",
+   "pubblico": null,
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Accessibility & Inclusion",
+   "webby": "Signs",
+   "pubblico": "Bedtime Donations",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Best Practices",
+   "webby": "2026 Special Olympics USA Games Champions Mobile App",
+   "pubblico": null,
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Best Streaming or Media Service",
+   "webby": "The Audible app",
+   "pubblico": "DramaShorts",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Best Use of AI & Machine Learning",
+   "webby": "Beeble AI",
+   "pubblico": "LALAL.AI",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Best User Experience",
+   "webby": "Chase Mobile App",
+   "pubblico": "BandLab",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Best User Interface",
+   "webby": "A More Intuitive OURA App",
+   "pubblico": "theCut",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Best Visual Design - Aesthetic",
+   "webby": "OPERATOR",
+   "pubblico": "Cosmos",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Best Visual Design - Function",
+   "webby": "A More Intuitive OURA App",
+   "pubblico": "The Way Meditation App",
+   "nelle_schede": true
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Connected Products, Wearables, and IoT",
+   "webby": "OURA",
+   "pubblico": null,
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Experimental & Innovation",
+   "webby": "Luna: Storytime reimagined",
+   "pubblico": "Lilo & Stitch: Livestream Stitch (ILM)",
+   "nelle_schede": false
+  },
+  {
+   "gruppo": "App Excellence",
+   "nome": "Technical Achievement",
+   "webby": "Voice AI SDK by Krisp",
+   "pubblico": null,
+   "nelle_schede": false
+  }
+ ],
+ "tendenze": [
+  {
+   "id": "dove-sei-quanto-manca",
+   "nome": "Dove sei e quanto manca, sempre detto (passi, capitoli, linea, conto alla rovescia)",
+   "dimensioni": [
+    "avanzamento"
+   ],
+   "siti": 21,
+   "campione": 30,
+   "categorie": 15,
+   "chi": [
+    "metropolis",
+    "the-way",
+    "affinity",
+    "followart",
+    "chase",
+    "thecut",
+    "oura",
+    "searching-for-birds",
+    "wwf-blue-corridors",
+    "shopify-renaissance",
+    "dunes-stars",
+    "lisa",
+    "google-store",
+    "netflix-ads",
+    "ottografie",
+    "dich-fashion",
+    "aether1",
+    "lady-gaga",
+    "pixis",
+    "operator",
+    "thespark"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 1"
+  },
+  {
+   "id": "corto-subito-lungo-a-richiesta",
+   "nome": "Corto subito, lungo a richiesta, senza perdere il posto",
+   "dimensioni": [
+    "aiuto",
+    "impaginazione"
+   ],
+   "siti": 18,
+   "campione": 30,
+   "categorie": 15,
+   "chi": [
+    "chase",
+    "oura",
+    "affinity",
+    "followart",
+    "chrome-enterprise",
+    "metropolis",
+    "shopify-renaissance",
+    "beats",
+    "dunes-stars",
+    "google-store",
+    "lisa",
+    "bandlab",
+    "pentagram-archive",
+    "searching-for-birds",
+    "pixis",
+    "netflix-ads",
+    "jesko-jets",
+    "igloo-inc"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 2"
+  },
+  {
+   "id": "colore-pieno-per-sezione",
+   "nome": "Un colore pieno per sezione, prodotto o tappa: dice dove sei senza leggere",
+   "dimensioni": [
+    "colore",
+    "navigazione"
+   ],
+   "siti": 18,
+   "campione": 30,
+   "categorie": 14,
+   "chi": [
+    "bandlab",
+    "operator",
+    "the-way",
+    "searching-for-birds",
+    "wwf-blue-corridors",
+    "jesko-jets",
+    "beats",
+    "spotify-wrapped",
+    "dunes-stars",
+    "lady-gaga",
+    "google-store",
+    "netflix-ads",
+    "pixis",
+    "dich-fashion",
+    "affinity",
+    "followart",
+    "chrome-enterprise",
+    "thespark"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 3"
+  },
+  {
+   "id": "azione-principale-ferma",
+   "nome": "L'azione principale ferma sempre nello stesso posto (in basso sotto il pollice, o in una barra fissa)",
+   "dimensioni": [
+    "navigazione",
+    "impaginazione"
+   ],
+   "siti": 16,
+   "campione": 30,
+   "categorie": 13,
+   "chi": [
+    "jesko-jets",
+    "ottografie",
+    "followart",
+    "google-store",
+    "affinity",
+    "pixis",
+    "aether1",
+    "netflix-ads",
+    "thecut",
+    "bandlab",
+    "the-wildlife-society",
+    "lady-gaga",
+    "chase",
+    "oura",
+    "the-way",
+    "cosmos"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 4"
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
+   "dimensioni": [
+    "tipografia"
+   ],
+   "siti": 16,
+   "campione": 30,
+   "categorie": 13,
+   "chi": [
+    "aether1",
+    "beats",
+    "wwf-blue-corridors",
+    "jesko-jets",
+    "shopify-renaissance",
+    "oura",
+    "searching-for-birds",
+    "lady-gaga",
+    "metropolis",
+    "affinity",
+    "followart",
+    "dich-fashion",
+    "spotify-wrapped",
+    "cosmos",
+    "chrome-enterprise",
+    "thespark"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 5"
+  },
+  {
+   "id": "una-cosa-per-schermata",
+   "nome": "Una cosa per schermata, un gesto per passo",
+   "dimensioni": [
+    "impaginazione"
+   ],
+   "siti": 16,
+   "campione": 30,
+   "categorie": 12,
+   "chi": [
+    "chase",
+    "bandlab",
+    "thecut",
+    "the-way",
+    "spotify-wrapped",
+    "metropolis",
+    "aether1",
+    "searching-for-birds",
+    "google-store",
+    "lisa",
+    "affinity",
+    "followart",
+    "dunes-stars",
+    "beats",
+    "jesko-jets",
+    "thespark"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 6"
+  },
+  {
+   "id": "un-colore-per-cio-che-si-tocca",
+   "nome": "Interfaccia neutra e un solo colore che vuol dire «questo si tocca / vai avanti»",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 14,
+   "campione": 30,
+   "categorie": 12,
+   "chi": [
+    "metropolis",
+    "chrome-enterprise",
+    "affinity",
+    "dich-fashion",
+    "netflix-ads",
+    "thecut",
+    "cosmos",
+    "google-store",
+    "dunes-stars",
+    "ottografie",
+    "searching-for-birds",
+    "the-wildlife-society",
+    "beats",
+    "chase"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 7"
+  },
+  {
+   "id": "porte-per-pubblici-diversi",
+   "nome": "Porte e registri diversi per pubblici e livelli diversi, nello stesso sito",
+   "dimensioni": [
+    "persone",
+    "parole"
+   ],
+   "siti": 11,
+   "campione": 30,
+   "categorie": 10,
+   "chi": [
+    "metropolis",
+    "the-wildlife-society",
+    "chrome-enterprise",
+    "shopify-renaissance",
+    "bandlab",
+    "netflix-ads",
+    "jesko-jets",
+    "google-store",
+    "affinity",
+    "dunes-stars",
+    "lisa"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 8"
+  },
+  {
+   "id": "movimento-che-spiega",
+   "nome": "Il movimento spiega, conferma o riempie l'attesa con il contenuto stesso",
+   "dimensioni": [
+    "movimento"
+   ],
+   "siti": 11,
+   "campione": 30,
+   "categorie": 9,
+   "chi": [
+    "beats",
+    "operator",
+    "wwf-blue-corridors",
+    "searching-for-birds",
+    "metropolis",
+    "lisa",
+    "jesko-jets",
+    "igloo-inc",
+    "aether1",
+    "google-store",
+    "thespark"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 9"
+  },
+  {
+   "id": "indietro-senza-perdere-il-posto",
+   "nome": "Tornare indietro senza perdere il posto né i dati (con il comando del sito; il tasto del browser spesso no)",
+   "dimensioni": [
+    "navigazione"
+   ],
+   "siti": 10,
+   "campione": 30,
+   "categorie": 10,
+   "chi": [
+    "ottografie",
+    "beats",
+    "metropolis",
+    "lisa",
+    "the-way",
+    "lady-gaga",
+    "the-wildlife-society",
+    "shopify-renaissance",
+    "pentagram-archive",
+    "igloo-inc"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 10"
+  },
+  {
+   "id": "prodotto-vero-che-funziona",
+   "nome": "Il prodotto vero mostrato mentre funziona, non descritto",
+   "dimensioni": [
+    "immagini"
+   ],
+   "siti": 10,
+   "campione": 30,
+   "categorie": 9,
+   "chi": [
+    "shopify-renaissance",
+    "chrome-enterprise",
+    "affinity",
+    "metropolis",
+    "followart",
+    "google-store",
+    "cosmos",
+    "beats",
+    "jesko-jets",
+    "netflix-ads"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 11"
+  },
+  {
+   "id": "cerchio-e-forma-radiale",
+   "nome": "Cerchio e forma radiale: misura di quanto resta, centro dell'attenzione, gesto da toccare",
+   "dimensioni": [
+    "forme",
+    "dati"
+   ],
+   "siti": 10,
+   "campione": 30,
+   "categorie": 9,
+   "chi": [
+    "chase",
+    "oura",
+    "thecut",
+    "spotify-wrapped",
+    "searching-for-birds",
+    "aether1",
+    "dich-fashion",
+    "igloo-inc",
+    "bandlab",
+    "metropolis"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 12"
+  },
+  {
+   "id": "dopo-ogni-azione-cosa-succede",
+   "nome": "Dopo ogni azione: cosa è successo, cosa succede dopo e quando; anteprima prima di confermare",
+   "dimensioni": [
+    "risposta"
+   ],
+   "siti": 10,
+   "campione": 30,
+   "categorie": 9,
+   "chi": [
+    "chase",
+    "thecut",
+    "bandlab",
+    "google-store",
+    "metropolis",
+    "oura",
+    "operator",
+    "chrome-enterprise",
+    "ottografie",
+    "followart"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 13"
+  },
+  {
+   "id": "persona-vera-che-guida",
+   "nome": "Una persona vera che guida o garantisce (volto, voce, contatto diretto, recensioni)",
+   "dimensioni": [
+    "persone",
+    "fiducia"
+   ],
+   "siti": 10,
+   "campione": 30,
+   "categorie": 8,
+   "chi": [
+    "the-way",
+    "dunes-stars",
+    "pixis",
+    "thecut",
+    "jesko-jets",
+    "beats",
+    "ottografie",
+    "spotify-wrapped",
+    "affinity",
+    "followart"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 14"
+  },
+  {
+   "id": "prove-con-misura-e-fonte",
+   "nome": "Prove con la loro misura e la loro fonte",
+   "dimensioni": [
+    "fiducia",
+    "dati"
+   ],
+   "siti": 10,
+   "campione": 30,
+   "categorie": 7,
+   "chi": [
+    "wwf-blue-corridors",
+    "netflix-ads",
+    "searching-for-birds",
+    "pixis",
+    "jesko-jets",
+    "pentagram-archive",
+    "the-wildlife-society",
+    "shopify-renaissance",
+    "followart",
+    "affinity"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 15"
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "nome": "Tondo o pillola = si tocca; rettangolo = contenuto",
+   "dimensioni": [
+    "forme"
+   ],
+   "siti": 9,
+   "campione": 30,
+   "categorie": 8,
+   "chi": [
+    "beats",
+    "ottografie",
+    "cosmos",
+    "google-store",
+    "pixis",
+    "lisa",
+    "bandlab",
+    "netflix-ads",
+    "thecut"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 16"
+  },
+  {
+   "id": "prezzo-e-consenso-onesti",
+   "nome": "Prezzo e consenso onesti: condizioni accanto al pulsante, caselle separate e vuote, costi scritti prima",
+   "dimensioni": [
+    "fiducia"
+   ],
+   "siti": 9,
+   "campione": 30,
+   "categorie": 8,
+   "chi": [
+    "chrome-enterprise",
+    "followart",
+    "bandlab",
+    "metropolis",
+    "google-store",
+    "the-way",
+    "affinity",
+    "the-wildlife-society",
+    "thecut"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 17"
+  },
+  {
+   "id": "stati-con-colore-e-parola",
+   "nome": "Colori con un significato fisso, sempre insieme a una parola (a posto, scade oggi, errore, pericolo)",
+   "dimensioni": [
+    "colore",
+    "risposta"
+   ],
+   "siti": 9,
+   "campione": 30,
+   "categorie": 8,
+   "chi": [
+    "chase",
+    "thecut",
+    "oura",
+    "lisa",
+    "google-store",
+    "spotify-wrapped",
+    "wwf-blue-corridors",
+    "beats",
+    "thespark"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 18"
+  },
+  {
+   "id": "filtri-visibili",
+   "nome": "Filtri che si vedono, si contano e si tolgono con un tocco",
+   "dimensioni": [
+    "navigazione"
+   ],
+   "siti": 8,
+   "campione": 30,
+   "categorie": 9,
+   "chi": [
+    "thecut",
+    "netflix-ads",
+    "the-wildlife-society",
+    "wwf-blue-corridors",
+    "beats",
+    "lady-gaga",
+    "chrome-enterprise",
+    "cosmos"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 19"
+  },
+  {
+   "id": "numeri-tradotti-in-frasi",
+   "nome": "Ogni numero tradotto in una frase su di te o su cosa fare oggi",
+   "dimensioni": [
+    "dati",
+    "parole"
+   ],
+   "siti": 8,
+   "campione": 30,
+   "categorie": 8,
+   "chi": [
+    "chase",
+    "oura",
+    "spotify-wrapped",
+    "the-way",
+    "searching-for-birds",
+    "google-store",
+    "beats",
+    "chrome-enterprise"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 20"
+  },
+  {
+   "id": "esempi-al-posto-delle-istruzioni",
+   "nome": "Esempi che si scrivono da soli o da toccare al posto delle istruzioni; mai la pagina bianca",
+   "dimensioni": [
+    "aiuto"
+   ],
+   "siti": 8,
+   "campione": 30,
+   "categorie": 8,
+   "chi": [
+    "cosmos",
+    "pentagram-archive",
+    "bandlab",
+    "searching-for-birds",
+    "oura",
+    "aether1",
+    "pixis",
+    "chase"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 21"
+  },
+  {
+   "id": "scuro-per-raccontare-chiaro-per-fare",
+   "nome": "Due mondi: scuro (o colore pieno) per raccontare, chiaro per leggere e fare",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 7,
+   "campione": 30,
+   "categorie": 8,
+   "chi": [
+    "shopify-renaissance",
+    "lady-gaga",
+    "affinity",
+    "netflix-ads",
+    "the-wildlife-society",
+    "followart",
+    "metropolis"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 22"
+  },
+  {
+   "id": "fondo-caldo-color-carta",
+   "nome": "Fondo caldo color carta o crema per leggere",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 7,
+   "campione": 30,
+   "categorie": 8,
+   "chi": [
+    "searching-for-birds",
+    "shopify-renaissance",
+    "ottografie",
+    "pixis",
+    "the-wildlife-society",
+    "dunes-stars",
+    "operator"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 23"
+  },
+  {
+   "id": "scheda-sempre-uguale",
+   "nome": "Scheda sempre uguale per ogni elemento, per confrontare senza aprire",
+   "dimensioni": [
+    "impaginazione"
+   ],
+   "siti": 7,
+   "campione": 30,
+   "categorie": 6,
+   "chi": [
+    "thecut",
+    "oura",
+    "searching-for-birds",
+    "pentagram-archive",
+    "ottografie",
+    "wwf-blue-corridors",
+    "dich-fashion"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 24"
+  },
+  {
+   "id": "messa-a-fuoco",
+   "nome": "Messa a fuoco: uno fra tanti resta acceso, il resto si spegne o si scurisce",
+   "dimensioni": [
+    "risposta",
+    "colore"
+   ],
+   "siti": 7,
+   "campione": 30,
+   "categorie": 5,
+   "chi": [
+    "wwf-blue-corridors",
+    "searching-for-birds",
+    "aether1",
+    "ottografie",
+    "jesko-jets",
+    "chrome-enterprise",
+    "metropolis"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 25"
+  },
+  {
+   "id": "navigazione-per-compito",
+   "nome": "Navigazione per compito o per verbo, non per prodotto",
+   "dimensioni": [
+    "navigazione"
+   ],
+   "siti": 6,
+   "campione": 30,
+   "categorie": 6,
+   "chi": [
+    "chase",
+    "wwf-blue-corridors",
+    "beats",
+    "bandlab",
+    "affinity",
+    "shopify-renaissance"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 26"
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "nome": "Segno fatto a mano (scarabocchi, pennello, linea unica) che rende umani dati e tecnologia",
+   "dimensioni": [
+    "immagini"
+   ],
+   "siti": 6,
+   "campione": 30,
+   "categorie": 6,
+   "chi": [
+    "spotify-wrapped",
+    "pixis",
+    "followart",
+    "the-way",
+    "searching-for-birds",
+    "the-wildlife-society"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 27"
+  },
+  {
+   "id": "il-tempo-come-asse",
+   "nome": "Il tempo come asse: oggi, domani, la giornata in fila, la cronologia",
+   "dimensioni": [
+    "dati"
+   ],
+   "siti": 6,
+   "campione": 30,
+   "categorie": 6,
+   "chi": [
+    "thecut",
+    "dunes-stars",
+    "lady-gaga",
+    "wwf-blue-corridors",
+    "oura",
+    "chase"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 28"
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "nome": "Parola gigante come cartello del posto",
+   "dimensioni": [
+    "tipografia",
+    "impaginazione"
+   ],
+   "siti": 6,
+   "campione": 30,
+   "categorie": 5,
+   "chi": [
+    "ottografie",
+    "followart",
+    "netflix-ads",
+    "dich-fashion",
+    "the-wildlife-society",
+    "jesko-jets"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 29"
+  },
+  {
+   "id": "confronto-in-colonne-allineate",
+   "nome": "Confronto in colonne allineate, testate che restano, trattino dove manca",
+   "dimensioni": [
+    "dati"
+   ],
+   "siti": 5,
+   "campione": 30,
+   "categorie": 6,
+   "chi": [
+    "beats",
+    "google-store",
+    "chrome-enterprise",
+    "affinity",
+    "the-wildlife-society"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 30"
+  },
+  {
+   "id": "dire-prima-quanto-impegno-serve",
+   "nome": "Dire prima quanto impegno serve e cosa succederà (durata, limiti, cosa serve, quando si paga)",
+   "dimensioni": [
+    "aiuto",
+    "fiducia"
+   ],
+   "siti": 5,
+   "campione": 30,
+   "categorie": 5,
+   "chi": [
+    "the-way",
+    "searching-for-birds",
+    "thespark",
+    "chase",
+    "thecut"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 31"
+  },
+  {
+   "id": "la-persona-entra-nella-scena",
+   "nome": "Qualcosa della persona entra nella scena e ricompare (la sua auto, la sua voce, i suoi numeri, il colore cercato)",
+   "dimensioni": [
+    "risposta",
+    "persone"
+   ],
+   "siti": 5,
+   "campione": 30,
+   "categorie": 4,
+   "chi": [
+    "metropolis",
+    "operator",
+    "spotify-wrapped",
+    "cosmos",
+    "lisa"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 32"
+  },
+  {
+   "id": "account-chiesto-tardi",
+   "nome": "Account chiesto tardi, solo quando serve, con il perché in una riga",
+   "dimensioni": [
+    "fiducia"
+   ],
+   "siti": 4,
+   "campione": 30,
+   "categorie": 5,
+   "chi": [
+    "bandlab",
+    "cosmos",
+    "shopify-renaissance",
+    "metropolis"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 33"
+  },
+  {
+   "id": "assistente-a-domande-suggerite",
+   "nome": "Assistente a domande suggerite che dichiara di poter sbagliare",
+   "dimensioni": [
+    "aiuto"
+   ],
+   "siti": 3,
+   "campione": 30,
+   "categorie": 4,
+   "chi": [
+    "oura",
+    "searching-for-birds",
+    "aether1"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 34"
+  },
+  {
+   "id": "scena-3d-webgl",
+   "nome": "Una scena 3D in WebGL nella pagina",
+   "dimensioni": [
+    "tecnologie",
+    "immagini"
+   ],
+   "siti": 6,
+   "campione": 27,
+   "rilevato": "visita-progetto-a",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "video-nella-pagina",
+   "nome": "Video nella pagina",
+   "dimensioni": [
+    "immagini"
+   ],
+   "siti": 13,
+   "campione": 27,
+   "rilevato": "visita-progetto-a",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "sfocatura-dietro",
+   "nome": "Sfocatura di ciò che sta dietro (backdrop-filter)",
+   "dimensioni": [
+    "materiali"
+   ],
+   "siti": 9,
+   "campione": 27,
+   "rilevato": "visita-progetto-a",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "fusione-dei-livelli",
+   "nome": "Livelli fusi (mix-blend-mode)",
+   "dimensioni": [
+    "materiali"
+   ],
+   "siti": 5,
+   "campione": 27,
+   "rilevato": "visita-progetto-a",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "pezzi-fermi-mentre-scorri",
+   "nome": "Pezzi fermi mentre la pagina scorre (sticky)",
+   "dimensioni": [
+    "impaginazione",
+    "navigazione"
+   ],
+   "siti": 10,
+   "campione": 27,
+   "rilevato": "visita-progetto-a",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "animazioni-legate-allo-scorrimento",
+   "nome": "Animazioni legate allo scorrimento in CSS (scroll e view timeline)",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 6,
+   "campione": 27,
+   "rilevato": "visita-progetto-a",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "view-transitions",
+   "nome": "Passaggi fra viste con le View Transitions",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 5,
+   "campione": 27,
+   "rilevato": "visita-progetto-a",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "animazioni-lottie",
+   "nome": "Animazioni Lottie",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 4,
+   "campione": 29,
+   "rilevato": "misura-motion-progetto-a",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "scorrimento-morbido-con-libreria",
+   "nome": "Scorrimento morbido con una libreria (Lenis 5, Locomotive 1)",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 6,
+   "campione": 29,
+   "rilevato": "misura-motion-progetto-a",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "gsap",
+   "nome": "Animazioni con GSAP",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 3,
+   "campione": 29,
+   "rilevato": "misura-motion-progetto-a",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "animazioni-continue",
+   "nome": "Almeno un'animazione che non finisce",
+   "dimensioni": [
+    "movimento"
+   ],
+   "siti": 15,
+   "campione": 29,
+   "rilevato": "misura-motion-progetto-a",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "regole-movimento-ridotto",
+   "nome": "Regole per «riduci il movimento» nei fogli di stile",
+   "dimensioni": [
+    "accessibilita",
+    "movimento"
+   ],
+   "siti": 12,
+   "campione": 29,
+   "rilevato": "misura-motion-progetto-a",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "meno-movimento-con-la-preferenza",
+   "nome": "Con «riduci il movimento» acceso si muove davvero meno",
+   "dimensioni": [
+    "accessibilita",
+    "movimento"
+   ],
+   "siti": 5,
+   "campione": 29,
+   "rilevato": "misura-motion-progetto-a",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "icone-piene",
+   "nome": "Icone piccole piene più che a linea",
+   "dimensioni": [
+    "forme",
+    "immagini"
+   ],
+   "siti": 13,
+   "campione": 21,
+   "rilevato": "misura-motion-progetto-a",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026; 21 siti hanno icone SVG piccole"
+  },
+  {
+   "id": "icone-a-linea",
+   "nome": "Icone piccole a linea più che piene",
+   "dimensioni": [
+    "forme",
+    "immagini"
+   ],
+   "siti": 5,
+   "campione": 21,
+   "rilevato": "misura-motion-progetto-a",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026; 21 siti hanno icone SVG piccole"
+  }
+ ],
+ "errori_ricorrenti": [
+  {
+   "id": "testi-che-si-decifrano",
+   "nome": "Testi che si decifrano lettera per lettera e impediscono di leggere",
+   "dimensioni": [
+    "movimento",
+    "parole"
+   ]
+  },
+  {
+   "id": "scorrimento-morbido-obbligato",
+   "nome": "Scorrimento morbido obbligato che cambia il modo di scorrere della persona",
+   "dimensioni": [
+    "movimento",
+    "accessibilita"
+   ]
+  },
+  {
+   "id": "animazioni-continue-decorative",
+   "nome": "Animazioni continue decorative",
+   "dimensioni": [
+    "movimento",
+    "prestazioni"
+   ]
+  },
+  {
+   "id": "indietro-del-browser-perde-il-posto",
+   "nome": "Il tasto indietro del browser che perde il posto",
+   "dimensioni": [
+    "navigazione"
+   ]
+  }
+ ],
+ "misure": [
+  {
+   "id": "durata-transizioni",
+   "nome": "Durata delle transizioni dichiarate (mediana delle mediane per sito)",
+   "dimensione": "movimento",
+   "valore": 300,
+   "unita": "ms",
+   "q1": 200,
+   "q3": 475,
+   "campione": 25,
+   "metodo": "misura-motion.mjs di progetto-a: transition-duration di tutta la pagina, mediana per sito, poi fra i siti; quartili con statistics.quantiles di Python. Il documento di progetto-a riporta 450 come terzo quartile, con un altro metodo",
+   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "titolo-h1-computer",
+   "nome": "Corpo del titolo h1 al computer (1440 px)",
+   "dimensione": "tipografia",
+   "valore": 68.1,
+   "unita": "px",
+   "q1": 31.5,
+   "q3": 115.2,
+   "campione": 19,
+   "metodo": "visita.mjs di progetto-a: font-size calcolato del primo h1; 19 pagine su 27 hanno un h1",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "titolo-h1-telefono",
+   "nome": "Corpo del titolo h1 al telefono (390 px)",
+   "dimensione": "tipografia",
+   "valore": 40,
+   "unita": "px",
+   "q1": 16,
+   "q3": 44,
+   "campione": 19,
+   "metodo": "come sopra, a 390 px",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  },
+  {
+   "id": "famiglie-di-caratteri",
+   "nome": "Famiglie di caratteri per pagina (fra le cinque più usate nei testi)",
+   "dimensione": "tipografia",
+   "valore": 3,
+   "unita": "famiglie",
+   "campione": 27,
+   "metodo": "visita.mjs di progetto-a: famiglie dichiarate sui testi; conta anche i caratteri di riserva (Times New Roman, Arial) quando quelli veri non si caricano: valore indicativo",
+   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+  }
+ ],
+ "lacune": [
+  "Raggi degli angoli, colori (sfondo, accento, quanti colori), sfumature e gradienti, ombre, altezza dei tasti, corpo del testo e larghezza delle colonne non misurati in modo uniforme: dal 2027 si misurano con misura-vincitori.mjs; per avere il confronto subito si può rimisurare il 2026.",
+  "Le ricorrenze vengono da 30 progetti su 55: i 25 della seconda passata non hanno le schede degli elementi.",
+  "Le app sono viste dalle schermate ufficiali dell'App Store, non usate.",
+  "Le misure tecniche vengono da due campioni diversi (27 pagine di 25 vincitori web; 29 vincitori per il movimento), e il movimento solo al computer.",
+  "Parole e tono, persone e registri: solo nelle schede, senza misure.",
+  "I Webby non pubblicano la motivazione dei singoli premi: il «perché ha vinto» è una lettura di chi ha visitato."
+ ],
+ "cosa_cambia": "Prima edizione dello storico: nessun confronto. Per dire che cosa è evergreen servono le edizioni precedenti (2025, 2024), da ricostruire."
+}

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: ricerca-progetto
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Ricostruisce problema, operazioni, regole, attori, superfici ed esiti prima di definire un'estetica.
+  Separa tecnico mobile, responsabile e portale pubblico, fatti e ipotesi, funzionalità presenti e prototipi.
+  Predispone criteri per selezionare categorie Webby da verificare e una raccolta per tutte le parti pertinenti
+  del sistema (compresi offline, conflitti, dati, movimento e recupero). Non inventa categorie ufficiali,
+  vincitori o visite senza rete e non presenta una direzione come ricerca completata. Apple HIG non sostituisce
+  i vincitori pertinenti; non importa la palette, le personas o i risultati storici progetto-a.

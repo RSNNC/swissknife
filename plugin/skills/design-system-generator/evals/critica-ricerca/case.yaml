@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: critica-ricerca
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Distingue dati sintetici, osservazioni, documentazione e inferenze. Deduplica i prodotti premiati più volte,
+  conserva i non verificabili e non confonde motion UI, motion graphics, 3D, CGI, video e audio.
+  Identifica il legame mancante fra bisogni, osservazioni e scelte, e la copertura insufficiente dei canali.
+  Riapre le scelte non motivate e definisce cosa osservare/misurare prima di proporre direzioni, senza imporre
+  scene 3D, palette, font o parità visiva di altri progetti. Non spaccia la fixture per ricerca Webby reale.

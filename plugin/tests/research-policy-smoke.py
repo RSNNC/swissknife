@@ -114,6 +114,12 @@ class ResearchPolicy(unittest.TestCase):
             self.assertNotIn("Old always-on explanation guide.", guidance)
             self.assertEqual((target / ".agents" / "skills" / "vibe-explain" / "SKILL.md").read_text(),
                              (ROOT / "plugin" / "skills" / "vibe-explain" / "SKILL.md").read_text())
+            shared = target / ".agents" / "skills" / "design-system-generator"
+            self.assertEqual((shared / "SKILL.md").read_text(),
+                             (ROOT / "plugin" / "skills" / "design-system-generator" / "SKILL.md").read_text())
+            self.assertTrue((shared / "references" / "catalogo.md").exists())
+            self.assertTrue((shared / launcher.SKILL_MARKER).exists())
+            self.assertFalse(list(shared.rglob("__pycache__")))
             self.assertIn("latest Luna", guidance)
             hooks = json.loads((target / ".codex" / "hooks.json").read_text())["hooks"]
             prompt_commands = [h["command"] for group in hooks["UserPromptSubmit"] for h in group["hooks"]]
@@ -146,6 +152,18 @@ class ResearchPolicy(unittest.TestCase):
             self.assertEqual(path.read_text(), "Existing project skill.\n")
             self.assertFalse((target / "AGENTS.md").exists())
             self.assertFalse((target / ".codex" / "config.toml").exists())
+
+    def test_unmanaged_shared_skill_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            path = target / ".agents" / "skills" / "design-system-generator" / "SKILL.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("Project copy edited by hand.\n")
+            with patch.object(launcher, "model_catalog", return_value=catalog()):
+                with self.assertRaises(RuntimeError):
+                    launcher.prepare_codex(target, ["codex"])
+            self.assertEqual(path.read_text(), "Project copy edited by hand.\n")
+            self.assertFalse((target / "AGENTS.md").exists())
 
     def test_scoped_trust_preserves_foreign_hashes_and_disabled_settings(self):
         target = Path("/project with spaces")

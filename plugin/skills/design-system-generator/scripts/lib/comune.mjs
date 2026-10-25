@@ -1,0 +1,195 @@
+// La base comune degli strumenti del metodo: trovare Playwright, leggere la configurazione del progetto, avviare
+// Chromium, Firefox e WebKit (anche senza permessi di amministratore), e l'esame dell'impaginazione che gira nella
+// pagina. Nessuna dipendenza nuova: Playwright si prende dal progetto o da dove dice la variabile PLAYWRIGHT.
+import {createRequire} from 'node:module';
+import {existsSync, mkdirSync, readFileSync} from 'node:fs';
+import {dirname, resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+// ---------- Playwright ----------
+export async function playwright() {
+  if (process.env.PLAYWRIGHT) return import(pathToFileURL(resolve(process.env.PLAYWRIGHT)).href);
+  try {
+    const req = createRequire(resolve(process.cwd(), 'package.json'));
+    return import(pathToFileURL(req.resolve('playwright')).href);
+  } catch {
+    console.error('Playwright non trovato. Lancia lo strumento dalla cartella del progetto che lo ha in node_modules, ' +
+      'oppure indica il file con PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs');
+    process.exit(2);
+  }
+}
+
+// ---------- La configurazione del progetto ----------
+// metodo.config.mjs nella cartella da cui si lancia, o il file indicato da METODO_CONFIG (modello: config.esempio.mjs)
+export async function config() {
+  const f = resolve(process.env.METODO_CONFIG || 'metodo.config.mjs');
+  if (!existsSync(f)) {
+    console.error(`Manca la configurazione: ${f}\nCopia scripts/config.esempio.mjs della skill nella cartella del progetto come metodo.config.mjs e scrivi indirizzo e pagine.`);
+    process.exit(2);
+  }
+  const c = (await import(pathToFileURL(f).href)).default;
+  return {
+    lingua: 'it-IT', attesa: 600, cartella: '/tmp/metodo-qa', pezzi: 'body > :not(dialog, script, style, .avvisi) > :not(dialog, script, style)',
+    escludi: '', zone: '', ...c,
+    pagine: (c.pagine || []).map(p => typeof p === 'string' ? {nome: p, url: p} : p),
+  };
+}
+export const url = (c, p) => new URL(p.url, c.base).href;
+export const filtra = (pagine, filtro) => pagine.filter(p => !filtro || p.nome.includes(filtro));
+
+// ---------- I motori ----------
+// Firefox e WebKit cercano le librerie preparate da prepara-motori.sh (METODO_MOTORI, di solito /tmp/metodo-motori);
+// le cartelle si possono indicare a mano con FF_LIB, WK_LIB e WK_BROWSER. Se non ci sono, si avviano come sono: sulle
+// macchine che hanno le librerie di sistema funzionano lo stesso.
+const MOTORI = process.env.METODO_MOTORI || '/tmp/metodo-motori';
+const FF_LIB = process.env.FF_LIB || `${MOTORI}/ff/radice`;
+const WK_LIB = process.env.WK_LIB || `${MOTORI}/wk/radice`;
+const WK_BROWSER = process.env.WK_BROWSER || `${MOTORI}/wk/browser/pw_run.sh`;
+export async function avvia(motore = 'chromium', {px = 16, finestra = false, args = []} = {}) {
+  const pw = await playwright();
+  if (motore === 'firefox') {
+    const env = existsSync(FF_LIB) ? {...process.env, LD_LIBRARY_PATH: `${FF_LIB}/usr/lib/x86_64-linux-gnu`, XDG_DATA_DIRS: `${FF_LIB}/usr/share:/usr/share`} : process.env;
+    return pw.firefox.launch({headless: !finestra, env, firefoxUserPrefs: {'font.size.variable.x-western': px, 'font.size.monospace.x-western': Math.round(13 * px / 16), 'font.size.variable.ar': px, 'font.size.variable.x-cyrillic': px}});
+  }
+  if (motore === 'webkit') {
+    process.env.PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = '1';
+    const pronto = existsSync(WK_LIB) && existsSync(WK_BROWSER);
+    // La copia deve essere la versione di WebKit di questo Playwright: con un'altra le pagine non si caricano mai
+    const da = `${dirname(WK_BROWSER)}/COPIATO-DA`, vuole = dirname(pw.webkit.executablePath());
+    if (pronto && existsSync(da) && readFileSync(da, 'utf8').trim() !== vuole) {
+      console.error(`La copia di WebKit in ${dirname(WK_BROWSER)} viene da ${readFileSync(da, 'utf8').trim()}, ma questo Playwright vuole ${vuole}.\nRifai bash prepara-motori.sh webkit dalla cartella del progetto.`);
+      process.exit(2);
+    }
+    return pw.webkit.launch({headless: !finestra, ...(pronto ? {executablePath: WK_BROWSER, env: {...process.env, XDG_DATA_DIRS: `${WK_LIB}/usr/share:/usr/share`, __EGL_VENDOR_LIBRARY_DIRS: `${WK_LIB}/usr/share/glvnd/egl_vendor.d`, LIBGL_DRIVERS_PATH: `${WK_LIB}/usr/lib/x86_64-linux-gnu/dri`, LIBGL_ALWAYS_SOFTWARE: '1'}} : {})});
+  }
+  return pw.chromium.launch({headless: !finestra, ...(process.env.CFT ? {executablePath: process.env.CFT} : {}), args: [...(finestra ? ['--ozone-platform=wayland'] : []), ...args]});
+}
+// Le opzioni del contesto per un dispositivo: il tocco dove il motore lo sa fare, isMobile solo in Chromium
+export const tocco = (motore, telefono) => !telefono ? {} : motore === 'chromium' ? {hasTouch: true, isMobile: true, deviceScaleFactor: 2} : motore === 'webkit' ? {hasTouch: true} : {};
+export function pagina(p, errori) {
+  p.on('pageerror', e => errori.push(e.message));
+  // una pagina che risponde 404 apposta (la pagina «non c'è») non è un errore: lo resta una risorsa che manca. Si
+  // riconosce dall'indirizzo aperto, non da p.url(): WebKit scrive l'errore prima di aggiornarlo
+  const aperte = new Set();
+  p.on('request', r => { if (r.isNavigationRequest()) aperte.add(r.url()); });
+  p.on('console', m => { if (m.type() === 'error' && !(aperte.has(m.location()?.url) && /\b404\b/.test(m.text()))) errori.push(m.text()); });
+  return p;
+}
+// Prima di guardare: i caratteri caricati e due fotogrammi, così ciò che si è appena cambiato (con «dopo», o lo script
+// della pagina) è già disegnato. Guardando subito l'esame ha perso un testo che usciva dalla scheda (24/10, sul trust).
+export const assesta = p => p.evaluate(() => document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))).catch(() => {});
+export const cartella = (c, nome) => { const d = `${c.cartella}/${nome}`; mkdirSync(d, {recursive: true}); return d; };
+
+// ---------- L'esame dell'impaginazione (gira nella pagina: niente riferimenti fuori dalla funzione) ----------
+export const ETICHETTE = {fuori: 'FUORI', tagliati: 'TAGLIATO', sotto: 'TAGLIATO SOTTO', spezzate: 'SPEZZATA', insieme: 'A CAPO NEL MEZZO', esce: 'ESCE', sopra: 'SOPRA', tasti: 'TASTI SOPRA', parola: 'UNA PAROLA PER RIGA'};
+export function esame({escludi = '', zone = ''} = {}) {
+  const vis = el => { for (let e = el; e && e !== document.documentElement; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < .05) return false; } return !el.closest('[hidden], [data-uscita], [inert], details:not([open]) > :not(summary), dialog:not([open])'); };
+  // Ciò che è piccolo o fuori apposta (configurabile): il nascosto per i lettori, le icone, il codice, [data-qa-salta]
+  const ESCLUSI = ['.sr-only', '.visually-hidden', '.nascosto', '[aria-hidden="true"]', 'script', 'style', 'svg', 'code', 'pre', '[data-qa-salta]', escludi].filter(Boolean).join(', ');
+  const escluso = el => el.closest(ESCLUSI);
+  const ZONE = ['header', 'footer', 'nav', 'aside', 'main', 'dialog[open]', '[role="dialog"]', zone].filter(Boolean).join(', ');
+  const nome = el => `${el.tagName.toLowerCase()}${el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : ''}`;
+  const corto = el => el.textContent.trim().replace(/\s+/g, ' ').slice(0, 32);
+  const scorreDiLato = el => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
+  const coperto = (el, q) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/auto|scroll|hidden|clip/.test(s.overflowY + s.overflowX)) { const b = p.getBoundingClientRect(); if (q.bottom <= b.top + 2 || q.top >= b.bottom - 2 || q.right <= b.left + 2 || q.left >= b.right - 2) return true; } } return false; };
+  const visibile = (el, q) => { let l = q.left, r = q.right, t = q.top, b = q.bottom; for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/auto|scroll|hidden|clip/.test(s.overflowY + s.overflowX)) { const c = p.getBoundingClientRect(); l = Math.max(l, c.left); r = Math.min(r, c.right); t = Math.max(t, c.top); b = Math.min(b, c.bottom); } } return r - l > 1 && b - t > 1 ? {left: l, right: r, top: t, bottom: b, width: r - l, height: b - t} : null; };
+  const fisso = el => { for (let p = el; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p).position; if (s === 'fixed' || s === 'sticky') return p; } return null; };
+  const W = innerWidth, sy = scrollY;
+  const R = q => ({l: q.left, r: q.right, t: q.top + sy, b: q.bottom + sy, w: q.width, h: q.height});
+  const d = {lato: '', fuori: [], tagliati: [], sotto: [], spezzate: [], insieme: [], esce: [], sopra: [], tasti: [], parola: []};
+  // Ciò che si legge come una cosa sola (italiano e inglese): l'orario dalle–alle, un numero con la sua unità, il giorno
+  // con il mese, l'ora con la parola prima, la percentuale, la parola corta con il trattino. Fra i pezzi: spazi, spazi
+  // che non si spezzano e l'unione invisibile (U+2060).
+  const MESI = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|January|February|March|April|May|June|July|August|September|October|November|December';
+  const INSIEME = [
+    /\d{1,2}[:.]\d{2}[\s⁠]*[–-][\s⁠]*(?:\d{1,2}[:.]\d{2}|…)/gu,
+    /\d+(?:[,.]\d+)?\s⁠?(?:secondi|secondo|minuti|minuto|ore|ora|giorni|giorno|settimane|settimana|mesi|mese|anni|anno|seconds?|minutes?|hours?|days?|weeks?|months?|years?|min|h)(?![\p{L}])/giu,
+    new RegExp(`(?<!\\d)\\d{1,2}\\s⁠?(?:${MESI})(?![\\p{L}])|(?:${MESI})\\s⁠?\\d{1,2}(?!\\d)`, 'giu'),
+    /(?<![\p{L}])(?:le|alle|dalle|ore|at|by|from|since|until)\s⁠?\d{1,2}[:.]\d{2}/giu,
+    /\d+(?:[,.]\d+)?\s?⁠?%/gu,
+    /(?<![\p{L}-])\p{L}{1,4}-\p{L}{2,}(?![\p{L}-])/gu,
+  ];
+  if (document.documentElement.scrollWidth > W + 1) d.lato = `${document.documentElement.scrollWidth}/${W}`;
+  const scatola = el => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0) return p; } return null; };
+  const testi = [];
+  const tw = document.createTreeWalker(document.querySelector('dialog[open]:modal') || document.body, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode()) {
+    const n = tw.currentNode, el = n.parentElement; if (!n.textContent.trim() || escluso(el) || !vis(el)) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    // il rettangolo di un testo è alto quanto il carattere; con l'interlinea stretta si misura la riga
+    const lh = parseFloat(getComputedStyle(el).lineHeight);
+    for (const q0 of r.getClientRects()) { let q = q0.width > 1 && q0.height > 1 && visibile(el, q0); if (q && lh < q.height) { const k = (q.height - lh) / 2; q = {...q, top: q.top + k, bottom: q.bottom - k, height: lh}; } if (q) testi.push({el, q: R(q), t: n.textContent.trim().slice(0, 24), zona: el.closest(ZONE), fisso: fisso(el)}); }
+    const parole = n.textContent.trim().split(/\s+/).length;
+    if (parole >= 6) { const righe = new Set([...r.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top / 4))).size; if (righe >= parole * .8) d.parola.push(`${nome(el)} «${n.textContent.trim().slice(0, 32)}» (${parole} parole, ${righe} righe)`); }
+    const sill = getComputedStyle(el).hyphens === 'auto';
+    for (const m of n.textContent.matchAll(/[\p{L}\p{N}’']{2,}/gu)) {
+      const rr = document.createRange(); rr.setStart(n, m.index); rr.setEnd(n, m.index + m[0].length);
+      const righe = new Set([...rr.getClientRects()].filter(q => q.width > 0 && !coperto(el, q)).map(q => Math.round(q.top)));
+      if (righe.size > 1 && !sill) d.spezzate.push(`«${m[0]}» in ${nome(el)}`);
+    }
+    for (const re of INSIEME) for (const m of n.textContent.matchAll(re)) {
+      const rr = document.createRange(); rr.setStart(n, m.index); rr.setEnd(n, m.index + m[0].length);
+      const righe = new Set([...rr.getClientRects()].filter(q => q.width > 0 && !coperto(el, q)).map(q => Math.round(q.top / 4)));
+      if (righe.size > 1) d.insieme.push(`«${m[0]}» in ${nome(el)}`);
+    }
+  }
+  for (const el of document.querySelectorAll('body :is(p, b, strong, span, h1, h2, h3, h4, small, label, a, button, dd, dt, li, figcaption, summary, legend, td, th, blockquote, input, textarea, select)')) {
+    if (escluso(el) || !vis(el)) continue;
+    const campo = /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
+    if (!campo && !el.textContent.trim()) continue;
+    const s = getComputedStyle(el), q = el.getBoundingClientRect(); if (!q.width || !q.height) continue;
+    const lab = campo ? `${nome(el)} «${(el.value || el.placeholder || '').slice(0, 24)}»` : `${nome(el)} «${corto(el)}»`;
+    if (!campo && (/hidden|clip/.test(s.overflowX) || s.textOverflow === 'ellipsis') && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) d.tagliati.push(lab);
+    if (!campo && /hidden|clip/.test(s.overflowY) && el.scrollHeight > el.clientHeight + Math.max(2, (parseFloat(s.lineHeight) || 0) / 2) && el.clientHeight > 0 && !s.webkitLineClamp?.match(/\d/)) d.sotto.push(lab);
+    if (campo && el.placeholder && el.tagName === 'INPUT' && s.textOverflow !== 'ellipsis') { const c = document.createElement('canvas').getContext('2d'); c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (c.measureText(el.placeholder).width > el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) + 1) d.tagliati.push(lab + ' (testo d\'esempio)'); }
+    if (!scorreDiLato(el) && (q.right > W + 1 || q.left < -1)) d.fuori.push(`${lab} ${Math.round(q.left)}→${Math.round(q.right)}`);
+    // senza sfondo né bordo suoi conta il contenuto, non la scatola: un link che allarga apposta l'area del tocco
+    // (margine negativo e padding uguale) ha il testo in colonna
+    const proprio = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderLeftWidth) > 0 || parseFloat(s.borderRightWidth) > 0;
+    const sx = proprio ? q.left : q.left + parseFloat(s.paddingLeft), dx = proprio ? q.right : q.right - parseFloat(s.paddingRight);
+    const b = scatola(el); if (b && !scorreDiLato(el)) { const c = b.getBoundingClientRect(); if (dx > c.right + 2 || sx < c.left - 2) d.esce.push(`${lab} da ${nome(b)}`); }
+  }
+  testi.sort((a, b) => a.q.t - b.q.t);
+  for (let i = 0; i < testi.length; i++) for (let j = i + 1; j < testi.length && testi[j].q.t < testi[i].q.b; j++) {
+    const a = testi[i], c = testi[j];
+    if (a.zona !== c.zona || a.el === c.el || a.el.contains(c.el) || c.el.contains(a.el) || a.fisso !== c.fisso) continue;
+    const x = Math.min(a.q.r, c.q.r) - Math.max(a.q.l, c.q.l), y = Math.min(a.q.b, c.q.b) - Math.max(a.q.t, c.q.t);
+    if (x > 2 && y > Math.min(a.q.h, c.q.h) / 3) d.sopra.push(`«${a.t}» × «${c.t}»`);
+  }
+  const tasti = [...document.querySelectorAll('body :is(button, a[href], input:not([type="hidden"]), select, textarea, summary)')].filter(e => !escluso(e) && vis(e) && getComputedStyle(e).display !== 'inline')
+    .map(e => { const q = visibile(e, e.getBoundingClientRect()); return q && {e, q: R(q), zona: e.closest(ZONE), fisso: fisso(e)}; }).filter(Boolean);
+  tasti.sort((a, b) => a.q.t - b.q.t);
+  for (let i = 0; i < tasti.length; i++) for (let j = i + 1; j < tasti.length && tasti[j].q.t < tasti[i].q.b; j++) {
+    const a = tasti[i], c = tasti[j];
+    if (a.e === c.e || a.zona !== c.zona || a.fisso !== c.fisso || a.e.contains(c.e) || c.e.contains(a.e) || a.e.closest('label')?.contains(c.e) || c.e.closest('label')?.contains(a.e)) continue;
+    const x = Math.min(a.q.r, c.q.r) - Math.max(a.q.l, c.q.l), y = Math.min(a.q.b, c.q.b) - Math.max(a.q.t, c.q.t);
+    if (x > 3 && y > 3) d.tasti.push(`${nome(a.e)} «${corto(a.e) || a.e.getAttribute('aria-label') || ''}» × ${nome(c.e)} «${corto(c.e) || c.e.getAttribute('aria-label') || ''}»`);
+  }
+  for (const k of Object.keys(d)) if (Array.isArray(d[k])) d[k] = [...new Set(d[k])];
+  return d;
+}
+
+// Fermo a metà: a riposo, una cosa che ha finito di entrare deve essere com'è senza il movimento. In Firefox una cosa
+// entrata mentre le colonne scorrevano restava storta e mezza trasparente, con l'animazione «finita». Si toglie
+// l'animazione e si confronta: va fatto per ultimo, perché rimettendola l'animazione ripartirebbe.
+export function fermi() {
+  const numeri = t => t === 'none' ? [1, 0, 0, 1, 0, 0] : (t.match(/-?[\d.e-]+/g) || []).map(Number);
+  const diverse = (a, b) => { const x = numeri(a), y = numeri(b); return x.length !== y.length || x.some((v, i) => Math.abs(v - y[i]) > (i >= x.length - 2 ? .5 : .01)); };
+  const out = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const anim = el.getAnimations().filter(a => a.animationName);
+    if (!anim.length || anim.some(a => a.playState !== 'finished') || el.closest('[hidden], [data-uscita]')) continue;
+    const s = getComputedStyle(el), prima = [+s.opacity, s.transform];
+    el.style.setProperty('animation', 'none', 'important'); el.style.setProperty('transition', 'none', 'important');
+    const t = getComputedStyle(el), dopo = [+t.opacity, t.transform];
+    const sposta = diverse(prima[1], dopo[1]);
+    if (Math.abs(prima[0] - dopo[0]) > .05 || sposta) out.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} opacità ${prima[0].toFixed(2)}→${dopo[0].toFixed(2)}${sposta ? ` ${prima[1]}→${dopo[1]}` : ''}`);
+  }
+  return [...new Set(out)].slice(0, 6);
+}
+
+// Scorre la pagina fino in fondo e torna su: ciò che entra quando si vede (storie, numeri che salgono) entra
+export async function scorriTutta(p) {
+  await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); });
+  await p.waitForTimeout(400);
+}

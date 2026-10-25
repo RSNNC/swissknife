@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,6 +17,9 @@ from research_models import latest_luna, model_catalog, metadata_session
 from research_policy import routing_context
 
 MARKER = "# Managed by VIBE NEXT."
+# Whole skill folders copied into each Codex project, refreshed at every launch.
+SHARED_SKILLS = ("design-system-generator",)
+SKILL_MARKER = ".managed-by-vibe-next"
 
 
 def codex_prompt_command():
@@ -129,6 +133,10 @@ def prepare_codex(target, command):
     skill_text = (ROOT / "plugin" / "skills" / "vibe-explain" / "SKILL.md").read_text()
     if skill.exists() and "<!-- Managed by VIBE NEXT. -->" not in skill.read_text():
         raise RuntimeError("vibe-explain already exists and is not managed by VIBE NEXT")
+    for name in SHARED_SKILLS:
+        folder = target / ".agents" / "skills" / name
+        if folder.exists() and not (folder / SKILL_MARKER).exists():
+            raise RuntimeError(f"{name} already exists and is not managed by VIBE NEXT")
     hooks_path = target / ".codex" / "hooks.json"
     hooks = json.loads(hooks_path.read_text()) if hooks_path.exists() else {"hooks": {}}
     scripts = [str(ROOT / "plugin" / "scripts" / name)
@@ -159,10 +167,24 @@ def prepare_codex(target, command):
     atomic_write(agent, agent_text)
     atomic_write(config_path, config_text)
     atomic_write(skill, skill_text)
+    for name in SHARED_SKILLS:
+        copy_skill(ROOT / "plugin" / "skills" / name, target / ".agents" / "skills" / name)
     # Native roles protect Luna; hooks route prompts and run opt-in acceptance.
     atomic_write(hooks_path, json.dumps(hooks, indent=2) + "\n")
     atomic_write(guidance_path, guidance)
     return model
+
+
+def copy_skill(source: Path, destination: Path) -> None:
+    """Replace a managed skill folder with a fresh copy; the marker records the source."""
+    staging = destination.with_name(destination.name + ".vibe-next-new")
+    if staging.exists():
+        shutil.rmtree(staging)
+    shutil.copytree(source, staging, ignore=shutil.ignore_patterns("__pycache__"))
+    (staging / SKILL_MARKER).write_text(f"Managed by VIBE NEXT. Source: {source}\n")
+    if destination.exists():
+        shutil.rmtree(destination)
+    staging.rename(destination)
 
 
 def main():

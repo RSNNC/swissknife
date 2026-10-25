@@ -35,10 +35,22 @@ WIDE = re.compile(
     r"international|internazionale|internazionali|parallel|parallelo|parallele)\b"
     r"|\ba\s+tutto\s+campo\b|\b(?:multiple|diverse|più)\s+(?:queries|query|ricerche)\b"
 )
+# Work on something people see or touch. Words, not file names: «button.js» or «layout.py» do not count.
+_NAME = r"(?<![\w./:-])(?:{})(?![./:-]\w|\w)"
+DESIGN = re.compile(_NAME.format("|".join([
+    r"design[\s-]?system", r"(?:ui|ux)(?:/(?:ui|ux))?", r"user\s+(?:interface|experience)", r"interfacc(?:ia|e)",
+    r"interfaces?", r"impaginazione", r"layout", r"wireframes?", r"mock-?ups?", r"responsive", r"css", r"styling",
+    r"tipografia", r"typography", r"palette", r"dark\s+mode", r"tema\s+scuro", r"pop-?up", r"modale", r"modal",
+    r"pulsant[ei]", r"bottone|bottoni", r"buttons?", r"schermat[ae]", r"screens?", r"componenti", r"components?",
+    r"animazion[ei]", r"animations?", r"transizion[ei]", r"micro-?interactions?", r"microinterazion[ei]",
+    r"icone", r"icons?", r"visual\s+qa", r"(?:tutti\s+i|ogni)\s+(?:device|dispositivi)", r"all\s+devices",
+    r"estetica", r"aesthetics?", r"pi[uù]\s+elegante", r"more\s+elegant",
+])))
 NEGATION = re.compile(
     r"\b(?:non|senza|evita(?:\s+di)?|don't|do\s+not|not|without|avoid|skip|no\s+need\s+to)"
     r"(?:\s+(?:voglio|vorrei|devi|dovresti|serve|occorre|fare|che|tu|mi|to|please|"
-    r"you|need|must|should|want|any|a|una|la|di|that)){0,5}\s*$"
+    r"you|need|must|should|want|any|a|una|la|di|that|toccare|modificare|cambiare|rifare|"
+    r"touch|change|modify|il|lo|le|gli|l'|the)){0,5}\s*$"
 )
 
 
@@ -68,7 +80,23 @@ def classify_prompt(prompt):
         "research": research,
         "explanation": positive_match(EXPLANATION, text),
         "wide": research and positive_match(WIDE, text),
+        "design": positive_match(DESIGN, text),
     }
+
+
+DESIGN_SKILL = "design-system-generator"
+
+
+def design_context(runtime):
+    load = (f"load the '{DESIGN_SKILL}' skill with the Skill tool (vibe-next:{DESIGN_SKILL})"
+            if runtime == "claude" else
+            f"read .agents/skills/{DESIGN_SKILL}/SKILL.md and follow it")
+    return (
+        "[vibe-next design: matched] This turn mentions interfaces or design. If the work concerns "
+        f"something people see or touch (pages, apps, components, layout, motion, visual QA, a design system), "
+        f"{load} before acting, then follow the project's own rules first. If the words only name code or "
+        "a file unrelated to an interface, ignore this note."
+    )
 
 
 def explanation_context():

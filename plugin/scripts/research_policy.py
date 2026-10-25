@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 import sys
-from prompt_signals import classify_prompt, explanation_context
+from prompt_signals import classify_prompt, design_context, explanation_context, DESIGN_SKILL
 
 CLAUDE_ROLE = "vibe-next:research"
 CODEX_ROLE = "vibe_research"
@@ -21,7 +21,9 @@ def routing_context(runtime):
         "report it; never substitute another model. Recognize requests beyond the local "
         "hook's phrase list. For unmatched clarification requests, use vibe-explain to "
         "teach the previous reply's concepts. Quotes, negations and notifications are "
-        f"not requests. Inside '{role}', collect evidence directly; do not spawn agents."
+        f"not requests. Inside '{role}', collect evidence directly; do not spawn agents. "
+        "For work on anything people see or touch (UI, UX, layout, components, motion, visual QA, "
+        f"design systems) that the local signals miss, use the '{DESIGN_SKILL}' skill."
     )
 
 
@@ -58,6 +60,8 @@ def prompt_context(data, runtime):
             )
     if signals["explanation"]:
         parts.append(explanation_context())
+    if signals["design"]:
+        parts.append(design_context(runtime))
     return "\n\n".join(parts) or None
 
 
