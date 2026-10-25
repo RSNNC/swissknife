@@ -68,7 +68,7 @@ def metadata_session(command, timeout=30, cwd=None):
         raise RuntimeError(f"Codex {method} metadata timed out")
 
     try:
-        request(1, "initialize", {"clientInfo": {"name": "vibe_next", "version": "0.40.1"},
+        request(1, "initialize", {"clientInfo": {"name": "vibe_next", "version": "0.40.2"},
                                   "capabilities": {"experimentalApi": True}})
         send({"method": "initialized", "params": {}})
         yield request

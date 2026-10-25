@@ -1,0 +1,187 @@
+{
+ "nome": "lonely-planet-venice",
+ "url": "https://www.lonelyplanet.com/articles/venice-overtourism",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.lonelyplanet.com/articles/venice-overtourism"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T18:51:48.593Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 861,
+  "titolo": "Lonely Planet’s guide to overtourism in Venice - Lonely Planet",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 4
+  },
+  "forme": {
+   "pulsanti": 10,
+   "quotaPillole": 0.6,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 9
+  },
+  "colore": {
+   "fondo": "#010000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#0000103"
+  },
+  "tipografia": {
+   "h1": 64,
+   "testo": 16,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "American Grotesk",
+    "ABC Monument Grotesk",
+    "ABC Monument Grotesk Mono",
+    "ABC Arizona Flare"
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 3,
+    "testo": "Explore related stories",
+    "larga": 0.33
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 39.207427978515625
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 732,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 12557
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 81,
+   "continue": 0,
+   "regoleRidotto": 2
+  },
+  "icone": {
+   "piccole": 56,
+   "aLinea": 0,
+   "piene": 56
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260123045640",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 757,
+  "titolo": "Lonely Planet’s guide to overtourism in Venice - Lonely Planet",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 4,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#010000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 52,
+   "testo": 16,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "American Grotesk",
+    "ABC Monument Grotesk",
+    "ABC Monument Grotesk Mono",
+    "ABC Arizona Flare"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "Explore related stories",
+    "larga": 0.92
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 44
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 358,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 14367
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 82,
+   "continue": 0,
+   "regoleRidotto": 2
+  },
+  "icone": {
+   "piccole": 49,
+   "aLinea": 0,
+   "piene": 49
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260123045640",
+  "rifiutate": 0
+ }
+}

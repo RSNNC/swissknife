@@ -64,7 +64,13 @@
     "Spacegrotesk",
     "T 012",
     "Drukwide"
-   ]
+   ],
+   "grande": {
+    "px": 284.954,
+    "parole": 4,
+    "testo": "FUTURE MODE OF DICH",
+    "larga": 1.89
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -146,7 +152,13 @@
     "Spacegrotesk",
     "T 012",
     "Drukwide"
-   ]
+   ],
+   "grande": {
+    "px": 80.9913,
+    "parole": 4,
+    "testo": "FUTURE MODE OF DICH",
+    "larga": 0.92
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -173,5 +185,10 @@
   "pagina": "archivio",
   "copia": "20260518192425",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:38:16.397Z"
  }
 }

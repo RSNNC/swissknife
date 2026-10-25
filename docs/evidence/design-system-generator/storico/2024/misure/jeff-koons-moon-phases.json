@@ -61,7 +61,13 @@
    "famiglie": [
     "Helvetica Now Text",
     "Helvetica Now Display"
-   ]
+   ],
+   "grande": {
+    "px": 195.84,
+    "parole": 1,
+    "testo": "JEFF",
+    "larga": 0.29
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -140,7 +146,13 @@
    "famiglie": [
     "Helvetica Now Text",
     "Helvetica Now Display"
-   ]
+   ],
+   "grande": {
+    "px": 65.52,
+    "parole": 1,
+    "testo": "JEFF",
+    "larga": 0.37
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20240420123946",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:36:12.757Z"
  }
 }

@@ -1,0 +1,183 @@
+{
+ "nome": "android",
+ "url": "https://www.android.com/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://www.android.com/"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T16:50:55.010Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 538,
+  "titolo": "Android | Do More With Google on Android Phones & Devices",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 14,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 2,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 26,
+   "quotaPillole": 0.73,
+   "raggioPulsanti": 0,
+   "raggioSchede": 20,
+   "schede": 17
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 5,
+   "accento": "#202124"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Roboto",
+    "Google Sans"
+   ],
+   "grande": {
+    "px": 72,
+    "parole": 5,
+    "testo": "Designed to\nconnect, not\ndistract.",
+    "larga": 0.29
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 50
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 844,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 7167
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 140,
+   "continue": 0,
+   "regoleRidotto": 8
+  },
+  "icone": {
+   "piccole": 43,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240423215457",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 490,
+  "titolo": "Android | Do More With Google on Android Phones & Devices",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 14,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 18,
+   "quotaPillole": 0.61,
+   "raggioPulsanti": 0,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#202124"
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Roboto",
+    "Google Sans"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 5,
+    "testo": "Create your own Android Bot.",
+    "larga": 0.88
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 50
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 366,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 7784
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 147,
+   "continue": 0,
+   "regoleRidotto": 8
+  },
+  "icone": {
+   "piccole": 47,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240423215457",
+  "rifiutate": 0
+ }
+}

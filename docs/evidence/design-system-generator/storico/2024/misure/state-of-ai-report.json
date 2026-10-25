@@ -134,7 +134,8 @@
    "h1": null,
    "testo": null,
    "famiglieCaricate": 0,
-   "famiglie": []
+   "famiglie": [],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -161,5 +162,10 @@
   "pagina": "archivio",
   "copia": "20240422185648",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:20:12.836Z"
  }
 }

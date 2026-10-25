@@ -65,7 +65,13 @@
     "ReviewBold",
     "PTSerifRegular",
     "SharpGroteskBold"
-   ]
+   ],
+   "grande": {
+    "px": 35,
+    "parole": 2,
+    "testo": "SALE GREENLIGHTED",
+    "larga": 0.6
+   }
   },
   "dimensioni": {
    "altezzaTasti": 49.1953125
@@ -147,7 +153,13 @@
     "ReviewBold",
     "PTSerifRegular",
     "SharpGroteskBold"
-   ]
+   ],
+   "grande": {
+    "px": 35,
+    "parole": 2,
+    "testo": "SALE GREENLIGHTED",
+    "larga": 0.84
+   }
   },
   "dimensioni": {
    "altezzaTasti": 50
@@ -174,5 +186,10 @@
   "pagina": "archivio",
   "copia": "20240410025703",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:20:53.210Z"
  }
 }

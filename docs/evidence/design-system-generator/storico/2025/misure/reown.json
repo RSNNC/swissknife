@@ -61,7 +61,13 @@
    "famiglie": [
     "KHTeka-Regular",
     "KHTekaMono-Regular"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 5,
+    "testo": "Building the onchain UX platform",
+    "larga": 0.28
+   }
   },
   "dimensioni": {
    "altezzaTasti": 44
@@ -140,7 +146,13 @@
    "famiglie": [
     "KHTeka-Regular",
     "KHTekaMono-Regular"
-   ]
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 5,
+    "testo": "Building the onchain UX platform",
+    "larga": 0.83
+   }
   },
   "dimensioni": {
    "altezzaTasti": 42.75
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20250423062345",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:58:22.893Z"
  }
 }

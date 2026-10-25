@@ -1,0 +1,195 @@
+{
+ "nome": "best-pictures-of-the-year-2024",
+ "url": "https://www.nationalgeographic.com/photography/graphics/pictures-of-the-year-2024",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://www.nationalgeographic.com/photography/graphics/pictures-of-the-year-2024"
+ },
+ "categoria": null,
+ "premio": "Webby Winner + People's Voice Winner",
+ "misurato": "2026-10-25T17:04:30.196Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 555,
+  "titolo": "2024: The Pictures of the Year",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 3,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 2
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": "#ffcc00"
+  },
+  "tipografia": {
+   "h1": 100,
+   "testo": 17,
+   "famiglieCaricate": 16,
+   "famiglie": [
+    "GeoBrandRegular",
+    "GeoBrandBold",
+    "GeoEditRegular",
+    "GeoBrandMedium",
+    "GeoEditMedium",
+    "GrosvenorBookBold",
+    "GeographEditBold",
+    "GrosvenorBookRegular"
+   ],
+   "grande": {
+    "px": 100,
+    "parole": 5,
+    "testo": "PICTURES\nOF THE YEAR\n\n2024",
+    "larga": 0.53
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 460,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 28,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 10,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250403025133",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 550,
+  "titolo": "2024: The Pictures of the Year",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": "#ffcc00"
+  },
+  "tipografia": {
+   "h1": 43,
+   "testo": 15,
+   "famiglieCaricate": 16,
+   "famiglie": [
+    "GeoBrandBold",
+    "GeoEditRegular",
+    "GeoBrandRegular",
+    "GeoBrandMedium",
+    "GeoEditMedium",
+    "GrosvenorBookBold",
+    "GeographEditBold",
+    "GrosvenorBookRegular"
+   ],
+   "grande": {
+    "px": 43,
+    "parole": 5,
+    "testo": "PICTURES\nOF THE YEAR\n\n2024",
+    "larga": 0.84
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 326,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 27,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 9,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250403025133",
+  "rifiutate": 0
+ }
+}

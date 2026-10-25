@@ -58,7 +58,13 @@
     "Source Serif Pro",
     "Montserrat",
     "Instrument Sans"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 2,
+    "testo": "The Challenge:",
+    "larga": 0.97
+   }
   },
   "dimensioni": {
    "altezzaTasti": 57
@@ -135,7 +141,13 @@
     "Source Serif Pro",
     "Montserrat",
     "Instrument Sans"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 2,
+    "testo": "The Challenge:",
+    "larga": 0.9
+   }
   },
   "dimensioni": {
    "altezzaTasti": 57
@@ -159,5 +171,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:23:55.231Z"
  }
 }

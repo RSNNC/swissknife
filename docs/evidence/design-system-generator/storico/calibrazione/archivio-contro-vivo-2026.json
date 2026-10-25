@@ -234,6 +234,16 @@
    "accordo": 0.95
   },
   {
+   "id": "testo-gigante",
+   "campione": 19,
+   "vivo": 2,
+   "archivio": 2,
+   "tutti_e_due": 2,
+   "solo_vivo": [],
+   "solo_archivio": [],
+   "accordo": 1.0
+  },
+  {
    "id": "fondo-pagina-caldo",
    "campione": 19,
    "vivo": 2,
@@ -295,6 +305,14 @@
    "mediana_vivo": 39.813,
    "mediana_archivio": 37.813,
    "uguali_entro_15": 14,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "testo-breve-piu-grande",
+   "siti": 19,
+   "mediana_vivo": 80,
+   "mediana_archivio": 72,
+   "uguali_entro_15": 17,
    "scarto_relativo_mediano": 0.0
   },
   {
@@ -390,17 +408,6 @@
    "si_vivo_no_archivio": [],
    "si_archivio_no_vivo": [],
    "non_si_vede_in_uno": 8
-  },
-  {
-   "id": "parola-gigante-come-cartello",
-   "si_si": 5,
-   "no_no": 4,
-   "si_vivo_no_archivio": [],
-   "si_archivio_no_vivo": [
-    "dunes-stars",
-    "pixis"
-   ],
-   "non_si_vede_in_uno": 10
   },
   {
    "id": "due-voci-di-scrittura",
@@ -538,6 +545,13 @@
    "quota_senza_rotte": 0.48
   },
   {
+   "id": "testo-gigante",
+   "tutti": "7/35",
+   "quota_tutti": 0.2,
+   "senza_rotte": "2/21",
+   "quota_senza_rotte": 0.1
+  },
+  {
    "id": "fondo-pagina-caldo",
    "tutti": "4/35",
    "quota_tutti": 0.11,
@@ -574,6 +588,11 @@
    "id": "titolo-h1-telefono",
    "tutti": 39.8,
    "senza_rotte": 39.8
+  },
+  {
+   "id": "testo-breve-piu-grande",
+   "tutti": 80,
+   "senza_rotte": 80
   },
   {
    "id": "corpo-del-testo",

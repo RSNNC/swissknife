@@ -58,7 +58,13 @@
     "Inter",
     "League Gothic",
     "caps"
-   ]
+   ],
+   "grande": {
+    "px": 201.875,
+    "parole": 1,
+    "testo": "PROTECTING",
+    "larga": 0.55
+   }
   },
   "dimensioni": {
    "altezzaTasti": 59.625
@@ -135,7 +141,13 @@
     "Inter",
     "League Gothic",
     "caps"
-   ]
+   ],
+   "grande": {
+    "px": 117.52,
+    "parole": 1,
+    "testo": "PROTECTING",
+    "larga": 0.92
+   }
   },
   "dimensioni": {
    "altezzaTasti": 21.8125
@@ -159,5 +171,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:27:26.755Z"
  }
 }

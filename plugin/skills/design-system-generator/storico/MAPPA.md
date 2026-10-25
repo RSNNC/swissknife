@@ -9,7 +9,7 @@ Edizioni: **2024** (55 progetti, 36 categorie), **2025** (49 progetti, 33 catego
 - evergreen: 16
 - stabili (due edizioni di fila): 1
 - dell'anno (solo nell'ultima): 34
-- in uscita: 0
+- in uscita: 1
 - sotto soglia: 3
 
 ## Per dimensione
@@ -24,6 +24,7 @@ Edizioni: **2024** (55 progetti, 36 categorie), **2025** (49 progetti, 33 catego
 | Una cosa per schermata, un gesto per passo | — | — | 16/30 (53%) | prima misura | dell'anno |
 | Scheda sempre uguale per ogni elemento, per confrontare senza aprire | — | — | 7/30 (23%) | prima misura | dell'anno |
 | Parola gigante come cartello del posto | — | — | 6/30 (20%) | prima misura | dell'anno |
+| Testo gigante: una parola o una frase breve (al massimo cinque parole) di almeno 144 px a 1440 px | 7/28 (25%) | 4/20 (20%) | 2/19 (11%) | confermata, differenza entro il margine | in uscita |
 | Un'azione ferma in basso al telefono | 3/25 (12%) | 1/20 (5%) | 2/19 (11%) | confermata, differenza entro il margine | sotto soglia |
 
 ### navigazione
@@ -87,6 +88,7 @@ Nessuna tendenza registrata (vedi le lacune).
 |---|---|---|---|---|---|
 | Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi | 12/27 (44%) | 12/20 (60%) | 9/17 (53%) | confermata | evergreen |
 | Parola gigante come cartello del posto | — | — | 6/30 (20%) | prima misura | dell'anno |
+| Testo gigante: una parola o una frase breve (al massimo cinque parole) di almeno 144 px a 1440 px | 7/28 (25%) | 4/20 (20%) | 2/19 (11%) | confermata, differenza entro il margine | in uscita |
 
 ### immagini
 
@@ -201,6 +203,7 @@ Nessuna tendenza registrata (vedi le lacune).
 | Durata delle transizioni dichiarate (mediana delle mediane per sito) | 300 ms (250–400), n=27 | 300 ms (240–425), n=20 | 250 ms (200–375), n=18 | confermata |
 | Corpo del titolo h1 al computer (1440 px) | 57.5 px (32–70.5), n=20 | 41 px (25.5–85), n=16 | 69 px (33.4–80), n=16 | confermata, dentro la metà centrale dell'anno prima |
 | Corpo del titolo h1 al telefono (390 px) | 35 px (31–45), n=19 | 34 px (18–49.3), n=16 | 37.8 px (20.7–43.5), n=16 | confermata |
+| Il testo breve più grande della pagina al computer (al massimo cinque parole) | 76.8 px (37.5–132), n=27 | 86 px (46–138.3), n=20 | 72 px (48–107), n=19 | confermata, dentro la metà centrale dell'anno prima |
 | Corpo del testo corrente al computer | 18 px (16–21.7), n=24 | 19 px (14.3–20.8), n=18 | 16 px (14.1–18), n=14 | confermata |
 | Famiglie di caratteri caricate per pagina | 2 famiglie (1–4), n=28 | 3 famiglie (2–3.3), n=20 | 2 famiglie (2–4), n=19 | confermata |
 | Raggio degli angoli dei pulsanti (non a pillola) | 0.5 px (0–4.8), n=18 | 3 px (0–5), n=8 | 3 px (0–13.5), n=10 | confermata |

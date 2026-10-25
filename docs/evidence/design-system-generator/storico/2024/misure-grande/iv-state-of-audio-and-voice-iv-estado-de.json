@@ -1,0 +1,191 @@
+{
+ "nome": "iv-state-of-audio-and-voice-iv-estado-de",
+ "url": "https://www.prodigiosovolcan.com/pv/sismogramas/informe-voz-2022/index.html",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://www.prodigiosovolcan.com/pv/sismogramas/informe-voz-2022/index.html"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T16:16:13.643Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 4840,
+  "titolo": "IV Estado del audio y la voz en España",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 28,
+   "quotaPillole": 0.89,
+   "raggioPulsanti": 0,
+   "raggioSchede": 500,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#f6f3e8",
+   "fondoLuminanza": 0.895,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": "#292929"
+  },
+  "tipografia": {
+   "h1": 18,
+   "testo": 24,
+   "famiglieCaricate": 6,
+   "famiglie": [
+    "Pv sans",
+    "Pv sans neutral",
+    "Pv sans book",
+    "Anton",
+    "League Gothic",
+    "Roboto"
+   ],
+   "grande": {
+    "px": 120,
+    "parole": 2,
+    "testo": "772\nENCUESTAS",
+    "larga": 0.13
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 40
+  },
+  "impaginazione": {
+   "sticky": 6,
+   "larghezzaTesto": 600,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9541
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 1,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 1,
+   "aLinea": 0,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240624022739",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 2512,
+  "titolo": "IV Estado del audio y la voz en España",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 28,
+   "quotaPillole": 0.89,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 6
+  },
+  "colore": {
+   "fondo": "#f6f3e8",
+   "fondoLuminanza": 0.895,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": "#292929"
+  },
+  "tipografia": {
+   "h1": 13,
+   "testo": 18,
+   "famiglieCaricate": 6,
+   "famiglie": [
+    "Pv sans",
+    "Pv sans neutral",
+    "Pv sans book",
+    "Anton",
+    "League Gothic",
+    "Roboto"
+   ],
+   "grande": {
+    "px": 90,
+    "parole": 2,
+    "testo": "772\nENCUESTAS",
+    "larga": 0.37
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 50
+  },
+  "impaginazione": {
+   "sticky": 4,
+   "larghezzaTesto": 328,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9847
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 1,
+   "aLinea": 0,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240624022739",
+  "rifiutate": 0
+ }
+}

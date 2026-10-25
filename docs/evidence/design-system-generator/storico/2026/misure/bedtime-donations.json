@@ -56,7 +56,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Poppins"
-   ]
+   ],
+   "grande": {
+    "px": 14,
+    "parole": 5,
+    "testo": "Access all the assets here.",
+    "larga": 0.13
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -131,7 +137,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Poppins"
-   ]
+   ],
+   "grande": {
+    "px": 12,
+    "parole": 5,
+    "testo": "Access all the assets here.",
+    "larga": 0.41
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -155,5 +167,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:14:49.380Z"
  }
 }

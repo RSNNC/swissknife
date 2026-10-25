@@ -65,7 +65,13 @@
     "Optimistic Text",
     "HTQ-Waldenburg-FettSchmal",
     "Moderat"
-   ]
+   ],
+   "grande": {
+    "px": 259.2,
+    "parole": 1,
+    "testo": "North",
+    "larga": 0.48
+   }
   },
   "dimensioni": {
    "altezzaTasti": 104
@@ -148,7 +154,13 @@
     "Optimistic Text",
     "HTQ-Waldenburg-FettSchmal",
     "Moderat"
-   ]
+   ],
+   "grande": {
+    "px": 78,
+    "parole": 1,
+    "testo": "North",
+    "larga": 0.53
+   }
   },
   "dimensioni": {
    "altezzaTasti": 56
@@ -175,5 +187,10 @@
   "pagina": "archivio",
   "copia": "20240423111352",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:24:10.561Z"
  }
 }

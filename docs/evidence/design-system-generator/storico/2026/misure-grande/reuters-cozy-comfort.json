@@ -1,0 +1,187 @@
+{
+ "nome": "reuters-cozy-comfort",
+ "url": "https://www.reuters.com/graphics/VIDEO-GAMES/MENTAL-HEALTH/akpeewkqgpr/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.reuters.com/graphics/VIDEO-GAMES/MENTAL-HEALTH/akpeewkqgpr/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T19:00:43.463Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 566,
+  "titolo": "New research backs up what gamers have thought for years: cozy video games can be an antidote to stress and anxiety.",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 3,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 5,
+   "schede": 10
+  },
+  "colore": {
+   "fondo": "#91c7e3",
+   "fondoLuminanza": 0.524,
+   "fondoCaldo": false,
+   "coloriDiFondo": 6,
+   "accento": "#fffcc3"
+  },
+  "tipografia": {
+   "h1": 80.16,
+   "testo": 20.96,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "lores-12",
+    "FontAwesome",
+    "Knowledge",
+    "FreightText"
+   ],
+   "grande": {
+    "px": 80.16,
+    "parole": 2,
+    "testo": "Cozy comfort",
+    "larga": 0.37
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 32.390625
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 660,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 15780
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 36,
+   "continue": 22,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 13,
+   "aLinea": 0,
+   "piene": 13
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260425110621",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 554,
+  "titolo": "New research backs up what gamers have thought for years: cozy video games can be an antidote to stress and anxiety.",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 3,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 4,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 2
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 6,
+   "accento": "#fffcc3"
+  },
+  "tipografia": {
+   "h1": 39.626,
+   "testo": 18.169,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "lores-12",
+    "FontAwesome",
+    "Knowledge",
+    "FreightText"
+   ],
+   "grande": {
+    "px": 41.3708,
+    "parole": 2,
+    "testo": "The End",
+    "larga": 0.78
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 32.390625
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 360,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 17550
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 32,
+   "continue": 22,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 9,
+   "aLinea": 0,
+   "piene": 9
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260425110621",
+  "rifiutate": 0
+ }
+}

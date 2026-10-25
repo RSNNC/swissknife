@@ -56,7 +56,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "BandLab Sans"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 4,
+    "testo": "Music creation for all.",
+    "larga": 0.38
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -131,7 +137,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "BandLab Sans"
-   ]
+   ],
+   "grande": {
+    "px": 24,
+    "parole": 4,
+    "testo": "Music creation for all.",
+    "larga": 0.86
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -155,5 +167,10 @@
   },
   "consenso": "Accept All",
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:14:33.189Z"
  }
 }

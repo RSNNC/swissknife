@@ -6,7 +6,7 @@ import {join, resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {carica, controlla, mappa, classe, statoTendenza, statoMisura, statoCategoria, contaSchede, latoNellaFinestra} from './storico.mjs';
+import {carica, controlla, mappa, classe, statoTendenza, statoMisura, statoCategoria, contaSchede, latoNellaFinestra, aggrega} from './storico.mjs';
 const qui = dirname(fileURLToPath(import.meta.url));
 const root = mkdtempSync(join(tmpdir(), 'storico-prova-')); let n = 0;
 const prova = (nome, fatto) => { fatto(); n++; console.log(`ok  ${nome}`); };
@@ -46,6 +46,17 @@ try {
     assert.equal(latoNellaFinestra(m({copia: null, pagina: 'archivio'}), 'computer'), false);
     assert.equal(latoNellaFinestra(m({pagina: 'vivo: la copia d\'archivio non si apre'}), 'computer'), false);
     assert.equal(latoNellaFinestra({misurato: '2026-10-25', computer: {pagina: 'vivo'}}, 'computer'), true);
+  });
+  prova('il testo gigante conta solo i siti misurati con il dato: quelli senza restano fuori dal campione', () => {
+    const d = mkdtempSync(join(tmpdir(), 'grande-'));
+    writeFileSync(join(d, 'a.json'), JSON.stringify({nome: 'a', computer: {tipografia: {grande: {px: 200}}}}));
+    writeFileSync(join(d, 'b.json'), JSON.stringify({nome: 'b', computer: {tipografia: {grande: {px: 60}}}}));
+    writeFileSync(join(d, 'c.json'), JSON.stringify({nome: 'c', computer: {tipografia: {}}}));
+    const g = aggrega(d, 2027).tendenze.find(x => x.id === 'testo-gigante');
+    assert.equal(g.siti, 1); assert.equal(g.campione, 2);
+    writeFileSync(join(d, 'a.json'), JSON.stringify({nome: 'a', computer: {tipografia: {}}})); rmSync(join(d, 'b.json'));
+    assert.equal(aggrega(d, 2027).tendenze.find(x => x.id === 'testo-gigante'), undefined);
+    rmSync(d, {recursive: true});
   });
   prova('una quota che cambia di più di un terzo ma entro 12 punti resta confermata, e lo dice', () => {
     const a = {id: 'x', siti: 3, campione: 30, rilevato: 'schede'}, b = {id: 'x', siti: 5, campione: 30, rilevato: 'schede'};

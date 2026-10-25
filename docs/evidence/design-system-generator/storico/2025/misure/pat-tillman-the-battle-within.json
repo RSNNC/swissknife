@@ -60,7 +60,8 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "BentonSans"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -138,7 +139,8 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "BentonSans"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -165,5 +167,10 @@
   "pagina": "archivio",
   "copia": "20250311200934",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:16:50.322Z"
  }
 }

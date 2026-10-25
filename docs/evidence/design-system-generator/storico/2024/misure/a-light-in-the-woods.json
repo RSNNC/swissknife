@@ -63,7 +63,13 @@
     "guyot-headline",
     "guyot-text",
     "arpona"
-   ]
+   ],
+   "grande": {
+    "px": 77.1429,
+    "parole": 2,
+    "testo": "A LIGHT",
+    "larga": 0.24
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -142,7 +148,8 @@
    "famiglie": [
     "guyot-headline",
     "guyot-text"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -169,5 +176,10 @@
   "pagina": "archivio",
   "copia": "20240420051532",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:39:44.287Z"
  }
 }

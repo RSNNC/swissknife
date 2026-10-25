@@ -56,7 +56,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Roobert"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "What is LALAL.AI?",
+    "larga": 0.23
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -131,7 +137,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Roobert"
-   ]
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 3,
+    "testo": "What is LALAL.AI?",
+    "larga": 0.68
+   }
   },
   "dimensioni": {
    "altezzaTasti": 53.5
@@ -155,5 +167,10 @@
   },
   "consenso": "Allow all",
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:19:53.899Z"
  }
 }

@@ -61,7 +61,13 @@
    "famiglie": [
     "PSTimes",
     "HelveticaNeueRegular"
-   ]
+   ],
+   "grande": {
+    "px": 44,
+    "parole": 3,
+    "testo": "See all projects",
+    "larga": 0.17
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -140,7 +146,13 @@
    "famiglie": [
     "PSTimes",
     "HelveticaNeueRegular"
-   ]
+   ],
+   "grande": {
+    "px": 34,
+    "parole": 3,
+    "testo": "See all projects",
+    "larga": 0.48
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20250416113836",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:08:02.553Z"
  }
 }

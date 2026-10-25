@@ -56,7 +56,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Google Sans Flex"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 2,
+    "testo": "Any questions?",
+    "larga": 0.9
+   }
   },
   "dimensioni": {
    "altezzaTasti": 24
@@ -131,7 +137,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Google Sans Flex"
-   ]
+   ],
+   "grande": {
+    "px": 28,
+    "parole": 2,
+    "testo": "Any questions?",
+    "larga": 0.86
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -155,5 +167,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:15:44.222Z"
  }
 }

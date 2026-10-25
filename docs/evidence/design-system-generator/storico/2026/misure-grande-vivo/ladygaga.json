@@ -1,0 +1,181 @@
+{
+ "nome": "ladygaga",
+ "url": "https://www.ladygaga.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:19:51.445Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1883,
+  "titolo": "Lady Gaga | Home",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 23,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 52,
+   "ombreMorbide": 8
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 4,
+   "raggioSchede": 4,
+   "schede": 19
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": 20,
+   "famiglieCaricate": 5,
+   "famiglie": [
+    "ABC ROM",
+    "Cormorant Garamond",
+    "Sinistre",
+    "ocr-b-std",
+    "Gaga Script"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "A YEAR OF",
+    "larga": 0.14
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 35.6015625
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 386,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 53100
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 33,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 20,
+   "aLinea": 11,
+   "piene": 9
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 391,
+  "nodi": 1814,
+  "titolo": "Lady Gaga | Home",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 23,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 52,
+   "ombreMorbide": 8
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 4,
+   "raggioSchede": 4,
+   "schede": 17
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": 20,
+   "famiglieCaricate": 5,
+   "famiglie": [
+    "ABC ROM",
+    "Cormorant Garamond",
+    "Sinistre",
+    "ocr-b-std",
+    "Gaga Script"
+   ],
+   "grande": {
+    "px": 100,
+    "parole": 1,
+    "testo": "45.3M",
+    "larga": 0.43
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 46
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 288,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 32425
+  },
+  "movimento": {
+   "durataMediana": 225,
+   "transizioni": 6,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 20,
+   "aLinea": 10,
+   "piene": 10
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

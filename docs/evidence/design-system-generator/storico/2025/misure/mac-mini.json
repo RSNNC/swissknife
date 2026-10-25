@@ -62,7 +62,13 @@
     "SF Pro Display",
     "SF Pro Text",
     "SF Pro Icons"
-   ]
+   ],
+   "grande": {
+    "px": 80,
+    "parole": 4,
+    "testo": "Looks small. Lives large.",
+    "larga": 0.68
+   }
   },
   "dimensioni": {
    "altezzaTasti": 43
@@ -142,7 +148,13 @@
     "SF Pro Display",
     "SF Pro Text",
     "SF Pro Icons"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 4,
+    "testo": "Looks small. Lives large.",
+    "larga": 0.88
+   }
   },
   "dimensioni": {
    "altezzaTasti": 36
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20250422203237",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:49:36.860Z"
  }
 }

@@ -1,0 +1,185 @@
+{
+ "nome": "aw-portfolio",
+ "url": "https://wodniack.dev",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://wodniack.dev"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T16:54:20.708Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1154,
+  "titolo": "AW - Creative Developer Freelance - France",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 2,
+   "video": 33,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 1,
+   "gradienti": 3,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 17
+  },
+  "colore": {
+   "fondo": "#160000",
+   "fondoLuminanza": 0.002,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 216,
+   "testo": 32,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Bigger Display",
+    "Editorial New",
+    "Fraktion Mono"
+   ],
+   "grande": {
+    "px": 225,
+    "parole": 1,
+    "testo": "W",
+    "larga": 0.09
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 482,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 21076
+  },
+  "movimento": {
+   "durataMediana": 1000,
+   "transizioni": 27,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 6,
+   "aLinea": 0,
+   "piene": 6
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250420223126",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 585,
+  "titolo": "AW - Creative Developer Freelance - France",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 2,
+   "video": 33,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 1,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 11
+  },
+  "colore": {
+   "fondo": "#f40c3f",
+   "fondoLuminanza": 0.199,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 108.9,
+   "testo": 24,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Bigger Display",
+    "Editorial New",
+    "Fraktion Mono"
+   ],
+   "grande": {
+    "px": 211,
+    "parole": 1,
+    "testo": "W",
+    "larga": 0.31
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 232,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 18650
+  },
+  "movimento": {
+   "durataMediana": 1000,
+   "transizioni": 27,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 6,
+   "aLinea": 0,
+   "piene": 6
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250420223126",
+  "rifiutate": 0
+ }
+}

@@ -57,7 +57,13 @@
    "famiglie": [
     "Aktiv Grotesk",
     "Aktiv Grotesk Ext Thin"
-   ]
+   ],
+   "grande": {
+    "px": 100,
+    "parole": 2,
+    "testo": "the\nadventure",
+    "larga": 0.37
+   }
   },
   "dimensioni": {
    "altezzaTasti": 40
@@ -133,7 +139,13 @@
    "famiglie": [
     "Aktiv Grotesk",
     "Aktiv Grotesk Ext Thin"
-   ]
+   ],
+   "grande": {
+    "px": 50,
+    "parole": 2,
+    "testo": "the\nadventure",
+    "larga": 0.68
+   }
   },
   "dimensioni": {
    "altezzaTasti": 40
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:17:49.085Z"
  }
 }

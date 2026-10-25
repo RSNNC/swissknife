@@ -134,8 +134,8 @@ if not SENZA_2026:
     e26['metodi_descritti'] = {
         'schede': 'visita con i gesti e scheda degli elementi (ricerca per progetto-a, 30 vincitori di 17 categorie): qui solo i meccanismi che non si vedono dalle foto',
         'schede-da-foto': SCHEDE_DESCRITTE.format(data=DATE[2026][0]),
-        'misura-vincitori-archivio': f'misura uniforme (misura-vincitori.mjs 3) dalla copia d\'archivio più vicina al {DATE[2026][0]}, {DATE[2026][1]}; siti del gruppo «sito» con copie non rotte'}
-    e26['fonte'] = e26['fonte'].split(' | misure:')[0] + f' | misure e foto: misura-vincitori.mjs 3 dalla copia della Wayback Machine più vicina al {DATE[2026][0]}; misure e schede dal vivo del 25/10/2026 come taratura (calibrazione/archivio-contro-vivo-2026.json nelle prove)'
+        'misura-vincitori-archivio': f'misura uniforme (misura-vincitori.mjs 3; il testo breve più grande con la versione 4, sulla stessa copia) dalla copia d\'archivio più vicina al {DATE[2026][0]}, {DATE[2026][1]}; siti del gruppo «sito» con copie non rotte'}
+    e26['fonte'] = e26['fonte'].split(' | misure:')[0] + f' | misure e foto: misura-vincitori.mjs 3 (il testo breve più grande con la 4) dalla copia della Wayback Machine più vicina al {DATE[2026][0]}; misure e schede dal vivo del 25/10/2026 come taratura (calibrazione/archivio-contro-vivo-2026.json nelle prove)'
     e26['lacune'] = [
         'I 29 meccanismi che dalle foto non si contano si vedono solo con le visite con i gesti: ci sono solo nel 2026 (ricerca per progetto-a) e diventano confrontabili dal 2027.',
         'Misure e foto vengono dalla copia d\'archivio: su 36 siti, 15 copie sono rotte e 2 si aprivano solo dal vivo, fuori dalla finestra delle date; restano 19. Sulle copie sane archivio e vivo concordano sull\'84–100% dei siti per ogni tendenza; la scelta delle copie sane sposta alcune quote fino a 12 punti (taratura in calibrazione/archivio-contro-vivo-2026.json nelle prove, regola del margine in LEGGIMI.md).',
@@ -155,7 +155,7 @@ for anno, consultato, extra in ((2025, '2026-10-25', APP25_SENZA), (2024, '2026-
             'categorie': categorie_da_cataloghi(anno, extra), 'tendenze': []}
     ed, foto = costruisci(anno, 'misure', extra, base)
     ed['metodi_descritti'] = {'schede-da-foto': SCHEDE_DESCRITTE.format(data=data),
-                              'misura-vincitori-archivio': f'misura uniforme (misura-vincitori.mjs 3) dalla copia d\'archivio più vicina al {data}'}
+                              'misura-vincitori-archivio': f'misura uniforme (misura-vincitori.mjs 3; il testo breve più grande con la versione 4, sulla stessa copia) dalla copia d\'archivio più vicina al {data}'}
     ed['lacune'] = [
         f'Copie d\'archivio guardate una per una: le rotte restano fuori ({os.path.join(str(anno), "siti.json")} nelle prove, campo qualita). La scelta delle copie sane può spostare alcune quote fino a 12 punti (taratura sul 2026).',
         'Solo i 5 meccanismi che si contano dalle foto (calibrazione.json): gli altri 29 non si ricostruiscono dall\'archivio, dove le interazioni si rompono.',

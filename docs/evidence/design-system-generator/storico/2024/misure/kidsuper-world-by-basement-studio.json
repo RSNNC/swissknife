@@ -61,7 +61,13 @@
    "famiglie": [
     "__abcDiatypeMono_811167",
     "__neueHaasGroteskDisplay_e9e136"
-   ]
+   ],
+   "grande": {
+    "px": 60,
+    "parole": 1,
+    "testo": "99%",
+    "larga": 0.17
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -140,7 +146,13 @@
    "famiglie": [
     "__abcDiatypeMono_811167",
     "__neueHaasGroteskDisplay_e9e136"
-   ]
+   ],
+   "grande": {
+    "px": 28,
+    "parole": 1,
+    "testo": "99%",
+    "larga": 0.16
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20240420015053",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:30:10.014Z"
  }
 }

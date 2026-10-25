@@ -62,7 +62,13 @@
     "AberMono",
     "Geograph Edit",
     "Grosvenor Book"
-   ]
+   ],
+   "grande": {
+    "px": 47.68,
+    "parole": 3,
+    "testo": "SOMETHING WENT WRONG",
+    "larga": 0.46
+   }
   },
   "dimensioni": {
    "altezzaTasti": 40
@@ -142,7 +148,13 @@
     "AberMono",
     "Geograph Edit",
     "Grosvenor Book"
-   ]
+   ],
+   "grande": {
+    "px": 24.58,
+    "parole": 3,
+    "testo": "SOMETHING WENT WRONG",
+    "larga": 0.88
+   }
   },
   "dimensioni": {
    "altezzaTasti": 40
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20250408224218",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:05:35.627Z"
  }
 }

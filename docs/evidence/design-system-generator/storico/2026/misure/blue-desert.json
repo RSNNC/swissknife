@@ -57,7 +57,13 @@
    "famiglie": [
     "OT Jubilee Diamond",
     "Hasthon"
-   ]
+   ],
+   "grande": {
+    "px": 21,
+    "parole": 1,
+    "testo": "Loading...",
+    "larga": 1
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -133,7 +139,13 @@
    "famiglie": [
     "OT Jubilee Diamond",
     "Hasthon"
-   ]
+   ],
+   "grande": {
+    "px": 12,
+    "parole": 3,
+    "testo": "Scroll to explore",
+    "larga": 1
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:15:02.005Z"
  }
 }

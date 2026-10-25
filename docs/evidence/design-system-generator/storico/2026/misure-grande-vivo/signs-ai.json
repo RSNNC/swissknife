@@ -1,0 +1,173 @@
+{
+ "nome": "signs-ai",
+ "url": "https://signs-ai.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:24:49.605Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 148,
+  "titolo": "Signs - Learn and Contribute to American Sign Language with AI",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 2,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 20,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#080419"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": null,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Space Grotesk"
+   ],
+   "grande": {
+    "px": 56,
+    "parole": 1,
+    "testo": "HELLO",
+    "larga": 0.11
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 56
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 6,
+   "aLinea": 3,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 125,
+  "titolo": "Signs - Learn and Contribute to American Sign Language with AI",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 20,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#080419"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": null,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Space Grotesk"
+   ],
+   "grande": {
+    "px": 20,
+    "parole": 1,
+    "testo": "Loading",
+    "larga": 0.2
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 56
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 10,
+   "aLinea": 3,
+   "piene": 7
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

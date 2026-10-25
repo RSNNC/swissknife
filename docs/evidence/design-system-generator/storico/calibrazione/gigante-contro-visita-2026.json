@@ -1,0 +1,175 @@
+{
+ "creato": "storico/calibrazione/gigante-contro-visita.py",
+ "soglia_px": 144,
+ "visti_nella_visita": 6,
+ "ritrovati": 4,
+ "in_piu": 3,
+ "senza_dato": [
+  "igloo"
+ ],
+ "si_misurati": 7,
+ "siti": 23,
+ "righe": [
+  {
+   "sito": "aether1",
+   "visita": false,
+   "px": 54,
+   "testo": "Sound Without\nBoundaries",
+   "misura": false
+  },
+  {
+   "sito": "affinity-studio",
+   "visita": false,
+   "px": 148,
+   "testo": "Create freely",
+   "misura": true
+  },
+  {
+   "sito": "beats-mobile",
+   "visita": false,
+   "px": 40,
+   "testo": "DISCOVER",
+   "misura": false
+  },
+  {
+   "sito": "chrome-enterprise",
+   "visita": false,
+   "px": 48,
+   "testo": "Any questions?",
+   "misura": false
+  },
+  {
+   "sito": "dich-fashion",
+   "visita": true,
+   "px": 284.954,
+   "testo": "FUTURE MODE OF DICH",
+   "misura": true
+  },
+  {
+   "sito": "dunes-stars",
+   "visita": false,
+   "px": 100,
+   "testo": "the\nadventure",
+   "misura": false
+  },
+  {
+   "sito": "follow-art",
+   "visita": true,
+   "px": 257,
+   "testo": "FOLLOW.ART ONE PRACTICE. ONE CARD",
+   "misura": true
+  },
+  {
+   "sito": "google-store",
+   "visita": false,
+   "px": 60,
+   "testo": "Ask more of your phone.",
+   "misura": false
+  },
+  {
+   "sito": "igloo",
+   "visita": false,
+   "px": null,
+   "testo": null,
+   "misura": null
+  },
+  {
+   "sito": "jesko-jets",
+   "visita": true,
+   "px": 103.997,
+   "testo": "Fly in",
+   "misura": false
+  },
+  {
+   "sito": "ladygaga",
+   "visita": false,
+   "px": 40,
+   "testo": "A YEAR OF",
+   "misura": false
+  },
+  {
+   "sito": "locomotive-lisa",
+   "visita": false,
+   "px": 110,
+   "testo": "Lightship",
+   "misura": false
+  },
+  {
+   "sito": "metropolis",
+   "visita": false,
+   "px": 79.2414,
+   "testo": "Metropolis",
+   "misura": false
+  },
+  {
+   "sito": "netflix-ads",
+   "visita": true,
+   "px": 200,
+   "testo": "Be At The Centre",
+   "misura": true
+  },
+  {
+   "sito": "ottografie",
+   "visita": true,
+   "px": 180,
+   "testo": "9",
+   "misura": true
+  },
+  {
+   "sito": "pentagram-archive",
+   "visita": false,
+   "px": 16,
+   "testo": "Archive",
+   "misura": false
+  },
+  {
+   "sito": "pixis",
+   "visita": false,
+   "px": 80,
+   "testo": "Welcome",
+   "misura": false
+  },
+  {
+   "sito": "searching-for-birds",
+   "visita": false,
+   "px": 115.2,
+   "testo": "Searching for Birds",
+   "misura": false
+  },
+  {
+   "sito": "shopify-renaissance",
+   "visita": false,
+   "px": 193.684,
+   "testo": "Sidekick",
+   "misura": true
+  },
+  {
+   "sito": "spotify-wrapped-case",
+   "visita": false,
+   "px": 62.0583,
+   "testo": "2025 WRAPPED",
+   "misura": false
+  },
+  {
+   "sito": "the-spark",
+   "visita": false,
+   "px": 37.8,
+   "testo": ">",
+   "misura": false
+  },
+  {
+   "sito": "wildlife-society",
+   "visita": true,
+   "px": 115.072,
+   "testo": "STRENGTH IN NUMBERS",
+   "misura": false
+  },
+  {
+   "sito": "wwf-blue-corridors",
+   "visita": false,
+   "px": 201.875,
+   "testo": "PROTECTING",
+   "misura": true
+  }
+ ]
+}

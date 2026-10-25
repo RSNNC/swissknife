@@ -1,0 +1,177 @@
+{
+ "nome": "threads-web",
+ "url": "http://threads.net/@threads",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/http://threads.net/@threads"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T16:48:56.242Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1900,
+  "titolo": "Threads (@threads) on Threads",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 2,
+   "gradienti": 0,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 8,
+   "quotaPillole": 0.25,
+   "raggioPulsanti": 12,
+   "raggioSchede": 4,
+   "schede": 24
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": null,
+   "famiglieCaricate": 0,
+   "famiglie": [],
+   "grande": {
+    "px": 24,
+    "parole": 1,
+    "testo": "Threads",
+    "larga": 0.33
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 39.5
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 10986
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 117,
+   "continue": 0,
+   "regoleRidotto": 6
+  },
+  "icone": {
+   "piccole": 97,
+   "aLinea": 40,
+   "piene": 57
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240425030924",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 162,
+  "titolo": "Threads (@threads) on Threads",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 2,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0.67,
+   "raggioPulsanti": 10,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": null,
+   "famiglieCaricate": 0,
+   "famiglie": [],
+   "grande": {
+    "px": 24,
+    "parole": 1,
+    "testo": "Threads",
+    "larga": 0.73
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 28
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 21,
+   "continue": 1,
+   "regoleRidotto": 6
+  },
+  "icone": {
+   "piccole": 11,
+   "aLinea": 5,
+   "piene": 6
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240425030924",
+  "rifiutate": 0
+ }
+}

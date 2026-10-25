@@ -61,7 +61,13 @@
    "famiglie": [
     "Crimson Text",
     "Raleway"
-   ]
+   ],
+   "grande": {
+    "px": 67.68,
+    "parole": 1,
+    "testo": "Products",
+    "larga": 0.39
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -140,7 +146,13 @@
    "famiglie": [
     "Crimson Text",
     "Raleway"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 1,
+    "testo": "Products",
+    "larga": 0.93
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20250422031431",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:35:47.940Z"
  }
 }

@@ -1,0 +1,183 @@
+{
+ "nome": "energy-profits-history-making-profits-wo",
+ "url": "https://energy-profits.org/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://energy-profits.org/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T16:14:09.917Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 685,
+  "titolo": "Energy Profits | History-making profits. World-ending emissions.",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 5,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 6
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 63.9999,
+   "testo": 32,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "suisse",
+    "tt_hoves"
+   ],
+   "grande": {
+    "px": 259.2,
+    "parole": 2,
+    "testo": "$200billion\n1",
+    "larga": 0.97
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 34.65625
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 865.015625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 15106
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 128,
+   "continue": 0,
+   "regoleRidotto": 4
+  },
+  "icone": {
+   "piccole": 6,
+   "aLinea": 5,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240423075635",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 675,
+  "titolo": "Energy Profits | History-making profits. World-ending emissions.",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 4,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 29.64,
+   "testo": 20,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "suisse",
+    "tt_hoves"
+   ],
+   "grande": {
+    "px": 70.2,
+    "parole": 2,
+    "testo": "$200billion\n1",
+    "larga": 0.93
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 34.65625
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 318.75,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 11318
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 120,
+   "continue": 0,
+   "regoleRidotto": 4
+  },
+  "icone": {
+   "piccole": 6,
+   "aLinea": 5,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240423075635",
+  "rifiutate": 0
+ }
+}

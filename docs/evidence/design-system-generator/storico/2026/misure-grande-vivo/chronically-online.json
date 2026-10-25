@@ -1,0 +1,179 @@
+{
+ "nome": "chronically-online",
+ "url": "https://com.manychat.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:16:12.094Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1259,
+  "titolo": "Chronically Online Magazine",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 11,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 18,
+   "raggioSchede": 28.8,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ff4b00"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 13.5,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "CoFo Sans Mono",
+    "Rooftop",
+    "Inconsolata",
+    "JetBrains Mono"
+   ],
+   "grande": {
+    "px": 30.6,
+    "parole": 3,
+    "testo": "We’re\non Substack!",
+    "larga": 0.15
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 54
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 298.84375,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 13648
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 338,
+   "continue": 12,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 21,
+   "aLinea": 0,
+   "piene": 21
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1198,
+  "titolo": "Chronically Online Magazine",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 11,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 20,
+   "raggioSchede": 32,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ff4b00"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 15,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "CoFo Sans Mono",
+    "Rooftop",
+    "Inconsolata",
+    "JetBrains Mono"
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 3,
+    "testo": "We’re\non Substack!",
+    "larga": 0.66
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 60
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 326,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 38952
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 338,
+   "continue": 12,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 21,
+   "aLinea": 0,
+   "piene": 21
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

@@ -1,7 +1,7 @@
 {
  "edizione": 2026,
  "consultato": "2026-10-20/21",
- "fonte": "winners.webbyawards.com/2026 e l'API che la alimenta (api.recogmedia.net), schede aperte una per una | misure e foto: misura-vincitori.mjs 3 dalla copia della Wayback Machine più vicina al 2026-04-21; misure e schede dal vivo del 25/10/2026 come taratura (calibrazione/archivio-contro-vivo-2026.json nelle prove)",
+ "fonte": "winners.webbyawards.com/2026 e l'API che la alimenta (api.recogmedia.net), schede aperte una per una | misure e foto: misura-vincitori.mjs 3 (il testo breve più grande con la 4) dalla copia della Wayback Machine più vicina al 2026-04-21; misure e schede dal vivo del 25/10/2026 come taratura (calibrazione/archivio-contro-vivo-2026.json nelle prove)",
  "campione": {
   "descrizione": "Le categorie di mestiere dei gruppi Features & Design e Mobile Features & Design (Websites and Mobile Sites) e App Excellence (Apps, Software & Immersive): Webby Winner della giuria e People's Voice del pubblico. 33 categorie, 55 progetti unici.",
   "gruppi": [
@@ -22,7 +22,7 @@
  "metodi_descritti": {
   "schede": "visita con i gesti e scheda degli elementi (ricerca per progetto-a, 30 vincitori di 17 categorie): qui solo i meccanismi che non si vedono dalle foto",
   "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2026-04-21, solo per i meccanismi affidabili di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
-  "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3) dalla copia d'archivio più vicina al 2026-04-21, giorno del comunicato ufficiale dei vincitori della 30ª edizione («30th Annual Webby Awards Announce 2026 Winners», New York, 21 aprile 2026); siti del gruppo «sito» con copie non rotte"
+  "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3; il testo breve più grande con la versione 4, sulla stessa copia) dalla copia d'archivio più vicina al 2026-04-21, giorno del comunicato ufficiale dei vincitori della 30ª edizione («30th Annual Webby Awards Announce 2026 Winners», New York, 21 aprile 2026); siti del gruppo «sito» con copie non rotte"
  },
  "categorie": [
   {
@@ -1003,7 +1003,7 @@
     "wildlife-society"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-5v3972fb",
    "visita": {
     "siti": 16,
     "campione": 30,
@@ -1028,7 +1028,7 @@
     "wildlife-society"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-5v3972fb",
    "visita": {
     "siti": 9,
     "campione": 30,
@@ -1052,7 +1052,7 @@
     "searching-for-birds"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-5v3972fb",
    "visita": {
     "siti": 7,
     "campione": 30,
@@ -1074,7 +1074,7 @@
     "searching-for-birds"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-5v3972fb",
    "visita": {
     "siti": 6,
     "campione": 30,
@@ -1102,7 +1102,7 @@
     "wildlife-society"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-5v3972fb",
    "visita": {
     "siti": 16,
     "campione": 30,
@@ -1307,6 +1307,18 @@
    "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
+   "id": "testo-gigante",
+   "nome": "Testo gigante: una parola o una frase breve (al massimo cinque parole) di almeno 144 px a 1440 px",
+   "dimensioni": [
+    "tipografia",
+    "impaginazione"
+   ],
+   "siti": 2,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
    "id": "fondo-pagina-caldo",
    "nome": "Fondo della pagina caldo, color carta o crema (misurato)",
    "dimensioni": [
@@ -1409,6 +1421,18 @@
    "q1": 20.7,
    "q3": 43.5,
    "campione": 16,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "testo-breve-piu-grande",
+   "nome": "Il testo breve più grande della pagina al computer (al massimo cinque parole)",
+   "dimensione": "tipografia",
+   "valore": 72,
+   "unita": "px",
+   "q1": 48,
+   "q3": 107,
+   "campione": 19,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
    "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },

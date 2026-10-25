@@ -62,7 +62,13 @@
     "ETmodules",
     "FontAwesome",
     "Nunito"
-   ]
+   ],
+   "grande": {
+    "px": 37,
+    "parole": 5,
+    "testo": "Meditation that lasts a lifetime",
+    "larga": 0.52
+   }
   },
   "dimensioni": {
    "altezzaTasti": 49.90625
@@ -142,7 +148,13 @@
     "ETmodules",
     "FontAwesome",
     "Nunito"
-   ]
+   ],
+   "grande": {
+    "px": 34,
+    "parole": 1,
+    "testo": "★★★★★",
+    "larga": 0.08
+   }
   },
   "dimensioni": {
    "altezzaTasti": 49.90625
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20260204181240",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T19:05:30.036Z"
  }
 }

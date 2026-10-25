@@ -57,7 +57,13 @@
    "famiglie": [
     "PinSans",
     "PinterestSansPro"
-   ]
+   ],
+   "grande": {
+    "px": 18,
+    "parole": 3,
+    "testo": "About the trend",
+    "larga": 0.09
+   }
   },
   "dimensioni": {
    "altezzaTasti": 35
@@ -133,7 +139,13 @@
    "famiglie": [
     "PinSans",
     "PinterestSansPro"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 4,
+    "testo": "21 trends. Unlimited possibilities.",
+    "larga": 0.92
+   }
   },
   "dimensioni": {
    "altezzaTasti": 27.71875
@@ -157,5 +169,10 @@
   },
   "consenso": "Accept all",
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:24:19.102Z"
  }
 }

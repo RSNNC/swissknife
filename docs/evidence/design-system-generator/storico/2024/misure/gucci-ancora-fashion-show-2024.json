@@ -60,7 +60,8 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Gucci Sans Pro"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": 37.921875
@@ -138,7 +139,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Gucci Sans Pro"
-   ]
+   ],
+   "grande": {
+    "px": 14,
+    "parole": 3,
+    "testo": "We Use Cookies",
+    "larga": 0.83
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -165,5 +172,10 @@
   "pagina": "archivio",
   "copia": "20240430031454",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:47:58.907Z"
  }
 }

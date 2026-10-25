@@ -63,7 +63,13 @@
     "Compagnon Roman",
     "Roquefort Semi Strong",
     "Roquefort Standard"
-   ]
+   ],
+   "grande": {
+    "px": 92,
+    "parole": 5,
+    "testo": "Become a\nGood Things Artist!",
+    "larga": 0.79
+   }
   },
   "dimensioni": {
    "altezzaTasti": 42
@@ -144,7 +150,13 @@
     "Compagnon Roman",
     "Roquefort Semi Strong",
     "Roquefort Standard"
-   ]
+   ],
+   "grande": {
+    "px": 44,
+    "parole": 5,
+    "testo": "Become a\nGood Things Artist!",
+    "larga": 0.96
+   }
   },
   "dimensioni": {
    "altezzaTasti": 36
@@ -171,5 +183,10 @@
   "pagina": "archivio",
   "copia": "20250414233404",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:45:07.515Z"
  }
 }

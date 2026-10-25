@@ -63,7 +63,13 @@
     "Google Sans",
     "Google Sans Display",
     "Material Icons"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "Shop popular categories.",
+    "larga": 0.32
+   }
   },
   "dimensioni": {
    "altezzaTasti": 40
@@ -166,5 +172,10 @@
   "pagina": "archivio",
   "copia": null,
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:26:02.703Z"
  }
 }

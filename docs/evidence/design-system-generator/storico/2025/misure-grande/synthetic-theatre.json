@@ -1,0 +1,185 @@
+{
+ "nome": "synthetic-theatre",
+ "url": "https://www.synthetictheatre.com/",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://www.synthetictheatre.com/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T17:41:50.359Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 892,
+  "titolo": "Synthetic Theatre",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 4999.5,
+   "schede": 2
+  },
+  "colore": {
+   "fondo": "#141314",
+   "fondoLuminanza": 0.007,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#141314"
+  },
+  "tipografia": {
+   "h1": 144,
+   "testo": 11,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "__PPNeueBit_58ac9d",
+    "__PPSupplyMono_bcdb04"
+   ],
+   "grande": {
+    "px": 144,
+    "parole": 1,
+    "testo": "F",
+    "larga": 0.04
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 303,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 84,
+   "continue": 14,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 16,
+   "aLinea": 0,
+   "piene": 16
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250422135433",
+  "rifiutate": 0,
+  "ritentata": "dopo 8 richieste rifiutate dall'archivio"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 532,
+  "titolo": "Synthetic Theatre",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 4,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 7
+  },
+  "colore": {
+   "fondo": "#141314",
+   "fondoLuminanza": 0.007,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#141314"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": null,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "__PPNeueBit_58ac9d",
+    "__PPSupplyMono_bcdb04"
+   ],
+   "grande": {
+    "px": 72,
+    "parole": 1,
+    "testo": "F",
+    "larga": 0.08
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 60
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 77,
+   "continue": 6,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 4,
+   "aLinea": 0,
+   "piene": 4
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250422135433",
+  "rifiutate": 0,
+  "ritentata": "dopo 3 richieste rifiutate dall'archivio"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "nome": "gucci",
+ "url": "https://www.gucci.com/ca/en/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://www.gucci.com/ca/en/"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T16:42:10.793Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 3166,
+  "titolo": "GUCCI® CA Official Site | Redefining Luxury Fashion",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 6,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 10,
+   "fusioni": 0,
+   "gradienti": 4,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 14,
+   "quotaPillole": 0,
+   "raggioPulsanti": 2,
+   "raggioSchede": 0,
+   "schede": 21
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Gucci Sans Pro"
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 3,
+    "testo": "Gucci Lido Collection",
+    "larga": 0.22
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 5,
+   "larghezzaTesto": 410.671875,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 6190
+  },
+  "movimento": {
+   "durataMediana": 800,
+   "transizioni": 379,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 206,
+   "aLinea": 145,
+   "piene": 61
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240425180447",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 3213,
+  "titolo": "GUCCI® CA Official Site | Redefining Luxury Fashion",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 6,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 10,
+   "fusioni": 0,
+   "gradienti": 4,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 19,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 15
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Gucci Sans Pro"
+   ],
+   "grande": {
+    "px": 24,
+    "parole": 3,
+    "testo": "Gucci Lido Collection",
+    "larga": 0.6
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 327,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 5921
+  },
+  "movimento": {
+   "durataMediana": 800,
+   "transizioni": 346,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 210,
+   "aLinea": 149,
+   "piene": 61
+  },
+  "consenso": "OK",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240425180447",
+  "rifiutate": 0
+ }
+}

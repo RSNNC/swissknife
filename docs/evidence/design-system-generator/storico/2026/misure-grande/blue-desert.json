@@ -1,0 +1,184 @@
+{
+ "nome": "blue-desert",
+ "url": "http://thebluedesert.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/http://thebluedesert.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T18:17:44.379Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 115,
+  "titolo": "The Blue Desert",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#003a6f",
+   "fondoLuminanza": 0.042,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 21,
+   "testo": null,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "OT Jubilee Diamond",
+    "Hasthon"
+   ],
+   "grande": {
+    "px": 21,
+    "parole": 1,
+    "testo": "Loading...",
+    "larga": 1
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 18,
+   "continue": 4,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20251119222705",
+  "rifiutate": 3,
+  "ritentata": "dopo 3 richieste rifiutate dall'archivio"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 56,
+  "titolo": "The Blue Desert",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#003a6f",
+   "fondoLuminanza": 0.042,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 12,
+   "testo": 24,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "OT Jubilee Diamond",
+    "Hasthon"
+   ],
+   "grande": {
+    "px": 12,
+    "parole": 3,
+    "testo": "Scroll to explore",
+    "larga": 1
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 320.40625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 3,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20251119222705",
+  "rifiutate": 2
+ }
+}

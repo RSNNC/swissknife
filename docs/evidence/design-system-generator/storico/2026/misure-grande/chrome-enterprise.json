@@ -1,0 +1,182 @@
+{
+ "nome": "chrome-enterprise",
+ "url": "https://chromeenterprise.google/intl/en_us/download/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://chromeenterprise.google/intl/en_us/download/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T18:27:23.300Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 743,
+  "titolo": "Enterprise Browser Download for Windows & Mac - Chrome Enterprise",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 47,
+   "quotaPillole": 0.34,
+   "raggioPulsanti": 4,
+   "raggioSchede": 0,
+   "schede": 58
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f8f9fa"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Google Sans"
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 2,
+    "testo": "Any questions?",
+    "larga": 0.9
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 24
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 521.328125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 13009
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 94,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 61,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260607165950",
+  "rifiutate": 2
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 723,
+  "titolo": "Enterprise Browser Download for Windows & Mac - Chrome Enterprise",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 39,
+   "quotaPillole": 0.28,
+   "raggioPulsanti": 4,
+   "raggioSchede": 24,
+   "schede": 11
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f8f9fa"
+  },
+  "tipografia": {
+   "h1": 44,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Google Sans"
+   ],
+   "grande": {
+    "px": 28,
+    "parole": 2,
+    "testo": "Any questions?",
+    "larga": 0.86
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 298,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 16309
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 137,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 61,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260607165950",
+  "rifiutate": 4,
+  "ritentata": "dopo 4 richieste rifiutate dall'archivio"
+ }
+}

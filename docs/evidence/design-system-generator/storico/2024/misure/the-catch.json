@@ -62,7 +62,13 @@
     "__gtAmercia_f509df",
     "__monotypeModern_3e0d69",
     "ltc-caslon-pro"
-   ]
+   ],
+   "grande": {
+    "px": 252,
+    "parole": 1,
+    "testo": "THE",
+    "larga": 0.34
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -142,7 +148,13 @@
     "__gtAmercia_f509df",
     "__monotypeModern_3e0d69",
     "ltc-caslon-pro"
-   ]
+   ],
+   "grande": {
+    "px": 117,
+    "parole": 1,
+    "testo": "THE",
+    "larga": 0.57
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20240515202425",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:21:55.701Z"
  }
 }

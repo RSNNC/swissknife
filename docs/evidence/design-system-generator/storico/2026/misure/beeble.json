@@ -57,7 +57,13 @@
    "famiglie": [
     "Inter",
     "Poppins"
-   ]
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 4,
+    "testo": "Let's make something impossible",
+    "larga": 0.72
+   }
   },
   "dimensioni": {
    "altezzaTasti": 34
@@ -133,7 +139,13 @@
    "famiglie": [
     "Inter",
     "Poppins"
-   ]
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 4,
+    "testo": "Let's make something impossible",
+    "larga": 0.92
+   }
   },
   "dimensioni": {
    "altezzaTasti": 41.75
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:14:57.679Z"
  }
 }

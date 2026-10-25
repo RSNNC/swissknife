@@ -57,7 +57,13 @@
    "famiglie": [
     "GT America Expanded",
     "GT America Extended"
-   ]
+   ],
+   "grande": {
+    "px": 103.997,
+    "parole": 2,
+    "testo": "Fly in",
+    "larga": 0.05
+   }
   },
   "dimensioni": {
    "altezzaTasti": 47.96875
@@ -133,7 +139,13 @@
    "famiglie": [
     "GT America Expanded",
     "GT America Extended"
-   ]
+   ],
+   "grande": {
+    "px": 67.0956,
+    "parole": 2,
+    "testo": "Fly in",
+    "larga": 0.87
+   }
   },
   "dimensioni": {
    "altezzaTasti": 50.296875
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:19:19.081Z"
  }
 }

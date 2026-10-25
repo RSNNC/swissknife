@@ -60,7 +60,8 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "BandLab Sans"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -138,7 +139,8 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "BandLab Sans"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -165,5 +167,10 @@
   "pagina": "archivio",
   "copia": "20260422102324",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:07:51.100Z"
  }
 }

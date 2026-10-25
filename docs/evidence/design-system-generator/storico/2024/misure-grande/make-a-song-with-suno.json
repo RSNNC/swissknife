@@ -1,0 +1,183 @@
+{
+ "nome": "make-a-song-with-suno",
+ "url": "https://suno.com/about/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://suno.com/about/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T16:18:32.401Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 206,
+  "titolo": "Suno AI",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 3,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 5,
+   "quotaPillole": 0.2,
+   "raggioPulsanti": 8,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 49,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Libre Caslon Condensed",
+    "Roobert"
+   ],
+   "grande": {
+    "px": 92.8,
+    "parole": 5,
+    "testo": "Make a song about mitochondria.",
+    "larga": 0.88
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 1392,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 4696
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 46,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 5,
+   "aLinea": 0,
+   "piene": 5
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424125911",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 198,
+  "titolo": "Suno AI",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 3,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 5,
+   "quotaPillole": 0.2,
+   "raggioPulsanti": 8,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#f4f3f0",
+   "fondoLuminanza": 0.896,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 30,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Libre Caslon Condensed",
+    "Roobert"
+   ],
+   "grande": {
+    "px": 25.8,
+    "parole": 5,
+    "testo": "Make a song about mitochondria.",
+    "larga": 0.88
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 33.5
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 358,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 4930
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 44,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 6,
+   "aLinea": 0,
+   "piene": 6
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424125911",
+  "rifiutate": 0
+ }
+}

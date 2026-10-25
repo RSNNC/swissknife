@@ -1,0 +1,183 @@
+{
+ "nome": "pixis",
+ "url": "https://pixis.ai/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://pixis.ai/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T18:59:57.568Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1159,
+  "titolo": "Where creativity meets performance | Pixis",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 39,
+   "gradienti": 11,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 9,
+   "quotaPillole": 0.67,
+   "raggioPulsanti": 10,
+   "raggioSchede": 11,
+   "schede": 12
+  },
+  "colore": {
+   "fondo": "#f5f5f0",
+   "fondoLuminanza": 0.91,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": "#072929"
+  },
+  "tipografia": {
+   "h1": 80,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "GT-America",
+    "PP-Agrandir"
+   ],
+   "grande": {
+    "px": 80,
+    "parole": 1,
+    "testo": "Welcome",
+    "larga": 0.24
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 40
+  },
+  "impaginazione": {
+   "sticky": 6,
+   "larghezzaTesto": 240,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 7499
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 154,
+   "continue": 8,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 18,
+   "aLinea": 4,
+   "piene": 14
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo: la copia d'archivio non si apre",
+  "copia": null,
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1143,
+  "titolo": "Where creativity meets performance | Pixis",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 38,
+   "gradienti": 10,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 6,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 11,
+   "schede": 12
+  },
+  "colore": {
+   "fondo": "#f5f5f0",
+   "fondoLuminanza": 0.91,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": "#072929"
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "GT-America",
+    "PP-Agrandir"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 1,
+    "testo": "Welcome",
+    "larga": 0.45
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 40
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 263.046875,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8180
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 154,
+   "continue": 8,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 32,
+   "aLinea": 13,
+   "piene": 19
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo: la copia d'archivio non si apre",
+  "copia": null,
+  "rifiutate": 0
+ }
+}

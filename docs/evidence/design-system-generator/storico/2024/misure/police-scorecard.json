@@ -63,7 +63,13 @@
     "Barlow Condensed",
     "FontAwesome",
     "statefaceregular"
-   ]
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 2,
+    "testo": "KEY FINDINGS",
+    "larga": 0.15
+   }
   },
   "dimensioni": {
    "altezzaTasti": 30.5
@@ -144,7 +150,13 @@
     "Barlow Condensed",
     "FontAwesome",
     "statefaceregular"
-   ]
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 2,
+    "testo": "KEY FINDINGS",
+    "larga": 0.9
+   }
   },
   "dimensioni": {
    "altezzaTasti": 31
@@ -171,5 +183,10 @@
   "pagina": "archivio",
   "copia": "20240425064803",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:24:38.335Z"
  }
 }

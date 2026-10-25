@@ -63,7 +63,13 @@
     "Cormorant Infant",
     "DM Sans",
     "Lato"
-   ]
+   ],
+   "grande": {
+    "px": 115.072,
+    "parole": 3,
+    "testo": "STRENGTH IN NUMBERS",
+    "larga": 0.84
+   }
   },
   "dimensioni": {
    "altezzaTasti": 55
@@ -144,7 +150,13 @@
     "Cormorant Infant",
     "DM Sans",
     "Lato"
-   ]
+   ],
+   "grande": {
+    "px": 52,
+    "parole": 5,
+    "testo": "There Is Strength in Numbers.",
+    "larga": 0.84
+   }
   },
   "dimensioni": {
    "altezzaTasti": 47.09375
@@ -171,5 +183,10 @@
   "pagina": "archivio",
   "copia": "20260421235728",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T19:06:07.031Z"
  }
 }

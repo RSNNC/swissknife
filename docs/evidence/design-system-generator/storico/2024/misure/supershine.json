@@ -65,7 +65,13 @@
     "obviously",
     "obviously-wide",
     "obviously-extended"
-   ]
+   ],
+   "grande": {
+    "px": 24,
+    "parole": 1,
+    "testo": "Offerings",
+    "larga": 1
+   }
   },
   "dimensioni": {
    "altezzaTasti": 21
@@ -168,5 +174,10 @@
   "pagina": "archivio",
   "copia": null,
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:19:20.272Z"
  }
 }

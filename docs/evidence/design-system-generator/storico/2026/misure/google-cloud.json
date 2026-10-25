@@ -61,7 +61,13 @@
     "Google Material Icons",
     "Google Sans",
     "Google Symbols"
-   ]
+   ],
+   "grande": {
+    "px": 57,
+    "parole": 5,
+    "testo": "The new way to cloud",
+    "larga": 0.4
+   }
   },
   "dimensioni": {
    "altezzaTasti": 56
@@ -141,7 +147,13 @@
     "Google Material Icons",
     "Google Sans",
     "Google Symbols"
-   ]
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 5,
+    "testo": "The new way to cloud",
+    "larga": 0.66
+   }
   },
   "dimensioni": {
    "altezzaTasti": 50
@@ -165,5 +177,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:18:25.324Z"
  }
 }

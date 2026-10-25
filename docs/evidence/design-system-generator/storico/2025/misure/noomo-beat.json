@@ -61,7 +61,13 @@
    "famiglie": [
     "Diatype Medium",
     "Anton"
-   ]
+   ],
+   "grande": {
+    "px": 120.96,
+    "parole": 2,
+    "testo": "NOOMO BEAT",
+    "larga": 0.39
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -140,7 +146,13 @@
    "famiglie": [
     "Diatype Medium",
     "Anton"
-   ]
+   ],
+   "grande": {
+    "px": 65,
+    "parole": 1,
+    "testo": "0%",
+    "larga": 0.51
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20250415141524",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:02:45.468Z"
  }
 }

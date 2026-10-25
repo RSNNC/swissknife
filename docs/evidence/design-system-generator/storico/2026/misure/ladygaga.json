@@ -60,7 +60,13 @@
     "Sinistre",
     "ocr-b-std",
     "Gaga Script"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "A YEAR OF",
+    "larga": 0.14
+   }
   },
   "dimensioni": {
    "altezzaTasti": 35.6015625
@@ -139,7 +145,13 @@
     "Sinistre",
     "ocr-b-std",
     "Gaga Script"
-   ]
+   ],
+   "grande": {
+    "px": 100,
+    "parole": 1,
+    "testo": "45.3M",
+    "larga": 0.43
+   }
   },
   "dimensioni": {
    "altezzaTasti": 46
@@ -163,5 +175,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:19:51.445Z"
  }
 }

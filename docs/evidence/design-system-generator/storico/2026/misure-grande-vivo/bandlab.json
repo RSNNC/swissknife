@@ -1,0 +1,173 @@
+{
+ "nome": "bandlab",
+ "url": "https://www.bandlab.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:14:33.189Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 794,
+  "titolo": "BandLab - Make Music Online",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 10,
+   "quotaPillole": 0.6,
+   "raggioPulsanti": 8,
+   "raggioSchede": 8,
+   "schede": 7
+  },
+  "colore": {
+   "fondo": "#f0f3f5",
+   "fondoLuminanza": 0.892,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 18,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "BandLab Sans"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 4,
+    "testo": "Music creation for all.",
+    "larga": 0.38
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 522.65625,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 5826
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 67,
+   "continue": 2,
+   "regoleRidotto": 9
+  },
+  "icone": {
+   "piccole": 90,
+   "aLinea": 0,
+   "piene": 86
+  },
+  "consenso": "Accept All",
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 736,
+  "titolo": "BandLab - Make Music Online",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 11,
+   "quotaPillole": 0.64,
+   "raggioPulsanti": 8,
+   "raggioSchede": 8,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#010101",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 18,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "BandLab Sans"
+   ],
+   "grande": {
+    "px": 24,
+    "parole": 4,
+    "testo": "Music creation for all.",
+    "larga": 0.86
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 358,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 61,
+   "continue": 2,
+   "regoleRidotto": 9
+  },
+  "icone": {
+   "piccole": 84,
+   "aLinea": 0,
+   "piene": 80
+  },
+  "consenso": "Accept All",
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

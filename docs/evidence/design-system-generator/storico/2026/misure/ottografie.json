@@ -57,7 +57,13 @@
    "famiglie": [
     "Big Caslon",
     "Suisse Intl"
-   ]
+   ],
+   "grande": {
+    "px": 180,
+    "parole": 1,
+    "testo": "9",
+    "larga": 0.07
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -133,7 +139,13 @@
    "famiglie": [
     "Big Caslon",
     "Suisse Intl"
-   ]
+   ],
+   "grande": {
+    "px": 187.2,
+    "parole": 1,
+    "testo": "B",
+    "larga": 0.4
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:23:03.398Z"
  }
 }

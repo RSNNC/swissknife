@@ -60,7 +60,13 @@
     "HWCigars",
     "ImperialScript",
     "Inter"
-   ]
+   ],
+   "grande": {
+    "px": 193.684,
+    "parole": 1,
+    "testo": "Sidekick",
+    "larga": 0.8
+   }
   },
   "dimensioni": {
    "altezzaTasti": 21
@@ -139,7 +145,13 @@
     "HWCigars",
     "ImperialScript",
     "Inter"
-   ]
+   ],
+   "grande": {
+    "px": 72,
+    "parole": 1,
+    "testo": "Sidekick",
+    "larga": 0.94
+   }
   },
   "dimensioni": {
    "altezzaTasti": 26
@@ -163,5 +175,10 @@
   },
   "consenso": "Accept cookies",
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:24:47.236Z"
  }
 }

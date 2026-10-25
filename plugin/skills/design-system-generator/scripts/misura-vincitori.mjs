@@ -91,6 +91,18 @@ function misura() {
   const h1 = document.querySelector('h1'); const paragrafi = tutti.filter(e => e.matches('p') && e.textContent.trim().length > 40);
   const corpi = []; for (const p of paragrafi) { const n = Math.min(400, p.textContent.trim().length); for (let k = 0; k < n; k += 40) corpi.push(parseFloat(cs.get(p).fontSize)); }
   const caricate = [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/["']/g, '')))];
+  // il testo breve più grande della pagina (al massimo cinque parole, contate nel blocco che lo contiene: un titolo lungo
+  // spezzato in una parola per elemento resta lungo): la «parola gigante come cartello» si misura, non si giudica a occhio
+  const blocco = e => { let b = e; while (b.parentElement && /^inline/.test((cs.get(b) || getComputedStyle(b)).display)) b = b.parentElement; return b; };
+  let grande = null;
+  for (const e of tutti) {
+    const s = cs.get(e); if (s.visibility === 'hidden' || +s.opacity === 0) continue;
+    if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    const q = e.getBoundingClientRect(); if (q.width < 1 || q.right <= 0 || q.left >= W) continue;
+    const testo = (blocco(e).innerText || '').trim(); const parole = testo.split(/\s+/).filter(Boolean).length;
+    const px = parseFloat(s.fontSize);
+    if (parole && parole <= 5 && (!grande || px > grande.px)) grande = {px, parole, testo: testo.slice(0, 40), larga: +(q.width / W).toFixed(2)};
+  }
   // azione ferma in basso
   const inBasso = tutti.some(e => { const s = cs.get(e); if (s.position !== 'fixed' && s.position !== 'sticky') return false; const q = e.getBoundingClientRect(); return q.bottom >= H - 4 && q.height < 160 && q.width > 40 && (e.matches('a, button') || e.querySelector('a, button')); });
   // movimento
@@ -105,7 +117,7 @@ function misura() {
     materiali: {sfocature, fusioni, gradienti, ombreMorbide},
     forme: {pulsanti: pulsanti.length, quotaPillole: pulsanti.length ? +(pulsanti.filter(pillola).length / pulsanti.length).toFixed(2) : null, raggioPulsanti: mediana(pulsanti.filter(p => !pillola(p)).map(([, a]) => a.raggio)), raggioSchede: mediana(schede.map(([, s]) => parseFloat(s.borderTopLeftRadius))), schede: schede.length},
     colore: {fondo: hex(`rgb(${fondo.join(',')})`), fondoLuminanza: +lum(fondo).toFixed(3), fondoCaldo: fl > .85 && fs > .05 && fs < .6 && fh >= 20 && fh <= 60, coloriDiFondo: tinte.size, accento: conta(pieni)[0]?.[0] || null},
-    tipografia: {h1: h1 ? parseFloat(getComputedStyle(h1).fontSize) : null, testo: mediana(corpi), famiglieCaricate: caricate.length, famiglie: caricate.slice(0, 8)},
+    tipografia: {h1: h1 ? parseFloat(getComputedStyle(h1).fontSize) : null, testo: mediana(corpi), famiglieCaricate: caricate.length, famiglie: caricate.slice(0, 8), grande},
     dimensioni: {altezzaTasti: mediana(pulsanti.map(([, , q]) => q.height))},
     impaginazione: {sticky, larghezzaTesto: mediana(paragrafi.map(p => p.getBoundingClientRect().width)), azioneFermaInBasso: inBasso, altezzaPagina: document.documentElement.scrollHeight},
     movimento: {durataMediana: mediana(durate), transizioni: durate.length, continue: continue_, regoleRidotto: (css.match(/prefers-reduced-motion/g) || []).length},
@@ -182,7 +194,7 @@ await Promise.all(Array.from({length: paralleli}, async () => {
   while (coda.length) {
     const s = coda.shift(); const file = join(fuori, `${s.nome}.json`);
     if (existsSync(file) && !args.includes('--rifai')) { console.log(`${s.nome}: già misurato (--rifai per rifarlo)`); continue; }
-    const r = {nome: s.nome, url: s.url, ...(archivio ? {archivio: {chiesta: archivio, indirizzo: indirizzo(s)}} : {}), categoria: s.categoria ?? null, premio: s.premio ?? null, misurato: new Date().toISOString(), strumento: 'misura-vincitori.mjs 3', finestra};
+    const r = {nome: s.nome, url: s.url, ...(archivio ? {archivio: {chiesta: archivio, indirizzo: indirizzo(s)}} : {}), categoria: s.categoria ?? null, premio: s.premio ?? null, misurato: new Date().toISOString(), strumento: 'misura-vincitori.mjs 4', finestra};
     try {
       r.computer = await visita(s, {width: 1440, height: 900}, false); r.telefono = await visita(s, {width: 390, height: 844}, true);
       // l'archivio ha rifiutato molte richieste: si aspetta e si rifà la visita una volta, e il risultato lo dice

@@ -65,7 +65,13 @@
     "Anton",
     "League Gothic",
     "Roboto"
-   ]
+   ],
+   "grande": {
+    "px": 120,
+    "parole": 2,
+    "testo": "772\nENCUESTAS",
+    "larga": 0.13
+   }
   },
   "dimensioni": {
    "altezzaTasti": 40
@@ -168,5 +174,10 @@
   "pagina": "archivio",
   "copia": null,
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:16:13.643Z"
  }
 }

@@ -57,7 +57,13 @@
    "famiglie": [
     "neuzeitGrotesk",
     "alternateGothicNo2"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 1,
+    "testo": "DISCOVER",
+    "larga": 0.3
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -133,7 +139,13 @@
    "famiglie": [
     "neuzeitGrotesk",
     "alternateGothicNo2"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 1,
+    "testo": "DISCOVER",
+    "larga": 0.88
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:14:33.875Z"
  }
 }

@@ -49,7 +49,7 @@ Tre metodi, dichiarati in `metodi` dell'edizione; ogni tendenza dice con quale �
 1. **La misura uniforme**, per ciò che si misura: `scripts/misura-vincitori.mjs` su tutti i siti del campione (anche
    le pagine web delle app), al computer e al telefono: forme (pillole, raggi), colore (fondo, fondo caldo, colori di
    fondo, accento), materiali (sfocature, fusioni, gradienti, ombre morbide), tipografia (titolo, testo, famiglie
-   caricate), dimensioni (altezza dei tasti), impaginazione (pezzi fermi, larghezza del testo, azione ferma in basso),
+   caricate, il testo breve più grande: da 144 px a 1440 px è la tendenza `testo-gigante`), dimensioni (altezza dei tasti), impaginazione (pezzi fermi, larghezza del testo, azione ferma in basso),
    movimento (durate, animazioni continue, «riduci il movimento»), tecnologie (WebGL, video, librerie, View
    Transitions, animazioni legate allo scorrimento), icone. Con `--finestra` per i siti in WebGL. Poi
    `node scripts/storico.mjs aggrega <cartella dei risultati> <anno>` dà le tendenze misurate e le misure.
@@ -175,7 +175,8 @@ Tre edizioni, **2024, 2025 e 2026**, ricostruite il 25/10/2026 con lo stesso met
 gruppi di mestiere misurati e fotografati dalla copia d'archivio del giorno dell'annuncio dei vincitori, copie guardate
 una per una, schede dalle foto per i 5 meccanismi affidabili con i criteri scritti e agenti con gli anni mescolati. Nel
 confronto restano 28, 20 e 19 siti. Nel 2026 ci sono anche i 29 meccanismi delle visite con i gesti per progetto-a, che
-diventano confrontabili quando ci sarà una seconda edizione con le visite.
+diventano confrontabili quando ci sarà una seconda edizione con le visite. La parola gigante, che dalle foto non si
+contava, si confronta fra gli anni come testo gigante misurato (`scheda-da-foto.md`, «Il testo gigante, misurato»).
 
 Le prove (cataloghi, misure, foto, schede, tarature e lo script che scrive le edizioni) sono in vibe-next,
 `docs/evidence/design-system-generator/storico/`: `costruisci-edizioni.py` riscrive le tre edizioni da quei materiali,

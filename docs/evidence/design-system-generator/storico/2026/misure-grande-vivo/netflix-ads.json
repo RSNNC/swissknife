@@ -1,0 +1,175 @@
+{
+ "nome": "netflix-ads",
+ "url": "https://advertising.netflix.com/en-us",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:22:37.990Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 7942,
+  "titolo": "Advertise on Netflix | Netflix Advertising",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 21,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 7,
+   "fusioni": 0,
+   "gradienti": 10,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 5,
+   "quotaPillole": 0,
+   "raggioPulsanti": 8,
+   "raggioSchede": 12,
+   "schede": 16
+  },
+  "colore": {
+   "fondo": "#070707",
+   "fondoLuminanza": 0.002,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f3efe7"
+  },
+  "tipografia": {
+   "h1": 200,
+   "testo": 64,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Netflix Sans Body",
+    "Netflix Sans Title"
+   ],
+   "grande": {
+    "px": 200,
+    "parole": 4,
+    "testo": "Be At The Centre",
+    "larga": 0.65
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48.796875
+  },
+  "impaginazione": {
+   "sticky": 14,
+   "larghezzaTesto": 538.0509033203125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 18159
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 87,
+   "continue": 11,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 5,
+   "aLinea": 2,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 7931,
+  "titolo": "Advertise on Netflix | Netflix Advertising",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 11,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 4,
+   "fusioni": 0,
+   "gradienti": 10,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 8,
+   "raggioSchede": 12,
+   "schede": 16
+  },
+  "colore": {
+   "fondo": "#070707",
+   "fondoLuminanza": 0.002,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f3efe7"
+  },
+  "tipografia": {
+   "h1": 88,
+   "testo": 28,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Netflix Sans Body",
+    "Netflix Sans Title"
+   ],
+   "grande": {
+    "px": 88,
+    "parole": 4,
+    "testo": "Be At The Centre",
+    "larga": 0.34
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 49
+  },
+  "impaginazione": {
+   "sticky": 11,
+   "larghezzaTesto": 255.97802734375,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 16440
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 76,
+   "continue": 10,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 5,
+   "aLinea": 2,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

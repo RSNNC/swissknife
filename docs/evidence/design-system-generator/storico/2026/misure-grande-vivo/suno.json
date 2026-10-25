@@ -1,0 +1,175 @@
+{
+ "nome": "suno",
+ "url": "https://suno.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:26:17.056Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1196,
+  "titolo": "Suno | AI Music Generator",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 6,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 23,
+   "fusioni": 1,
+   "gradienti": 5,
+   "ombreMorbide": 3
+  },
+  "forme": {
+   "pulsanti": 21,
+   "quotaPillole": 0.52,
+   "raggioPulsanti": 6,
+   "raggioSchede": 20,
+   "schede": 11
+  },
+  "colore": {
+   "fondo": "#101012",
+   "fondoLuminanza": 0.005,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Editorial New",
+    "Neue Montreal"
+   ],
+   "grande": {
+    "px": 140,
+    "parole": 5,
+    "testo": "The #1 AI music app",
+    "larga": 0.51
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 32.59375
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 760,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 118,
+   "continue": 2,
+   "regoleRidotto": 9
+  },
+  "icone": {
+   "piccole": 92,
+   "aLinea": 0,
+   "piene": 92
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1141,
+  "titolo": "Suno | AI Music Generator",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 6,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 13,
+   "fusioni": 1,
+   "gradienti": 11,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 12,
+   "quotaPillole": 0.83,
+   "raggioPulsanti": 6,
+   "raggioSchede": 24,
+   "schede": 7
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 48,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Editorial New",
+    "Neue Montreal"
+   ],
+   "grande": {
+    "px": 80,
+    "parole": 5,
+    "testo": "The #1 AI music app",
+    "larga": 0.92
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 5,
+   "larghezzaTesto": 350,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 128,
+   "continue": 2,
+   "regoleRidotto": 9
+  },
+  "icone": {
+   "piccole": 80,
+   "aLinea": 1,
+   "piene": 79
+  },
+  "consenso": "Accept All",
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

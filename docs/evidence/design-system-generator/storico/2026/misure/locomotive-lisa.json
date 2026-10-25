@@ -57,7 +57,13 @@
    "famiglie": [
     "HelveticaNowDisplay",
     "LocomotiveNew"
-   ]
+   ],
+   "grande": {
+    "px": 110,
+    "parole": 1,
+    "testo": "Lightship",
+    "larga": 0.27
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -133,7 +139,13 @@
    "famiglie": [
     "HelveticaNowDisplay",
     "LocomotiveNew"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 1,
+    "testo": "Lightship",
+    "larga": 0.36
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:20:05.798Z"
  }
 }

@@ -1,0 +1,173 @@
+{
+ "nome": "the-way",
+ "url": "https://www.thewayapp.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:26:29.672Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 144,
+  "titolo": "The Way App - Meditation that lasts a lifetime — The Way",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 2,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#1c5349"
+  },
+  "tipografia": {
+   "h1": 80,
+   "testo": 20,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "nunito"
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 3,
+    "testo": "One way forward",
+    "larga": 0.03
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 51
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 0,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 54,
+   "continue": 0,
+   "regoleRidotto": 7
+  },
+  "icone": {
+   "piccole": 3,
+   "aLinea": 2,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 90,
+  "titolo": "The Way App - Meditation that lasts a lifetime — The Way",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 1,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 1,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 2,
+   "raggioSchede": 0,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#1c5349"
+  },
+  "tipografia": {
+   "h1": 48,
+   "testo": 20,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "nunito"
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 3,
+    "testo": "One way forward",
+    "larga": 0.07
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 41
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 0,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 12,
+   "continue": 0,
+   "regoleRidotto": 7
+  },
+  "icone": {
+   "piccole": 2,
+   "aLinea": 1,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

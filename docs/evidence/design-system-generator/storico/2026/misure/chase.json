@@ -57,7 +57,13 @@
    "famiglie": [
     "Open Sans",
     "mds-chase-icons"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 5,
+    "testo": "Banking that fits your lifestyle",
+    "larga": 0.19
+   }
   },
   "dimensioni": {
    "altezzaTasti": 36
@@ -133,7 +139,13 @@
    "famiglie": [
     "Open Sans",
     "mds-chase-icons"
-   ]
+   ],
+   "grande": {
+    "px": 42,
+    "parole": 5,
+    "testo": "Banking that fits your lifestyle",
+    "larga": 0.88
+   }
   },
   "dimensioni": {
    "altezzaTasti": 36
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:15:19.357Z"
  }
 }

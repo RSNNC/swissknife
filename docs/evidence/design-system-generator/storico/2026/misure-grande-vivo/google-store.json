@@ -1,0 +1,177 @@
+{
+ "nome": "google-store",
+ "url": "https://store.google.com/?ucbcb=1&hl=en-US",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:18:46.376Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 2033,
+  "titolo": "Google Store ufficiale per dispositivi e accessori Google",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 19,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 3,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 40,
+   "quotaPillole": 0.53,
+   "raggioPulsanti": 24,
+   "raggioSchede": 22,
+   "schede": 46
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f9f9f9"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": 12,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Roboto",
+    "Google Sans",
+    "Google Sans Flex"
+   ],
+   "grande": {
+    "px": 60,
+    "parole": 5,
+    "testo": "Ask more of your phone.",
+    "larga": 0.44
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 68
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 1132,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8986
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 49,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 32,
+   "aLinea": 0,
+   "piene": 32
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1517,
+  "titolo": "Google Store ufficiale per dispositivi e accessori Google",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 19,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 3,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 13,
+   "quotaPillole": 0.92,
+   "raggioPulsanti": 0,
+   "raggioSchede": 20,
+   "schede": 15
+  },
+  "colore": {
+   "fondo": "#131313",
+   "fondoLuminanza": 0.007,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#191c1d"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": 12,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Roboto",
+    "Google Sans",
+    "Google Sans Flex"
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 5,
+    "testo": "Ask more of your phone.",
+    "larga": 0.44
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 334,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 13476
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 38,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 26,
+   "aLinea": 0,
+   "piene": 26
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

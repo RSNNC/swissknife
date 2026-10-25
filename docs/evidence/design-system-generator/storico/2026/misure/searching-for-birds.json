@@ -57,7 +57,13 @@
    "famiglie": [
     "Jost",
     "Zilla Slab"
-   ]
+   ],
+   "grande": {
+    "px": 115.2,
+    "parole": 3,
+    "testo": "Searching for Birds",
+    "larga": 0.5
+   }
   },
   "dimensioni": {
    "altezzaTasti": 38.234375
@@ -133,7 +139,13 @@
    "famiglie": [
     "Jost",
     "Zilla Slab"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "Searching for Birds",
+    "larga": 0.5
+   }
   },
   "dimensioni": {
    "altezzaTasti": 41.75
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:24:45.994Z"
  }
 }

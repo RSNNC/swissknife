@@ -1,0 +1,181 @@
+{
+ "nome": "docusign-brand",
+ "url": "https://brand.docusign.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://brand.docusign.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T18:39:21.117Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 327,
+  "titolo": "Docusign Brand Guidelines | Home",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 6,
+   "video": 26,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 6,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 9
+  },
+  "colore": {
+   "fondo": "#06001b",
+   "fondoLuminanza": 0.001,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 14.4,
+   "testo": null,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Dsindigo"
+   ],
+   "grande": {
+    "px": 57.6,
+    "parole": 1,
+    "testo": "Logo",
+    "larga": 0.09
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 15,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 12,
+   "aLinea": 9,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260416171155",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 291,
+  "titolo": "Docusign Brand Guidelines | Home",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 6,
+   "video": 26,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 6,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#06001b",
+   "fondoLuminanza": 0.001,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 16.64,
+   "testo": null,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Dsindigo"
+   ],
+   "grande": {
+    "px": 46.592,
+    "parole": 1,
+    "testo": "Logo",
+    "larga": 0.25
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 15,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 12,
+   "aLinea": 9,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260416171155",
+  "rifiutate": 0
+ }
+}

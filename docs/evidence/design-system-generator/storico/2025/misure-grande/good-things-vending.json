@@ -1,0 +1,189 @@
+{
+ "nome": "good-things-vending",
+ "url": "http://goodthingsvending.com",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/http://goodthingsvending.com"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T17:45:07.515Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 265,
+  "titolo": "Good Things Vending — Creative Vending Machines",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 17,
+   "quotaPillole": 0,
+   "raggioPulsanti": 8,
+   "raggioSchede": 16,
+   "schede": 18
+  },
+  "colore": {
+   "fondo": "#fdffe3",
+   "fondoLuminanza": 0.979,
+   "fondoCaldo": false,
+   "coloriDiFondo": 5,
+   "accento": "#fdffe3"
+  },
+  "tipografia": {
+   "h1": 26,
+   "testo": 20,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "Compagnon Roman",
+    "Compagnon",
+    "Roquefort Semi Strong",
+    "Roquefort Standard"
+   ],
+   "grande": {
+    "px": 92,
+    "parole": 5,
+    "testo": "Become a\nGood Things Artist!",
+    "larga": 0.79
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 42
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 538,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8638
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 38,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250414233404",
+  "rifiutate": 3,
+  "ritentata": "dopo 6 richieste rifiutate dall'archivio"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 303,
+  "titolo": "Good Things Vending — Creative Vending Machines",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 12,
+   "quotaPillole": 0,
+   "raggioPulsanti": 8,
+   "raggioSchede": 16,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#fdffe3",
+   "fondoLuminanza": 0.979,
+   "fondoCaldo": false,
+   "coloriDiFondo": 5,
+   "accento": "#0079e1"
+  },
+  "tipografia": {
+   "h1": 18,
+   "testo": 16,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "Compagnon",
+    "Compagnon Roman",
+    "Roquefort Semi Strong",
+    "Roquefort Standard"
+   ],
+   "grande": {
+    "px": 44,
+    "parole": 5,
+    "testo": "Become a\nGood Things Artist!",
+    "larga": 0.96
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 320,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 10063
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 34,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250414233404",
+  "rifiutate": 1,
+  "ritentata": "dopo 3 richieste rifiutate dall'archivio"
+ }
+}

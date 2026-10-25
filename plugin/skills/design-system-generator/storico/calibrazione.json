@@ -1,5 +1,5 @@
 {
- "_nota": "Quali meccanismi delle schede si possono contare dalle foto (metodo schede-da-foto). Due prove del 25/10/2026, tutte e due con i criteri scritti di storico/scheda-da-foto.md. 1) Foto contro visita con i gesti: le schede dalle foto dal vivo contro le schede della visita fatta per progetto-a, su 23 siti web del 2026; un meccanismo entra se la visita l'ha visto in almeno 5 siti e le foto ne ritrovano almeno il 60% (regola_visita). 2) Due letture con gli stessi criteri, da agenti diversi e con gli anni mescolati: un meccanismo resta se il kappa di Cohen sui «si»/«no» è almeno 0,6 (regola_accordo). Contano solo quelli in «affidabili»; quelli in «non_contati_dalle_foto» dicono perché. Gli altri meccanismi si rilevano solo con la visita con i gesti.",
+ "_nota": "Quali meccanismi delle schede si possono contare dalle foto (metodo schede-da-foto). Due prove del 25/10/2026, tutte e due con i criteri scritti di storico/scheda-da-foto.md. 1) Foto contro visita con i gesti: le schede dalle foto dal vivo contro le schede della visita fatta per progetto-a, su 23 siti web del 2026; un meccanismo entra se la visita l'ha visto in almeno 5 siti e le foto ne ritrovano almeno il 60% (regola_visita). 2) Due letture con gli stessi criteri, da agenti diversi e con gli anni mescolati: un meccanismo resta se il kappa di Cohen sui «si»/«no» è almeno 0,6 (regola_accordo). Contano solo quelli in «affidabili»; quelli in «non_contati_dalle_foto» dicono perché. Quelli in «misurati_al_posto_delle_foto» si contano con una misura del codice della pagina. Gli altri meccanismi si rilevano solo con la visita con i gesti.",
  "data": "2026-10-25",
  "regola_visita": {
   "visti_minimo": 5,
@@ -126,7 +126,7 @@
     "visti_nella_visita": 6,
     "in_piu": 6
    },
-   "perche": "Due stesure del criterio, tutte e due bocciate. Prima (un nome di al massimo tre parole): le foto ritrovano 2 dei 6 siti della visita. Seconda (fino a cinque parole, slogan compresi, alta un quinto o larga metà della foto): 3 su 6, con 10 «si» in più, e «si» nel 70–83% dei siti dell'archivio contro il 20% della visita; due letture concordano (kappa 1,0) solo perché quasi tutto è «si»: al telefono quasi ogni titolo è largo metà dello schermo. Serve un criterio che separi il cartello del posto da un titolo grande, per esempio solo al computer e solo sull'altezza.",
+   "perche": "Due stesure del criterio, tutte e due bocciate. Prima (un nome di al massimo tre parole): le foto ritrovano 2 dei 6 siti della visita. Seconda (fino a cinque parole, slogan compresi, alta un quinto o larga metà della foto): 3 su 6, con 10 «si» in più, e «si» nel 70–83% dei siti dell'archivio contro il 20% della visita; due letture concordano (kappa 1,0) solo perché quasi tutto è «si»: al telefono quasi ogni titolo è largo metà dello schermo. Al suo posto si misura il testo gigante (misurati_al_posto_delle_foto).",
    "criteri_prima_stesura": {
     "ritrovati": 2,
     "visti_nella_visita": 6,
@@ -143,5 +143,35 @@
    }
   }
  },
- "fonte": "vibe-next docs/evidence/design-system-generator/storico/calibrazione/confronto-2026-schede-vivo-criteri.json (foto con i criteri contro visita), confronto-2026-solo-web.json (prima, senza criteri) e accordo-letture.json (accordo fra le letture)"
+ "fonte": "vibe-next docs/evidence/design-system-generator/storico/calibrazione/confronto-2026-schede-vivo-criteri.json (foto con i criteri contro visita), confronto-2026-solo-web.json (prima, senza criteri) e accordo-letture.json (accordo fra le letture)",
+ "misurati_al_posto_delle_foto": {
+  "parola-gigante-come-cartello": {
+   "misura": "testo-gigante (misura-vincitori.mjs 4, tipografia.grande: il testo breve più grande, al massimo cinque parole)",
+   "soglia_px": 144,
+   "soglia_fissata": "prima di guardare i risultati: un decimo della larghezza della finestra da 1440 px",
+   "visti_nella_visita": 6,
+   "ritrovati": 4,
+   "in_piu": 3,
+   "si": "7 su 23",
+   "mancati": [
+    "jesko-jets",
+    "wildlife-society"
+   ],
+   "in_piu_dove": [
+    "affinity-studio",
+    "shopify-renaissance",
+    "wwf-blue-corridors"
+   ],
+   "archivio_contro_vivo": {
+    "siti": 19,
+    "si_vivo": 2,
+    "si_archivio": 2,
+    "accordo": 1.0,
+    "altezza_entro_15": "17 su 19",
+    "nota": "stessi siti del 2026, copia del 21/4/2026 contro il sito di oggi: la misura regge anche dall'archivio. Lettere e cifre sole (un titolo diviso in lettere per animarlo, un anno decorativo) contano come testo gigante: decide l'altezza, non il testo registrato"
+   },
+   "perche": "dalle foto due stesure del criterio non hanno retto; misurata, la parola gigante si ritrova senza giudizio e si confronta fra gli anni",
+   "fonte": "calibrazione/gigante-contro-visita-2026.json e calibrazione/archivio-contro-vivo-2026.json nelle prove"
+  }
+ }
 }

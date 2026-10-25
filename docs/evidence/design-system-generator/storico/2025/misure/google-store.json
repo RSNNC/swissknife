@@ -62,7 +62,13 @@
     "Roboto",
     "Google Sans",
     "Google Sans Display"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 3,
+    "testo": "Magic, done bright.",
+    "larga": 0.3
+   }
   },
   "dimensioni": {
    "altezzaTasti": 40
@@ -141,7 +147,13 @@
    "famiglie": [
     "Roboto",
     "Google Sans"
-   ]
+   ],
+   "grande": {
+    "px": 28,
+    "parole": 3,
+    "testo": "Magic, done bright.",
+    "larga": 0.65
+   }
   },
   "dimensioni": {
    "altezzaTasti": 40
@@ -168,5 +180,10 @@
   "pagina": "archivio",
   "copia": "20250422225322",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:00:20.230Z"
  }
 }

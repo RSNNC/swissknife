@@ -60,7 +60,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "PinSans"
-   ]
+   ],
+   "grande": {
+    "px": 84,
+    "parole": 4,
+    "testo": "See tomorrow’s trends, today.",
+    "larga": 0.19
+   }
   },
   "dimensioni": {
    "altezzaTasti": 37
@@ -138,7 +144,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "PinSans"
-   ]
+   ],
+   "grande": {
+    "px": 54,
+    "parole": 4,
+    "testo": "See tomorrow’s trends, today.",
+    "larga": 0.92
+   }
   },
   "dimensioni": {
    "altezzaTasti": 37
@@ -165,5 +177,10 @@
   "pagina": "archivio",
   "copia": "20251115021116",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:01:18.872Z"
  }
 }

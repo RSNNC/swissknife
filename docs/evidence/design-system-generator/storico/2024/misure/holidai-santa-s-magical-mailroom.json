@@ -62,7 +62,13 @@
     "Dawning of a New Day",
     "etna",
     "neulis-neue"
-   ]
+   ],
+   "grande": {
+    "px": 18,
+    "parole": 3,
+    "testo": "START THE MAGIC",
+    "larga": 0.12
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -142,7 +148,13 @@
     "Dawning of a New Day",
     "etna",
     "neulis-neue"
-   ]
+   ],
+   "grande": {
+    "px": 16,
+    "parole": 3,
+    "testo": "START THE MAGIC",
+    "larga": 0.44
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20240524162341",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:28:26.652Z"
  }
 }

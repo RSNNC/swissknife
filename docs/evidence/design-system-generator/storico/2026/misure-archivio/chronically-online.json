@@ -62,7 +62,13 @@
     "CoFo Sans Mono",
     "Rooftop",
     "Inconsolata"
-   ]
+   ],
+   "grande": {
+    "px": 30.6,
+    "parole": 3,
+    "testo": "We’re\non Substack!",
+    "larga": 0.15
+   }
   },
   "dimensioni": {
    "altezzaTasti": 54
@@ -142,7 +148,13 @@
     "CoFo Sans Mono",
     "Rooftop",
     "Inconsolata"
-   ]
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 3,
+    "testo": "We’re\non Substack!",
+    "larga": 0.66
+   }
   },
   "dimensioni": {
    "altezzaTasti": 60
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20260414173259",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:31:21.266Z"
  }
 }

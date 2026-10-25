@@ -61,7 +61,13 @@
     "DaggettBold",
     "EarleBook",
     "GeographEditRegular"
-   ]
+   ],
+   "grande": {
+    "px": 58,
+    "parole": 5,
+    "testo": "PICTURES OF THE YEAR 2025",
+    "larga": 0.45
+   }
   },
   "dimensioni": {
    "altezzaTasti": 53
@@ -143,7 +149,13 @@
     "DaggettBold",
     "EarleBook",
     "GeographEditRegular"
-   ]
+   ],
+   "grande": {
+    "px": 29,
+    "parole": 5,
+    "testo": "PICTURES OF THE YEAR 2025",
+    "larga": 0.75
+   }
   },
   "dimensioni": {
    "altezzaTasti": 36
@@ -167,5 +179,10 @@
   },
   "consenso": "I Accept",
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:21:11.528Z"
  }
 }

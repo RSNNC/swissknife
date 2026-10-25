@@ -63,7 +63,13 @@
     "ABC Monument Grotesk",
     "ABC Monument Grotesk Mono",
     "ABC Arizona Flare"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 3,
+    "testo": "Explore related stories",
+    "larga": 0.33
+   }
   },
   "dimensioni": {
    "altezzaTasti": 39.207427978515625
@@ -144,7 +150,13 @@
     "ABC Monument Grotesk",
     "ABC Monument Grotesk Mono",
     "ABC Arizona Flare"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "Explore related stories",
+    "larga": 0.92
+   }
   },
   "dimensioni": {
    "altezzaTasti": 44
@@ -171,5 +183,10 @@
   "pagina": "archivio",
   "copia": "20260123045640",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:51:48.593Z"
  }
 }

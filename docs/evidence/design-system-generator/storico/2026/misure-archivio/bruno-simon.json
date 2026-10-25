@@ -62,7 +62,8 @@
     "Amatic SC",
     "Nunito",
     "Pally-Medium"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -142,7 +143,8 @@
     "Amatic SC",
     "Nunito",
     "Pally-Medium"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -169,5 +171,10 @@
   "pagina": "archivio",
   "copia": "20260422005253",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:22:02.857Z"
  }
 }

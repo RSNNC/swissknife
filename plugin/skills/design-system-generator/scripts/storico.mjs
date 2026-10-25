@@ -204,8 +204,11 @@ export function aggrega(cartella, anno, elenco = null, gruppo = null, dettaglio 
   // dall'archivio o dal vivo sono due metodi: la mappa lo dice quando cambia
   const metodo = siti.some(s => s.archivio) ? 'misura-vincitori-archivio' : 'misura-vincitori';
   const tendenze = []; const misure = [];
-  const presenza = (id, nome, dimensioni, f, lato = 'computer') => {
-    const base = siti.filter(s => s[lato]); const con = base.filter(s => { try { return f(s); } catch { return false; } });
+  // `ha` dice se il sito ha il dato: i siti misurati con uno strumento più vecchio, senza quel dato, restano fuori dal
+  // campione invece di contare come «no»; se nessuno ce l'ha, la tendenza non c'è
+  const presenza = (id, nome, dimensioni, f, lato = 'computer', ha = null) => {
+    const base = siti.filter(s => s[lato] && (!ha || ha(s))); if (!base.length) return;
+    const con = base.filter(s => { try { return f(s); } catch { return false; } });
     tendenze.push({id, nome, dimensioni, siti: con.length, campione: base.length, rilevato: metodo, fonte, ...(dettaglio && {con: con.map(s => s.nome), base: base.map(s => s.nome)})});
   };
   presenza('scena-3d-webgl', 'Una scena 3D in WebGL nella pagina', ['tecnologie', 'immagini'], s => s.computer.tecnologie.webgl);
@@ -227,6 +230,8 @@ export function aggrega(cartella, anno, elenco = null, gruppo = null, dettaglio 
   presenza('tema-scuro', 'Pagina scura (fondo con luminanza sotto 0,2)', ['colore'], s => s.computer.colore.fondoLuminanza < 0.2);
   // id diverso dal meccanismo delle schede «fondo-caldo-color-carta»: qui si misura il colore del fondo della pagina,
   // la scheda guarda anche una sola sezione color carta
+  // soglia fissata prima di guardare i risultati (25/10/2026): un decimo della larghezza della finestra da 1440 px
+  presenza('testo-gigante', 'Testo gigante: una parola o una frase breve (al massimo cinque parole) di almeno 144 px a 1440 px', ['tipografia', 'impaginazione'], s => s.computer.tipografia.grande.px >= 144, 'computer', s => s.computer.tipografia?.grande !== undefined);
   presenza('fondo-pagina-caldo', 'Fondo della pagina caldo, color carta o crema (misurato)', ['colore'], s => s.computer.colore.fondoCaldo);
   presenza('icone-piene', 'Icone piccole piene più che a linea', ['forme', 'immagini'], s => s.computer.icone.piene > s.computer.icone.aLinea);
   presenza('icone-a-linea', 'Icone piccole a linea più che piene', ['forme', 'immagini'], s => s.computer.icone.aLinea > s.computer.icone.piene);
@@ -240,6 +245,7 @@ export function aggrega(cartella, anno, elenco = null, gruppo = null, dettaglio 
   distr('durata-transizioni', 'Durata delle transizioni dichiarate (mediana delle mediane per sito)', 'movimento', 'ms', s => s.computer.movimento.durataMediana);
   distr('titolo-h1-computer', 'Corpo del titolo h1 al computer (1440 px)', 'tipografia', 'px', s => s.computer.tipografia.h1);
   distr('titolo-h1-telefono', 'Corpo del titolo h1 al telefono (390 px)', 'tipografia', 'px', s => s.telefono.tipografia.h1);
+  distr('testo-breve-piu-grande', 'Il testo breve più grande della pagina al computer (al massimo cinque parole)', 'tipografia', 'px', s => s.computer.tipografia.grande?.px);
   distr('corpo-del-testo', 'Corpo del testo corrente al computer', 'tipografia', 'px', s => s.computer.tipografia.testo);
   distr('famiglie-di-caratteri', 'Famiglie di caratteri caricate per pagina', 'tipografia', 'famiglie', s => s.computer.tipografia.famiglieCaricate);
   distr('raggio-dei-pulsanti', 'Raggio degli angoli dei pulsanti (non a pillola)', 'forme', 'px', s => s.computer.forme.raggioPulsanti);

@@ -1,0 +1,177 @@
+{
+ "nome": "iphone-17-pro",
+ "url": "https://www.apple.com/iphone-17-pro/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:19:03.791Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 2021,
+  "titolo": "iPhone - Apple",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 3,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 12,
+   "quotaPillole": 0.83,
+   "raggioPulsanti": 9.5,
+   "raggioSchede": 28,
+   "schede": 12
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 6,
+   "accento": "#0071e3"
+  },
+  "tipografia": {
+   "h1": 80,
+   "testo": 12,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "SF Pro Icons"
+   ],
+   "grande": {
+    "px": 80,
+    "parole": 1,
+    "testo": "iPhone",
+    "larga": 0.11
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 44
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 946,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 15757
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 645,
+   "continue": 0,
+   "regoleRidotto": 37
+  },
+  "icone": {
+   "piccole": 51,
+   "aLinea": 4,
+   "piene": 46
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1450,
+  "titolo": "iPhone - Apple",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 3,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 23,
+   "quotaPillole": 0.43,
+   "raggioPulsanti": 0,
+   "raggioSchede": 28,
+   "schede": 11
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 6,
+   "accento": "#f5f5f7"
+  },
+  "tipografia": {
+   "h1": 48,
+   "testo": 12,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "SF Pro Icons"
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 1,
+    "testo": "iPhone",
+    "larga": 0.88
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 324,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 30387
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 223,
+   "continue": 0,
+   "regoleRidotto": 37
+  },
+  "icone": {
+   "piccole": 55,
+   "aLinea": 16,
+   "piene": 39
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

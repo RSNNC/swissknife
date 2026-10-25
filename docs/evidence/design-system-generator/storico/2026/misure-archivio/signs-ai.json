@@ -60,7 +60,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Space Grotesk"
-   ]
+   ],
+   "grande": {
+    "px": 56,
+    "parole": 1,
+    "testo": "HELLO",
+    "larga": 0.11
+   }
   },
   "dimensioni": {
    "altezzaTasti": 56
@@ -138,7 +144,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Space Grotesk"
-   ]
+   ],
+   "grande": {
+    "px": 20,
+    "parole": 2,
+    "testo": "Let's begin",
+    "larga": 0.28
+   }
   },
   "dimensioni": {
    "altezzaTasti": 56
@@ -165,5 +177,10 @@
   "pagina": "archivio",
   "copia": "20260416024737",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T19:02:31.183Z"
  }
 }

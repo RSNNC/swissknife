@@ -1,0 +1,175 @@
+{
+ "nome": "beeble",
+ "url": "https://app.beeble.ai/home",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:14:57.679Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 562,
+  "titolo": "Beeble — AI VFX for Filmmakers",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 3,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 6,
+   "quotaPillole": 0.33,
+   "raggioPulsanti": 6,
+   "raggioSchede": 12,
+   "schede": 39
+  },
+  "colore": {
+   "fondo": "#0a0a0a",
+   "fondoLuminanza": 0.003,
+   "fondoCaldo": false,
+   "coloriDiFondo": 6,
+   "accento": "#00d084"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 10,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Inter",
+    "Poppins"
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 4,
+    "testo": "Let's make something impossible",
+    "larga": 0.72
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 34
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 274,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 113,
+   "continue": 0,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 49,
+   "aLinea": 15,
+   "piene": 27
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 368,
+  "titolo": "Beeble — AI VFX for Filmmakers",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 3,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 4,
+   "quotaPillole": 0.5,
+   "raggioPulsanti": 16,
+   "raggioSchede": 6,
+   "schede": 34
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 6,
+   "accento": "#0c0c0c"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 10,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Inter",
+    "Poppins"
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 4,
+    "testo": "Let's make something impossible",
+    "larga": 0.92
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 41.75
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 274,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 64,
+   "continue": 0,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 27,
+   "aLinea": 13,
+   "piene": 13
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

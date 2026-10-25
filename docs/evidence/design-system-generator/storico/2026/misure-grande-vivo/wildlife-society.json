@@ -1,0 +1,177 @@
+{
+ "nome": "wildlife-society",
+ "url": "https://wildlife.org",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:26:48.064Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 579,
+  "titolo": "Home - The Wildlife Society",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 22,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 16,
+   "quotaPillole": 0.69,
+   "raggioPulsanti": 2,
+   "raggioSchede": 0,
+   "schede": 9
+  },
+  "colore": {
+   "fondo": "#272e1d",
+   "fondoLuminanza": 0.025,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#272e1d"
+  },
+  "tipografia": {
+   "h1": 68.0544,
+   "testo": 14,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Cormorant",
+    "Cormorant Infant",
+    "DM Sans"
+   ],
+   "grande": {
+    "px": 115.072,
+    "parole": 3,
+    "testo": "STRENGTH IN NUMBERS",
+    "larga": 0.84
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 55
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 592.5,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9653
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 255,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 14,
+   "aLinea": 0,
+   "piene": 1
+  },
+  "consenso": "Allow All",
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 457,
+  "titolo": "Home - The Wildlife Society",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 6,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 17,
+   "quotaPillole": 0.71,
+   "raggioPulsanti": 2,
+   "raggioSchede": 0,
+   "schede": 5
+  },
+  "colore": {
+   "fondo": "#272e1d",
+   "fondoLuminanza": 0.025,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#00fbff"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 14,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Cormorant",
+    "Cormorant Infant",
+    "DM Sans"
+   ],
+   "grande": {
+    "px": 52,
+    "parole": 5,
+    "testo": "There Is Strength in Numbers.",
+    "larga": 0.84
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 326,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9331
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 158,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 13,
+   "aLinea": 0,
+   "piene": 6
+  },
+  "consenso": "Allow All",
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

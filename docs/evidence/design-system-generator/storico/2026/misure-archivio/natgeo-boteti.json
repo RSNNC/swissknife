@@ -64,7 +64,13 @@
     "GeoEditBold",
     "GeoEditMedium",
     "GeoEditRegular"
-   ]
+   ],
+   "grande": {
+    "px": 14,
+    "parole": 1,
+    "testo": "Animals",
+    "larga": 0.04
+   }
   },
   "dimensioni": {
    "altezzaTasti": 42.5
@@ -149,7 +155,13 @@
     "GeoEditBold",
     "GeographEditMedium",
     "GeographEditLight"
-   ]
+   ],
+   "grande": {
+    "px": 30,
+    "parole": 4,
+    "testo": "Pictures of the Year",
+    "larga": 0.79
+   }
   },
   "dimensioni": {
    "altezzaTasti": 45
@@ -176,5 +188,10 @@
   "pagina": "archivio",
   "copia": "20260415210614",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:53:30.538Z"
  }
 }

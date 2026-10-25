@@ -60,7 +60,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Noto Serif"
-   ]
+   ],
+   "grande": {
+    "px": 38,
+    "parole": 4,
+    "testo": "The Age of Incarceration",
+    "larga": 0
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -138,7 +144,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Noto Serif"
-   ]
+   ],
+   "grande": {
+    "px": 32.49,
+    "parole": 4,
+    "testo": "The Age of Incarceration",
+    "larga": 0
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -165,5 +177,10 @@
   "pagina": "archivio",
   "copia": "20260403182036",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:05:45.862Z"
  }
 }

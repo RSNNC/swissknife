@@ -56,7 +56,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "nunito"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 3,
+    "testo": "One way forward",
+    "larga": 0.03
+   }
   },
   "dimensioni": {
    "altezzaTasti": 51
@@ -131,7 +137,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "nunito"
-   ]
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 3,
+    "testo": "One way forward",
+    "larga": 0.07
+   }
   },
   "dimensioni": {
    "altezzaTasti": 41
@@ -155,5 +167,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:26:29.672Z"
  }
 }

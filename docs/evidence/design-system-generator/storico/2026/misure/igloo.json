@@ -54,7 +54,8 @@
    "h1": null,
    "testo": null,
    "famiglieCaricate": 0,
-   "famiglie": []
+   "famiglie": [],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -127,7 +128,8 @@
    "h1": null,
    "testo": null,
    "famiglieCaricate": 0,
-   "famiglie": []
+   "famiglie": [],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -151,5 +153,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:18:49.753Z"
  }
 }

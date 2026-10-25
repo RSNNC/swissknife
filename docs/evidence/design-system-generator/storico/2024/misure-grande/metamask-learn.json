@@ -1,0 +1,181 @@
+{
+ "nome": "metamask-learn",
+ "url": "https://learn.metamask.io",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://learn.metamask.io"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T16:25:22.504Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 487,
+  "titolo": "MetaMask Learn: Your Gateway to Blockchain Education",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 5,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#fcf8f4",
+   "fondoLuminanza": 0.944,
+   "fondoCaldo": true,
+   "coloriDiFondo": 0,
+   "accento": "#161616"
+  },
+  "tipografia": {
+   "h1": 129.6,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "EuclidCircularB"
+   ],
+   "grande": {
+    "px": 16,
+    "parole": 2,
+    "testo": "Cookie Policy",
+    "larga": 0.23
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 4,
+   "larghezzaTesto": 930.3359375,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 6995
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 41,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 23,
+   "aLinea": 2,
+   "piene": 18
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424032204",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 545,
+  "nodi": 484,
+  "titolo": "MetaMask Learn: Your Gateway to Blockchain Education",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 8
+  },
+  "colore": {
+   "fondo": "#fcf8f4",
+   "fondoLuminanza": 0.944,
+   "fondoCaldo": true,
+   "coloriDiFondo": 0,
+   "accento": "#161616"
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": 14,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "EuclidCircularB"
+   ],
+   "grande": {
+    "px": 14,
+    "parole": 2,
+    "testo": "Cookie Policy",
+    "larga": 0.54
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 4,
+   "larghezzaTesto": 376,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 5991
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 41,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 21,
+   "aLinea": 2,
+   "piene": 16
+  },
+  "consenso": "Accept All",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424032204",
+  "rifiutate": 0
+ }
+}

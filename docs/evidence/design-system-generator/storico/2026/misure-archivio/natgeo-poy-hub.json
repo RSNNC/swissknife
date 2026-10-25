@@ -63,7 +63,13 @@
     "GeoBrandRegular",
     "GeoEditMedium",
     "GeoEditRegular"
-   ]
+   ],
+   "grande": {
+    "px": 12,
+    "parole": 3,
+    "testo": "United States (Change)",
+    "larga": 0.09
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -144,7 +150,13 @@
     "GeoBrandRegular",
     "GeoEditMedium",
     "GeoEditRegular"
-   ]
+   ],
+   "grande": {
+    "px": 12,
+    "parole": 3,
+    "testo": "Terms of Use",
+    "larga": 0.19
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -171,5 +183,10 @@
   "pagina": "archivio",
   "copia": "20260411081450",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:54:03.780Z"
  }
 }

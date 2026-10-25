@@ -56,7 +56,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "cosmosOracle"
-   ]
+   ],
+   "grande": {
+    "px": 72,
+    "parole": 3,
+    "testo": "Find your next",
+    "larga": 0.83
+   }
   },
   "dimensioni": {
    "altezzaTasti": 52
@@ -131,7 +137,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "cosmosOracle"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 1,
+    "testo": "Marni",
+    "larga": 0.32
+   }
   },
   "dimensioni": {
    "altezzaTasti": 56
@@ -155,5 +167,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:16:47.036Z"
  }
 }

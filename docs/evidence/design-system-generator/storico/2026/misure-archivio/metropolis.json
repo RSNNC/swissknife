@@ -60,7 +60,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "__TTHoves_184657"
-   ]
+   ],
+   "grande": {
+    "px": 79.2414,
+    "parole": 1,
+    "testo": "0%",
+    "larga": 0.03
+   }
   },
   "dimensioni": {
    "altezzaTasti": 46.46875
@@ -138,7 +144,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "__TTHoves_184657"
-   ]
+   ],
+   "grande": {
+    "px": 42,
+    "parole": 1,
+    "testo": "0%",
+    "larga": 0.06
+   }
   },
   "dimensioni": {
    "altezzaTasti": 39.078125
@@ -165,5 +177,10 @@
   "pagina": "archivio",
   "copia": "20260518061803",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:53:01.992Z"
  }
 }

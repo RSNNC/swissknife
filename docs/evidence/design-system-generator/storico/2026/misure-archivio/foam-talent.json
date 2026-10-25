@@ -60,7 +60,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "__MONUMENT_GROTESK_FONT_d95056"
-   ]
+   ],
+   "grande": {
+    "px": 130,
+    "parole": 1,
+    "testo": "T",
+    "larga": 0.06
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -139,7 +145,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "__MONUMENT_GROTESK_FONT_d95056"
-   ]
+   ],
+   "grande": {
+    "px": 69,
+    "parole": 1,
+    "testo": "T",
+    "larga": 0.11
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -167,5 +179,10 @@
   "copia": "20260420222633",
   "rifiutate": 5,
   "ritentata": "dopo 5 richieste rifiutate dall'archivio"
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:41:20.859Z"
  }
 }

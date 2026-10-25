@@ -61,7 +61,13 @@
    "famiglie": [
     "Roobert",
     "GTFlexa"
-   ]
+   ],
+   "grande": {
+    "px": 16,
+    "parole": 1,
+    "testo": "HOME",
+    "larga": 0.03
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -140,7 +146,13 @@
    "famiglie": [
     "Roobert",
     "GTFlexa"
-   ]
+   ],
+   "grande": {
+    "px": 54.1667,
+    "parole": 3,
+    "testo": "Digital experiences /",
+    "larga": 1.31
+   }
   },
   "dimensioni": {
    "altezzaTasti": 26
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20250423022000",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:59:53.105Z"
  }
 }

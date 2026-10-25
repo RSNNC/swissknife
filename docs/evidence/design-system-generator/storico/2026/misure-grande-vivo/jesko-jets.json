@@ -1,0 +1,175 @@
+{
+ "nome": "jesko-jets",
+ "url": "https://jeskojets.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:19:19.081Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1220,
+  "titolo": "Jesko Jets",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 8,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#fff8ed",
+   "fondoLuminanza": 0.945,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": 11.9952,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "GT America Expanded",
+    "GT America Extended"
+   ],
+   "grande": {
+    "px": 103.997,
+    "parole": 2,
+    "testo": "Fly in",
+    "larga": 0.05
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 47.96875
+  },
+  "impaginazione": {
+   "sticky": 5,
+   "larghezzaTesto": 288.015625,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 10896
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 37,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 13,
+   "aLinea": 0,
+   "piene": 13
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 729,
+  "titolo": "Jesko Jets",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 8,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 25,
+   "schede": 2
+  },
+  "colore": {
+   "fondo": "#fff8ed",
+   "fondoLuminanza": 0.945,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 41.9367,
+   "testo": 12.5814,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "GT America Expanded",
+    "GT America Extended"
+   ],
+   "grande": {
+    "px": 67.0956,
+    "parole": 2,
+    "testo": "Fly in",
+    "larga": 0.87
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 50.296875
+  },
+  "impaginazione": {
+   "sticky": 4,
+   "larghezzaTesto": 339.6875,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 10962
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 36,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 16,
+   "aLinea": 0,
+   "piene": 16
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

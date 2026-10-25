@@ -1,0 +1,181 @@
+{
+ "nome": "shopify-renaissance",
+ "url": "https://www.shopify.com/editions/winter2026",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:24:47.236Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 3567,
+  "titolo": "Shopify Editions | Winter '26",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 12,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 5,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 8
+  },
+  "forme": {
+   "pulsanti": 76,
+   "quotaPillole": 0.04,
+   "raggioPulsanti": 3,
+   "raggioSchede": 0,
+   "schede": 9
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#f7f7ee"
+  },
+  "tipografia": {
+   "h1": 14,
+   "testo": 14,
+   "famiglieCaricate": 5,
+   "famiglie": [
+    "Inter-Variable",
+    "NeueMontreal",
+    "HWCigars",
+    "ImperialScript",
+    "Inter"
+   ],
+   "grande": {
+    "px": 193.684,
+    "parole": 1,
+    "testo": "Sidekick",
+    "larga": 0.8
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 21
+  },
+  "impaginazione": {
+   "sticky": 5,
+   "larghezzaTesto": 270.015625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 54175
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 703,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 94,
+   "aLinea": 7,
+   "piene": 87
+  },
+  "consenso": "Accept cookies",
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 3492,
+  "titolo": "Shopify Editions | Winter '26",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 12,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 5,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 6
+  },
+  "forme": {
+   "pulsanti": 76,
+   "quotaPillole": 0.04,
+   "raggioPulsanti": 3,
+   "raggioSchede": 12,
+   "schede": 26
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#f7f7ee"
+  },
+  "tipografia": {
+   "h1": 14,
+   "testo": 16,
+   "famiglieCaricate": 5,
+   "famiglie": [
+    "Inter-Variable",
+    "NeueMontreal",
+    "HWCigars",
+    "ImperialScript",
+    "Inter"
+   ],
+   "grande": {
+    "px": 72,
+    "parole": 1,
+    "testo": "Sidekick",
+    "larga": 0.94
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 26
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 366,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 55416
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 634,
+   "continue": 5,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 93,
+   "aLinea": 5,
+   "piene": 88
+  },
+  "consenso": "Accept cookies",
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

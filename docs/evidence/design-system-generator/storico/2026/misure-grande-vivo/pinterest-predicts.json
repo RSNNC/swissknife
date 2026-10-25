@@ -1,0 +1,175 @@
+{
+ "nome": "pinterest-predicts",
+ "url": "https://business.pinterest.com/pinterest-predicts/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:24:19.102Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 3712,
+  "titolo": "Glamoratti | Pinterest Predicts™ 2026",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 3,
+   "fusioni": 3,
+   "gradienti": 24,
+   "ombreMorbide": 4
+  },
+  "forme": {
+   "pulsanti": 46,
+   "quotaPillole": 0.07,
+   "raggioPulsanti": 12,
+   "raggioSchede": 12,
+   "schede": 109
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 11,
+   "accento": "#f1f1f1"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 18,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "PinSans",
+    "PinterestSansPro"
+   ],
+   "grande": {
+    "px": 18,
+    "parole": 3,
+    "testo": "About the trend",
+    "larga": 0.09
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 35
+  },
+  "impaginazione": {
+   "sticky": 21,
+   "larghezzaTesto": 479.5078125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 333,
+   "transizioni": 1223,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 47,
+   "aLinea": 21,
+   "piene": 26
+  },
+  "consenso": "Accept all",
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 3551,
+  "titolo": "Glamoratti | Pinterest Predicts™ 2026",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 22,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 63,
+   "quotaPillole": 0,
+   "raggioPulsanti": 12,
+   "raggioSchede": 6,
+   "schede": 42
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 11,
+   "accento": "#f1f1f1"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 13,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "PinSans",
+    "PinterestSansPro"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 4,
+    "testo": "21 trends. Unlimited possibilities.",
+    "larga": 0.92
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 27.71875
+  },
+  "impaginazione": {
+   "sticky": 22,
+   "larghezzaTesto": 310,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 333,
+   "transizioni": 1138,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 46,
+   "aLinea": 21,
+   "piene": 25
+  },
+  "consenso": "Accept all",
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

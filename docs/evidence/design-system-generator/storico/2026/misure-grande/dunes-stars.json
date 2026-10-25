@@ -1,0 +1,183 @@
+{
+ "nome": "dunes-stars",
+ "url": "https://www.dunesandstars.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.dunesandstars.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T18:40:07.577Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 264,
+  "titolo": "Adventure Travel Oman - Oman Adventure Holidays and Tours - Dunes & Stars",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 80,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Aktiv Grotesk",
+    "Aktiv Grotesk Ext Thin"
+   ],
+   "grande": {
+    "px": 100,
+    "parole": 2,
+    "testo": "the\nadventure",
+    "larga": 0.37
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 40
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 360,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8035
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 87,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 4,
+   "aLinea": 0,
+   "piene": 4
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260417190158",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 257,
+  "titolo": "Adventure Travel Oman - Oman Adventure Holidays and Tours - Dunes & Stars",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Aktiv Grotesk",
+    "Aktiv Grotesk Ext Thin"
+   ],
+   "grande": {
+    "px": 50,
+    "parole": 2,
+    "testo": "the\nadventure",
+    "larga": 0.68
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 40
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 330,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 6796
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 72,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 4,
+   "aLinea": 0,
+   "piene": 4
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260417190158",
+  "rifiutate": 0
+ }
+}

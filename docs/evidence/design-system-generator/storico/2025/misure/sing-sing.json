@@ -62,7 +62,13 @@
     "__Agipo_5a34b8",
     "__Suisse_38797d",
     "__Editorial_42ab66"
-   ]
+   ],
+   "grande": {
+    "px": 228,
+    "parole": 3,
+    "testo": "Get Tickets NOW!",
+    "larga": 0.59
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -142,7 +148,13 @@
     "__Agipo_5a34b8",
     "__Suisse_38797d",
     "__Editorial_42ab66"
-   ]
+   ],
+   "grande": {
+    "px": 70,
+    "parole": 3,
+    "testo": "Watch Mini Doc",
+    "larga": 0.38
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20250517195905",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:29:42.047Z"
  }
 }

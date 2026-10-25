@@ -1,0 +1,175 @@
+{
+ "nome": "locomotive-lisa",
+ "url": "https://locomotive.ca/en",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:20:05.798Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 302,
+  "titolo": "Locomotive | Montreal web agency",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 1,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": true,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 1,
+   "gradienti": 3,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 2
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 70,
+   "testo": 26,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "HelveticaNowDisplay",
+    "LocomotiveNew"
+   ],
+   "grande": {
+    "px": 110,
+    "parole": 1,
+    "testo": "Lightship",
+    "larga": 0.27
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 42
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 440,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 6629
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 17,
+   "continue": 2,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": "Accept All",
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 260,
+  "titolo": "Locomotive | Montreal web agency",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 1,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": true,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 1,
+   "gradienti": 3,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 13
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 18,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "HelveticaNowDisplay",
+    "LocomotiveNew"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 1,
+    "testo": "Lightship",
+    "larga": 0.36
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 42
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 350,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 5265
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 12,
+   "continue": 2,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": "Accept All",
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

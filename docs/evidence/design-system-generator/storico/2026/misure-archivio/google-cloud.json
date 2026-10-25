@@ -65,7 +65,13 @@
     "Google Material Icons",
     "Google Sans",
     "Google Symbols"
-   ]
+   ],
+   "grande": {
+    "px": 57,
+    "parole": 3,
+    "testo": "Build what’s next",
+    "larga": 0.9
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -148,7 +154,13 @@
     "Google Material Icons",
     "Google Sans",
     "Google Symbols"
-   ]
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 3,
+    "testo": "Build what’s next",
+    "larga": 0.86
+   }
   },
   "dimensioni": {
    "altezzaTasti": 50
@@ -175,5 +187,10 @@
   "pagina": "archivio",
   "copia": "20260422035759",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:44:03.689Z"
  }
 }

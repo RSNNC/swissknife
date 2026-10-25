@@ -1,0 +1,181 @@
+{
+ "nome": "cosmos",
+ "url": "https://www.cosmos.so/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.cosmos.so/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T18:36:25.009Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 514,
+  "titolo": "Cosmos",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 2,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 8,
+   "fusioni": 0,
+   "gradienti": 6,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 5,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 12,
+   "schede": 7
+  },
+  "colore": {
+   "fondo": "#010044",
+   "fondoLuminanza": 0.004,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#040000"
+  },
+  "tipografia": {
+   "h1": 74,
+   "testo": 26,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "cosmosOracle"
+   ],
+   "grande": {
+    "px": 74,
+    "parole": 4,
+    "testo": "Your space\nfor inspiration",
+    "larga": 0.29
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 56
+  },
+  "impaginazione": {
+   "sticky": 4,
+   "larghezzaTesto": 331.625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 6192
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 31,
+   "continue": 4,
+   "regoleRidotto": 8
+  },
+  "icone": {
+   "piccole": 7,
+   "aLinea": 3,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260422034515",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 483,
+  "titolo": "Cosmos",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 8,
+   "fusioni": 0,
+   "gradienti": 6,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 16,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#010044",
+   "fondoLuminanza": 0.004,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#040000"
+  },
+  "tipografia": {
+   "h1": 54,
+   "testo": 18,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "cosmosOracle"
+   ],
+   "grande": {
+    "px": 54,
+    "parole": 4,
+    "testo": "Your space\nfor inspiration",
+    "larga": 0.79
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 330,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 5861
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 18,
+   "continue": 6,
+   "regoleRidotto": 8
+  },
+  "icone": {
+   "piccole": 4,
+   "aLinea": 1,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260422034515",
+  "rifiutate": 0
+ }
+}

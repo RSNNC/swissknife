@@ -1,0 +1,183 @@
+{
+ "nome": "jeff-koons-moon-phases",
+ "url": "https://jeffkoonsmoonphases.com/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://jeffkoonsmoonphases.com/"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T16:36:12.757Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 284,
+  "titolo": "Jeff Koons Moon Phases",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 7,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 5,
+   "gradienti": 0,
+   "ombreMorbide": 3
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 8
+  },
+  "colore": {
+   "fondo": "#0d0d0d",
+   "fondoLuminanza": 0.004,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Helvetica Now Text",
+    "Helvetica Now Display"
+   ],
+   "grande": {
+    "px": 195.84,
+    "parole": 1,
+    "testo": "JEFF",
+    "larga": 0.29
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 632,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 10342
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 60,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 10,
+   "aLinea": 0,
+   "piene": 10
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240420123946",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 272,
+  "titolo": "Jeff Koons Moon Phases",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 7,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 5,
+   "gradienti": 0,
+   "ombreMorbide": 3
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#0d0d0d",
+   "fondoLuminanza": 0.004,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 14,
+   "testo": 14,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Helvetica Now Text",
+    "Helvetica Now Display"
+   ],
+   "grande": {
+    "px": 65.52,
+    "parole": 1,
+    "testo": "JEFF",
+    "larga": 0.37
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 348,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 10069
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 52,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 6,
+   "aLinea": 0,
+   "piene": 6
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240420123946",
+  "rifiutate": 0
+ }
+}

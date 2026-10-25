@@ -62,7 +62,8 @@
     "Inter",
     "League Gothic",
     "caps"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -142,7 +143,8 @@
     "Inter",
     "League Gothic",
     "caps"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -169,5 +171,10 @@
   "pagina": "archivio",
   "copia": "20260421164038",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T19:06:48.426Z"
  }
 }

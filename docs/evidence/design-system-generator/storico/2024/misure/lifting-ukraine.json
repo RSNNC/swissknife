@@ -61,7 +61,8 @@
    "famiglie": [
     "Oswald",
     "Roboto"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -140,7 +141,8 @@
    "famiglie": [
     "Oswald",
     "Roboto"
-   ]
+   ],
+   "grande": null
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -167,5 +169,10 @@
   "pagina": "archivio",
   "copia": "20240413002412",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:31:01.275Z"
  }
 }

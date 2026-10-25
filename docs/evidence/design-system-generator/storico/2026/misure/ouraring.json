@@ -57,7 +57,13 @@
    "famiglie": [
     "AkkuratLL",
     "Editorial New"
-   ]
+   ],
+   "grande": {
+    "px": 80,
+    "parole": 4,
+    "testo": "Wear your\nbest life",
+    "larga": 0.2
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -133,7 +139,13 @@
    "famiglie": [
     "AkkuratLL",
     "Editorial New"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 4,
+    "testo": "Wear your\nbest life",
+    "larga": 0.19
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -157,5 +169,10 @@
   },
   "consenso": "Accept All Cookies",
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:23:56.561Z"
  }
 }

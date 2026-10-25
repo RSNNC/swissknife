@@ -57,7 +57,13 @@
    "famiglie": [
     "Open Sans",
     "Inter"
-   ]
+   ],
+   "grande": {
+    "px": 48.006,
+    "parole": 3,
+    "testo": "As seen on",
+    "larga": 0.16
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -133,7 +139,13 @@
    "famiglie": [
     "Open Sans",
     "Inter"
-   ]
+   ],
+   "grande": {
+    "px": 32.004,
+    "parole": 3,
+    "testo": "As seen on",
+    "larga": 0.43
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -157,5 +169,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:20:24.641Z"
  }
 }

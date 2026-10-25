@@ -62,7 +62,13 @@
     "TWKEverett",
     "PPMonument",
     "Ayer"
-   ]
+   ],
+   "grande": {
+    "px": 142,
+    "parole": 1,
+    "testo": "CONDOMS",
+    "larga": 0.89
+   }
   },
   "dimensioni": {
    "altezzaTasti": 33.578125
@@ -142,7 +148,13 @@
     "TWKEverett",
     "PPMonument",
     "Ayer"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 1,
+    "testo": "CONDOMS",
+    "larga": 0.9
+   }
   },
   "dimensioni": {
    "altezzaTasti": 20
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20250425214705",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:54:56.214Z"
  }
 }

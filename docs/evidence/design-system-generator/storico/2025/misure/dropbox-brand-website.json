@@ -62,7 +62,13 @@
     "Atlasgrotesk Web",
     "Dbsharpgroteskvariable Vf",
     "Noto Sans Mono"
-   ]
+   ],
+   "grande": {
+    "px": 33.6,
+    "parole": 3,
+    "testo": "Voice & Tone",
+    "larga": 0.6
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -142,7 +148,13 @@
     "Atlasgrotesk Web",
     "Dbsharpgroteskvariable Vf",
     "Noto Sans Mono"
-   ]
+   ],
+   "grande": {
+    "px": 24,
+    "parole": 1,
+    "testo": "“",
+    "larga": 0.03
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20250425084738",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:06:03.334Z"
  }
 }

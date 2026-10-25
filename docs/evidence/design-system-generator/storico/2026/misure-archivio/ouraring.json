@@ -61,7 +61,13 @@
    "famiglie": [
     "AkkuratLL",
     "Editorial New"
-   ]
+   ],
+   "grande": {
+    "px": 96,
+    "parole": 5,
+    "testo": "Sleeker.\nSmarter.\n\nMade for you.",
+    "larga": 0.39
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -141,7 +147,13 @@
    "famiglie": [
     "AkkuratLL",
     "Editorial New"
-   ]
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "your every day",
+    "larga": 0.53
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -169,5 +181,10 @@
   "copia": "20260421074411",
   "rifiutate": 32,
   "ritentata": "dopo 32 richieste rifiutate dall'archivio"
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:57:40.742Z"
  }
 }

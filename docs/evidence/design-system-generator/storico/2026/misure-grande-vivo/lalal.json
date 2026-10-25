@@ -1,0 +1,173 @@
+{
+ "nome": "lalal",
+ "url": "https://www.lalal.ai/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:19:53.899Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1063,
+  "titolo": "AI Vocal Remover & Instrumental Isolator | LALAL.AI",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 4,
+   "ombreMorbide": 5
+  },
+  "forme": {
+   "pulsanti": 22,
+   "quotaPillole": 0,
+   "raggioPulsanti": 6,
+   "raggioSchede": 8,
+   "schede": 24
+  },
+  "colore": {
+   "fondo": "#e8e8e8",
+   "fondoLuminanza": 0.807,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 48,
+   "testo": 24,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Roobert"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 3,
+    "testo": "What is LALAL.AI?",
+    "larga": 0.23
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 653,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 6655
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 279,
+   "continue": 1,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 70,
+   "aLinea": 10,
+   "piene": 60
+  },
+  "consenso": "Allow all",
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 999,
+  "titolo": "AI Vocal Remover & Instrumental Isolator | LALAL.AI",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 7,
+   "ombreMorbide": 5
+  },
+  "forme": {
+   "pulsanti": 22,
+   "quotaPillole": 0,
+   "raggioPulsanti": 6,
+   "raggioSchede": 7,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#323033",
+   "fondoLuminanza": 0.03,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f8d231"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 20,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Roobert"
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 3,
+    "testo": "What is LALAL.AI?",
+    "larga": 0.68
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 53.5
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 342,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 10432
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 234,
+   "continue": 1,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 68,
+   "aLinea": 17,
+   "piene": 51
+  },
+  "consenso": "Allow all",
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

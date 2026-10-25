@@ -14,7 +14,7 @@
  ],
  "metodi_descritti": {
   "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2024-04-23, solo per i meccanismi affidabili di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
-  "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3) dalla copia d'archivio più vicina al 2024-04-23"
+  "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3; il testo breve più grande con la versione 4, sulla stessa copia) dalla copia d'archivio più vicina al 2024-04-23"
  },
  "categorie": [
   {
@@ -225,7 +225,7 @@
     "threads-web"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tdfqnrz9"
   },
   {
    "id": "tondo-si-tocca-rettangolo-contenuto",
@@ -245,7 +245,7 @@
     "spotify-web-player"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tdfqnrz9"
   },
   {
    "id": "fondo-caldo-color-carta",
@@ -266,7 +266,7 @@
     "sculpting-harmony"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tdfqnrz9"
   },
   {
    "id": "segno-fatto-a-mano",
@@ -281,7 +281,7 @@
     "sculpting-harmony"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tdfqnrz9"
   },
   {
    "id": "due-voci-di-scrittura",
@@ -307,7 +307,7 @@
     "the-magic-and-mastery-of-us-open-champio"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tdfqnrz9"
   },
   {
    "id": "scena-3d-webgl",
@@ -507,6 +507,18 @@
    "fonte": "misura-vincitori.mjs, 28 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/misure"
   },
   {
+   "id": "testo-gigante",
+   "nome": "Testo gigante: una parola o una frase breve (al massimo cinque parole) di almeno 144 px a 1440 px",
+   "dimensioni": [
+    "tipografia",
+    "impaginazione"
+   ],
+   "siti": 7,
+   "campione": 28,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 28 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/misure"
+  },
+  {
    "id": "fondo-pagina-caldo",
    "nome": "Fondo della pagina caldo, color carta o crema (misurato)",
    "dimensioni": [
@@ -576,6 +588,18 @@
    "q1": 31,
    "q3": 45,
    "campione": 19,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 28 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/misure"
+  },
+  {
+   "id": "testo-breve-piu-grande",
+   "nome": "Il testo breve più grande della pagina al computer (al massimo cinque parole)",
+   "dimensione": "tipografia",
+   "valore": 76.8,
+   "unita": "px",
+   "q1": 37.5,
+   "q3": 132,
+   "campione": 27,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
    "fonte": "misura-vincitori.mjs, 28 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/misure"
   },

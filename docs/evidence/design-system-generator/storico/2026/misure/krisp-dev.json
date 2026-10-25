@@ -56,7 +56,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Plus Jakarta Sans"
-   ]
+   ],
+   "grande": {
+    "px": 48,
+    "parole": 4,
+    "testo": "See Krisp in action",
+    "larga": 0.89
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -131,7 +137,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Plus Jakarta Sans"
-   ]
+   ],
+   "grande": {
+    "px": 28,
+    "parole": 3,
+    "testo": "Krisp VIVA SDK",
+    "larga": 0.88
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -155,5 +167,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:19:42.701Z"
  }
 }

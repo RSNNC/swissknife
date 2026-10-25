@@ -58,7 +58,13 @@
    "h1": 32,
    "testo": 16,
    "famiglieCaricate": 0,
-   "famiglie": []
+   "famiglie": [],
+   "grande": {
+    "px": 32,
+    "parole": 1,
+    "testo": "Archive",
+    "larga": 0.99
+   }
   },
   "dimensioni": {
    "altezzaTasti": 25
@@ -134,7 +140,13 @@
    "h1": 32,
    "testo": 16,
    "famiglieCaricate": 0,
-   "famiglie": []
+   "famiglie": [],
+   "grande": {
+    "px": 32,
+    "parole": 1,
+    "testo": "Archive",
+    "larga": 0.96
+   }
   },
   "dimensioni": {
    "altezzaTasti": 25
@@ -161,5 +173,10 @@
   "pagina": "archivio",
   "copia": "20260422050340",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:58:41.036Z"
  }
 }

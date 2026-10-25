@@ -14,7 +14,7 @@
  ],
  "metodi_descritti": {
   "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2025-04-22, solo per i meccanismi affidabili di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
-  "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3) dalla copia d'archivio più vicina al 2025-04-22"
+  "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3; il testo breve più grande con la versione 4, sulla stessa copia) dalla copia d'archivio più vicina al 2025-04-22"
  },
  "categorie": [
   {
@@ -208,7 +208,7 @@
     "welcome-to-the-sweet-life-of-macaulay-cu"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-727y9569"
   },
   {
    "id": "tondo-si-tocca-rettangolo-contenuto",
@@ -230,7 +230,7 @@
     "welcome-to-the-sweet-life-of-macaulay-cu"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-727y9569"
   },
   {
    "id": "fondo-caldo-color-carta",
@@ -246,7 +246,7 @@
     "mac-mini"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-727y9569"
   },
   {
    "id": "segno-fatto-a-mano",
@@ -259,7 +259,7 @@
    "non_si_vede": 0,
    "chi": [],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-727y9569"
   },
   {
    "id": "due-voci-di-scrittura",
@@ -285,7 +285,7 @@
     "welcome-to-the-sweet-life-of-macaulay-cu"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-727y9569"
   },
   {
    "id": "scena-3d-webgl",
@@ -485,6 +485,18 @@
    "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
+   "id": "testo-gigante",
+   "nome": "Testo gigante: una parola o una frase breve (al massimo cinque parole) di almeno 144 px a 1440 px",
+   "dimensioni": [
+    "tipografia",
+    "impaginazione"
+   ],
+   "siti": 4,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
    "id": "fondo-pagina-caldo",
    "nome": "Fondo della pagina caldo, color carta o crema (misurato)",
    "dimensioni": [
@@ -554,6 +566,18 @@
    "q1": 18,
    "q3": 49.3,
    "campione": 16,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "testo-breve-piu-grande",
+   "nome": "Il testo breve più grande della pagina al computer (al massimo cinque parole)",
+   "dimensione": "tipografia",
+   "valore": 86,
+   "unita": "px",
+   "q1": 46,
+   "q3": 138.3,
+   "campione": 20,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
    "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
   },

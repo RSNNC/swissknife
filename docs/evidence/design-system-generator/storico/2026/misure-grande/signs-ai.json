@@ -1,0 +1,181 @@
+{
+ "nome": "signs-ai",
+ "url": "https://signs-ai.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://signs-ai.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T19:02:31.183Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 142,
+  "titolo": "Signs - Learn and Contribute to American Sign Language with AI",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 2,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 20,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#080419"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": null,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Space Grotesk"
+   ],
+   "grande": {
+    "px": 56,
+    "parole": 1,
+    "testo": "HELLO",
+    "larga": 0.11
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 56
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 5,
+   "aLinea": 2,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260416024737",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 118,
+  "titolo": "Signs - Learn and Contribute to American Sign Language with AI",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 20,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#080419"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": null,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Space Grotesk"
+   ],
+   "grande": {
+    "px": 20,
+    "parole": 2,
+    "testo": "Let's begin",
+    "larga": 0.28
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 56
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 9,
+   "aLinea": 2,
+   "piene": 7
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260416024737",
+  "rifiutate": 0
+ }
+}

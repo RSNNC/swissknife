@@ -61,7 +61,13 @@
    "famiglie": [
     "Roboto Mono",
     "Reckless"
-   ]
+   ],
+   "grande": {
+    "px": 20,
+    "parole": 2,
+    "testo": "Special thanks",
+    "larga": 1
+   }
   },
   "dimensioni": {
    "altezzaTasti": 35
@@ -140,7 +146,13 @@
    "famiglie": [
     "Roboto Mono",
     "Reckless"
-   ]
+   ],
+   "grande": {
+    "px": 22.88,
+    "parole": 5,
+    "testo": "Frank Gehry's acclaimed Walt Disney",
+    "larga": 0.92
+   }
   },
   "dimensioni": {
    "altezzaTasti": 36.78125
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20240522231714",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:36:45.245Z"
  }
 }

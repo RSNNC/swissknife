@@ -1,0 +1,177 @@
+{
+ "nome": "oura-case",
+ "url": "https://45103872.hs-sites.com/a-more-intuitive-oura-app",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:23:55.231Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 291,
+  "titolo": "A More Intuitive Oura App",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 19,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#1d2c38"
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": null,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Source Serif Pro",
+    "Montserrat",
+    "Instrument Sans"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 2,
+    "testo": "The Challenge:",
+    "larga": 0.97
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 57
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 10352
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 2,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 291,
+  "titolo": "A More Intuitive Oura App",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 19,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#1d2c38"
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": null,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Source Serif Pro",
+    "Montserrat",
+    "Instrument Sans"
+   ],
+   "grande": {
+    "px": 40,
+    "parole": 2,
+    "testo": "The Challenge:",
+    "larga": 0.9
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 57
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 10745
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 2,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo"
+ }
+}

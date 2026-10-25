@@ -61,7 +61,13 @@
    "famiglie": [
     "HeadingNow",
     "Hardbop"
-   ]
+   ],
+   "grande": {
+    "px": 257,
+    "parole": 5,
+    "testo": "FOLLOW.ART ONE PRACTICE. ONE CARD",
+    "larga": 0
+   }
   },
   "dimensioni": {
    "altezzaTasti": 50.1990966796875
@@ -140,7 +146,13 @@
    "famiglie": [
     "HeadingNow",
     "Hardbop"
-   ]
+   ],
+   "grande": {
+    "px": 143,
+    "parole": 5,
+    "testo": "FOLLOW.ART ONE PRACTICE. ONE CARD",
+    "larga": 0
+   }
   },
   "dimensioni": {
    "altezzaTasti": 60
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20260519141428",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:43:16.196Z"
  }
 }

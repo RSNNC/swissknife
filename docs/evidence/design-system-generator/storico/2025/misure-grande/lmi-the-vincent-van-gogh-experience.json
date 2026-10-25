@@ -1,0 +1,183 @@
+{
+ "nome": "lmi-the-vincent-van-gogh-experience",
+ "url": "https://elimar.lmigroupintl.com/",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://elimar.lmigroupintl.com/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner + People's Voice Winner",
+ "misurato": "2026-10-25T16:55:27.960Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 885,
+  "titolo": "LMI presents Elimar",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 7,
+   "gradienti": 4,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 2
+  },
+  "colore": {
+   "fondo": "#f2f2f2",
+   "fondoLuminanza": 0.888,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#f2f2f2"
+  },
+  "tipografia": {
+   "h1": 14,
+   "testo": 18,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "__serifFont_fc87c9",
+    "__monoFont_6fb044"
+   ],
+   "grande": {
+    "px": 450,
+    "parole": 1,
+    "testo": "1889",
+    "larga": 0.72
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 40
+  },
+  "impaginazione": {
+   "sticky": 27,
+   "larghezzaTesto": 534,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 49281
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 18,
+   "continue": 11,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 8,
+   "aLinea": 8,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250405114927",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 870,
+  "titolo": "LMI presents Elimar",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 7,
+   "gradienti": 4,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#f2f2f2",
+   "fondoLuminanza": 0.888,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#f2f2f2"
+  },
+  "tipografia": {
+   "h1": 14,
+   "testo": 19.5,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "__serifFont_fc87c9",
+    "__monoFont_6fb044"
+   ],
+   "grande": {
+    "px": 162.5,
+    "parole": 1,
+    "testo": "1889",
+    "larga": 0.96
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 43.328125
+  },
+  "impaginazione": {
+   "sticky": 14,
+   "larghezzaTesto": 330.953125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 40065
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 19,
+   "continue": 11,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 8,
+   "aLinea": 8,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250405114927",
+  "rifiutate": 0
+ }
+}

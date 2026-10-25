@@ -41,8 +41,9 @@ Criteri scritti il 25/10/2026, dopo che le schede di agenti diversi avevano giud
 Valgono per tutte le edizioni; se cambiano, si rifanno le schede di tutte le edizioni del confronto.
 I criteri della parola gigante e delle due voci sono stati riscritti la sera del 25/10/2026 sulla definizione della
 visita con i gesti: nella prima stesura (un nome di al massimo tre parole; due famiglie diverse) erano più stretti di
-come li intendeva la visita. Le due voci così reggono; la parola gigante no, in nessuna delle due stesure, e oggi non
-si conta dalle foto («Quanto ci si può fidare», sotto). Il suo criterio resta qui perché le prove si possano rifare.
+come li intendeva la visita. Le due voci così reggono; la parola gigante no, in nessuna delle due stesure, e non si
+conta dalle foto («Quanto ci si può fidare», sotto): al suo posto si misura il testo gigante. Il suo criterio resta qui
+perché le prove si possano rifare.
 
 - **azione-principale-ferma** — `si` se un comando che porta all'azione principale del sito (comprare, iscriversi,
   scaricare, prenotare, donare, cominciare, contattare: «Sign up», «Get started», «Buy», «Donate», «Let's talk») resta
@@ -64,7 +65,8 @@ si conta dalle foto («Quanto ci si può fidare», sotto). Il suo criterio resta
   sezione, del prodotto, oppure lo slogan che fa da titolo di quella parte (per esempio una sola parola enorme al
   centro della pagina, o il titolo di ogni sezione largo quanto lo schermo). Un titolo normale, anche grande, che non
   domina la foto non conta; una frase di più di cinque parole non conta. **Criterio bocciato**: al telefono quasi ogni
-  titolo è largo metà dello schermo, e così risulta «si» nel 70–83% dei siti contro il 20% della visita.
+  titolo è largo metà dello schermo, e così risulta «si» nel 70–83% dei siti contro il 20% della visita. Al suo posto
+  c'è la tendenza misurata `testo-gigante` (sotto).
 - **due-voci-di-scrittura** — `si` se il testo grande del messaggio e il testo piccolo di dati, etichette o comandi
   hanno due voci ben distinte, e ognuna tiene il suo compito: due famiglie diverse (con le grazie e senza, espressiva e
   monospaziata) **oppure** la stessa famiglia con un taglio che cambia carattere (stretta contro larga, nerissima contro
@@ -102,8 +104,7 @@ l'ha visto in almeno 5 siti e le foto ne ritrovano almeno il 60%:
   per ciò che si tocca (4 su 6), fondo color carta (4 su 6), segno fatto a mano (3 su 5, al limite);
 - **non si conta**: la parola gigante. Con la prima stesura del criterio (un nome di al massimo tre parole) le foto
   ritrovano 2 dei 6 siti della visita; con la seconda (fino a cinque parole, slogan compresi, alta un quinto o larga
-  metà della foto) 3 su 6, ma dicono «si» quasi ovunque. Resta nella visita con i gesti finché non c'è un criterio
-  che separa il cartello del posto da un titolo grande;
+  metà della foto) 3 su 6, ma dicono «si» quasi ovunque. Al suo posto si misura (sotto, «Il testo gigante, misurato»);
 - tutti gli altri meccanismi vivono nei gesti (tornare indietro senza perdere il posto, che cosa succede dopo
   un'azione, corto subito e lungo a richiesta, filtri…) e dalle foto non si vedono: si rilevano solo con la visita.
 
@@ -113,6 +114,19 @@ Un meccanismo si conta solo se il kappa è almeno 0,6. Un kappa alto non basta d
 gigante ha kappa 1,0 perché quasi tutto è «si».
 
 Le prove si rifanno quando cambiano il modello che compila le schede, il modo di fotografare o i criteri.
+
+**Il testo gigante, misurato.** Al posto della parola gigante dalle foto, `misura-vincitori.mjs` (versione 4) registra
+il testo breve più grande della pagina al computer (`tipografia.grande`: il testo visibile più alto in px, se il suo
+blocco ha al massimo cinque parole), e la tendenza `testo-gigante` conta i siti con almeno 144 px a 1440 px. La soglia
+(un decimo della larghezza della finestra) è stata fissata prima di guardare i risultati. Due prove:
+- contro la visita con i gesti, sugli stessi 23 siti web del 2026 dal vivo: ritrova 4 dei 6 siti della visita, con 3
+  «si» in più (7 su 23 in tutto). Conta perché la regola è la stessa delle foto (almeno 5 siti nella visita, almeno il
+  60% ritrovato) e la misura non ha bisogno di un secondo lettore;
+- archivio contro vivo, sugli stessi 19 siti del 2026: lo stesso «si» o «no» in tutti, e l'altezza entro il 15% in 17.
+
+Non è la stessa cosa della parola gigante della visita: conta un testo gigante qualunque, anche una cifra o una lettera
+decorativa (un anno enorme sullo sfondo), e non chiede che segni il posto. Quando un sito divide un titolo in lettere per
+animarlo, il testo registrato è una lettera sola, ma l'altezza è quella del titolo e decide quella.
 
 ## Il conteggio
 

@@ -64,7 +64,13 @@
     "BentonSans",
     "BentonSansMedium",
     "BentonSansBold"
-   ]
+   ],
+   "grande": {
+    "px": 260,
+    "parole": 1,
+    "testo": "FUTURE",
+    "larga": 0.36
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -146,7 +152,13 @@
     "BentonSans",
     "BentonSansMedium",
     "BentonSansBold"
-   ]
+   ],
+   "grande": {
+    "px": 124.8,
+    "parole": 1,
+    "testo": "FUTURE",
+    "larga": 0.65
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -173,5 +185,10 @@
   "pagina": "archivio",
   "copia": "20231229175158",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:45:12.961Z"
  }
 }

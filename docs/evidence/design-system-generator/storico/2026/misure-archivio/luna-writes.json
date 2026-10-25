@@ -60,7 +60,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Open Sans"
-   ]
+   ],
+   "grande": {
+    "px": 42.672,
+    "parole": 5,
+    "testo": "Revisit Your Favourite Stories, Anytime.",
+    "larga": 0.49
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -138,7 +144,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "Open Sans"
-   ]
+   ],
+   "grande": {
+    "px": 42.672,
+    "parole": 5,
+    "testo": "Revisit Your Favourite Stories, Anytime.",
+    "larga": 0.2
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -165,5 +177,10 @@
   "pagina": "archivio",
   "copia": "20260419235608",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:52:22.358Z"
  }
 }

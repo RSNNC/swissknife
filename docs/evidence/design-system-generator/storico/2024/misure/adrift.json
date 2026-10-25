@@ -62,7 +62,13 @@
     "GoodOT",
     "GoodOT-Cond",
     "FreightText"
-   ]
+   ],
+   "grande": {
+    "px": 76.8,
+    "parole": 2,
+    "testo": "THE DISCOVERY",
+    "larga": 0.35
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -142,7 +148,13 @@
     "GoodOT",
     "GoodOT-Cond",
     "FreightText"
-   ]
+   ],
+   "grande": {
+    "px": 43.2,
+    "parole": 2,
+    "testo": "THE DISCOVERY",
+    "larga": 0.74
+   }
   },
   "dimensioni": {
    "altezzaTasti": null
@@ -169,5 +181,10 @@
   "pagina": "archivio",
   "copia": "20240417004911",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:23:36.012Z"
  }
 }

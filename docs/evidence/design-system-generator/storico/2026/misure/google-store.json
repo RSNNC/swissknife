@@ -58,7 +58,13 @@
     "Roboto",
     "Google Sans",
     "Google Sans Flex"
-   ]
+   ],
+   "grande": {
+    "px": 60,
+    "parole": 5,
+    "testo": "Ask more of your phone.",
+    "larga": 0.44
+   }
   },
   "dimensioni": {
    "altezzaTasti": 68
@@ -135,7 +141,13 @@
     "Roboto",
     "Google Sans",
     "Google Sans Flex"
-   ]
+   ],
+   "grande": {
+    "px": 32,
+    "parole": 5,
+    "testo": "Ask more of your phone.",
+    "larga": 0.44
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -159,5 +171,10 @@
   },
   "consenso": null,
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:18:46.376Z"
  }
 }

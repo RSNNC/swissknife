@@ -67,7 +67,13 @@
     "GrosvenorBookBold",
     "GeographEditBold",
     "GrosvenorBookRegular"
-   ]
+   ],
+   "grande": {
+    "px": 100,
+    "parole": 5,
+    "testo": "PICTURES\nOF THE YEAR\n\n2024",
+    "larga": 0.53
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -152,7 +158,13 @@
     "GrosvenorBookBold",
     "GeographEditBold",
     "GrosvenorBookRegular"
-   ]
+   ],
+   "grande": {
+    "px": 43,
+    "parole": 5,
+    "testo": "PICTURES\nOF THE YEAR\n\n2024",
+    "larga": 0.84
+   }
   },
   "dimensioni": {
    "altezzaTasti": 48
@@ -179,5 +191,10 @@
   "pagina": "archivio",
   "copia": "20250403025133",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:04:30.196Z"
  }
 }

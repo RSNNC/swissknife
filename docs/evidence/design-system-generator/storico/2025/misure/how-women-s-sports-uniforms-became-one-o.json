@@ -63,7 +63,13 @@
     "Inter",
     "Gazpacho",
     "Charter"
-   ]
+   ],
+   "grande": {
+    "px": 112,
+    "parole": 3,
+    "testo": "Sports & Athletes",
+    "larga": 0.66
+   }
   },
   "dimensioni": {
    "altezzaTasti": 37.671875
@@ -144,7 +150,13 @@
     "Inter",
     "Gazpacho",
     "Charter"
-   ]
+   ],
+   "grande": {
+    "px": 64,
+    "parole": 3,
+    "testo": "Sports & Athletes",
+    "larga": 0.69
+   }
   },
   "dimensioni": {
    "altezzaTasti": 37.8359375
@@ -171,5 +183,10 @@
   "pagina": "archivio",
   "copia": "20250502175536",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T17:21:45.171Z"
  }
 }

@@ -1,0 +1,175 @@
+{
+ "nome": "keebler-elves",
+ "url": "https://openformagic.com/elfudge",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T16:19:28.924Z",
+ "strumento": "misura-vincitori.mjs 4",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 100,
+  "titolo": "Keebler | Open For Magic",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 8,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#c6a57c",
+   "fondoLuminanza": 0.404,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#cca77b"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 31,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Lilita One",
+    "Nunito"
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 1,
+    "testo": "SUBMIT",
+    "larga": 0.12
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 32
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 468,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 1571
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": "Are you 13 years of age",
+  "pagina": "vivo"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 163,
+  "titolo": "Keebler | Open For Magic",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 3
+  },
+  "forme": {
+   "pulsanti": 10,
+   "quotaPillole": 0.2,
+   "raggioPulsanti": 0,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#c6a57c",
+   "fondoLuminanza": 0.404,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": "#cca77b"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": 18,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Lilita One",
+    "Nunito"
+   ],
+   "grande": {
+    "px": 36,
+    "parole": 1,
+    "testo": "SUBMIT",
+    "larga": 0.46
+   }
+  },
+  "dimensioni": {
+   "altezzaTasti": 64
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 192.5,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 1786
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 10,
+   "continue": 4,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": "Are you 13 years of age",
+  "pagina": "vivo"
+ }
+}

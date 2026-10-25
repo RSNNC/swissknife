@@ -61,7 +61,13 @@
    "famiglie": [
     "Portonovo Book",
     "Portonovo Book Italic"
-   ]
+   ],
+   "grande": {
+    "px": 36.8,
+    "parole": 4,
+    "testo": "OPERATOR,\nSpatial music-making experienc",
+    "larga": 0.83
+   }
   },
   "dimensioni": {
    "altezzaTasti": 50
@@ -140,7 +146,13 @@
    "famiglie": [
     "Portonovo Book",
     "Portonovo Book Italic"
-   ]
+   ],
+   "grande": {
+    "px": 23.4,
+    "parole": 4,
+    "testo": "OPERATOR,\nSpatial music-making experienc",
+    "larga": 0.81
+   }
   },
   "dimensioni": {
    "altezzaTasti": 53.328125
@@ -167,5 +179,10 @@
   "pagina": "archivio",
   "copia": "20260310030152",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T18:55:14.993Z"
  }
 }

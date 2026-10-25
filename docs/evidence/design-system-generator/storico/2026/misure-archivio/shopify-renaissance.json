@@ -58,7 +58,13 @@
    "h1": 32,
    "testo": 16,
    "famiglieCaricate": 0,
-   "famiglie": []
+   "famiglie": [],
+   "grande": {
+    "px": 32,
+    "parole": 3,
+    "testo": "Shopify EditionsWinter ’26",
+    "larga": 0.16
+   }
   },
   "dimensioni": {
    "altezzaTasti": 21
@@ -134,7 +140,13 @@
    "h1": 32,
    "testo": 16,
    "famiglieCaricate": 0,
-   "famiglie": []
+   "famiglie": [],
+   "grande": {
+    "px": 32,
+    "parole": 3,
+    "testo": "Shopify EditionsWinter ’26",
+    "larga": 0.26
+   }
   },
   "dimensioni": {
    "altezzaTasti": 21
@@ -161,5 +173,10 @@
   "pagina": "archivio",
   "copia": "20260421075827",
   "rifiutate": 0
+ },
+ "grande_da": {
+  "cartella": "misure-grande",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T19:02:06.481Z"
  }
 }

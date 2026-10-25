@@ -56,7 +56,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "__TTHoves_184657"
-   ]
+   ],
+   "grande": {
+    "px": 79.2414,
+    "parole": 1,
+    "testo": "Metropolis",
+    "larga": 0.23
+   }
   },
   "dimensioni": {
    "altezzaTasti": 46.46875
@@ -131,7 +137,13 @@
    "famiglieCaricate": 1,
    "famiglie": [
     "__TTHoves_184657"
-   ]
+   ],
+   "grande": {
+    "px": 42,
+    "parole": 1,
+    "testo": "Metropolis",
+    "larga": 0.45
+   }
   },
   "dimensioni": {
    "altezzaTasti": 39.078125
@@ -155,5 +167,10 @@
   },
   "consenso": "Accept",
   "bloccato": null
+ },
+ "grande_da": {
+  "cartella": "misure-grande-vivo",
+  "strumento": "misura-vincitori.mjs 4",
+  "misurato": "2026-10-25T16:21:00.388Z"
  }
 }
