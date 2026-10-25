@@ -1,0 +1,10 @@
+{
+  "sito": "reown",
+  "foto_guardate": 12,
+  "cosa_fa": "Strumenti per sviluppatori (AppKit, WalletKit) per costruire esperienze utente onchain, con documentazione e articoli per chi crea app e wallet.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "Il titolo più largo, «Toolkits to build onchain UX» (t-01), è circa il 45% della larghezza della foto; la parola «reown» nel piè di pagina (c-08) è alta circa l'8% della foto."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "Titoli di sezione, nomi di prodotto ed etichette usano lo stesso monospazio (c-05, c-08); il sans compare nei titoli degli articoli e nei testi di spiegazione. Caso al limite."}
+  },
+  "nuovi": []
+}

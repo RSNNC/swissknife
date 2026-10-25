@@ -1,0 +1,10 @@
+{
+  "sito": "jesko-jets",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di Jesko Jets, operatore di aviazione privata: prenotazione dei voli («Book the Flight») con il racconto del servizio su sfondi di cielo e oblò.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "il titolo «We are movement», tre parole su due righe, arriva al 70% della larghezza del telefono e apre la pagina; sul computer (c-02) la stessa frase è più piccola."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "titoli, testi, menu ed etichette stanno in un'unica famiglia larga: cambiano solo le dimensioni. Le maiuscole sono due didascalie piccole in c-02 e il tasto «Book the Flight» usa il font di sistema: non sono un secondo sistema di scrittura."}
+  },
+  "nuovi": []
+}

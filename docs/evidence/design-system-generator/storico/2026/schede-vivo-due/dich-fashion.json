@@ -1,0 +1,10 @@
+{
+  "sito": "dich-fashion",
+  "foto_guardate": 12,
+  "cosa_fa": "Mostra un'intro animata con un disco e il comando «Discover»; le foto non fanno vedere che cosa offre il sito.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "non si vede", "nota": "Le foto mostrano sempre la stessa schermata di intro (disco, «DISCOVER», testo mono che si decifra); il titolo catturato nel testo non compare in nessuna foto."},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "Si vede solo un testo piccolo in mono; manca il messaggio grande con cui confrontarlo."}
+  },
+  "nuovi": []
+}

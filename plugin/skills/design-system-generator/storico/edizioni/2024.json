@@ -13,7 +13,7 @@
   "misura-vincitori-archivio"
  ],
  "metodi_descritti": {
-  "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2024-04-23, solo per i 6 meccanismi di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
+  "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2024-04-23, solo per i meccanismi affidabili di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
   "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3) dalla copia d'archivio più vicina al 2024-04-23"
  },
  "categorie": [
@@ -225,28 +225,7 @@
     "threads-web"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede-ricontrollo"
-  },
-  {
-   "id": "due-voci-di-scrittura",
-   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
-   "dimensioni": [
-    "tipografia"
-   ],
-   "siti": 7,
-   "campione": 27,
-   "non_si_vede": 4,
-   "chi": [
-    "a-light-in-the-woods",
-    "adrift",
-    "holidai-santa-s-magical-mailroom",
-    "locomotive",
-    "make-a-song-with-suno",
-    "sculpting-harmony",
-    "the-catch"
-   ],
-   "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede-ricontrollo"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
   },
   {
    "id": "tondo-si-tocca-rettangolo-contenuto",
@@ -266,7 +245,7 @@
     "spotify-web-player"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede-ricontrollo"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
   },
   {
    "id": "fondo-caldo-color-carta",
@@ -287,7 +266,7 @@
     "sculpting-harmony"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede-ricontrollo"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
   },
   {
    "id": "segno-fatto-a-mano",
@@ -302,28 +281,33 @@
     "sculpting-harmony"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede-ricontrollo"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
   },
   {
-   "id": "parola-gigante-come-cartello",
-   "nome": "Parola gigante come cartello del posto",
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
    "dimensioni": [
-    "tipografia",
-    "impaginazione"
+    "tipografia"
    ],
-   "siti": 6,
+   "siti": 12,
    "campione": 27,
-   "non_si_vede": 1,
+   "non_si_vede": 0,
    "chi": [
-    "gucci",
+    "a-light-in-the-woods",
+    "adrift",
+    "chrome-com",
     "holidai-santa-s-magical-mailroom",
-    "raw-materials-an-unusual-design-company",
+    "locomotive",
+    "make-a-song-with-suno",
+    "petronas-integrated-report",
+    "police-scorecard",
+    "preserving-black-heritage-eatonville",
     "sculpting-harmony",
     "the-catch",
     "the-magic-and-mastery-of-us-open-champio"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede-ricontrollo"
+   "fonte": "schede da foto, 27 siti (1 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2024-tl_klla7"
   },
   {
    "id": "scena-3d-webgl",
@@ -686,7 +670,7 @@
  ],
  "lacune": [
   "Copie d'archivio guardate una per una: le rotte restano fuori (2024/siti.json nelle prove, campo qualita). La scelta delle copie sane può spostare alcune quote fino a 12 punti (taratura sul 2026).",
-  "Solo i 6 meccanismi che si vedono dalle foto: i 28 legati ai gesti non si ricostruiscono dall'archivio, dove le interazioni si rompono.",
+  "Solo i 5 meccanismi che si contano dalle foto (calibrazione.json): gli altri 29 non si ricostruiscono dall'archivio, dove le interazioni si rompono.",
   "Le app: catalogo raccolto, ma escluse dal confronto (link a pagine di marketing, agenzie, video o store)."
  ],
  "cosa_cambia": [

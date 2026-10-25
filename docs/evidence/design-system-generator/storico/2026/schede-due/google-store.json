@@ -1,0 +1,10 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Negozio online dei dispositivi Google (titolo «Google Store for Google Made Devices & Accessories»): la home mostra i telefoni Pixel con il pulsante «Browse phones», le novità e i piani con «Learn more».",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "«Ask more of your phone.» (cinque parole) occupa circa l'88% della larghezza dello schermo ed è il titolo della home."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "titoli, etichette e comandi sono la stessa sans in peso regolare o medio: cambiano solo dimensione."}
+  },
+  "nuovi": []
+}

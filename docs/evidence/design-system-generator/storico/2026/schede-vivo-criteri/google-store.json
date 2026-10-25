@@ -1,0 +1,40 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Il negozio ufficiale di dispositivi e accessori Google: prodotti in evidenza, permuta, finanziamento, consegne e acquisto diretto con «Acquista».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "La barra fissa ha «Accedi», la ricerca e l'icona del carrello: né acquisto né iscrizione scritti; «Acquista» e «Prenota» scorrono con le schede."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Fondi bianchi e grigi; l'unica scheda calda è rosa (#FBE2DD misurato in c-04): tende al rosa, non al crema."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Nessun segno a mano nelle foto."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-04, c-05",
+      "nota": "«Scopri di più» di c-04 è a pillola; le schede di c-05 sono rettangoli con angoli appena arrotondati."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "I titoli grandi sono frasi di più di tre parole («Ask more of your phone.», «Magic Capture. Solo su Google Pixel.»); il marchio è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "Una sola famiglia sans per titoli, comandi e testo."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "fiducia",
+      "elemento": "«Miglior prezzo garantito» e «Consegne e resi veloci e gratuiti» come schede di promessa, ciascuna con «Ulteriori informazioni»",
+      "per_la_persona": "le condizioni d'acquisto sono nella pagina",
+      "foto": "c-05, t-03"
+    }
+  ]
+}

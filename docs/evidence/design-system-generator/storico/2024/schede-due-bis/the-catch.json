@@ -1,0 +1,18 @@
+{
+  "sito": "the-catch",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta un reportage lungo a capitoli (PART 01–10) su Virginia Kraft, con menu e scorrimento verticale.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«THE CATCH», titolo del racconto, alto quasi un quinto della foto e largo quasi tutta la larghezza, domina la pagina d'apertura."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo grande in serif con le grazie contro le etichette piccole in sans-serif grassetto («LONG LEAD PRESENTS», «BY EMILY SOHN», «SCROLL»): due famiglie diverse, ognuna con il suo compito."
+    }
+  },
+  "nuovi": []
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "dropbox-brand-website",
+  "foto_guardate": 12,
+  "cosa_fa": "Guida al brand di Dropbox: una pagina a scorrimento con le sezioni (framework, tono di voce, logo, tipografia, iconografia, colore, immagini, movimento) in blocchi colorati.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "le frasi grandi sono di tredici parole e le parole dei riquadri (Framework, Typography, Motion) sono piccole rispetto alla foto."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "titoli e etichette sono la stessa famiglia grotesk, con peso e dimensione diversi (c-01, c-04)."}
+  },
+  "nuovi": []
+}

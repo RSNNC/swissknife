@@ -1,0 +1,49 @@
+{
+  "sito": "ladygaga",
+  "foto_guardate": 12,
+  "cosa_fa": "Il sito di un'artista per il progetto «Mayhem»: video, uscite, copertine e apparizioni in una pagina da scorrere a schede, con negozio e account nell'intestazione.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "La barra fissa tiene «Account», «Cart (0) items» e la ricerca: sono funzioni del negozio e dell'account; l'azione del sito (guardare i video) non ha un comando fisso."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Fondi neri, rossi e grigi; le copertine calde (c-08) sono immagini, non fondo dietro il testo."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "si",
+      "foto": "c-08, c-07",
+      "nota": "In c-08 una corona disegnata con un pennello a tratto irregolare e grana; in c-07 uno scarabocchio bianco a tratto spezzato."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-03, c-05",
+      "nota": "Il pulsante di riproduzione è un cerchio sottile sopra ogni video; video e copertine sono rettangoli con angoli vivi. Il riquadro «Latest» in alto è secondario."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«MAYHEM», una sola parola, occupa circa il 60% della larghezza sotto «A YEAR OF»: è il nome del progetto."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "Titolo in serif classico («“Die With A Smile” Release») e data piccola in monospaziato maiuscolo («AUG.16.2024»)."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "avanzamento",
+      "elemento": "una linea sottile in basso con la scritta «Scroll» e un segno che si sposta mentre si scorre",
+      "per_la_persona": "dice dove si è nella lunga pagina",
+      "foto": "c-03, c-05, c-07"
+    },
+    {
+      "famiglia": "movimento",
+      "elemento": "le schede scorrono in orizzontale a dimensioni diverse mentre la pagina scorre in verticale",
+      "per_la_persona": "il racconto cambia ritmo a ogni passo",
+      "foto": "c-04, c-06"
+    }
+  ]
+}

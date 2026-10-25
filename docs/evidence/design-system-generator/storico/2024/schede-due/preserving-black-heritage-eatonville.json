@@ -1,0 +1,10 @@
+{
+  "sito": "preserving-black-heritage-eatonville",
+  "foto_guardate": 12,
+  "cosa_fa": "Pubblica un lungo articolo di approfondimento sulla battaglia di attivisti della Florida per salvare il sito storico di Eatonville, con pulsanti in alto per donare e per sostenere la causa.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "il titolo è in un bastone larghissimo e nerissimo, mentre menu, etichette, data e byline stanno in un taglio più stretto e meno pesante della stessa famiglia"}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "holidai-santa-s-magical-mailroom",
+  "foto_guardate": 12,
+  "cosa_fa": "Mostra una schermata d'attesa con il nome «Santa's Magical Mailroom» e il comando «Start the magic», per chi vuole entrare nel racconto natalizio.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "Il nome «Santa's Magical Mailroom», tre parole in lettering ornato, occupa circa il 40% della larghezza e il 44% dell'altezza del fotogramma."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "Il lettering decorativo del nome e l'etichetta piccola «START THE MAGIC» in maiuscolo sans spaziato sono due famiglie diverse, ciascuna con il suo compito."}
+  },
+  "nuovi": []
+}

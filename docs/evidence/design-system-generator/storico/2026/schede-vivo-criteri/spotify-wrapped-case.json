@@ -1,0 +1,54 @@
+{
+  "sito": "spotify-wrapped-case",
+  "foto_guardate": 12,
+  "cosa_fa": "Il racconto di una campagna annuale di un servizio musicale: statistiche, risultati e storie condivisibili, ciascuna in una scheda da scorrere con frecce e pallini.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "Nessuna barra fissa: da c-03 a c-08 la pagina scorre senza intestazione; i comandi («Share this story», «Start your race») stanno dentro le schede."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Fondi neri, lavanda, verde lime e giallo; il bianco caldo sta dentro le immagini dei telefoni (illustrazioni), non dietro il testo del sito."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "si",
+      "foto": "c-05, c-08",
+      "nota": "Tratti sottili a linea unica con anse sulla grafica (c-05); «THE HUMAN TOUCH» dichiara «hand-drawn touches» e i disegni lo mostrano (c-08)."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-04, c-05",
+      "nota": "«Start your race» e «Share this story» sono a pillola; i pallini di paginazione sono tondi; le schede dei telefoni hanno angoli appena arrotondati."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "«2025 WRAPPED», due parole, è largo circa il 70% del telefono: è il nome della storia (sul computer, in c-01, è più piccolo)."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "Un solo sistema di sans di peso e dimensione diversi; nessuna seconda famiglia chiara."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "navigazione",
+      "elemento": "carosello orizzontale con frecce e pallini per ogni capitolo",
+      "per_la_persona": "un passo alla volta",
+      "foto": "c-04, c-06"
+    },
+    {
+      "famiglia": "colore",
+      "elemento": "ogni capitolo ha un campo di colore pieno (lavanda, verde lime, giallo) che fa da scena",
+      "per_la_persona": "ogni passo cambia atmosfera",
+      "foto": "c-03, c-05, c-07"
+    },
+    {
+      "famiglia": "fiducia",
+      "elemento": "griglia di loghi di testate giornalistiche in fondo alla pagina",
+      "per_la_persona": "si vede chi ne ha parlato",
+      "foto": "t-04"
+    }
+  ]
+}

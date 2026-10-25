@@ -1,0 +1,17 @@
+{
+  "sito": "beats-mobile",
+  "foto_guardate": 12,
+  "cosa_fa": "Vetrina di cuffie e auricolari Beats in tre pannelli a scorrimento (Discover, Compare, Decide), per chi cerca il prodotto giusto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "i titoli DISCOVER, COMPARE e DECIDE sono piccoli rispetto alla foto (circa il 4% dell'altezza in c-01)."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "titoli in un grottesco stretto e maiuscolo («DISCOVER»), frasi sotto in un tondo largo e leggero («Get up close with every detail.»); la navigazione usa il taglio dei titoli."
+    }
+  },
+  "nuovi": []
+}

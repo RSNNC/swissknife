@@ -1,0 +1,17 @@
+{
+  "sito": "iv-state-of-audio-and-voice-iv-estado-de",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta l'«IV Estado del audio y la voz», cifre e prospettive del settore audio in Spagna, con grafici su pódcast, audiolibri, altavoces inteligentes e asistentes de voz.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "Il titolo d'apertura «IV Estado del audio y la voz» domina c-01 ma ha sette parole, oltre il limite di cinque; i titoli di sezione (c-04, c-06) sono larghi circa il 40% della foto e alti circa un sesto: non dominano."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo in grassetto nero («IV ESTADO DEL AUDIO Y LA VOZ») e la riga che spiega in maiuscolo leggero («EVOLUCIÓN DEL SECTOR EN ESPAÑA») sono la stessa famiglia con due tagli che cambiano carattere; in c-04 il titolo leggero contro la frase in grassetto ripete il contrasto."
+    }
+  },
+  "nuovi": []
+}

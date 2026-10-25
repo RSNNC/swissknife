@@ -1,0 +1,10 @@
+{
+  "sito": "wwf-blue-corridors",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta un progetto per proteggere i corridoi marini delle balene, con mappa interattiva, numeri, rischi, soluzioni, collaboratori e fonti dei dati.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-02", "nota": "Il titolo «PROTECTING BLUE CORRIDORS», in un display condensato e grassissimo su tre righe, occupa più della metà dell'altezza della pagina ed è il nome del progetto."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "Titoli e numeri come «26», «997» e «>41» sono in un display condensato e grassissimo, mentre il testo che spiega sotto è in un sans regolare e largo."}
+  },
+  "nuovi": []
+}

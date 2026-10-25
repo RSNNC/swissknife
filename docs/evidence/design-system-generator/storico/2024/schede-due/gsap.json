@@ -1,0 +1,18 @@
+{
+  "sito": "gsap",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta una libreria JavaScript per animare elementi della pagina, con strumenti, plugin e sequenze, per chi costruisce animazioni per il web.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«Animate anything» (due parole) occupa oltre metà della larghezza e circa un quinto dell'altezza della pagina, ed è il titolo della home sopra la descrizione."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Titolo, frase che spiega, etichetta «Why GSAP®» e testo della descrizione sembrano tutti la stessa sans grotesque, solo in corpi diversi; non si vedono due voci con compiti distinti."
+    }
+  },
+  "nuovi": []
+}

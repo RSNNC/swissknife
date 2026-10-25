@@ -1,0 +1,10 @@
+{
+  "sito": "follow-art",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta FOLLOW.ART come un'unica carta digitale per artisti e curatori: si condivide il proprio lavoro, si costruiscono relazioni e si ricevono sostegni economici, con un pulsante «Join» per iscriversi.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«FOLLOW.ART», una parola che occupa tutta la larghezza e metà dell'altezza della prima schermata, fa da nome del servizio"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "i titoli sono in un display condensato, nerissimo e maiuscolo («CURATORS AND ARTISTS»), mentre il testo che spiega («Share your practice…»), il menu e il tasto «Join» sono in un sans regolare di larghezza normale"}
+  },
+  "nuovi": []
+}

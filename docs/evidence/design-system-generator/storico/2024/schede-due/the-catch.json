@@ -1,0 +1,10 @@
+{
+  "sito": "the-catch",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta a scorrimento la storia della giornalista sportiva Virginia Kraft, con foto a tutto schermo e testo in colonna, per chi legge reportage lunghi.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«THE CATCH» in lettere serif alte quasi un quinto della foto e larghe quasi tutta la pagina, con il titolo del pezzo."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo e testo in serif con grazie; «LONG LEAD PRESENTS», «BY EMILY SOHN» e «SCROLL» in sans maiuscolo piccolo."}
+  },
+  "nuovi": []
+}

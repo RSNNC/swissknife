@@ -1,0 +1,10 @@
+{
+  "sito": "best-pictures-of-the-year-2024",
+  "foto_guardate": 12,
+  "cosa_fa": "Speciale fotografico («Pictures of the year 2024») di una rivista: un titolo a schermo intero e poi un muro che chiede l'email per leggere, con abbonamento e accesso in alto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«PICTURES OF THE YEAR 2024», cinque parole in maiuscole larghe, occupa il centro della copertina: «OF THE YEAR» è larga più della metà della foto."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "Il titolo e «2024» sono in un taglio largo e pesante, mentre la frase gialla che spiega è in un taglio normale e più sottile; le etichette di comando (LOGIN, SUBSCRIBE, SUBMIT) sono maiuscole spaziate, a larghezza normale."}
+  },
+  "nuovi": []
+}

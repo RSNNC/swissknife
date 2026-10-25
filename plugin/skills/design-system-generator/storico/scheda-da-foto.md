@@ -2,7 +2,7 @@
 
 Il metodo `schede-da-foto` dello storico: la stessa scheda per ogni vincitore di ogni edizione, fatta guardando le foto
 e i testi raccolti da `scripts/misura-vincitori.mjs --foto`. Serve a confrontare le edizioni con lo stesso metodo. Non
-sostituisce la visita da persona (`references/riferimenti.md`, sezione 3), che prova i gesti e vede di più: per questo
+sostituisce la visita con i gesti (`references/riferimenti.md`, sezione 3), che prova i gesti e vede di più: per questo
 le due cose hanno metodi diversi nello storico.
 
 ## Che cosa si riceve, per ogni sito
@@ -39,6 +39,10 @@ le due cose hanno metodi diversi nello storico.
 Criteri scritti il 25/10/2026, dopo che le schede di agenti diversi avevano giudicato in modo diverso gli stessi casi
 (una frase grande contata o no come «parola gigante», la sola differenza di grandezza contata o no come «due voci»).
 Valgono per tutte le edizioni; se cambiano, si rifanno le schede di tutte le edizioni del confronto.
+I criteri della parola gigante e delle due voci sono stati riscritti la sera del 25/10/2026 sulla definizione della
+visita con i gesti: nella prima stesura (un nome di al massimo tre parole; due famiglie diverse) erano più stretti di
+come li intendeva la visita. Le due voci così reggono; la parola gigante no, in nessuna delle due stesure, e oggi non
+si conta dalle foto («Quanto ci si può fidare», sotto). Il suo criterio resta qui perché le prove si possano rifare.
 
 - **azione-principale-ferma** — `si` se un comando che porta all'azione principale del sito (comprare, iscriversi,
   scaricare, prenotare, donare, cominciare, contattare: «Sign up», «Get started», «Buy», «Donate», «Let's talk») resta
@@ -55,12 +59,17 @@ Valgono per tutte le edizioni; se cambiano, si rifanno le schede di tutte le edi
   (pulsanti, filtri, etichette cliccabili) sono tondi o a pillola **e** i contenuti (immagini, schede, riquadri) sono
   rettangoli con angoli vivi o appena arrotondati. `no` se pulsanti e contenuti hanno la stessa forma (tutto tondo o
   tutto squadrato) o se i pulsanti sono rettangoli. Servono almeno un pulsante e un contenuto visibili.
-- **parola-gigante-come-cartello** — `si` se una parola o un nome breve (al massimo tre parole) è alto almeno un
-  quinto della foto o largo almeno metà, e fa da insegna del posto: il nome del sito, della sezione, del prodotto, della
-  storia. Una frase o un titolo di più di tre parole non conta, anche se grande.
-- **due-voci-di-scrittura** — `si` se si vedono due famiglie di caratteri chiaramente diverse (per esempio con le
-  grazie e senza, oppure espressiva e monospaziata), una grande per il messaggio e una piccola per dati, etichette o
-  comandi. La sola differenza di grandezza, di peso o di maiuscolo nella stessa famiglia non basta.
+- **parola-gigante-come-cartello** — `si` se una parola o una frase breve (al massimo cinque parole) è così grande da
+  dominare la foto (alta almeno un quinto della foto o larga almeno metà) e segna il posto: il nome del sito, della
+  sezione, del prodotto, oppure lo slogan che fa da titolo di quella parte (per esempio una sola parola enorme al
+  centro della pagina, o il titolo di ogni sezione largo quanto lo schermo). Un titolo normale, anche grande, che non
+  domina la foto non conta; una frase di più di cinque parole non conta. **Criterio bocciato**: al telefono quasi ogni
+  titolo è largo metà dello schermo, e così risulta «si» nel 70–83% dei siti contro il 20% della visita.
+- **due-voci-di-scrittura** — `si` se il testo grande del messaggio e il testo piccolo di dati, etichette o comandi
+  hanno due voci ben distinte, e ognuna tiene il suo compito: due famiglie diverse (con le grazie e senza, espressiva e
+  monospaziata) **oppure** la stessa famiglia con un taglio che cambia carattere (stretta contro larga, nerissima contro
+  leggera, maiuscolo spaziato contro testo normale): per esempio un bastone larghissimo e nero per titoli e numeri e
+  uno piccolo e leggero per la frase che spiega, o maiuscole strette per le etichette e un tondo largo per i testi. `no` se titoli ed etichette sono lo stesso testo, solo più grande o più piccolo.
 
 ## Che cosa si restituisce
 
@@ -82,29 +91,28 @@ Un file JSON per sito, nella cartella delle schede dell'edizione:
 }
 ```
 
-## Quanto ci si può fidare (confronto del 25/10/2026)
+## Quanto ci si può fidare (prove del 25/10/2026)
 
-Le schede da foto del 2026 sono state confrontate con le schede fatte da persona per progetto-a sugli stessi 23 siti web.
-In tutto le foto ritrovano 89 dei 250 meccanismi visti da persona (36%) e ne aggiungono 86. Il motivo è chiaro:
-- **si riconoscono** i meccanismi che si vedono senza toccare: azione principale ferma (9 su 10), fondo color carta
-  (5 su 6), segno fatto a mano (4 su 5), parola gigante (4 su 6), due voci di scrittura (9 su 14), tondo per ciò che
-  si tocca (4 su 6, ma con 8 «si» in più);
-- **non si riconoscono** quelli che vivono nei gesti: tornare indietro senza perdere il posto (0 su 9), che cosa
-  succede dopo un'azione (0 su 5), corto subito e lungo a richiesta (1 su 15), filtri (0 su 6), e alcuni visivi che si
-  capiscono solo percorrendo il sito (un colore pieno per sezione, 4 su 15).
+Due prove, tutte e due con i criteri scritti sopra; numeri e file in `calibrazione.json`.
 
-Per questo dalle foto **si contano solo i meccanismi affidabili**, elencati in `calibrazione.json` (almeno 5 casi visti
-da persona e almeno il 60% ritrovato). Gli altri si rilevano solo con la visita da persona, con i gesti.
+**Le foto contro la visita con i gesti.** Sugli stessi 23 siti web del 2026, le schede dalle foto dal vivo contro le
+schede della visita fatta per progetto-a, che apriva, scorreva e sceglieva. Un meccanismo si conta dalle foto se la visita
+l'ha visto in almeno 5 siti e le foto ne ritrovano almeno il 60%:
+- **si contano**: azione principale ferma (7 su 10), due voci di scrittura (9 su 14, con il criterio riscritto), tondo
+  per ciò che si tocca (4 su 6), fondo color carta (4 su 6), segno fatto a mano (3 su 5, al limite);
+- **non si conta**: la parola gigante. Con la prima stesura del criterio (un nome di al massimo tre parole) le foto
+  ritrovano 2 dei 6 siti della visita; con la seconda (fino a cinque parole, slogan compresi, alta un quinto o larga
+  metà della foto) 3 su 6, ma dicono «si» quasi ovunque. Resta nella visita con i gesti finché non c'è un criterio
+  che separa il cartello del posto da un titolo grande;
+- tutti gli altri meccanismi vivono nei gesti (tornare indietro senza perdere il posto, che cosa succede dopo
+  un'azione, corto subito e lungo a richiesta, filtri…) e dalle foto non si vedono: si rilevano solo con la visita.
 
-Una seconda prova, lo stesso giorno: **due letture indipendenti delle stesse foto**. La prima lettura (un agente per
-anno, senza criteri scritti) e la seconda (criteri scritti, agenti con gli anni mescolati) si accordavano bene su azione
-ferma, fondo caldo e segno a mano (kappa di Cohen 0,70–0,86), poco su tondo, parola gigante e due voci (0,36–0,50): ogni
-agente li intendeva a modo suo. Una terza lettura con gli stessi criteri della seconda, su 30 siti, ha dato 0,83 per il
-tondo, 0,65 per la parola gigante e 0,92 per le due voci: con i criteri scritti tutti e sei si giudicano in modo costante.
-Regola: un meccanismo si conta dalle foto se il kappa fra due letture con gli stessi criteri è almeno 0,6
-(`calibrazione.json`, `accordo_stessi_criteri`). La prova foto contro persona è stata fatta prima dei criteri scritti:
-va rifatta con i criteri, sui siti vivi del 2026. Il confronto si
-rifà quando cambiano il modello che compila le schede o il modo di fotografare.
+**Due letture con gli stessi criteri.** Agenti diversi, con gli anni mescolati, sulle stesse foto: azione ferma, fondo
+caldo e segno a mano si accordano con kappa di Cohen 0,70–0,86; tondo 0,83; due voci 0,93 con il criterio riscritto.
+Un meccanismo si conta solo se il kappa è almeno 0,6. Un kappa alto non basta da solo: con la seconda stesura la parola
+gigante ha kappa 1,0 perché quasi tutto è «si».
+
+Le prove si rifanno quando cambiano il modello che compila le schede, il modo di fotografare o i criteri.
 
 ## Il conteggio
 

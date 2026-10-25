@@ -1,0 +1,42 @@
+{
+  "sito": "ottografie",
+  "foto_guardate": 11,
+  "cosa_fa": "Portfolio del fotografo di beauty e moda Otto van den Toorn (Paesi Bassi), con le sezioni Beauty, Campaigns, Editorial e Celebrities e immagini in collage.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "In basso una pillola fissa «Beauty ⌄» è un selettore di sezione, non un'azione. «Skip» compare solo nell'intro (c-04, c-05). La pagina scorre: il collage cambia fra c-06 e c-08."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Il fondo (245,240,237) è un bianco caldo con b* 2: sotto la soglia del crema, dove b* sta intorno a 6 (dunes-stars, searching-for-birds). Caldo, ma non carta: il criterio dice «non bianco»."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Serif regolare ad alto contrasto e icone lineari: nessun segno disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "La pillola «Beauty» con miniatura e un tondo con ⌄ è la forma del comando; le foto sono rettangoli a angoli vivi."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "«Beauty», il nome della sezione, è alto 183 px su 900 (20,3%) contando la discendente della y: appena oltre un quinto. Il limite è sottile, da segnare come tale nel confronto."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "«Beauty» e «(09)» in serif ad alto contrasto, con il corsivo per il numero; la riga in alto «OTTO VAN DEN TOORN…» e la pillola in sans regolare."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "navigazione",
+      "elemento": "una pillola fissa in basso mostra la sezione corrente con una miniatura e un tondo per cambiarla",
+      "per_la_persona": "si sa sempre in quale sezione si è e come cambiarla, senza tornare in cima",
+      "foto": "c-07"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "pixis",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di Pixis, una piattaforma di pubblicità basata su AI: un'introduzione, poi prodotti (Adroom, Prism, Visibility), storie dei clienti e la richiesta di una demo.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-02", "nota": "la frase «Better ad performance needs Pixis!» (cinque parole, con il nome del prodotto) occupa circa il sessanta per cento della larghezza della schermata d'ingresso."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-05", "nota": "il titolo «Welcome to the AI era of advertising» è in un grottesco largo, mentre il testo che spiega, la navigazione e le schede sono in un taglio normale più stretto."}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "iphone-17-pro",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto dello smartphone iPhone 17 Pro: colore, design, fotocamere e prestazioni, con i pulsanti «Buy» e «Explore» e il confronto fra modelli.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«iPhone 17 PRO», il nome del modello in grandi lettere arancioni, è largo circa metà della foto e alto circa un quarto, sopra il telefono."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "Titoli come «Unibody enclosure.» e il testo che spiega sono la stessa famiglia grotesk, con pesi e grandezze diversi ma senza un taglio o una famiglia che tenga un compito diverso (c-04, c-05); il grande «PRO» è un logotipo."}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,18 @@
+{
+  "sito": "the-spark",
+  "foto_guardate": 11,
+  "cosa_fa": "Esperienza di scorrimento narrativa che si apre con un avviso («PRESS & HOLD TO START») e chiede un computer con cuffie: nelle foto non si vede il contenuto né per chi sia.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede",
+      "foto": "c-02",
+      "nota": "le foto mostrano solo la schermata d'avvio con testo piccolissimo e, sul telefono, un avviso di finestra troppo piccola: il contenuto dietro non si vede."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "foto": "c-02",
+      "nota": "non c'è un testo grande da confrontare: tutto il testo visibile è piccolo e monospazio."
+    }
+  },
+  "nuovi": []
+}

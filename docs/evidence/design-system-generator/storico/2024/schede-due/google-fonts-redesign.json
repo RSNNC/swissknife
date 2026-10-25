@@ -1,0 +1,10 @@
+{
+  "sito": "google-fonts-redesign",
+  "foto_guardate": 12,
+  "cosa_fa": "Catalogo di caratteri per trovare i font di un progetto: filtri per lingua e sensazione, anteprime delle famiglie e confronto con un testo di prova.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "il titolo «Find the fonts for your project» non è visibile in modo da dominare le foto; i grandi testi sono campioni di font, frasi di più di cinque parole."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "l'interfaccia (titoli, filtri, etichette) usa una sola famiglia sans; i caratteri diversi sono i campioni delle famiglie mostrate, non una seconda voce del sito."}
+  },
+  "nuovi": []
+}

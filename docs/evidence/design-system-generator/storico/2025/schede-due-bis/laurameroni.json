@@ -1,0 +1,18 @@
+{
+  "sito": "laurameroni",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di design e collezione di Laura Meroni, con prodotti, ispirazioni e servizi, una citazione di manifesto e una vetrina di progetti.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "Il blocco impilato in serif, con «BE» in rosso, è alto circa un quinto della foto e apre la sezione della citazione."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "La citazione è in serif, mentre la barra di navigazione («Products», «Inspirations», «Services») è in sans."
+    }
+  },
+  "nuovi": []
+}

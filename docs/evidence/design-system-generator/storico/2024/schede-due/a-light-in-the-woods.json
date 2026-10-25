@@ -1,0 +1,18 @@
+{
+  "sito": "a-light-in-the-woods",
+  "foto_guardate": 12,
+  "cosa_fa": "Apre un mondo di racconto con libri, esplorazione, bestiario, Slow TV, negozio e un capitolo da guardare, per chi vuole entrare in una storia.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«A LIGHT … WOODS» con «IN THE» in mezzo occupa circa l'85% della larghezza della pagina, cinque parole che sono il nome del sito."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo è in una serif con grazie e spaziata; il testo dei cookie, del suono e dello schermo intero è in un monospazio piccolo, e i comandi BOOKS ed EXPLORE sono in un maiuscolo sans."
+    }
+  },
+  "nuovi": []
+}

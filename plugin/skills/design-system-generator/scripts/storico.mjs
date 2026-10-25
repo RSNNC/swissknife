@@ -256,7 +256,7 @@ export function meccanismi({edizioni}) {
   for (const e of edizioni) for (const t of e.tendenze) if (t.rilevato === 'schede' || t.rilevato === 'schede-da-foto') { const prima = visti.get(t.id); visti.set(t.id, {nome: t.nome, dimensioni: t.dimensioni?.length ? t.dimensioni : prima?.dimensioni}); }
   return [...visti].map(([id, {nome, dimensioni}]) => ({id, nome, dimensioni}));
 }
-// Dalle foto si contano solo i meccanismi che il confronto con le visite da persona ha confermato (storico/calibrazione.json)
+// Dalle foto si contano solo i meccanismi che il confronto con le visite con i gesti ha confermato (storico/calibrazione.json)
 export function affidabiliDaFoto(cartella = CARTELLA) {
   const f = join(cartella, 'calibrazione.json');
   return existsSync(f) ? new Set(Object.keys(leggi(f).affidabili)) : null;

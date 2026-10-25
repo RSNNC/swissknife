@@ -1,0 +1,10 @@
+{
+  "sito": "affinity-studio",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta Affinity, un'app unica per grafica, ritocco fotografico e impaginazione, con citazioni di professionisti e l'invito a scaricarla.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "«Create freely» occupa circa l'80% della larghezza del telefono ed è lo slogan che apre la pagina."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "Il titolo «No more app switching» è in un serif grasso con grazie, mentre la spiegazione sotto è in un sans regolare senza grazie."}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,42 @@
+{
+  "sito": "searching-for-birds",
+  "foto_guardate": 11,
+  "cosa_fa": "Articolo editoriale a scorrimento, sponsorizzato da Google Trends, su che cosa si cerca degli uccelli, con grafici, illustrazioni e sezioni come «I Am Not a Bird Person».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "Nessun comando d'azione visibile nelle foto; il titolo e il testo scorrono (c-01, c-03…c-08) e nulla resta fisso."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "Fondo crema (243,239,228) dietro il testo «Immerse yourself…» e il corpo dell'articolo; b* circa 6."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Uccelli, piume e nido sono illustrazioni di oggetti dipinti, che il criterio esclude. Le sottolineature dei link (c-03) sono dritte."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "nota": "Nelle foto non compare nessun pulsante. Nei testi catturati c'è un «×» (si tocca), ma non si vede in nessuna foto: senza un pulsante visibile il criterio non si applica."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«Searching for Birds», tre parole su due righe, alto circa 219 px su 900 (24%): è il titolo della storia."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "Titoli in sans geometrico («Searching for Birds», «I Am Not a Bird Person»), corpo dell'articolo in serif («Winter months are dreary…»); etichette in sans maiuscolo («PART ONE»)."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "illustrazione",
+      "elemento": "uccelli e un nido dipinti come grafica del racconto, con uova che portano i nomi dei gruppi di uccelli",
+      "per_la_persona": "rende il tema accessibile a chi non conosce gli uccelli",
+      "foto": "c-07"
+    }
+  ]
+}

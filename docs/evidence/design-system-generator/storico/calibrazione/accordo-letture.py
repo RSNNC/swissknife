@@ -61,6 +61,27 @@ if terza:
             'kappa': kappa(entrambe), 'si_seconda': sum(x == 'si' for x, _ in entrambe), 'si_terza': sum(y == 'si' for _, y in entrambe),
             'non_si_vede_in_una_sola': sum((x == 'non si vede') != (y == 'non si vede') for _, _, x, y in c),
             'diverse': [f'{a}/{s}: {x} → {y}' for a, s, x, y in c if x in ('si', 'no') and y in ('si', 'no') and x != y]}
+# i due meccanismi con i criteri riscritti la sera del 25/10 (parola gigante, due voci): schede-due contro schede-due-bis,
+# due letture indipendenti con gli stessi criteri nuovi, sugli stessi 30 siti del campione della terza lettura
+DUE = ['parola-gigante-come-cartello', 'due-voci-di-scrittura']
+nuove = []
+for anno in PRIMA:
+    d1, d2 = os.path.join(BASE, str(anno), 'schede-due'), os.path.join(BASE, str(anno), 'schede-due-bis')
+    if not (os.path.isdir(d1) and os.path.isdir(d2)): continue
+    for f in sorted(os.listdir(d2)):
+        if not f.endswith('.json') or not os.path.exists(os.path.join(d1, f)): continue
+        b1, b2 = leggi(os.path.join(d1, f))['meccanismi'], leggi(os.path.join(d2, f))['meccanismi']
+        for m in DUE: nuove.append((anno, f[:-5], m, b1.get(m, {}).get('esito'), b2.get(m, {}).get('esito')))
+if nuove:
+    out['criteri_riscritti'] = {'siti': len({(a, s) for a, s, *_ in nuove}), 'meccanismi': {}}
+    for m in DUE:
+        c = [(a, s, x, y) for a, s, mm, x, y in nuove if mm == m]
+        entrambe = [(x, y) for _, _, x, y in c if x in ('si', 'no') and y in ('si', 'no')]
+        out['criteri_riscritti']['meccanismi'][m] = {
+            'giudicati_da_tutte_e_due': len(entrambe), 'accordo': round(sum(x == y for x, y in entrambe) / len(entrambe), 2) if entrambe else None,
+            'kappa': kappa(entrambe), 'si_prima': sum(x == 'si' for x, _ in entrambe), 'si_seconda': sum(y == 'si' for _, y in entrambe),
+            'non_si_vede_in_una_sola': sum((x == 'non si vede') != (y == 'non si vede') for _, _, x, y in c),
+            'diverse': [f'{a}/{s}: {x} → {y}' for a, s, x, y in c if x in ('si', 'no') and y in ('si', 'no') and x != y]}
 json.dump(out, open(os.path.join(QUI, 'accordo-letture.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(out['siti'], 'siti letti due volte')
 for m, r in out['meccanismi'].items():
@@ -69,3 +90,7 @@ if 'seconda_contro_terza' in out:
     print('seconda contro terza (stessi criteri):', out['seconda_contro_terza']['siti'], 'siti')
     for m, r in out['seconda_contro_terza']['meccanismi'].items():
         print(f"{m[:36]:36} n={r['giudicati_da_tutte_e_due']:2} accordo {r['accordo']} kappa {r['kappa']}  si {r['si_seconda']}→{r['si_terza']}  nsv in una sola {r['non_si_vede_in_una_sola']}")
+if 'criteri_riscritti' in out:
+    print('criteri riscritti, due letture:', out['criteri_riscritti']['siti'], 'siti')
+    for m, r in out['criteri_riscritti']['meccanismi'].items():
+        print(f"{m[:36]:36} n={r['giudicati_da_tutte_e_due']:2} accordo {r['accordo']} kappa {r['kappa']}  si {r['si_prima']}→{r['si_seconda']}")

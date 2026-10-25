@@ -1,0 +1,10 @@
+{
+  "sito": "ricola",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta le caramelle alle erbe prodotte in Svizzera, con i numeri dell'azienda, le tappe della sua storia, la sostenibilità e il negozio.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "il titolo della prima schermata «Welcome to our world», quattro parole su due righe, occupa circa l'80% della larghezza del telefono sopra la foto di apertura"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "«Facts and Figures» e i numeri «60», «13» in un bastone largo e nerissimo; le frasi che spiegano in un regolare più stretto e leggero"}
+  },
+  "nuovi": []
+}

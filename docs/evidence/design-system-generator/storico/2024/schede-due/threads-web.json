@@ -1,0 +1,10 @@
+{
+  "sito": "threads-web",
+  "foto_guardate": 12,
+  "cosa_fa": "Profilo e feed web di Threads (threads.net): post, risposte e sondaggi in un flusso di testi, con «Log in» in alto a destra.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

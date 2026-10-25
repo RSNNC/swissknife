@@ -1,0 +1,10 @@
+{
+  "sito": "mac-mini",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto di un computer compatto, con immagini, specifiche e prezzo, per chi valuta l'acquisto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«Mac mini» al centro della pagina, con la parola «mini» alta circa un quinto della foto."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "titoli, testi ed etichette sono della stessa famiglia sans, con pesi vicini; la parola nera in alto è il logotipo del prodotto."}
+  },
+  "nuovi": []
+}

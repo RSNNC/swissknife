@@ -1,0 +1,18 @@
+{
+  "sito": "aw-portfolio",
+  "foto_guardate": 12,
+  "cosa_fa": "Portfolio personale di un creative developer freelance: presenta chi è, il lavoro e i premi (Awwwards, FWA, CSSDA) e invita a ingaggiarlo.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-02",
+      "nota": "«CREATIVE DEVELOPER», due parole in un display condensato nero, occupa quasi tutta la larghezza del telefono e fa da titolo della pagina; al computer «WORK» (c-06) verticale su metà altezza dello schermo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-02",
+      "nota": "Titolo in display condensato nero («CREATIVE DEVELOPER») contro il testo che spiega in serif regolare («I collaborate with agencies…»): due famiglie, con le grazie e senza, ognuna con il suo compito."
+    }
+  },
+  "nuovi": []
+}

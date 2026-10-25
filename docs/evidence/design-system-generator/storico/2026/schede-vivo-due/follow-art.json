@@ -1,0 +1,10 @@
+{
+  "sito": "follow-art",
+  "foto_guardate": 12,
+  "cosa_fa": "Piattaforma per artisti e curatori: una Card digitale per portfolio, condivisione e sostegno economico, con «Join» e più di 4.000 iscritti in oltre 100 paesi.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il nome del sito, «FOLLOW.ART», occupa tutta la larghezza e più della metà dell'altezza della foto in un carattere stretto e nerissimo; il titolo è di cinque parole, al limite."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "«CURATORS AND ARTISTS» in un carattere stretto e nerissimo contro la frase che spiega («Share your practice», «All in one place») in un corpo largo e leggero: due tagli nettamente diversi per due compiti diversi."}
+  },
+  "nuovi": []
+}

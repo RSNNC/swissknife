@@ -1,0 +1,18 @@
+{
+  "sito": "sing-sing",
+  "foto_guardate": 12,
+  "cosa_fa": "Promuove il film «Sing Sing» con un mini documentario, il trailer e il tasto per i biglietti, per chi vuole vederlo al cinema.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«Get Tickets NOW!» in caratteri condensati nerissimi occupa più della metà della larghezza come titolo della sezione; in c-01 «Watch Mini Doc» è alto un quinto della foto."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "I titoli sono in grotesque condensata nerissima, mentre la presentazione («Go inside the Sing Sing screening…») è in serif."
+    }
+  },
+  "nuovi": []
+}

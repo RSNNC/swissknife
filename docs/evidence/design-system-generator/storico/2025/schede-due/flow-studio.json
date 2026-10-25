@@ -1,0 +1,10 @@
+{
+  "sito": "flow-studio",
+  "foto_guardate": 12,
+  "cosa_fa": "Studio di design e produzione digitale («Strategic design partner», «Digital Production House») che mostra progetti e servizi con il marchio FLOW e titoli grandi.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il marchio «FLOW» in un grottesco nero largo occupa circa l'80% della larghezza e un quarto dell'altezza della foto."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "il titolo del messaggio e le etichette sono la stessa grottesca in peso regolare o medio: cambiano solo dimensione; il nero largo è il logo, non la voce del testo."}
+  },
+  "nuovi": []
+}

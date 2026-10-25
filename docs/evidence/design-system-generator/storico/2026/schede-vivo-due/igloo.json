@@ -1,0 +1,16 @@
+{
+  "sito": "igloo",
+  "foto_guardate": 12,
+  "cosa_fa": "Scena 3D in cui un igloo viene costruito su un paesaggio innevato: nelle foto non si legge che cosa offre il sito né per chi, perché il testo è illeggibile.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "il marchio IGLOO in alto nel telefono è piccolo (poco più del 3% dell'altezza); sul computer non compare testo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "nota": "il testo dei fotogrammi del telefono è illeggibile (righe di glifi) e su quelli del computer non c'è testo: manca un testo grande da confrontare con uno piccolo."
+    }
+  },
+  "nuovi": []
+}

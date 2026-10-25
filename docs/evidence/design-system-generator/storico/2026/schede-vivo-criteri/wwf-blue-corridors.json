@@ -1,0 +1,48 @@
+{
+  "sito": "wwf-blue-corridors",
+  "foto_guardate": 12,
+  "cosa_fa": "Un progetto di conservazione delle balene: dati satellitari e scientifici sui «corridoi blu» delle migrazioni, con una mappa da esplorare per specie, minacce e soluzioni.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-01, c-05",
+      "nota": "«EXPLORE MAP →» sta nella barra fissa in alto, nello stesso punto a ogni scorrimento (c-01, c-05); sul telefono è fisso allo stesso modo (t-01…t-04). È il comando d'ingresso alla mappa."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Fondi blu scuro e azzurro molto freddo (#E8F5FE misurato in c-02) dietro i testi."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "La linea verde su «PROTECTING» (c-01, c-02) è un tratto vettoriale liscio con sfumatura, non un tratto a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "Pulsanti («LEARN MORE →» in t-02, «EXPLORE MAP →») e contenuti (griglie di loghi, riquadri di dati) sono squadrati: stessa forma."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-02, t-01",
+      "nota": "«PROTECTING BLUE CORRIDORS», tre parole in maiuscolo condensato, occupa circa metà dell'altezza di c-02: è il nome del progetto."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "Titoli in condensato maiuscolo grassetto («BLUE CORRIDORS: LIFELINES…») sopra il testo corrente in una grottesca regolare: due famiglie diverse."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "dati",
+      "elemento": "numeri grandi in una griglia a riquadri con filetti sottili (26, 997, 1,115,038, >41)",
+      "per_la_persona": "i numeri stanno a vista",
+      "foto": "c-03"
+    },
+    {
+      "famiglia": "fiducia",
+      "elemento": "griglia di loghi di università, enti e ONG su fondo chiaro",
+      "per_la_persona": "si vede chi c'è dietro",
+      "foto": "c-05, t-03"
+    }
+  ]
+}

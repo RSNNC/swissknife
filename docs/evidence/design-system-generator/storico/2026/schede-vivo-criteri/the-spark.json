@@ -1,0 +1,39 @@
+{
+  "sito": "the-spark",
+  "foto_guardate": 11,
+  "cosa_fa": "Esperienza web di storytelling a scorrimento, ferma alla schermata «Press & hold to start» con l'avviso di usare un notebook e le cuffie; sul telefono mostra solo un avviso di schermo troppo piccolo.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede",
+      "nota": "«PRESS & HOLD TO START» sta nello stesso punto da c-02 a c-08, ma le foto mostrano solo la schermata d'avvio con «DOWNLOADING DATA PACKAGE»: nessuno scorrimento dimostrato. Sul telefono (t-01…t-04) c'è solo «OH SNAP! THIS BROWSER WINDOW IS TOO SMALL»."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Sfondo nero con grana; le etichette di testo sono bianche (255), non calde."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Croci, linee angolari e griglia geometrica: nessun tratto a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "Il comando «PRESS & HOLD TO START», l'interruttore ON/OFF e i box di testo sono rettangoli con angoli vivi: pulsanti e contenuti hanno la stessa forma."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "Nessuna parola grande. Il marchio «TDP CORPORATION» è piccolo, in basso a destra."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "Una sola famiglia monospaziata per tutti i testi visibili (titolo nell'angolo, comandi, avvisi, marchio)."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "interazione",
+      "elemento": "per iniziare si tiene premuto il comando «PRESS & HOLD TO START», non un clic",
+      "per_la_persona": "il gesto è deliberato e obbliga a fermarsi prima dell'esperienza",
+      "foto": "c-02"
+    }
+  ]
+}

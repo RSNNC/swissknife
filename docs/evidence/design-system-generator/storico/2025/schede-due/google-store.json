@@ -1,0 +1,10 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Negozio online Google per i telefoni Pixel, gli orologi, gli auricolari e i tablet: presenta novità e offerte e porta alla scheda di acquisto, per chi vuole comprare un prodotto Google.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "il titolo «Magic, done bright.» (3 parole) è largo circa il 65% dello schermo nella prima schermata"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "aw-portfolio",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta il portfolio di uno sviluppatore creativo, con le sezioni About, Work e Awards, i contatti e «Hire me», per chi cerca qualcuno da ingaggiare per progetti web.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-02", "nota": "«CREATIVE DEVELOPER», due parole in un grottesco stretto e nerissimo, occupa quasi tutta la larghezza del telefono e circa un quinto dell'altezza: è il titolo del sito."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-02", "nota": "Il titolo in grottesco stretto e nerissimo contro il testo di presentazione in serif («I collaborate with agencies…»): una famiglia senza grazie e una con le grazie, ciascuna con il suo compito."}
+  },
+  "nuovi": []
+}

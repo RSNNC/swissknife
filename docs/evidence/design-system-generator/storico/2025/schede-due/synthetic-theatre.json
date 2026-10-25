@@ -1,0 +1,10 @@
+{
+  "sito": "synthetic-theatre",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta una galleria orizzontale di film, con il titolo in primo piano «FLORAL» e il comando «Discover full story», per chi vuole sfogliare i film in catalogo.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "La parola «FLOR» in lettere grandi sul manifesto del film occupa quasi tutta la larghezza della schermata e segna il titolo del film. Il titolo «FLORAL» in pixel, invece, è sotto la soglia (circa 45% della larghezza)."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-01", "nota": "Il titolo «FLORAL» in un display a pixel contro il testo piccolo monospaziato («DISCOVER FULL STORY», «GENRE: SCI-FI»): due famiglie, espressiva e monospaziata, ciascuna con il suo compito."}
+  },
+  "nuovi": []
+}

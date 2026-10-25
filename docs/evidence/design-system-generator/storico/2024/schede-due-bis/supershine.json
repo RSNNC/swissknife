@@ -1,0 +1,10 @@
+{
+  "sito": "supershine",
+  "foto_guardate": 12,
+  "cosa_fa": "Servizio di design creativo in abbonamento: si entra con «Join the Sun», si vedono l'offerta, il processo in tre passi (design illimitati entro 48 ore) e i progetti presentati come mockup.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "Le foto che mostrano la pagina non hanno nessuna parola grande: il marchio SUPERSHINE è piccolo e il testo è in carattere di sistema; le parole nei mockup sono dentro immagini di altri prodotti."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "Il testo visibile è tutto in un solo carattere di sistema (serif), solo più grande o più piccolo; il marchio è un'immagine. Il design previsto non si vede nelle foto e si giudica quello che si vede."}
+  },
+  "nuovi": []
+}

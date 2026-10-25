@@ -1,0 +1,10 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Negozio online di Google per telefoni, orologi e accessori Pixel, con offerte e acquisto diretto, per chi compra elettronica.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«Minty fresh» largo circa l'82% della foto, lo slogan dell'apertura accanto al telefono."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola famiglia sans per titoli, prezzi ed etichette, con soli cambi di peso medio e di dimensione; giudicato sul desktop, perché le foto del telefono sono vuote."}
+  },
+  "nuovi": []
+}

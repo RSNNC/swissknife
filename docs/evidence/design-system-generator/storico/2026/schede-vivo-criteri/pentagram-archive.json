@@ -1,0 +1,51 @@
+{
+  "sito": "pentagram-archive",
+  "foto_guardate": 12,
+  "cosa_fa": "Archivio online dei progetti di uno studio di design (Archive by Pentagram): un riquadro di benvenuto sopra una griglia di lavori sfocata, con un invito a «Explore the Archive».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede",
+      "foto": "c-01",
+      "nota": "«Explore the Archive» resta nel riquadro da c-01 a c-08 e nei telefoni t-01…t-04, ma il riquadro e lo sfondo non scorrono in nessuna foto: non si può dire se il comando resti fermo mentre la pagina scorre."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Il testo sta su un riquadro grigio scuro e su uno sfondo nero: nessun crema, avorio o color carta."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "non si vede",
+      "foto": "c-01",
+      "nota": "L'interfaccia (testo, riquadro, pulsante) non ha segni a mano, ma lo sfondo è una griglia di progetti sfocata: non si legge se i lavori contengono tratti disegnati a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«Explore the Archive» è una pillola piena; il riquadro di benvenuto è un rettangolo con angoli arrotondati in modo contenuto (circa 18 px su 420 px di larghezza)."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "«Archive» è una scritta piccola in alto a sinistra; nelle foto non c'è nessuna parola grande."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Il testo di benvenuto, la nav e il pulsante usano la stessa grotesk, con grandezze e colori diversi."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "immagine",
+      "elemento": "sfondo di una griglia di progetti sfocata dietro il riquadro di benvenuto",
+      "per_la_persona": "vede che c'è un archivio di lavori dietro, prima di entrare",
+      "foto": "c-01"
+    },
+    {
+      "famiglia": "fiducia",
+      "elemento": "il benvenuto dà i numeri dell'archivio: «over 50 years», «2,000+ projects», dal 1972",
+      "per_la_persona": "sa quanto è grande l'archivio prima di esplorarlo",
+      "foto": "c-01"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "sito": "netflix-ads",
+  "foto_guardate": 12,
+  "cosa_fa": "La pagina di Netflix Ads per gli inserzionisti: mostra, citando la ricerca che misura ogni cifra, perché gli annunci sulla piattaforma vengono notati, con un invito a contattare il team.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-01, c-05",
+      "nota": "«Get Connected» in rosso sta nella barra fissa in alto a destra, nello stesso punto dall'inizio allo scorrimento (c-01, c-05); sul telefono (t-01…t-04) è fisso allo stesso modo."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Fondi neri e blu scuri dietro i testi."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Nessun tratto a mano nelle foto."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "«Get Connected», «Read the Report» e la barra di navigazione sono rettangoli con angoli arrotondati, non a pillola; anche le miniature sono rettangoli: stessa forma squadrata."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "Le frasi grandi hanno più di tre parole («Be At The Centre Of Attention»); «Attention. Keep It» è un frammento di un titolo più lungo; il marchio è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "Titoli in grottesca stretta e comandi in grottesca normale: sembrano due tagli della stessa famiglia; la sola differenza di larghezza non basta."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "fiducia",
+      "elemento": "sotto ogni cifra il nome della ricerca che la misura («Kantar Context Labs, 2024-2025»)",
+      "per_la_persona": "si vede da dove viene il numero",
+      "foto": "c-03, c-04"
+    },
+    {
+      "famiglia": "testo",
+      "elemento": "il dato chiave colorato dentro la frase bianca («5pp Higher Lifts», «1.9x More Likely»)",
+      "per_la_persona": "il numero si legge prima della frase",
+      "foto": "c-03, c-04"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "colonna verticale fissa di quattro icone a destra (luce, clessidra, lente, occhio) sopra le scene",
+      "per_la_persona": "gli strumenti restano a portata mentre si scorre",
+      "foto": "c-03, c-05"
+    }
+  ]
+}

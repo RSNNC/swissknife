@@ -1,0 +1,10 @@
+{
+  "sito": "lusion",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di presentazione con un'immagine 3D di oggetti a croce e il pulsante LET'S TALK: la home mostra il titolo «Beyond Visions» e un invito a contattare; le prime sette foto del computer sono solo il contatore di caricamento.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-04", "nota": "«Beyond» in lettere nere grandi occupa circa due terzi della larghezza dello schermo, sotto l'immagine, ed è il titolo di quella parte (il secondo rigo è tagliato)."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "il titolo regolare in minuscolo e le etichette maiuscole di peso medio sono la stessa grottesca: cambiano caso e dimensione, non sono due voci distinte."}
+  },
+  "nuovi": []
+}

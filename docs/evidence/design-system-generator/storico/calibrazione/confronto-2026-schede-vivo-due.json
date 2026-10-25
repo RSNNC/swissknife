@@ -1,0 +1,84 @@
+{
+ "creato": "storico/calibrazione/confronta-metodi.py",
+ "schede_da_foto": "2026/schede-vivo-due",
+ "siti_web": [
+  "aether1",
+  "affinity-studio",
+  "beats-mobile",
+  "chrome-enterprise",
+  "dich-fashion",
+  "dunes-stars",
+  "follow-art",
+  "google-store",
+  "igloo",
+  "jesko-jets",
+  "ladygaga",
+  "locomotive-lisa",
+  "metropolis",
+  "netflix-ads",
+  "ottografie",
+  "pentagram-archive",
+  "pixis",
+  "searching-for-birds",
+  "shopify-renaissance",
+  "spotify-wrapped-case",
+  "the-spark",
+  "wildlife-society",
+  "wwf-blue-corridors"
+ ],
+ "senza_scheda_da_foto": [],
+ "righe": [
+  {
+   "id": "due-voci-di-scrittura",
+   "visti_nella_visita": 14,
+   "ritrovati": 9,
+   "in_piu": 6,
+   "non_si_vede": 4,
+   "mancati": [
+    "chrome-enterprise",
+    "dich-fashion",
+    "jesko-jets",
+    "metropolis",
+    "the-spark"
+   ],
+   "in_piu_dove": [
+    "dunes-stars",
+    "locomotive-lisa",
+    "netflix-ads",
+    "ottografie",
+    "pixis",
+    "wildlife-society"
+   ]
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "visti_nella_visita": 6,
+   "ritrovati": 3,
+   "in_piu": 10,
+   "non_si_vede": 4,
+   "mancati": [
+    "dich-fashion",
+    "netflix-ads",
+    "ottografie"
+   ],
+   "in_piu_dove": [
+    "aether1",
+    "affinity-studio",
+    "dunes-stars",
+    "google-store",
+    "ladygaga",
+    "locomotive-lisa",
+    "pixis",
+    "searching-for-birds",
+    "spotify-wrapped-case",
+    "wwf-blue-corridors"
+   ]
+  }
+ ],
+ "totale": {
+  "visti_nella_visita": 20,
+  "ritrovati": 12,
+  "in_piu": 16,
+  "non_si_vede": 8
+ }
+}

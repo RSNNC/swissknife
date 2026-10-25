@@ -1,0 +1,10 @@
+{
+  "sito": "google-fonts-redesign",
+  "foto_guardate": 12,
+  "cosa_fa": "Catalogo di caratteri tipografici di Google Fonts: si cercano, filtrano e confrontano i font con campioni di testo, per scegliere quello del proprio progetto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "Nelle foto non c'è una parola o una frase breve che domini la pagina: il testo grande sono campioni di carattere, frasi di più di cinque parole."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "Il testo grande sono campioni di font diversi riga per riga, non il messaggio del sito; la voce del sito (marchio, filtri, etichette, contatori) è una sola famiglia."}
+  },
+  "nuovi": []
+}

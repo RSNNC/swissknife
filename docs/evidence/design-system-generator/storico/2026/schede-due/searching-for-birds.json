@@ -1,0 +1,10 @@
+{
+  "sito": "searching-for-birds",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in un lungo articolo, con illustrazioni e grafici delle ricerche su Google Trends, come le persone cercano gli uccelli, anche se non si considerano «birder».",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il titolo «Searching for Birds», tre parole su due righe, occupa circa un quarto dell'altezza della copertina e domina il centro della pagina tra le illustrazioni"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-05", "nota": "titolo «I Am Not a Bird Person» in sans geometrico grassetto contro il corpo del testo in serif, con le etichette «PART ONE» in sans"}
+  },
+  "nuovi": []
+}

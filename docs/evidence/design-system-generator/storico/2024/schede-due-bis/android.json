@@ -1,0 +1,10 @@
+{
+  "sito": "android",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di presentazione di Android: porta a scoprire le funzioni, a passare al nuovo telefono e a comprare i modelli Galaxy e Pixel con i pulsanti «Shop now».",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "«Designed to connect, not distract.», cinque parole che fanno da titolo dell'eroe, larghe circa tre quarti dello schermo del telefono."},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

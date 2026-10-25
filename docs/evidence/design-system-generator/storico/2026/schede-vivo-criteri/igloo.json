@@ -1,0 +1,39 @@
+{
+  "sito": "igloo",
+  "foto_guardate": 12,
+  "cosa_fa": "Scena 3D di un igloo costruito mattone per mattone in un paesaggio artico; il testo dell'interfaccia non si legge nelle foto, quindi non si capisce che cosa offra.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede",
+      "nota": "Sul telefono in basso ci sono due elementi bianchi illeggibili, sempre nello stesso punto; sul desktop ci sono solo scena 3D e un caricamento. Nessuno scorrimento dimostrato."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Fondi grigio-azzurri freddi (155,161,175 in c-08; grigio-azzurro in t-01). Nessun fondo caldo dietro il testo, anche se il testo non si legge."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Le linee sono wireframe 3D; il logo «IGLOO» è in lettere a stencil digitali."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "nota": "Non si distinguono pulsanti leggibili: gli elementi bianchi in alto e in basso sono illeggibili."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "Il logo «IGLOO» sul telefono è largo circa il 36% e alto circa il 3% della foto (t-01). Sul desktop il logo non compare."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "nota": "Il testo dell'interfaccia è illeggibile nelle foto: non si può confrontare nessuna famiglia."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "movimento",
+      "elemento": "l'igloo si costruisce a blocchi che si posano uno alla volta e poi appare nel paesaggio",
+      "per_la_persona": "mostra il prodotto mentre si forma, prima di qualunque testo",
+      "foto": "t-02"
+    }
+  ]
+}

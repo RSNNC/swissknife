@@ -1,0 +1,10 @@
+{
+  "sito": "sculpting-harmony",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconto a scorrimento sulla Walt Disney Concert Hall progettata da Frank Gehry, con narrazione e musica dell'orchestra LA Phil, per chi vuole conoscere l'edificio attraverso una storia audiovisiva.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "il titolo «SCULPTING HARMONY», due parole in maiuscole nere larghe quasi tutto lo schermo e alte circa la metà, apre la storia"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-01", "nota": "il titolo in maiuscole nere larghissime convive con le etichette «SOUND ON» e «[MENU]» in monospazio e con l'apertura in serif"}
+  },
+  "nuovi": []
+}

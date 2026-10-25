@@ -1,0 +1,18 @@
+{
+  "sito": "oddcommon-website",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta un'agenzia digitale indipendente che lavora su marchi e prodotti, con le sezioni Work, Expertise, Commoners, Careers e Contact.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-02",
+      "nota": "«An independent digital agency», quattro parole, occupa circa quattro quinti della larghezza del telefono e fa da titolo alla sezione «THIS IS US». Al computer c-01…c-08 sono vuoti (solo intestazione e menu): non giudicati."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-02",
+      "nota": "Titolo grande in sans regolare («An independent digital agency») contro etichette e comandi in monospaziato maiuscolo («LEARN MORE», «MENU», «THIS IS US», «NEWS»): due famiglie diverse, ognuna con il suo compito."
+    }
+  },
+  "nuovi": []
+}

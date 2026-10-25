@@ -1,0 +1,10 @@
+{
+  "sito": "ladygaga",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta un anno di uscite musicali con video, copertine e apparizioni dal vivo, e rimanda a musica, negozio e live.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "La parola «MAYHEM» in un display grunge occupa circa il 62% della larghezza e il 28% dell'altezza ed è il titolo della pagina."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "Il titolo «Die With A Smile» Release è in una serif e la data «AUG.16.2024» sotto è in mono maiuscolo spaziato."}
+  },
+  "nuovi": []
+}

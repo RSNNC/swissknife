@@ -1,0 +1,10 @@
+{
+  "sito": "welcome-to-the-sweet-life-of-macaulay-cu",
+  "foto_guardate": 12,
+  "cosa_fa": "Articolo di rivista su una coppia di celebrità, con foto a tutto schermo, testo in colonna e invito ad abbonarsi o a prendere la rivista, per chi legge il magazine online.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-04", "nota": "la testata sulla copertina riprodotta nella foto è larga quasi tutta la larghezza del telefono; è dentro un'immagine di copertina, al limite del criterio."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "il corpo dell'articolo è in serif, mentre byline, «SAVE ARTICLE» e menu sono in sans maiuscolo spaziato."}
+  },
+  "nuovi": []
+}

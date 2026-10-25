@@ -1,0 +1,10 @@
+{
+  "sito": "song-psychic",
+  "foto_guardate": 12,
+  "cosa_fa": "Esperienza interattiva di Spotify: si sceglie una domanda tra oltre 500 proposte e si riceve una risposta sotto forma di canzone («Your questions answered - with a song.»), con la storia della campagna.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "il logo «SONG PSYCHIC» nel banner occupa circa un terzo della larghezza e circa il 40% dell'altezza della foto: è il nome del prodotto."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "il titolo «The Experience» è in grassetto e il testo è regolare, della stessa sans: gerarchia di peso ordinaria; il logo a onde sta nel banner, non è testo."}
+  },
+  "nuovi": []
+}

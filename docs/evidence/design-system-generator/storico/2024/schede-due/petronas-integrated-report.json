@@ -1,0 +1,10 @@
+{
+  "sito": "petronas-integrated-report",
+  "foto_guardate": 12,
+  "cosa_fa": "Rapporto integrato 2022 di una compagnia di energia (petrolio e gas), letto a scorrimento: sezioni su scopo, risultati finanziari, messaggi chiave, business e sostenibilità.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "«Progressive», la riga più larga di «Resolutely Progressive» (titolo del rapporto), è larga circa la metà dello schermo (51%): caso al limite della soglia; sul desktop la stessa frase è circa un quarto della larghezza."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "«Our Purpose» in grassetto pieno e il testo che spiega in leggero della stessa sans: il contrasto di peso è netto e ogni voce ha il suo compito."}
+  },
+  "nuovi": []
+}

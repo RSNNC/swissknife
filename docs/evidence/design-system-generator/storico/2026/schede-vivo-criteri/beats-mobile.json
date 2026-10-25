@@ -1,0 +1,41 @@
+{
+  "sito": "beats-mobile",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta cuffie e auricolari di un marchio in tre pannelli a schermo pieno (DISCOVER, COMPARE, DECIDE) con foto di prodotto, per chi deve scegliere un modello.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "Nessun comando d'azione (acquisto, iscrizione) nella barra: ci sono solo DISCOVER, COMPARE, DECIDE e la lingua. Il desktop scorre: in c-05 il pannello centrale cambia tono e prodotto rispetto a c-01. Sul telefono (t-01…t-04) le foto non mostrano scorrimento."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Fondi bianchi e grigi freddi, (249,249,249) e (242,242,242): nessun crema o carta."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Carattere condensato regolare e marchio geometrico: nessun segno disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Le frecce di comando sono cerchi bianchi (›) e i pannelli contenuto sono rettangoli a angoli vivi. Le etichette DISCOVER, COMPARE, DECIDE sono testo, non forme."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "DISCOVER, COMPARE, DECIDE sono alti circa il 3% della foto e larghi circa l'8%; il marchio in alto è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Titoli in maiuscolo condensato («DISCOVER»), testo corrente in sans più largo («Get up close with every detail.»). Sembrano due famiglie distinte; le foto non permettono di escludere una sola superfamiglia in due larghezze."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "movimento",
+      "elemento": "il pannello centrale cambia il tono di fondo e sposta gli auricolari mentre si scorre",
+      "per_la_persona": "il confronto si fa muovendosi nella stessa pagina, senza aprire un'altra schermata",
+      "foto": "c-05"
+    }
+  ]
+}

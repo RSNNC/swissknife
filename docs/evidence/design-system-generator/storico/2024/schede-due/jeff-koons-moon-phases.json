@@ -1,0 +1,10 @@
+{
+  "sito": "jeff-koons-moon-phases",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta il progetto Moon Phases di Jeff Koons: 125 opere, ciascuna in tre parti (una scultura sulla Luna, un NFT e una scultura sulla Terra), legate a un atterraggio lunare.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il titolo «JEFF KOONS: MOON PHASES» occupa quasi tutta la larghezza della prima schermata e nomina il progetto."},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

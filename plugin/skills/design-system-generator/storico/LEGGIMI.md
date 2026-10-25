@@ -11,7 +11,7 @@ cosa è stabile, che cosa è dell'anno e che cosa sta uscendo.
 |---|---|
 | `dimensioni.json` | le 21 dimensioni, chiavi fisse (impaginazione, navigazione, avanzamento, colore, materiali, forme, dimensioni, tipografia, immagini, movimento, interazione, risposta, parole, persone, dati, fiducia, aiuto, tecnologie, accessibilità, suono, prestazioni) |
 | `edizioni/AAAA.json` | un'edizione: il campione, i metodi, le categorie, le tendenze con quanti siti le usano, le misure, gli errori ricorrenti, le lacune, che cosa cambia |
-| `calibrazione.json` | quali meccanismi si possono contare dalle foto: il risultato del confronto con le visite da persona |
+| `calibrazione.json` | quali meccanismi si possono contare dalle foto: il risultato del confronto con le visite con i gesti |
 | `scheda-da-foto.md` | come si compila la scheda degli elementi dalle foto di un sito, per il metodo `schede-da-foto` |
 | `MAPPA.md` | la mappa generata: per ogni dimensione le tendenze con la quota anno per anno, lo stato rispetto all'anno prima e la classe; le misure; le categorie; le lacune. **Non si modifica a mano** |
 
@@ -53,7 +53,7 @@ Tre metodi, dichiarati in `metodi` dell'edizione; ogni tendenza dice con quale �
    movimento (durate, animazioni continue, «riduci il movimento»), tecnologie (WebGL, video, librerie, View
    Transitions, animazioni legate allo scorrimento), icone. Con `--finestra` per i siti in WebGL. Poi
    `node scripts/storico.mjs aggrega <cartella dei risultati> <anno>` dà le tendenze misurate e le misure.
-2. **La visita da persona** con la scheda degli elementi (`references/riferimenti.md`, sezione 3), per ciò che non si
+2. **La visita con i gesti** con la scheda degli elementi (`references/riferimenti.md`, sezione 3), per ciò che non si
    misura: avanzamento, aiuto, persone, parole, fiducia, risposta, navigazione. Si fa almeno sui vincitori delle
    categorie di interfaccia, esperienza, navigazione e movimento; le visite si dividono fra agenti in parallelo. Le
    righe delle schede si raggruppano per **meccanismo** sugli id dello storico:
@@ -61,9 +61,9 @@ Tre metodi, dichiarati in `metodi` dell'edizione; ogni tendenza dice con quale �
    - lo stesso meccanismo con una forma o valori cambiati tiene l'id e ha `aggiornata: "che cosa è cambiato"`;
    - un meccanismo che prende il posto di un altro ha un id nuovo e `sostituisce: "id di prima"`;
    - un meccanismo nuovo ha un id nuovo.
-3. **La scheda dalle foto** (`schede-da-foto`), per confrontare le edizioni con lo stesso metodo anche dove la visita
-   da persona non c'è, **solo per i meccanismi che si vedono senza gesti** (`calibrazione.json`: sei su 34 nel confronto
-   del 25/10/2026). I meccanismi che vivono nei gesti si confrontano solo fra edizioni con visite da persona: `misura-vincitori.mjs --foto` fotografa ogni sito durante la misura, e la scheda si compila dalle
+3. **La scheda dalle foto** (`schede-da-foto`), per confrontare le edizioni con lo stesso metodo anche dove la visita con
+   i gesti non c'è, **solo per i meccanismi che si vedono senza gesti** (`calibrazione.json`: cinque su 34 nelle prove
+   del 25/10/2026). I meccanismi che vivono nei gesti si confrontano solo fra edizioni con visite con i gesti: `misura-vincitori.mjs --foto` fotografa ogni sito durante la misura, e la scheda si compila dalle
    foto secondo `scheda-da-foto.md`, meccanismo per meccanismo (`si`, `no`, `non si vede`), con
    `node scripts/storico.mjs meccanismi` per l'elenco e `node scripts/storico.mjs conta-schede` per il conteggio. Le
    schede si possono dividere fra agenti, una per sito, con le stesse istruzioni.
@@ -130,7 +130,7 @@ il suo campione e il suo metodo, e la mappa lo dice.
 3. **Le schede dalle foto.** Per i meccanismi affidabili, con i criteri di `scheda-da-foto.md`; gli agenti ricevono
    siti di questa edizione e delle due prima mescolati, così un modo di giudicare non diventa una differenza fra anni.
    Una parte dei siti si fa leggere due volte: il kappa per meccanismo va in `calibrazione.json`.
-4. **Le visite.** Schede degli elementi da persona e raggruppamento sugli id dello storico, almeno per le categorie di
+4. **Le visite.** Schede degli elementi dalla visita con i gesti e raggruppamento sugli id dello storico, almeno per le categorie di
    interfaccia, esperienza, navigazione e movimento.
 5. **Le tarature.** Archivio contro vivo sull'ultima edizione: se il margine misurato supera i 12 punti, o una misura
    non regge, si cambiano le regole e si ricalcola tutto.
@@ -173,8 +173,8 @@ ricalcola tutto. Finché non ci sono almeno tre edizioni, nessuna tendenza può 
 
 Tre edizioni, **2024, 2025 e 2026**, ricostruite il 25/10/2026 con lo stesso metodo: catalogo dalla galleria, siti dei
 gruppi di mestiere misurati e fotografati dalla copia d'archivio del giorno dell'annuncio dei vincitori, copie guardate
-una per una, schede dalle foto per i 6 meccanismi affidabili con i criteri scritti e agenti con gli anni mescolati. Nel
-confronto restano 28, 20 e 19 siti. Nel 2026 ci sono anche i 28 meccanismi delle visite da persona per progetto-a, che
+una per una, schede dalle foto per i 5 meccanismi affidabili con i criteri scritti e agenti con gli anni mescolati. Nel
+confronto restano 28, 20 e 19 siti. Nel 2026 ci sono anche i 29 meccanismi delle visite con i gesti per progetto-a, che
 diventano confrontabili quando ci sarà una seconda edizione con le visite.
 
 Le prove (cataloghi, misure, foto, schede, tarature e lo script che scrive le edizioni) sono in vibe-next,

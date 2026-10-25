@@ -1,0 +1,10 @@
+{
+  "sito": "pixis",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta Pixis, una piattaforma con intelligenza artificiale per la pubblicità, con prodotti, storie di clienti e il tasto Get a demo.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-02", "nota": "La frase «Better ad performance needs Pixis!», cinque parole con il nome del prodotto, occupa da sola circa il 60% della larghezza dell'intro."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-05", "nota": "Il titolo «Welcome to the AI era of advertising» è in un taglio largo e disteso, mentre il testo che spiega sotto è della stessa famiglia in un taglio più stretto."}
+  },
+  "nuovi": []
+}

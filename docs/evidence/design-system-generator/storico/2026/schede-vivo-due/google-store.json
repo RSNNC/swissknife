@@ -1,0 +1,10 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Vende smartphone, orologi, auricolari e accessori Google, con offerte, permute, finanziamenti e consegna, e rimanda all'acquisto di ogni prodotto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "Il titolo di sezione «Prodotti popolari sul Google Store.» (cinque parole) occupa circa il 52% della larghezza della pagina, al limite della soglia."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "Titoli, nomi dei prodotti, prezzi e pulsanti usano la stessa famiglia sans, cambiano solo grandezza e peso."}
+  },
+  "nuovi": []
+}

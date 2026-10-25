@@ -1,82 +1,147 @@
 {
- "_nota": "Quali meccanismi delle schede si possono contare dalle foto (metodo schede-da-foto). Due prove del 25/10/2026. 1) Foto contro persona: le schede da foto (Haiku) contro le schede fatte da persona per progetto-a, su 23 siti web del 2026: un meccanismo entra se ci sono almeno 5 siti visti da persona e le foto ne ritrovano almeno il 60%. 2) Due letture con gli stessi criteri (storico/scheda-da-foto.md, «I meccanismi affidabili, come si giudicano»), da agenti diversi e con gli anni mescolati: un meccanismo resta se il kappa di Cohen sui «si»/«no» è almeno 0,6. Gli altri meccanismi dalle foto non si contano: servono visite da persona con i gesti.",
+ "_nota": "Quali meccanismi delle schede si possono contare dalle foto (metodo schede-da-foto). Due prove del 25/10/2026, tutte e due con i criteri scritti di storico/scheda-da-foto.md. 1) Foto contro visita con i gesti: le schede dalle foto dal vivo contro le schede della visita fatta per progetto-a, su 23 siti web del 2026; un meccanismo entra se la visita l'ha visto in almeno 5 siti e le foto ne ritrovano almeno il 60% (regola_visita). 2) Due letture con gli stessi criteri, da agenti diversi e con gli anni mescolati: un meccanismo resta se il kappa di Cohen sui «si»/«no» è almeno 0,6 (regola_accordo). Contano solo quelli in «affidabili»; quelli in «non_contati_dalle_foto» dicono perché. Gli altri meccanismi si rilevano solo con la visita con i gesti.",
  "data": "2026-10-25",
- "siti": 23,
- "totale": {
-  "ritrovati": 89,
-  "visti_da_persona": 250,
-  "in_piu": 86
+ "regola_visita": {
+  "visti_minimo": 5,
+  "ritrovati_minimo": 0.6
  },
+ "regola_accordo": {
+  "kappa_minimo": 0.6
+ },
+ "siti": 23,
  "affidabili": {
   "azione-principale-ferma": {
-   "ritrovati": 9,
-   "visti_da_persona": 10,
-   "in_piu": 3,
    "accordo_stessi_criteri": {
     "siti": 56,
     "accordo": 0.93,
     "kappa": 0.86,
     "letture": "prima (senza criteri scritti) e seconda: accordo misurato già con criteri diversi, quindi per difetto"
+   },
+   "senza_criteri": {
+    "ritrovati": 9,
+    "visti_nella_visita": 10,
+    "in_piu": 3
+   },
+   "con_i_criteri": {
+    "ritrovati": 7,
+    "visti_nella_visita": 10,
+    "in_piu": 4,
+    "non_si_vede": 5
    }
   },
   "fondo-caldo-color-carta": {
-   "ritrovati": 5,
-   "visti_da_persona": 6,
-   "in_piu": 1,
    "accordo_stessi_criteri": {
     "siti": 65,
     "accordo": 0.91,
     "kappa": 0.7,
     "letture": "prima (senza criteri scritti) e seconda: accordo misurato già con criteri diversi, quindi per difetto"
+   },
+   "senza_criteri": {
+    "ritrovati": 5,
+    "visti_nella_visita": 6,
+    "in_piu": 1
+   },
+   "con_i_criteri": {
+    "ritrovati": 4,
+    "visti_nella_visita": 6,
+    "in_piu": 2,
+    "non_si_vede": 0
    }
   },
   "segno-fatto-a-mano": {
-   "ritrovati": 4,
-   "visti_da_persona": 5,
-   "in_piu": 1,
    "accordo_stessi_criteri": {
     "siti": 67,
     "accordo": 0.96,
     "kappa": 0.77,
     "letture": "prima (senza criteri scritti) e seconda: accordo misurato già con criteri diversi, quindi per difetto"
+   },
+   "senza_criteri": {
+    "ritrovati": 4,
+    "visti_nella_visita": 5,
+    "in_piu": 1
+   },
+   "con_i_criteri": {
+    "ritrovati": 3,
+    "visti_nella_visita": 5,
+    "in_piu": 1,
+    "non_si_vede": 1
    }
   },
   "tondo-si-tocca-rettangolo-contenuto": {
-   "ritrovati": 4,
-   "visti_da_persona": 6,
-   "in_piu": 8,
    "accordo_stessi_criteri": {
     "siti": 23,
     "accordo": 0.91,
     "kappa": 0.83,
     "letture": "seconda e terza, campione di 30 siti (10 per anno)"
+   },
+   "senza_criteri": {
+    "ritrovati": 4,
+    "visti_nella_visita": 6,
+    "in_piu": 8
+   },
+   "con_i_criteri": {
+    "ritrovati": 4,
+    "visti_nella_visita": 6,
+    "in_piu": 6,
+    "non_si_vede": 4
    }
   },
+  "due-voci-di-scrittura": {
+   "accordo_stessi_criteri": {
+    "siti": 30,
+    "accordo": 0.97,
+    "kappa": 0.93,
+    "letture": "due letture con il criterio riscritto, campione di 30 siti (10 per anno)"
+   },
+   "senza_criteri": {
+    "ritrovati": 9,
+    "visti_nella_visita": 14,
+    "in_piu": 5
+   },
+   "criteri_prima_stesura": {
+    "ritrovati": 7,
+    "visti_nella_visita": 14,
+    "in_piu": 3,
+    "non_si_vede": 2
+   },
+   "con_i_criteri": {
+    "ritrovati": 9,
+    "visti_nella_visita": 14,
+    "in_piu": 6,
+    "non_si_vede": 4,
+    "criterio": "riscritto la sera del 25/10/2026 sulla definizione della visita: due famiglie oppure la stessa famiglia con un taglio che cambia carattere"
+   }
+  }
+ },
+ "non_contati_dalle_foto": {
   "parola-gigante-come-cartello": {
-   "ritrovati": 4,
-   "visti_da_persona": 6,
-   "in_piu": 6,
    "accordo_stessi_criteri": {
     "siti": 26,
     "accordo": 0.88,
     "kappa": 0.65,
     "letture": "seconda e terza, campione di 30 siti (10 per anno)"
-   }
-  },
-  "due-voci-di-scrittura": {
-   "ritrovati": 9,
-   "visti_da_persona": 14,
-   "in_piu": 5,
-   "accordo_stessi_criteri": {
-    "siti": 24,
-    "accordo": 0.96,
-    "kappa": 0.92,
-    "letture": "seconda e terza, campione di 30 siti (10 per anno)"
+   },
+   "senza_criteri": {
+    "ritrovati": 4,
+    "visti_nella_visita": 6,
+    "in_piu": 6
+   },
+   "perche": "Due stesure del criterio, tutte e due bocciate. Prima (un nome di al massimo tre parole): le foto ritrovano 2 dei 6 siti della visita. Seconda (fino a cinque parole, slogan compresi, alta un quinto o larga metà della foto): 3 su 6, con 10 «si» in più, e «si» nel 70–83% dei siti dell'archivio contro il 20% della visita; due letture concordano (kappa 1,0) solo perché quasi tutto è «si»: al telefono quasi ogni titolo è largo metà dello schermo. Serve un criterio che separi il cartello del posto da un titolo grande, per esempio solo al computer e solo sull'altezza.",
+   "criteri_prima_stesura": {
+    "ritrovati": 2,
+    "visti_nella_visita": 6,
+    "in_piu": 4,
+    "non_si_vede": 0
+   },
+   "criteri_seconda_stesura": {
+    "ritrovati": 3,
+    "visti_nella_visita": 6,
+    "in_piu": 10,
+    "non_si_vede": 4,
+    "kappa": 1.0,
+    "siti_kappa": 30
    }
   }
  },
- "fonte": "vibe-next docs/evidence/design-system-generator/storico/calibrazione/confronto-2026-solo-web.json (foto contro persona) e calibrazione/accordo-letture.json (accordo fra le letture)",
- "regola_accordo": {
-  "kappa_minimo": 0.6
- }
+ "fonte": "vibe-next docs/evidence/design-system-generator/storico/calibrazione/confronto-2026-schede-vivo-criteri.json (foto con i criteri contro visita), confronto-2026-solo-web.json (prima, senza criteri) e accordo-letture.json (accordo fra le letture)"
 }

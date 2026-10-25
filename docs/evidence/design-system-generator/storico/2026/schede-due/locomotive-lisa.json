@@ -1,0 +1,10 @@
+{
+  "sito": "locomotive-lisa",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta Locomotive, un'agenzia di design digitale con progetti in lista, carriere, articoli e un negozio, per chi cerca un'agenzia per identità di marca ed esperienze digitali.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "I nomi dei progetti («Theory Verse», «Scout Motors») in un serif grande e sottile, contro le etichette piccole in sans («Featured work», «Work, Agency, Careers, Store»): due famiglie, con e senza grazie, ciascuna con il suo compito."}
+  },
+  "nuovi": []
+}

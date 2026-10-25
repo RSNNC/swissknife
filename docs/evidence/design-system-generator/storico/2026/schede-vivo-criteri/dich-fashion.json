@@ -1,0 +1,45 @@
+{
+  "sito": "dich-fashion",
+  "foto_guardate": 12,
+  "cosa_fa": "Un ingresso a schermo intero per «Future mode of Dich»: un anello iridescente con il comando DISCOVER al centro, testi in stile terminale e una frase che si decifra in basso.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede",
+      "nota": "Nelle otto foto la pagina non scorre: l'anello con «DISCOVER» resta al centro e cambia solo il testo in basso, quindi non c'è uno scorrimento in cui verificare se il comando resta fermo."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "Fondo nero (#070707 misurato) dietro tutti i testi."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Linee sottili dritte e angoli di riferimento: nessun tratto disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "Comando e contenuto principale sono tondi (anello e «DISCOVER»); nessun contenuto rettangolare si vede."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "Nelle foto non compare nessuna parola grande: «FUTURE MODE OF DICH» sta nel testo raccolto, non nelle immagini."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "Una sola famiglia monospaziata e piccola per etichette, comandi e frase."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "testo",
+      "elemento": "una frase in basso che si decifra lettera per lettera",
+      "per_la_persona": "l'attesa diventa un piccolo movimento di codice",
+      "foto": "c-06, c-07"
+    },
+    {
+      "famiglia": "forma",
+      "elemento": "un anello iridescente come unico oggetto della pagina, con il comando al centro",
+      "per_la_persona": "un solo punto da toccare",
+      "foto": "c-01"
+    }
+  ]
+}

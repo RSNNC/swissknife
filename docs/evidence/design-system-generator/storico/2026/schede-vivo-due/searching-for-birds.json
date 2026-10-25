@@ -1,0 +1,18 @@
+{
+  "sito": "searching-for-birds",
+  "foto_guardate": 11,
+  "cosa_fa": "Articolo a scorrimento che racconta con dati di Google Trends quali uccelli le persone cercano online, per chi è curioso di osservarli senza essere un esperto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«Searching for Birds», tre parole centrate sulla copertina, occupa più di un quarto dell'altezza del fotogramma: è il titolo dell'articolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "titoli in un sans geometrico grassetto («I Am Not a Bird Person») contro il testo di corpo in un serif («It's kind of intimidating…»)."
+    }
+  },
+  "nuovi": []
+}

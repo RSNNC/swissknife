@@ -1,0 +1,10 @@
+{
+  "sito": "google-cloud",
+  "foto_guardate": 12,
+  "cosa_fa": "Vetrina della piattaforma cloud di Google per sviluppatori e aziende: presenta intelligenza artificiale, prodotti, prezzi e prove gratuite, per chi cerca dove costruire e far crescere le proprie applicazioni.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "il titolo «Build what's next» (3 parole) è largo circa il 72% dello schermo nella prima schermata"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

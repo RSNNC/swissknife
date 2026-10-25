@@ -1,0 +1,18 @@
+{
+  "sito": "best-pictures-of-the-year-2024",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta la copertina di un servizio fotografico annuale e chiede un'email per leggere l'articolo, con abbonamento e newsletter in alto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«PICTURES OF THE YEAR 2024», cinque parole in caratteri larghi e pieni, occupa circa metà della larghezza e un terzo dell'altezza della pagina, ed è il titolo della copertina."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo è in un maiuscolo geometrico largo e pesante; il testo giallo che spiega («National Geographic photographers…») è in una grottesca di larghezza normale, un carattere diverso."
+    }
+  },
+  "nuovi": []
+}

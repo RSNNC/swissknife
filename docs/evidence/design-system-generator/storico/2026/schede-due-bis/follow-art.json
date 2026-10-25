@@ -1,0 +1,18 @@
+{
+  "sito": "follow-art",
+  "foto_guardate": 12,
+  "cosa_fa": "Propone una «Card» digitale unica per artisti e curatori: raccoglie il lavoro, mette in contatto con il pubblico e riceve sostegno economico.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il nome «FOLLOW.ART» in lettere bianche condensate occupa quasi tutta la larghezza della prima schermata e più della metà della sua altezza."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "Titoli in display condensato nero («CURATORS AND ARTISTS») contro il testo che spiega in sans regolare e più largo («Share your practice. Build new relationships.»): due tagli di carattere con compiti distinti."
+    }
+  },
+  "nuovi": []
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "timex",
+  "foto_guardate": 12,
+  "cosa_fa": "Negozio online di orologi e cinturini (titolo «Timex US - Watches, Straps and Watch Gifts»): la home presenta le collezioni per categoria e le storie dei modelli, con pulsanti «Shop Now».",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "le frasi grandi hanno più di cinque parole («Crafted To Keep Our Planet Ticking», «Every watch has a soul and a story to be told.»); le parole corte grandi sono voci di elenco come New Arrivals, non il cartello della pagina."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "titoli, etichette e comandi sono la stessa sans regolare: cambiano solo dimensione (Collection Highlights, Shop Now, Men's Best Sellers)."}
+  },
+  "nuovi": []
+}

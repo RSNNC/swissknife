@@ -1,0 +1,48 @@
+{
+  "sito": "affinity-studio",
+  "foto_guardate": 12,
+  "cosa_fa": "Un'app di design, modifica foto e impaginazione in un solo programma, offerta gratuita ai singoli e in versione aziendale, con la dicitura «by Canva».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-01, c-06",
+      "nota": "«Get Affinity» (scaricare) sta nella barra fissa in alto a destra: stesso punto in c-01 e c-06, a scorrimento diverso."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "La scheda «Cross-collaboration» ha un fondo crema (#F0EADE misurato) dietro il testo nero."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "Nessun tratto a mano: «freely» è un corsivo tipografico e i segni sono geometrici."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "I pulsanti («Free for individuals», «Get Affinity») sono rettangoli con angoli appena arrotondati, come le schede: stessa forma. Solo i filtri di c-04 («Vector», «Pixel») sono a pillola."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "«Create freely» (due parole, circa metà della larghezza in c-01) è uno slogan, non il nome del prodotto; il nome sta piccolo nell'intestazione."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Titoli in serif («Create freely») e comandi, menu e testo in sans piccolo («Product», «Free for individuals»)."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "movimento",
+      "elemento": "le schede di funzione scorrono in orizzontale e la successiva entra dal bordo",
+      "per_la_persona": "porta a sfogliare le funzioni senza uscire dalla pagina",
+      "foto": "c-06"
+    },
+    {
+      "famiglia": "avanzamento",
+      "elemento": "contatore «1/5» sopra la scheda della funzione",
+      "per_la_persona": "si sa quante schede ci sono",
+      "foto": "t-03"
+    }
+  ]
+}

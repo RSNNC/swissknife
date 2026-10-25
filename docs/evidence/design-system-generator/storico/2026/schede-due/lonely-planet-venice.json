@@ -1,0 +1,18 @@
+{
+  "sito": "lonely-planet-venice",
+  "foto_guardate": 12,
+  "cosa_fa": "Un articolo di viaggio sul sovraturismo a Venezia, con consigli pratici su prenotazioni, folla e tempi, dentro un sito di guide che vende libri e viaggi.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "t-01",
+      "nota": "Il titolo «Lonely Planet's guide to overtourism in Venice» è grande sul telefono, ma ha sette parole, più di cinque, quindi non conta; nel desktop (c-01) il titolo occupa meno della metà della larghezza."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo è in una grottesca grassa; la briciola «TRAVEL STORIES > ITALY > VENICE» e le altre etichette piccole sono in un monospazio, con un altro carattere e un altro compito."
+    }
+  },
+  "nuovi": []
+}

@@ -76,7 +76,7 @@ esteso, con gli errori che l'hanno fatta nascere, in `references/metodo.md`.
 2. **Per chi, dove, per cosa.** Le persone con i loro livelli, le superfici, la tabella «la stessa cosa detta a chi».
    Ogni scelta dice per chi vale; una scelta senza questa riga è un gusto.
 3. **Riferimenti visitati davvero.** Categorie Webby scelte dai compiti del progetto, vincitori verificati e aperti,
-   percorsi da persona un gesto alla volta, schede degli elementi, ricorrenze contate, movimento misurato. Si prende il
+   percorsi come li fa una persona, un gesto alla volta, schede degli elementi, ricorrenze contate, movimento misurato. Si prende il
    meccanismo, non il componente. Si parte dalla mappa dello storico (`storico/MAPPA.md`): che cosa è evergreen, che
    cosa è dell'anno, che cosa sta uscendo; ciò che la ricerca trova su un'edizione nuova aggiorna lo storico.
 4. **Costruire sul sistema.** Una fonte sola di valori; componenti con tutti gli stati, l'entrata e l'uscita; il

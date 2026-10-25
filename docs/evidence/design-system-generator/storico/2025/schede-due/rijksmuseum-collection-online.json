@@ -1,0 +1,10 @@
+{
+  "sito": "rijksmuseum-collection-online",
+  "foto_guardate": 12,
+  "cosa_fa": "È la collezione online di un museo: si cercano opere e pubblicazioni tra oltre 840.000 voci, si sfogliano gallerie tematiche e racconti dei visitatori, e si comprano i biglietti.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "«COLLECTION», una parola che occupa quasi tutta la larghezza dello schermo sopra il dipinto, fa da nome della sezione"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "«COLLECTION» è in un sans condensato e nerissimo, mentre «Search through 840,302 artworks and publications», «Discover» e «Login» sono in un sans regolare di larghezza normale"}
+  },
+  "nuovi": []
+}

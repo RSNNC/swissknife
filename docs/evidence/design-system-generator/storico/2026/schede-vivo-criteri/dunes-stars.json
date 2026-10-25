@@ -1,0 +1,42 @@
+{
+  "sito": "dunes-stars",
+  "foto_guardate": 12,
+  "cosa_fa": "Propone viaggi di lusso nel deserto Rub Al Khali in Oman, con fuoristrada e campi, e invita a «Embark now»; le sezioni scorrono con foto grandi.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«Enquire» (chiedere informazioni, quindi contatto) sta nella barra fissa in alto, nello stesso punto da c-01 a c-08. È però nello stesso gruppo di «Experience» e «About», come una voce di menu: caso di confine, da leggere insieme a «Let's talk» di locomotive-lisa. «Embark now» compare solo in c-04 e in t-02, dentro il contenuto, quindi non è fisso."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "Fondo crema (243,239,227) dietro il testo «Step into a world where the thrill of…»; b* circa 6."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "La linea tratteggiata arancio con stella (c-05) è liscia e regolare. L'evidenziazione dietro «Explore» è un motivo a punti con bordi dritti (c-04): non è un tratto a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "«Embark now» è una pillola grigia; la foto nella sezione e le schede nere sono rettangoli con angoli vivi."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "«The adventure of a lifetime» e «Explore the vastness of the Empty Quarter» hanno più di tre parole. «adventure», una sola parola, è alta circa il 9% della foto e larga circa il 37%. Il logo «Dunes & Stars» è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "Una sola famiglia sans leggera e larga per titoli, corpo e menu: cambiano solo grandezza e peso (c-04, t-02)."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "movimento",
+      "elemento": "una linea tratteggiata arancio con una stella collega il testo alla foto mentre si scorre",
+      "per_la_persona": "accompagna lo sguardo dal racconto all'immagine",
+      "foto": "c-05"
+    }
+  ]
+}

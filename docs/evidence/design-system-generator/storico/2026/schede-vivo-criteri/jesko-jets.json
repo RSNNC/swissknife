@@ -1,0 +1,57 @@
+{
+  "sito": "jesko-jets",
+  "foto_guardate": 12,
+  "cosa_fa": "Operatore di aviazione privata: presenta il volo come libertà e lusso su misura, con un invito a prenotare («Book the Flight») e le informazioni su flotta, vantaggi e copertura globale.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "«Book the Flight», pillola bianca al centro in basso, nello stesso punto in c-03, c-05, c-07 e nei telefoni a scorrimento diverso: è l'azione di prenotazione."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "Dietro «Fly in», «Luxury that moves with you» e il testo della scheda del velivolo il fondo sfuma verso un beige chiaro (c-07): non bianco né grigio freddo, anche se in alto la pagina è grigio-azzurra."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-07",
+      "nota": "Titoli e testi in una grotesk larga e regolare, senza tratti disegnati a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Il comando «Book the Flight» è a pillola, e il contenuto racchiuso è l'oblò ovale dell'aereo (c-01, t-01): tutto tondo. Non ci sono riquadri rettangolari nelle foto; le immagini a tutto schermo non sono riquadri."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-07",
+      "nota": "«Fly in Luxury», tre parole larghe quasi tutto lo schermo (c-07), è uno slogan, non il nome del sito o del prodotto. «Jesko Jets» è piccolo nell'intestazione e nel menu."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-05",
+      "nota": "Titoli, testi piccoli, intestazione e etichette usano la stessa grotesk larga, cambiando solo grandezza e peso (c-05, t-03)."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "immagine",
+      "elemento": "il sito apre su un oblò d'aereo che incornicia il cielo",
+      "per_la_persona": "entra già nel volo: la prima schermata è una finestra sulle nuvole",
+      "foto": "c-01"
+    },
+    {
+      "famiglia": "movimento",
+      "elemento": "la scena cambia colore man mano che si scende: cabina, nuvole, cielo azzurro, sabbia chiara",
+      "per_la_persona": "segue la salita dell'aereo scorrendo",
+      "foto": "c-03"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "in basso, «SCROLL DOWN» e «TO START THE JOURNEY» come invito a scorrere",
+      "per_la_persona": "sa che cosa fare per andare avanti, senza cercare un menu",
+      "foto": "c-02"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "good-things-vending",
+  "foto_guardate": 12,
+  "cosa_fa": "Vende oggetti di artisti da distributori automatici e dallo store online, con i punti della rete a Chicago e gli inviti a diventare artista o a ospitare una macchina.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-04", "nota": "«GT MARKET» in un cartello arrotondato, con la parola larga più della metà della foto, sopra la tenda del negozio: il nome della sezione fa da insegna"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-06", "nota": "titolo in sans largo ed esteso blu («You Can Never Have Too Many Good Things!») contro il testo piccolo in monospazio («Shop all of our offerings…»), le etichette e i prezzi"}
+  },
+  "nuovi": []
+}

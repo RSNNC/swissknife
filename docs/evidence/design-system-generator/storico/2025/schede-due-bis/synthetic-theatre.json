@@ -1,0 +1,18 @@
+{
+  "sito": "synthetic-theatre",
+  "foto_guardate": 12,
+  "cosa_fa": "Archivio di storie visive a scorrimento orizzontale (pezzo «Floral», genere sci-fi) con navigazione fra proiezione, archivio e manifesto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "«FLOR», scritto nella grafica del poster, occupa circa tre quarti della larghezza della foto e nomina il pezzo (è dentro l'immagine, non nell'interfaccia)."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "Il titolo «FLORAL» è in un display a pixel, mentre «DISCOVER FULL STORY» e «GENRE: SCI-FI» sono in monospazio."
+    }
+  },
+  "nuovi": []
+}

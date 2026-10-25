@@ -1,0 +1,57 @@
+{
+  "sito": "chrome-enterprise",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto di Chrome Enterprise, il browser per le aziende: presenta gestione, sicurezza e il confronto fra i piani Core e Premium, e invita a scaricare Chrome o a parlare con un esperto.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "foto": "c-04",
+      "nota": "La pagina scorre in più foto e nessun comando d'azione resta nello stesso punto: «Manage Chrome» e «Get in touch» stanno nell'intestazione che sparisce (assente da c-03 in poi), «Download Chrome» e «Sign up for $0» cambiano posto. L'unica voce fissa è il banner dei cookie con «OK, got it», che è un consenso e non un'azione."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-05",
+      "nota": "Fondi bianchi, azzurro freddo nel banner e verde menta nella colonna Premium (c-08): nessun crema, avorio o color carta dietro il testo."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Titoli in sans geometrico regolare; le evidenziazioni delle parole chiave sono pillole piatte, non tratti disegnati a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "I comandi sono a pillola («Sign up for $0», «Download Chrome» in c-01, «Manage Chrome»), mentre il pannello con l'interfaccia Admin è un rettangolo con angoli appena arrotondati."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "t-01",
+      "nota": "«Download», la parola evidenziata del titolo, sul telefono occupa più di metà larghezza (t-01), ma è un verbo della frase («Download the most trusted enterprise browser»), non il nome del prodotto. Il nome «chrome enterprise» è piccolo nell'intestazione."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-07",
+      "nota": "Titoli, testi, etichette e tabella usano la stessa sans geometrica (c-01, c-07). Il banner dei cookie è in un carattere di sistema, ma è il consenso di terzi, non il disegno del sito."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "tipografia",
+      "elemento": "una parola chiave del titolo sta in una pillola chiara («Download», «insights», «security»)",
+      "per_la_persona": "vede subito la parola che conta nella frase",
+      "foto": "c-01"
+    },
+    {
+      "famiglia": "dati",
+      "elemento": "tabella di confronto fra Core e Premium, con la colonna Premium in verde e i prezzi scritti («No cost», «$6 per user monthly»)",
+      "per_la_persona": "confronta i due piani senza leggere ogni riga",
+      "foto": "c-07"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "carosello con «1 / 4» e frecce sotto l'immagine dell'interfaccia Admin",
+      "per_la_persona": "sceglie quale schermata del prodotto vedere",
+      "foto": "c-04"
+    }
+  ]
+}

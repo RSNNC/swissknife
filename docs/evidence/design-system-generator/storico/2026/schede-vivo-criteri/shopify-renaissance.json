@@ -1,0 +1,63 @@
+{
+  "sito": "shopify-renaissance",
+  "foto_guardate": 12,
+  "cosa_fa": "Edizione «Renaissance» di Shopify Editions: presenta le novità di Sidekick, l'assistente AI del commercio, con dipinti rinascimentali come sfondo e un invito a iniziare gratis («Start for free»).",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«Start for free», pillola bianca (in c-07 nera) nella barra in alto a destra, nello stesso punto in c-01, c-05, c-06, c-07 e nei telefoni t-01…t-04: la barra è fissa e contiene l'azione, non solo logo e menu. Il testo raccolto è vuoto, quindi la lettura viene dalle foto."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "Dietro «Custom app generation» e «Get Sidekick to build custom apps» il fondo è un beige-grigio chiaro e giallino, srgb(222,222,210) misurato in c-07 e in c-06: color carta."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-07",
+      "nota": "Le iniziali corsive («C» di «Complexity», «I» di «Insights», «T» di «The») sono glifi di un carattere con svolazzi, non tratti disegnati a mano; i dipinti rinascimentali non contano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "foto": "c-07",
+      "nota": "I comandi principali sono pillole («Start for free», «Accept cookies»), ma «Read help doc» è un'etichetta cliccabile con angoli vivi, e la chat ha un tasto tondo: pulsanti misti. Non è né il «si» né il «no» del criterio, quindi resta «non si vede». I contenuti (schede della chat, riquadro del prodotto) sono rettangoli appena arrotondati."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-04",
+      "nota": "«Sidekick», il nome del prodotto, misura 703×143 px su 1440×900 (c-04): 49% della larghezza e 16% dell'altezza, sotto la metà e il quinto. Il nome dell'edizione («The Renaissance Edition») è piccolo in alto a sinistra."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "Una serif ad alto contrasto, grande, per il messaggio («Complexity, delegated», «Get Sidekick to build…»); una sans piccola per etichette e comandi («Custom app generation», «Read help doc», «Start for free»)."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "immagine",
+      "elemento": "dipinti rinascimentali ritoccati con elementi moderni (maschera viola, skateboard rosa, visore)",
+      "per_la_persona": "vede arte antica e tecnologia nella stessa scena",
+      "foto": "c-04"
+    },
+    {
+      "famiglia": "movimento",
+      "elemento": "bordo di carta strappata fra il dipinto e la pagina color carta, come transizione",
+      "per_la_persona": "passa dal quadro alla pagina senza che cambi la schermata",
+      "foto": "c-05"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "colonna con le sezioni numerate in numeri romani (I–XII): Sidekick, Agentic, Online, Retail…",
+      "per_la_persona": "vede tutte le sezioni dell'edizione in una colonna, senza aprire un menu",
+      "foto": "c-04"
+    },
+    {
+      "famiglia": "testo",
+      "elemento": "prompt d'esempio in un riquadro di chat sopra la pagina («Create a bulk B2B company importer…»)",
+      "per_la_persona": "vede che cosa può chiedere all'assistente prima di scrivere",
+      "foto": "c-07"
+    }
+  ]
+}

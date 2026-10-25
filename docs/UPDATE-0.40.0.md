@@ -51,7 +51,7 @@ riscrive le tre edizioni da quei materiali. Le foto restano in locale (escluse d
 
 ## Che cosa resta aperto
 
-- Il confronto delle schede dalle foto con le visite da persona è stato fatto prima dei criteri scritti: va rifatto.
+- Il confronto delle schede dalle foto con le visite con i gesti è stato fatto prima dei criteri scritti: va rifatto.
 - I 28 meccanismi che vivono nei gesti ci sono solo nel 2026 (visite per progetto-a): diventano confrontabili con una
-  seconda edizione visitata da persona.
+  seconda edizione visitata con i gesti.
 - Con 19–28 siti per anno le differenze sono direzioni, non prove: la mappa lo dice con i margini.

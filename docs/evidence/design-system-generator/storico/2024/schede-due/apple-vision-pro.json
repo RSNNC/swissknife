@@ -1,0 +1,10 @@
+{
+  "sito": "apple-vision-pro",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto del visore Apple Vision Pro: presenta il dispositivo con filmati e racconti d'uso e porta al tour guidato, alle specifiche, alla richiesta di una dimostrazione o all'acquisto.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "il nome del prodotto «Vision Pro», con il logo Apple, è largo circa il 59% dello schermo nella prima schermata"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

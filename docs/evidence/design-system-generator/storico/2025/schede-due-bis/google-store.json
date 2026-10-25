@@ -1,0 +1,18 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Vetrina del Google Store per la gamma Pixel: telefoni, orologi, cuffie e tablet, con offerte e categorie da sfogliare.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "«Magic, done bright.», tre parole dello slogan del telefono, occupano circa due terzi della larghezza dello schermo e fanno da titolo della prima schermata."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-05",
+      "nota": "Titoli («The best Pixel Camera yet.») e etichette («Google Pixel 9 Pro and Pro XL», «AI photo editing powered by Gemini.») sono la stessa famiglia sans, solo più grande o più piccola, con un cambio di peso leggero: non due voci distinte."
+    }
+  },
+  "nuovi": []
+}

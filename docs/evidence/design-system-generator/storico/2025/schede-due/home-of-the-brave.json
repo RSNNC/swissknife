@@ -1,0 +1,10 @@
+{
+  "sito": "home-of-the-brave",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta un racconto a capitoli, aperto da un'introduzione video che si può saltare, con il titolo a tutta pagina, l'elenco delle parti, i crediti e l'iscrizione.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«HOME OF THE BRAVE», quattro parole, riempie la pagina in altezza e in larghezza e fa da titolo a tutto il sito"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "il titolo è in un display condensato nerissimo, mentre «LONG LEAD», «PRESENTS», «CREDITS» e «SUBSCRIBE» sono piccole maiuscole leggere e spaziate"}
+  },
+  "nuovi": []
+}

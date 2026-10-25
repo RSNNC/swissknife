@@ -1,0 +1,18 @@
+{
+  "sito": "spotify-wrapped-case",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta la campagna 2025 Wrapped di Spotify con storie a scorrimento, una festa multiplayer, i risultati in cifre e le citazioni della stampa.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-03",
+      "nota": "«300M ENGAGED USERS», tre parole in un carattere largo e nero, occupa circa tre quarti della larghezza del telefono ed è il titolo della sezione «RESULTS»."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-03",
+      "nota": "I numeri e i titoli di risultato sono in un carattere largo e nerissimo; il testo che spiega («Spotify Wrapped's New Listening Age Feature…», il testo del corpo) è in un taglio di larghezza e peso normali, quindi due voci distinte."
+    }
+  },
+  "nuovi": []
+}

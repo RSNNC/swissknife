@@ -1,0 +1,18 @@
+{
+  "sito": "gucci-ancora-fashion-show-2024",
+  "foto_guardate": 12,
+  "cosa_fa": "Non si vede: in tutte le foto la pagina mostra solo un errore dell'applicazione sopra un avviso sui cookie, quindi non si capisce che cosa offra.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede",
+      "foto": "c-01",
+      "nota": "Il desktop mostra solo la scritta «Application error» piccola su fondo bordeaux e, dal c-03, il riquadro dei cookie; il telefono mostra solo lo stesso errore."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "foto": "c-03",
+      "nota": "Nel riquadro dei cookie (c-03) titolo, testi e comandi sono piccoli e in una sans geometrica; non c'è un testo grande del messaggio da confrontare."
+    }
+  },
+  "nuovi": []
+}

@@ -1,0 +1,57 @@
+{
+  "sito": "follow-art",
+  "foto_guardate": 12,
+  "cosa_fa": "Piattaforma per artisti e curatori: una scheda digitale unica (Card) per condividere il proprio lavoro, mettere in ordine i contatti e ricevere sostegno economico, con invito a iscriversi («Join»).",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "«Join», rettangolo nero in basso a destra, nello stesso punto in c-01, c-03, c-04, c-05, c-07 e nei telefoni t-01…t-04 a scorrimento diverso; è l'azione di iscrizione del sito."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-04",
+      "nota": "Fondi pieni arancio saturo (c-01), salvia (c-03), malva (c-04) e azzurro-grigio (c-07): nessun crema, avorio o color carta dietro il testo da leggere. Il foglio cartaceo di t-03 è un'illustrazione e non conta."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "Un'ellisse bianca tracciata a mano, con la coda del tratto, intorno al primo gruppo di lettere di «TESTIMONIALS» (c-07); anche le stelle disegnate accanto ai titoli (c-03) e il «the» in corsivo (c-08)."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "foto": "c-07",
+      "nota": "Il comando principale «Join» è un rettangolo nero con angoli vivi, come le schede e i riquadri del contenuto: pulsanti e contenuti hanno la stessa forma squadrata. Le frecce «Prev» e «Next» sono testo e icona, non pillole."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«FOLLOW.ART», una parola che occupa tutta la larghezza e metà altezza della foto, è il nome del sito; anche «TESTIMONIALS» (c-07) e «CONNECTORY» (c-08) sono nomi di sezioni o di funzioni in grande."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "foto": "c-04",
+      "nota": "I titoli sono un display condensato nero («CARD», «CONNECTORY»), il testo e le voci di menu una grotesk regolare, e il «the» è in corsivo. Dalle foto non si capisce se il display e la grotesk sono due caratteri o due larghezze dello stesso carattere: il dubbio fra sì e no conta come «non si vede»."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "immagine",
+      "elemento": "schede digitali (Card) inclinate in prospettiva 3D, con ritratto, QR code e pulsanti",
+      "per_la_persona": "vede la propria scheda digitale com'è, prima di crearla",
+      "foto": "c-01"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "testimonianze come carte bianche inclinate e sovrapposte, con «Prev» e «Next» sotto",
+      "per_la_persona": "legge una testimonianza alla volta, scegliendo lei quando passare alla successiva",
+      "foto": "c-07"
+    },
+    {
+      "famiglia": "struttura",
+      "elemento": "ogni sezione apre con il suo nome in grande, a tutta larghezza («CENTRALIZE», «AUDIENCE SUPPORT», «CONNECTORY»)",
+      "per_la_persona": "capisce in una parola di che cosa parla la sezione che sta leggendo",
+      "foto": "c-05"
+    }
+  ]
+}

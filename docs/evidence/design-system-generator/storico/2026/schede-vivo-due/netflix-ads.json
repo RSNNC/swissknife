@@ -1,0 +1,10 @@
+{
+  "sito": "netflix-ads",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta a chi compra pubblicità una piattaforma di annunci, con dati di ricerca su attenzione e risultati e il tasto Get Connected.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "Il titolo più grande, «Be At The Centre Of Attention», ha sei parole, oltre il limite di cinque; le altre frasi grandi sono ancora più lunghe."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "I titoli sono in un sans molto stretto e in grassetto, mentre «WEDNESDAY» e «Kantar Context Labs» sono in un sans di larghezza normale e leggero."}
+  },
+  "nuovi": []
+}

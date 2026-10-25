@@ -1,0 +1,10 @@
+{
+  "sito": "wildlife-society",
+  "foto_guardate": 12,
+  "cosa_fa": "Società di biologia della fauna selvatica che offre notizie, riviste, certificazioni e modi per iscriversi o donare, per professionisti, studenti e sostenitori.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "«STRENGTH IN NUMBERS», tre parole in sottile maiuscolo, su due righe alte circa un quinto della foto; al limite."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo in serif con grazie («Data-Driven Wildlife Conservation») contro menu e testo in sans."}
+  },
+  "nuovi": []
+}

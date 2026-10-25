@@ -1,0 +1,18 @@
+{
+  "sito": "google-cloud",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta Google Cloud a sviluppatori e aziende: intelligenza artificiale, calcolo, dati e sicurezza, con prove gratuite, soluzioni per settore e casi di clienti.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "«Build what's next», tre parole, occupa circa tre quarti della larghezza del telefono e fa da titolo della prima schermata. Al computer i titoli di sezione (c-03, c-05, c-08) non arrivano alla metà della larghezza."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "t-01",
+      "nota": "Titolo («Build what's next») e testo («Create with AI. Deploy apps fast…») sono la stessa famiglia sans, solo più grande o più piccola; il colore dell'accento cambia, il carattere no (anche c-03)."
+    }
+  },
+  "nuovi": []
+}

@@ -1,0 +1,49 @@
+{
+  "sito": "pixis",
+  "foto_guardate": 12,
+  "cosa_fa": "Una piattaforma di pubblicità con intelligenza artificiale per i marchi: presenta prodotti, soluzioni, storie di clienti e una richiesta di demo.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-05, c-07",
+      "nota": "«Get a demo» a pillola scura sta nella barra fissa in alto a destra, nello stesso punto in c-05 e c-07 a scorrimento diverso."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "Le schede «Jaw-dropping creative, on demand» hanno un fondo greige chiaro, tendente al giallo (#EAEAE0 misurato), dietro il testo scuro; la pagina è quasi bianca (#F4F5F0)."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "Una freccia a linea unica con un cappio collega la scheda a «Solutions»: tratto da disegno a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-05, c-06",
+      "nota": "«Get a demo» e «Solutions» sono a pillola e «Explore» (c-06) è un cerchio con freccia; le schede «Adroom», «Prism», «Visibility» sono rettangoli con angoli appena arrotondati."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "I titoli sono frasi più lunghe di tre parole («Welcome to the AI era of advertising»); «Pixis!» sta dentro «Better ad performance needs Pixis!»; il logo è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "Una sola famiglia geometrica per titoli, comandi e testo piccolo."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "gesto",
+      "elemento": "introduzione di testo grande che si scrive, con «Skip intro ›» in basso",
+      "per_la_persona": "la pagina si apre con una frase e si può saltare",
+      "foto": "c-01, c-02"
+    },
+    {
+      "famiglia": "immagine",
+      "elemento": "persone ritagliate che escono dal bordo delle schede colorate",
+      "per_la_persona": "le persone stanno dentro la scena",
+      "foto": "c-05, c-06"
+    }
+  ]
+}

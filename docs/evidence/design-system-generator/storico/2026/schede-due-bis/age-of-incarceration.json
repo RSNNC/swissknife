@@ -1,0 +1,18 @@
+{
+  "sito": "age-of-incarceration",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in un reportage a scorrimento («The Age of Incarceration») l'internamento di oltre 125.000 persone di origine giapponese durante la Seconda guerra mondiale, con le testimonianze dei sopravvissuti e fotografie d'archivio.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo «The Age of Incarceration», quattro parole in scrittura a pennello, occupa più della metà della larghezza e circa un terzo dell'altezza della prima schermata."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo in scrittura a pennello contro le righe piccole in serif («Long Lead Presents», «Reporting and visuals by Morgan Lieberman», «Calligraphy by Chiyo Sanada»): due voci con compiti distinti. I testi a scorrimento sono in serif, con il titolo dei passaggi in grassetto."
+    }
+  },
+  "nuovi": []
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "kraft-heinz",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di una marca alimentare con prodotti, ricette e un accesso TasteVIP per iscriversi a offerte e contenuti delle marche.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-07", "nota": "lo slogan «Eat It Up» occupa circa tre quinti della larghezza e quasi un quinto dell'altezza della foto e apre la parte successiva."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "titoli, etichette e testo sono una sola famiglia sans cambiando solo peso e dimensione; il carattere con grazie è il logo, non il testo del messaggio."}
+  },
+  "nuovi": []
+}

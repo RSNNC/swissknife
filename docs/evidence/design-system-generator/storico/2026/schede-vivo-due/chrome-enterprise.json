@@ -1,0 +1,10 @@
+{
+  "sito": "chrome-enterprise",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di Chrome Enterprise: scarica il browser per le aziende e confronta i piani Core e Premium, con «Manage Chrome» e «Get in touch» per gli amministratori.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "il titolo più grande, «Download the most trusted enterprise browser», ha sei parole, oltre il limite; «Download», preso da solo, è al 27% della larghezza del computer (c-01) e non domina la foto."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "un solo sans: titoli in grassetto, testo e comandi in regolare, senza maiuscole né famiglie diverse; è una gerarchia di peso ordinaria, non un secondo taglio di scrittura."}
+  },
+  "nuovi": []
+}

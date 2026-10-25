@@ -1,0 +1,10 @@
+{
+  "sito": "wildlife-society",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito della Wildlife Society: notizie, riviste con revisione paritaria, offerte di lavoro e formazione per professionisti, studenti e sostenitori, con iscrizioni e donazioni.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "«STRENGTH IN NUMBERS», tre parole in maiuscole sottili, occupa l'83% della larghezza del computer e fa da titolo alla sezione sotto «The Wildlife Society:»."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-07", "nota": "titoli di sezione in serif («Development for Professionals & Students») contro titoli di servizio e testi in sans («TWS Certification», «Join thousands of TWS-certified…»): due famiglie, con e senza grazie."}
+  },
+  "nuovi": []
+}

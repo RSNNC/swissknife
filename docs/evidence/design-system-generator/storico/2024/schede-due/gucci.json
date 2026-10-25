@@ -1,0 +1,10 @@
+{
+  "sito": "gucci",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito con la scelta del paese e il banner dei cookie: le foto mostrano solo questo sopra una pagina sfocata (con la categoria WOMEN nel telefono), senza prodotti leggibili.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "le lettere G, C, I del marchio occupano quasi tutta la larghezza e circa un quarto dell'altezza della foto, sfocate dietro il banner: si vedono come forma, non come testo leggibile."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "il titolo del banner in maiuscole regolari e le etichette in maiuscole spaziate sono la stessa sans: cambiano solo dimensione e spaziatura; la pagina sotto il banner non si vede."}
+  },
+  "nuovi": []
+}

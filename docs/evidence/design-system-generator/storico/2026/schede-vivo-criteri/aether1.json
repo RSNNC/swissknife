@@ -1,0 +1,50 @@
+{
+  "sito": "aether1",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di un prodotto audio (AETHER : 1; dai testi: suono, costruzione, controlli, specifiche, preordine) con una scena scura che scorre, un titolo, un'animazione sonora e un assistente AI («Ask Aether»).",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "«Ask Aether», pillola in basso al centro, ferma nello stesso punto in c-03 e c-05 a scorrimento diverso; è un invito a parlare col prodotto, come «Let's talk» dell'elenco, non l'acquisto (Preorder compare solo nel menu, non nelle foto)."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Fondo blu-nero in tutte le foto, né crema né color carta."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Il titolo è in sans regolare; le linee sonore e il cerchio sono tratti digitali e regolari, nessuno disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "nota": "I comandi sono a pillola («Ask Aether») o rettangoli arrotondati («MENU»), ma nelle foto non c'è nessun contenuto a riquadro: solo un titolo e un disegno di cerchi e linee. Manca una delle due metà del confronto."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "t-03",
+      "nota": "«Sound Without Boundaries» (tre parole) è larga metà dello schermo sul telefono (t-03), ma è il titolo di una promessa, non il nome del prodotto; «AETHER : 1» è piccolo in alto a sinistra."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "Titolo e testo in sans grotesk; le etichette piccole tra parentesi quadre («[ DISCOVER SPECS ]», «[ SPECS ]») sono in un monospaziato."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "suono",
+      "elemento": "il suono parte solo dopo un clic: «[ CLICK TO ENABLE SOUND ]» compare nella scena",
+      "per_la_persona": "decide lei se sentire l'audio, prima che parta",
+      "foto": "c-04"
+    },
+    {
+      "famiglia": "avanzamento",
+      "elemento": "un numero in parentesi quadre in basso a destra («[ 100 ]») mentre la scena si carica",
+      "per_la_persona": "vede che la pagina sta caricando e quanto manca (ipotesi: il numero sale fino a 100, nelle foto non si vede la sequenza)",
+      "foto": "t-01"
+    }
+  ]
+}

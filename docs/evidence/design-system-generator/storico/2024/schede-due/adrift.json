@@ -1,0 +1,18 @@
+{
+  "sito": "adrift",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in scorrimento, con testi in inglese e foto e video verticali, la storia di una barca comparsa nei Caraibi nel maggio 2021, con tutti a bordo morti.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Le frasi più grandi («In the early morning hours of May 28, 2021,…») sono di più di cinque parole e occupano una parte piccola della foto; nessuna parola domina la pagina."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il racconto è in una serif con grazie a corpo medio; la navigazione («36 Days», «Watch the Video», lingue) e l'etichetta «Introduction» sono in una sans piccola, ognuna con il suo compito."
+    }
+  },
+  "nuovi": []
+}

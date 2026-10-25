@@ -1,0 +1,51 @@
+{
+  "sito": "metropolis",
+  "foto_guardate": 11,
+  "cosa_fa": "Pagina di un servizio di accesso per membri (dai testi raccolti: Drive In e Drive Out, abbonamenti mensili, QR code), con una card centrale su una città isometrica e gli inviti «See how it works» e «How to sign up».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede",
+      "foto": "c-03",
+      "nota": "«See how it works» resta nello stesso punto da c-02 a c-08, ma le foto non mostrano nessuno scorrimento (la città e la card sono ferme): non si può dire se il comando resti fermo mentre la pagina scorre. Sul telefono t-01 è uno schermo bianco di caricamento, t-02 manca nelle foto (c'è solo il testo raccolto), t-03 e t-04 sono identiche."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Il testo sta su una card bianca, la città è grigio freddo e bianco."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Il marchio è un segno geometrico, l'auto è un render 3D, i pin sono forme regolari."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "«See how it works» è un rettangolo con angoli appena arrotondati, come la card che lo contiene: il pulsante è un rettangolo, non una pillola."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "«Metropolis Test Drive» (il nome) occupa circa un sesto dell'altezza della foto e un quarto della larghezza (c-03): sotto le soglie di un quinto in altezza e metà in larghezza. Sul telefono (t-03) è più piccolo in proporzione."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Titolo, testo e pulsanti usano la stessa grotesk, cambiando solo grandezza e peso."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "immagine",
+      "elemento": "città isometrica grigia con pin blu che cambiano posto fra una foto e l'altra",
+      "per_la_persona": "vede sulla mappa della città i punti del servizio",
+      "foto": "c-02"
+    },
+    {
+      "famiglia": "immagine",
+      "elemento": "auto 3D vista dall'alto dentro la card, con un'ombra morbida sotto",
+      "per_la_persona": "vede il veicolo al centro dell'esperienza prima di leggere il testo",
+      "foto": "c-03"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 {
+ "creato": "storico/calibrazione/confronta-metodi.py",
+ "schede_da_foto": "2026/schede",
  "siti_web": [
   "aether1",
   "affinity-studio",
@@ -24,250 +26,625 @@
   "wildlife-society",
   "wwf-blue-corridors"
  ],
+ "senza_scheda_da_foto": [],
  "righe": [
   {
-   "id": "dire-prima-quanto-impegno-serve",
-   "visti_da_persona": 2,
-   "ritrovati": 2,
-   "in_piu": 0,
-   "non_si_vede": 10
-  },
-  {
-   "id": "azione-principale-ferma",
-   "visti_da_persona": 10,
-   "ritrovati": 9,
-   "in_piu": 3,
-   "non_si_vede": 6
-  },
-  {
-   "id": "fondo-caldo-color-carta",
-   "visti_da_persona": 6,
-   "ritrovati": 5,
-   "in_piu": 1,
-   "non_si_vede": 0
-  },
-  {
-   "id": "segno-fatto-a-mano",
-   "visti_da_persona": 5,
-   "ritrovati": 4,
-   "in_piu": 1,
-   "non_si_vede": 0
-  },
-  {
-   "id": "tondo-si-tocca-rettangolo-contenuto",
-   "visti_da_persona": 6,
-   "ritrovati": 4,
-   "in_piu": 8,
-   "non_si_vede": 5
-  },
-  {
-   "id": "parola-gigante-come-cartello",
-   "visti_da_persona": 6,
-   "ritrovati": 4,
-   "in_piu": 6,
-   "non_si_vede": 0
-  },
-  {
-   "id": "due-voci-di-scrittura",
-   "visti_da_persona": 14,
-   "ritrovati": 9,
-   "in_piu": 5,
-   "non_si_vede": 2
-  },
-  {
-   "id": "una-cosa-per-schermata",
-   "visti_da_persona": 12,
-   "ritrovati": 6,
-   "in_piu": 7,
-   "non_si_vede": 3
-  },
-  {
-   "id": "cerchio-e-forma-radiale",
-   "visti_da_persona": 6,
-   "ritrovati": 3,
-   "in_piu": 4,
-   "non_si_vede": 0
-  },
-  {
-   "id": "persona-vera-che-guida",
-   "visti_da_persona": 8,
-   "ritrovati": 4,
-   "in_piu": 1,
-   "non_si_vede": 2
-  },
-  {
-   "id": "navigazione-per-compito",
-   "visti_da_persona": 4,
-   "ritrovati": 2,
-   "in_piu": 2,
-   "non_si_vede": 6
-  },
-  {
-   "id": "prodotto-vero-che-funziona",
-   "visti_da_persona": 9,
-   "ritrovati": 4,
-   "in_piu": 4,
-   "non_si_vede": 6
-  },
-  {
    "id": "dove-sei-quanto-manca",
-   "visti_da_persona": 16,
+   "visti_nella_visita": 16,
    "ritrovati": 7,
    "in_piu": 2,
-   "non_si_vede": 5
-  },
-  {
-   "id": "porte-per-pubblici-diversi",
-   "visti_da_persona": 10,
-   "ritrovati": 4,
-   "in_piu": 1,
-   "non_si_vede": 3
-  },
-  {
-   "id": "prove-con-misura-e-fonte",
-   "visti_da_persona": 10,
-   "ritrovati": 4,
-   "in_piu": 1,
-   "non_si_vede": 5
-  },
-  {
-   "id": "prezzo-e-consenso-onesti",
-   "visti_da_persona": 6,
-   "ritrovati": 2,
-   "in_piu": 2,
-   "non_si_vede": 11
-  },
-  {
-   "id": "il-tempo-come-asse",
-   "visti_da_persona": 3,
-   "ritrovati": 1,
-   "in_piu": 1,
-   "non_si_vede": 1
-  },
-  {
-   "id": "la-persona-entra-nella-scena",
-   "visti_da_persona": 3,
-   "ritrovati": 1,
-   "in_piu": 1,
-   "non_si_vede": 0
-  },
-  {
-   "id": "colore-pieno-per-sezione",
-   "visti_da_persona": 15,
-   "ritrovati": 4,
-   "in_piu": 0,
-   "non_si_vede": 4
-  },
-  {
-   "id": "movimento-che-spiega",
-   "visti_da_persona": 10,
-   "ritrovati": 2,
-   "in_piu": 6,
-   "non_si_vede": 15
-  },
-  {
-   "id": "numeri-tradotti-in-frasi",
-   "visti_da_persona": 5,
-   "ritrovati": 1,
-   "in_piu": 2,
-   "non_si_vede": 1
-  },
-  {
-   "id": "confronto-in-colonne-allineate",
-   "visti_da_persona": 5,
-   "ritrovati": 1,
-   "in_piu": 0,
-   "non_si_vede": 0
-  },
-  {
-   "id": "un-colore-per-cio-che-si-tocca",
-   "visti_da_persona": 11,
-   "ritrovati": 2,
-   "in_piu": 3,
-   "non_si_vede": 3
-  },
-  {
-   "id": "stati-con-colore-e-parola",
-   "visti_da_persona": 6,
-   "ritrovati": 1,
-   "in_piu": 0,
-   "non_si_vede": 3
-  },
-  {
-   "id": "scuro-per-raccontare-chiaro-per-fare",
-   "visti_da_persona": 7,
-   "ritrovati": 1,
-   "in_piu": 3,
-   "non_si_vede": 4
-  },
-  {
-   "id": "messa-a-fuoco",
-   "visti_da_persona": 7,
-   "ritrovati": 1,
-   "in_piu": 6,
-   "non_si_vede": 5
+   "non_si_vede": 5,
+   "mancati": [
+    "aether1",
+    "dich-fashion",
+    "follow-art",
+    "google-store",
+    "locomotive-lisa",
+    "metropolis",
+    "pixis",
+    "the-spark",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": [
+    "chrome-enterprise",
+    "spotify-wrapped-case"
+   ]
   },
   {
    "id": "corto-subito-lungo-a-richiesta",
-   "visti_da_persona": 15,
+   "visti_nella_visita": 15,
    "ritrovati": 1,
    "in_piu": 2,
-   "non_si_vede": 16
+   "non_si_vede": 16,
+   "mancati": [
+    "affinity-studio",
+    "beats-mobile",
+    "chrome-enterprise",
+    "dunes-stars",
+    "follow-art",
+    "google-store",
+    "igloo",
+    "jesko-jets",
+    "locomotive-lisa",
+    "metropolis",
+    "pentagram-archive",
+    "pixis",
+    "searching-for-birds",
+    "shopify-renaissance"
+   ],
+   "in_piu_dove": [
+    "wildlife-society",
+    "wwf-blue-corridors"
+   ]
+  },
+  {
+   "id": "colore-pieno-per-sezione",
+   "visti_nella_visita": 15,
+   "ritrovati": 4,
+   "in_piu": 0,
+   "non_si_vede": 4,
+   "mancati": [
+    "affinity-studio",
+    "beats-mobile",
+    "chrome-enterprise",
+    "dich-fashion",
+    "dunes-stars",
+    "jesko-jets",
+    "ladygaga",
+    "netflix-ads",
+    "searching-for-birds",
+    "the-spark",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": []
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "visti_nella_visita": 14,
+   "ritrovati": 9,
+   "in_piu": 5,
+   "non_si_vede": 2,
+   "mancati": [
+    "affinity-studio",
+    "chrome-enterprise",
+    "dich-fashion",
+    "metropolis",
+    "the-spark"
+   ],
+   "in_piu_dove": [
+    "locomotive-lisa",
+    "netflix-ads",
+    "ottografie",
+    "pixis",
+    "wildlife-society"
+   ]
+  },
+  {
+   "id": "una-cosa-per-schermata",
+   "visti_nella_visita": 12,
+   "ritrovati": 6,
+   "in_piu": 7,
+   "non_si_vede": 3,
+   "mancati": [
+    "aether1",
+    "beats-mobile",
+    "follow-art",
+    "locomotive-lisa",
+    "searching-for-birds",
+    "spotify-wrapped-case"
+   ],
+   "in_piu_dove": [
+    "dich-fashion",
+    "netflix-ads",
+    "ottografie",
+    "pentagram-archive",
+    "pixis",
+    "shopify-renaissance",
+    "wwf-blue-corridors"
+   ]
+  },
+  {
+   "id": "un-colore-per-cio-che-si-tocca",
+   "visti_nella_visita": 11,
+   "ritrovati": 2,
+   "in_piu": 3,
+   "non_si_vede": 3,
+   "mancati": [
+    "beats-mobile",
+    "chrome-enterprise",
+    "dich-fashion",
+    "dunes-stars",
+    "google-store",
+    "netflix-ads",
+    "ottografie",
+    "searching-for-birds",
+    "wildlife-society"
+   ],
+   "in_piu_dove": [
+    "jesko-jets",
+    "pixis",
+    "shopify-renaissance"
+   ]
+  },
+  {
+   "id": "azione-principale-ferma",
+   "visti_nella_visita": 10,
+   "ritrovati": 9,
+   "in_piu": 3,
+   "non_si_vede": 6,
+   "mancati": [
+    "google-store"
+   ],
+   "in_piu_dove": [
+    "locomotive-lisa",
+    "shopify-renaissance",
+    "wwf-blue-corridors"
+   ]
+  },
+  {
+   "id": "porte-per-pubblici-diversi",
+   "visti_nella_visita": 10,
+   "ritrovati": 4,
+   "in_piu": 1,
+   "non_si_vede": 3,
+   "mancati": [
+    "dunes-stars",
+    "google-store",
+    "jesko-jets",
+    "metropolis",
+    "netflix-ads",
+    "shopify-renaissance"
+   ],
+   "in_piu_dove": [
+    "follow-art"
+   ]
+  },
+  {
+   "id": "movimento-che-spiega",
+   "visti_nella_visita": 10,
+   "ritrovati": 2,
+   "in_piu": 6,
+   "non_si_vede": 15,
+   "mancati": [
+    "aether1",
+    "beats-mobile",
+    "google-store",
+    "jesko-jets",
+    "locomotive-lisa",
+    "metropolis",
+    "searching-for-birds",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": [
+    "dich-fashion",
+    "dunes-stars",
+    "follow-art",
+    "ottografie",
+    "pixis",
+    "shopify-renaissance"
+   ]
+  },
+  {
+   "id": "prove-con-misura-e-fonte",
+   "visti_nella_visita": 10,
+   "ritrovati": 4,
+   "in_piu": 1,
+   "non_si_vede": 5,
+   "mancati": [
+    "affinity-studio",
+    "follow-art",
+    "jesko-jets",
+    "pentagram-archive",
+    "wildlife-society",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": [
+    "ladygaga"
+   ]
   },
   {
    "id": "indietro-senza-perdere-il-posto",
-   "visti_da_persona": 9,
+   "visti_nella_visita": 9,
    "ritrovati": 0,
    "in_piu": 0,
-   "non_si_vede": 23
+   "non_si_vede": 23,
+   "mancati": [
+    "beats-mobile",
+    "igloo",
+    "ladygaga",
+    "locomotive-lisa",
+    "metropolis",
+    "ottografie",
+    "pentagram-archive",
+    "shopify-renaissance",
+    "wildlife-society"
+   ],
+   "in_piu_dove": []
   },
   {
-   "id": "dopo-ogni-azione-cosa-succede",
-   "visti_da_persona": 5,
-   "ritrovati": 0,
+   "id": "prodotto-vero-che-funziona",
+   "visti_nella_visita": 9,
+   "ritrovati": 4,
+   "in_piu": 4,
+   "non_si_vede": 6,
+   "mancati": [
+    "beats-mobile",
+    "google-store",
+    "jesko-jets",
+    "metropolis",
+    "netflix-ads"
+   ],
+   "in_piu_dove": [
+    "ladygaga",
+    "pixis",
+    "spotify-wrapped-case",
+    "wildlife-society"
+   ]
+  },
+  {
+   "id": "persona-vera-che-guida",
+   "visti_nella_visita": 8,
+   "ritrovati": 4,
+   "in_piu": 1,
+   "non_si_vede": 2,
+   "mancati": [
+    "beats-mobile",
+    "dunes-stars",
+    "jesko-jets",
+    "pixis"
+   ],
+   "in_piu_dove": [
+    "chrome-enterprise"
+   ]
+  },
+  {
+   "id": "scuro-per-raccontare-chiaro-per-fare",
+   "visti_nella_visita": 7,
+   "ritrovati": 1,
+   "in_piu": 3,
+   "non_si_vede": 4,
+   "mancati": [
+    "affinity-studio",
+    "follow-art",
+    "ladygaga",
+    "metropolis",
+    "netflix-ads",
+    "wildlife-society"
+   ],
+   "in_piu_dove": [
+    "dunes-stars",
+    "locomotive-lisa",
+    "wwf-blue-corridors"
+   ]
+  },
+  {
+   "id": "messa-a-fuoco",
+   "visti_nella_visita": 7,
+   "ritrovati": 1,
+   "in_piu": 6,
+   "non_si_vede": 5,
+   "mancati": [
+    "aether1",
+    "chrome-enterprise",
+    "jesko-jets",
+    "ottografie",
+    "searching-for-birds",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": [
+    "affinity-studio",
+    "dunes-stars",
+    "netflix-ads",
+    "pentagram-archive",
+    "shopify-renaissance",
+    "the-spark"
+   ]
+  },
+  {
+   "id": "cerchio-e-forma-radiale",
+   "visti_nella_visita": 6,
+   "ritrovati": 3,
+   "in_piu": 4,
+   "non_si_vede": 0,
+   "mancati": [
+    "igloo",
+    "metropolis",
+    "spotify-wrapped-case"
+   ],
+   "in_piu_dove": [
+    "ladygaga",
+    "pixis",
+    "shopify-renaissance",
+    "the-spark"
+   ]
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "visti_nella_visita": 6,
+   "ritrovati": 4,
+   "in_piu": 8,
+   "non_si_vede": 5,
+   "mancati": [
+    "locomotive-lisa",
+    "netflix-ads"
+   ],
+   "in_piu_dove": [
+    "affinity-studio",
+    "dunes-stars",
+    "jesko-jets",
+    "ladygaga",
+    "pentagram-archive",
+    "shopify-renaissance",
+    "spotify-wrapped-case",
+    "wildlife-society"
+   ]
+  },
+  {
+   "id": "prezzo-e-consenso-onesti",
+   "visti_nella_visita": 6,
+   "ritrovati": 2,
+   "in_piu": 2,
+   "non_si_vede": 11,
+   "mancati": [
+    "affinity-studio",
+    "follow-art",
+    "metropolis",
+    "wildlife-society"
+   ],
+   "in_piu_dove": [
+    "locomotive-lisa",
+    "shopify-renaissance"
+   ]
+  },
+  {
+   "id": "stati-con-colore-e-parola",
+   "visti_nella_visita": 6,
+   "ritrovati": 1,
    "in_piu": 0,
-   "non_si_vede": 23
+   "non_si_vede": 3,
+   "mancati": [
+    "beats-mobile",
+    "locomotive-lisa",
+    "spotify-wrapped-case",
+    "the-spark",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": []
   },
   {
    "id": "filtri-visibili",
-   "visti_da_persona": 6,
+   "visti_nella_visita": 6,
    "ritrovati": 0,
    "in_piu": 1,
-   "non_si_vede": 4
+   "non_si_vede": 4,
+   "mancati": [
+    "beats-mobile",
+    "chrome-enterprise",
+    "ladygaga",
+    "netflix-ads",
+    "wildlife-society",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": [
+    "follow-art"
+   ]
   },
   {
-   "id": "esempi-al-posto-delle-istruzioni",
-   "visti_da_persona": 4,
+   "id": "fondo-caldo-color-carta",
+   "visti_nella_visita": 6,
+   "ritrovati": 5,
+   "in_piu": 1,
+   "non_si_vede": 0,
+   "mancati": [
+    "wildlife-society"
+   ],
+   "in_piu_dove": [
+    "jesko-jets"
+   ]
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "visti_nella_visita": 6,
+   "ritrovati": 4,
+   "in_piu": 6,
+   "non_si_vede": 0,
+   "mancati": [
+    "dich-fashion",
+    "netflix-ads"
+   ],
+   "in_piu_dove": [
+    "affinity-studio",
+    "ladygaga",
+    "locomotive-lisa",
+    "metropolis",
+    "shopify-renaissance",
+    "spotify-wrapped-case"
+   ]
+  },
+  {
+   "id": "dopo-ogni-azione-cosa-succede",
+   "visti_nella_visita": 5,
    "ritrovati": 0,
+   "in_piu": 0,
+   "non_si_vede": 23,
+   "mancati": [
+    "chrome-enterprise",
+    "follow-art",
+    "google-store",
+    "metropolis",
+    "ottografie"
+   ],
+   "in_piu_dove": []
+  },
+  {
+   "id": "numeri-tradotti-in-frasi",
+   "visti_nella_visita": 5,
+   "ritrovati": 1,
    "in_piu": 2,
-   "non_si_vede": 3
+   "non_si_vede": 1,
+   "mancati": [
+    "beats-mobile",
+    "chrome-enterprise",
+    "google-store",
+    "searching-for-birds"
+   ],
+   "in_piu_dove": [
+    "netflix-ads",
+    "shopify-renaissance"
+   ]
   },
   {
    "id": "scheda-sempre-uguale",
-   "visti_da_persona": 5,
+   "visti_nella_visita": 5,
    "ritrovati": 0,
    "in_piu": 11,
-   "non_si_vede": 1
+   "non_si_vede": 1,
+   "mancati": [
+    "dich-fashion",
+    "ottografie",
+    "pentagram-archive",
+    "searching-for-birds",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": [
+    "beats-mobile",
+    "dunes-stars",
+    "follow-art",
+    "google-store",
+    "jesko-jets",
+    "ladygaga",
+    "locomotive-lisa",
+    "pixis",
+    "shopify-renaissance",
+    "spotify-wrapped-case",
+    "wildlife-society"
+   ]
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "visti_nella_visita": 5,
+   "ritrovati": 4,
+   "in_piu": 1,
+   "non_si_vede": 0,
+   "mancati": [
+    "wildlife-society"
+   ],
+   "in_piu_dove": [
+    "ladygaga"
+   ]
+  },
+  {
+   "id": "confronto-in-colonne-allineate",
+   "visti_nella_visita": 5,
+   "ritrovati": 1,
+   "in_piu": 0,
+   "non_si_vede": 0,
+   "mancati": [
+    "affinity-studio",
+    "beats-mobile",
+    "google-store",
+    "wildlife-society"
+   ],
+   "in_piu_dove": []
+  },
+  {
+   "id": "esempi-al-posto-delle-istruzioni",
+   "visti_nella_visita": 4,
+   "ritrovati": 0,
+   "in_piu": 2,
+   "non_si_vede": 3,
+   "mancati": [
+    "aether1",
+    "pentagram-archive",
+    "pixis",
+    "searching-for-birds"
+   ],
+   "in_piu_dove": [
+    "follow-art",
+    "shopify-renaissance"
+   ]
+  },
+  {
+   "id": "navigazione-per-compito",
+   "visti_nella_visita": 4,
+   "ritrovati": 2,
+   "in_piu": 2,
+   "non_si_vede": 6,
+   "mancati": [
+    "affinity-studio",
+    "shopify-renaissance"
+   ],
+   "in_piu_dove": [
+    "dunes-stars",
+    "wildlife-society"
+   ]
+  },
+  {
+   "id": "il-tempo-come-asse",
+   "visti_nella_visita": 3,
+   "ritrovati": 1,
+   "in_piu": 1,
+   "non_si_vede": 1,
+   "mancati": [
+    "dunes-stars",
+    "wwf-blue-corridors"
+   ],
+   "in_piu_dove": [
+    "searching-for-birds"
+   ]
+  },
+  {
+   "id": "la-persona-entra-nella-scena",
+   "visti_nella_visita": 3,
+   "ritrovati": 1,
+   "in_piu": 1,
+   "non_si_vede": 0,
+   "mancati": [
+    "locomotive-lisa",
+    "metropolis"
+   ],
+   "in_piu_dove": [
+    "shopify-renaissance"
+   ]
+  },
+  {
+   "id": "dire-prima-quanto-impegno-serve",
+   "visti_nella_visita": 2,
+   "ritrovati": 2,
+   "in_piu": 0,
+   "non_si_vede": 10,
+   "mancati": [],
+   "in_piu_dove": []
   },
   {
    "id": "account-chiesto-tardi",
-   "visti_da_persona": 2,
+   "visti_nella_visita": 2,
    "ritrovati": 0,
    "in_piu": 0,
-   "non_si_vede": 7
+   "non_si_vede": 7,
+   "mancati": [
+    "metropolis",
+    "shopify-renaissance"
+   ],
+   "in_piu_dove": []
   },
   {
    "id": "assistente-a-domande-suggerite",
-   "visti_da_persona": 2,
+   "visti_nella_visita": 2,
    "ritrovati": 0,
    "in_piu": 0,
-   "non_si_vede": 2
+   "non_si_vede": 2,
+   "mancati": [
+    "aether1",
+    "searching-for-birds"
+   ],
+   "in_piu_dove": []
   }
  ],
  "totale": {
-  "p": 250,
-  "r": 89,
-  "i": 86,
-  "n": 179
+  "visti_nella_visita": 250,
+  "ritrovati": 89,
+  "in_piu": 86,
+  "non_si_vede": 179
  }
 }

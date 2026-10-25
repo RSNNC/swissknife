@@ -1,0 +1,18 @@
+{
+  "sito": "locomotive-lisa",
+  "foto_guardate": 12,
+  "cosa_fa": "Studio di design digitale (Locomotive, «Digital-first Design Agency») che mostra i suoi lavori, la sua storia, articoli, un negozio e un invito ai talenti.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«Locomotive® Digital-first Design Agency», quattro parole, occupa circa tre quinti della larghezza dello schermo ed è il titolo della home."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "«Extras» e i testi grandi in un serif a tratto sottile contro i testi piccoli in un sans senza grazie («Locomotive® has become a go-to…»)."
+    }
+  },
+  "nuovi": []
+}

@@ -1,0 +1,10 @@
+{
+  "sito": "make-a-song-with-suno",
+  "foto_guardate": 12,
+  "cosa_fa": "Invita a creare una canzone con l'intelligenza artificiale: il pulsante «Make a song» apre la creazione, mentre About, Team e Blog raccontano l'azienda e le novità.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-04", "nota": "«Make a song with Suno.», cinque parole larghe più della metà della pagina, unico elemento al centro, fa da titolo e da nome del sito"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "lo slogan è in un serif con le grazie, mentre il pulsante «Make a song», il menu (About, Team, Blog) e le etichette sono in un sans senza grazie"}
+  },
+  "nuovi": []
+}

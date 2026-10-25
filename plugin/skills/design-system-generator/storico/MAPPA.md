@@ -7,8 +7,8 @@ Edizioni: **2024** (55 progetti, 36 categorie), **2025** (49 progetti, 33 catego
 ## In breve
 
 - evergreen: 16
-- stabili (due edizioni di fila): 2
-- dell'anno (solo nell'ultima): 33
+- stabili (due edizioni di fila): 1
+- dell'anno (solo nell'ultima): 34
 - in uscita: 0
 - sotto soglia: 3
 
@@ -20,10 +20,10 @@ Edizioni: **2024** (55 progetti, 36 categorie), **2025** (49 progetti, 33 catego
 |---|---|---|---|---|---|
 | Pezzi fermi mentre la pagina scorre (sticky) | 20/28 (71%) | 16/20 (80%) | 17/19 (89%) | confermata | evergreen |
 | L'azione principale ferma sempre nello stesso posto (in basso sotto il pollice, o in una barra fissa) | 9/27 (33%) | 10/20 (50%) | 7/17 (41%) | confermata | evergreen |
-| Parola gigante come cartello del posto | 6/27 (22%) | 5/20 (25%) | 3/17 (18%) | confermata | stabile |
 | Corto subito, lungo a richiesta, senza perdere il posto | — | — | 18/30 (60%) | prima misura | dell'anno |
 | Una cosa per schermata, un gesto per passo | — | — | 16/30 (53%) | prima misura | dell'anno |
 | Scheda sempre uguale per ogni elemento, per confrontare senza aprire | — | — | 7/30 (23%) | prima misura | dell'anno |
+| Parola gigante come cartello del posto | — | — | 6/30 (20%) | prima misura | dell'anno |
 | Un'azione ferma in basso al telefono | 3/25 (12%) | 1/20 (5%) | 2/19 (11%) | confermata, differenza entro il margine | sotto soglia |
 
 ### navigazione
@@ -85,8 +85,8 @@ Nessuna tendenza registrata (vedi le lacune).
 
 | Tendenza | 2024 | 2025 | 2026 | Rispetto all'anno prima | Classe |
 |---|---|---|---|---|---|
-| Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi | 7/27 (26%) | 8/20 (40%) | 5/17 (29%) | confermata | evergreen |
-| Parola gigante come cartello del posto | 6/27 (22%) | 5/20 (25%) | 3/17 (18%) | confermata | stabile |
+| Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi | 12/27 (44%) | 12/20 (60%) | 9/17 (53%) | confermata | evergreen |
+| Parola gigante come cartello del posto | — | — | 6/30 (20%) | prima misura | dell'anno |
 
 ### immagini
 
@@ -271,7 +271,7 @@ Avvertenze:
 
 ## Lacune dell'edizione 2026
 
-- I 28 meccanismi che vivono nei gesti si vedono solo con le visite da persona: ci sono solo nel 2026 (ricerca per progetto-a) e diventano confrontabili dal 2027.
+- I 29 meccanismi che dalle foto non si contano si vedono solo con le visite con i gesti: ci sono solo nel 2026 (ricerca per progetto-a) e diventano confrontabili dal 2027.
 - Misure e foto vengono dalla copia d'archivio: su 36 siti, 15 copie sono rotte e 2 si aprivano solo dal vivo, fuori dalla finestra delle date; restano 19. Sulle copie sane archivio e vivo concordano sull'84–100% dei siti per ogni tendenza; la scelta delle copie sane sposta alcune quote fino a 12 punti (taratura in calibrazione/archivio-contro-vivo-2026.json nelle prove, regola del margine in LEGGIMI.md).
 - Le app restano fuori dal confronto: i loro link portano quasi sempre a pagine di marketing, di agenzie, a video o allo store.
 - I Webby non pubblicano la motivazione dei singoli premi.
@@ -289,9 +289,9 @@ Avvertenze:
   - in crescita: almeno un'animazione che non finisce, da 35% a 53%
 - **2025**: Rispetto al 2024 crescono le scelte di struttura (azione ferma, tondo per ciò che si tocca, due voci, regole per «riduci il movimento»), calano quelle di materia e di scena (3D, ombre, fondo caldo, Lottie). Il campione è di 20 siti: si legge come direzione, non come prova.
   - in crescita: l'azione principale ferma sempre nello stesso posto, da 33% a 50%
-  - in crescita: due voci di scrittura, da 26% a 40%
   - in crescita: tondo o pillola = si tocca; rettangolo = contenuto, da 22% a 40%
   - in calo: fondo caldo color carta o crema per leggere, da 26% a 10%
+  - in crescita: due voci di scrittura, da 44% a 60%
   - in calo: una scena 3D in WebGL nella pagina, da 29% a 15%
   - in calo: ombre morbide, da 36% a 0%
   - in calo: animazioni Lottie, da 25% a 10%

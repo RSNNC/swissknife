@@ -13,7 +13,7 @@
   "misura-vincitori-archivio"
  ],
  "metodi_descritti": {
-  "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2025-04-22, solo per i 6 meccanismi di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
+  "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2025-04-22, solo per i meccanismi affidabili di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
   "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3) dalla copia d'archivio più vicina al 2025-04-22"
  },
  "categorie": [
@@ -208,29 +208,7 @@
     "welcome-to-the-sweet-life-of-macaulay-cu"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
-  },
-  {
-   "id": "due-voci-di-scrittura",
-   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
-   "dimensioni": [
-    "tipografia"
-   ],
-   "siti": 8,
-   "campione": 20,
-   "non_si_vede": 5,
-   "chi": [
-    "aw-portfolio",
-    "good-things-vending",
-    "laurameroni",
-    "noomo-labs",
-    "oddcommon-website",
-    "reown",
-    "sing-sing",
-    "synthetic-theatre"
-   ],
-   "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
   },
   {
    "id": "tondo-si-tocca-rettangolo-contenuto",
@@ -252,7 +230,7 @@
     "welcome-to-the-sweet-life-of-macaulay-cu"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
   },
   {
    "id": "fondo-caldo-color-carta",
@@ -268,7 +246,7 @@
     "mac-mini"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
   },
   {
    "id": "segno-fatto-a-mano",
@@ -281,27 +259,33 @@
    "non_si_vede": 0,
    "chi": [],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
   },
   {
-   "id": "parola-gigante-come-cartello",
-   "nome": "Parola gigante come cartello del posto",
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
    "dimensioni": [
-    "tipografia",
-    "impaginazione"
+    "tipografia"
    ],
-   "siti": 5,
+   "siti": 12,
    "campione": 20,
-   "non_si_vede": 3,
+   "non_si_vede": 0,
    "chi": [
-    "flow-studio",
+    "aw-portfolio",
+    "best-pictures-of-the-year-2024",
     "good-things-vending",
-    "mac-mini",
+    "home-of-the-brave",
+    "laurameroni",
+    "noomo-labs",
+    "oddcommon-website",
     "ricola",
-    "rijksmuseum-collection-online"
+    "rijksmuseum-collection-online",
+    "sing-sing",
+    "synthetic-theatre",
+    "welcome-to-the-sweet-life-of-macaulay-cu"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+   "fonte": "schede da foto, 20 siti, /tmp/schede-unite-2025-oeg_bxci"
   },
   {
    "id": "scena-3d-webgl",
@@ -664,15 +648,15 @@
  ],
  "lacune": [
   "Copie d'archivio guardate una per una: le rotte restano fuori (2025/siti.json nelle prove, campo qualita). La scelta delle copie sane può spostare alcune quote fino a 12 punti (taratura sul 2026).",
-  "Solo i 6 meccanismi che si vedono dalle foto: i 28 legati ai gesti non si ricostruiscono dall'archivio, dove le interazioni si rompono.",
+  "Solo i 5 meccanismi che si contano dalle foto (calibrazione.json): gli altri 29 non si ricostruiscono dall'archivio, dove le interazioni si rompono.",
   "Le app: catalogo raccolto, ma escluse dal confronto (link a pagine di marketing, agenzie, video o store)."
  ],
  "cosa_cambia": [
   "Rispetto al 2024 crescono le scelte di struttura (azione ferma, tondo per ciò che si tocca, due voci, regole per «riduci il movimento»), calano quelle di materia e di scena (3D, ombre, fondo caldo, Lottie). Il campione è di 20 siti: si legge come direzione, non come prova.",
   "in crescita: l'azione principale ferma sempre nello stesso posto, da 33% a 50%",
-  "in crescita: due voci di scrittura, da 26% a 40%",
   "in crescita: tondo o pillola = si tocca; rettangolo = contenuto, da 22% a 40%",
   "in calo: fondo caldo color carta o crema per leggere, da 26% a 10%",
+  "in crescita: due voci di scrittura, da 44% a 60%",
   "in calo: una scena 3D in WebGL nella pagina, da 29% a 15%",
   "in calo: ombre morbide, da 36% a 0%",
   "in calo: animazioni Lottie, da 25% a 10%",

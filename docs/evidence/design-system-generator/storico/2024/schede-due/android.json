@@ -1,0 +1,10 @@
+{
+  "sito": "android",
+  "foto_guardate": 12,
+  "cosa_fa": "Vetrina di Android di Google: presenta la piattaforma, i telefoni in vendita e i collegamenti per cambiare dispositivo, per chi sceglie un telefono o un ecosistema.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "il titolo «Designed to connect, not distract.» (5 parole) è largo circa il 79% dello schermo e apre la prima schermata"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

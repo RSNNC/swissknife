@@ -1,0 +1,16 @@
+{
+  "sito": "mac-mini",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto Apple per il Mac mini, con panoramica, specifiche, confronto e acquisto, per chi valuta di comprare il computer.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "La scritta «Mac mini» è alta circa il 23 per cento della foto e segna il prodotto al centro della pagina."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no"
+    }
+  },
+  "nuovi": []
+}

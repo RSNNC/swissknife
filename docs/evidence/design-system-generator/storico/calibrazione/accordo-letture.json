@@ -165,5 +165,30 @@
     ]
    }
   }
+ },
+ "criteri_riscritti": {
+  "siti": 30,
+  "meccanismi": {
+   "parola-gigante-come-cartello": {
+    "giudicati_da_tutte_e_due": 30,
+    "accordo": 1.0,
+    "kappa": 1.0,
+    "si_prima": 24,
+    "si_seconda": 24,
+    "non_si_vede_in_una_sola": 0,
+    "diverse": []
+   },
+   "due-voci-di-scrittura": {
+    "giudicati_da_tutte_e_due": 30,
+    "accordo": 0.97,
+    "kappa": 0.93,
+    "si_prima": 16,
+    "si_seconda": 17,
+    "non_si_vede_in_una_sola": 0,
+    "diverse": [
+     "2024/iv-state-of-audio-and-voice-iv-estado-de: no → si"
+    ]
+   }
+  }
  }
 }

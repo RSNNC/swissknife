@@ -1,0 +1,10 @@
+{
+  "sito": "shopify-renaissance",
+  "foto_guardate": 12,
+  "cosa_fa": "Edizione «The Renaissance» di Shopify Editions: una storia a scorrimento che presenta Sidekick, l'esperto AI di Shopify, con immagini d'arte e titoli in serif.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«Sidekick» in c-04 è una sola parola ma misura il 49% della larghezza e il 16% dell'altezza della foto: sotto la metà e sotto un quinto. I titoli in serif (c-07, «Complexity, delegated») sono al 29% della larghezza."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-07", "nota": "titoli e testi in un serif espressivo («Complexity, delegated», «Get Sidekick to build custom apps…») contro etichette e comandi in sans («Custom app generation», «Read help doc», «Start for free»): due famiglie, una con le grazie e una senza."}
+  },
+  "nuovi": []
+}

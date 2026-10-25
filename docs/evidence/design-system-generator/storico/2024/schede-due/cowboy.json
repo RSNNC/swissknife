@@ -1,0 +1,10 @@
+{
+  "sito": "cowboy",
+  "foto_guardate": 12,
+  "cosa_fa": "Vende biciclette elettriche con prova su strada prenotabile, ordine online, leasing e accessori, con un quiz per scegliere il modello e un'iscrizione alla newsletter che si apre subito.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "«Shockingly smooth», due parole larghe circa tre quarti dello schermo, sotto il nome del modello, fanno da titolo della scheda del prodotto"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,57 @@
+{
+  "sito": "wildlife-society",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di un'associazione per la conservazione della fauna selvatica (The Wildlife Society): notizie, riviste revisionate, certificazioni e formazione per professionisti e studenti, con invito a unirsi («Join Our Flock») e a donare.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "La linguetta «DONATE» sul bordo destro sta nello stesso punto in c-01, c-03, c-05, c-06 e c-08 a scorrimento diverso (circa 225 px dal bordo superiore della foto, in ogni foto); sul telefono è la stessa linguetta in t-01 e t-04."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Sotto il testo il fondo è grigio-azzurro (236,239,244 in c-01; 234,237,244 in t-01); le sezioni scure sono verde oliva (39,46,30 in c-03). Nessun crema o color carta."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Titoli in serif e sans regolari; le parole evidenziate sono riquadri piatti dietro il testo, non tratti disegnati a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "«SEE + FILTER ALL NEWS» è una pillola ciano (c-06) e «LEARN MORE» sono pillole con contorno (c-08); le notizie e le foto sono rettangoli con angoli vivi."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "«STRENGTH IN NUMBERS» (tre parole) occupa l'82% della larghezza in c-03, ma è un motto del blocco numeri, non il nome del sito o di una sezione. «The Wildlife Society» è piccolo nel logo e sopra il titolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "Un serif chiaro e grande per i titoli («Development for Professionals & Students», «Join Our Flock.»); una sans piccola per testi, etichette e comandi («TWS Certification», «LEARN MORE», la navigazione)."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "dati",
+      "elemento": "tre numeri in ciano sotto il titolo: 1,033+ professionisti certificati, 16 gruppi di lavoro, 464+ numeri di riviste",
+      "per_la_persona": "vede a colpo d'occhio quanto è grande la società",
+      "foto": "c-03"
+    },
+    {
+      "famiglia": "immagine",
+      "elemento": "foto aerea di una strada ritagliata in un cerchio, al centro della pagina",
+      "per_la_persona": "vede il paesaggio della conservazione come un'immagine piena, senza cornici",
+      "foto": "c-04"
+    },
+    {
+      "famiglia": "testo",
+      "elemento": "citazione in corsivo su foto a tutto schermo, con l'autore e la carica («Aldo Leopold, TWS President 1939–1940»)",
+      "per_la_persona": "legge una voce della storia dell'associazione prima dei contenuti",
+      "foto": "c-05"
+    }
+  ]
+}

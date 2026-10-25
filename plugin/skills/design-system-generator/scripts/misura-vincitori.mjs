@@ -4,7 +4,7 @@
 // colori di fondo, accento dei pulsanti), tipografia (h1, testo, famiglie caricate), dimensioni (altezza dei tasti),
 // impaginazione (pezzi fermi, larghezza dei paragrafi, azione ferma in basso al telefono), movimento (durata delle
 // transizioni, animazioni continue, regole per «riduci il movimento»), icone (piene o a linea).
-// Non sostituisce la visita da persona: misura ciò che si misura. I risultati vanno in `storico.mjs aggrega`.
+// Non sostituisce la visita con i gesti: misura ciò che si misura. I risultati vanno in `storico.mjs aggrega`.
 // Uso: node scripts/misura-vincitori.mjs <siti.json: [{"nome": "...", "url": "..."}]> <cartella dei risultati>
 //      [--finestra] (Chromium con la finestra, per i siti in WebGL che senza non si disegnano)   [--paralleli=2]
 //      [--archivio=AAAAMMGG] (misura la copia della Wayback Machine più vicina a quella data, senza la sua barra: per le

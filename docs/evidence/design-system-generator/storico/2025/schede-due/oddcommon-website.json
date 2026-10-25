@@ -1,0 +1,18 @@
+{
+  "sito": "oddcommon-website",
+  "foto_guardate": 12,
+  "cosa_fa": "È un'agenzia digitale indipendente che presenta il suo lavoro, le competenze, la squadra e le carriere, per chi cerca un partner per la marca.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-03",
+      "nota": "«Since 2021 /», tre parole in un carattere grande che occupa circa l'80% della larghezza dello schermo, è il titolo della scheda sotto il blocco giallo; sul desktop le foto sono vuote e non contano."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-02",
+      "nota": "Il titolo «An independent digital agency» e il testo che spiega sono in una sans grande e larga; «LEARN MORE», «MENU» e «THIS IS US» sono in un monospazio maiuscolo piccolo."
+    }
+  },
+  "nuovi": []
+}

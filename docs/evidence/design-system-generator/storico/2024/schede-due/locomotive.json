@@ -1,0 +1,10 @@
+{
+  "sito": "locomotive",
+  "foto_guardate": 12,
+  "cosa_fa": "Agenzia di design digitale che presenta il proprio nome e i lavori con video a schermo intero, per chi cerca un'agenzia per il proprio brand.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il nome «Locomotive® Digital-first Design Agency», in serif, occupa circa il 59% della larghezza della foto sul video; al limite del criterio, perché è un logotipo."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "serif per il nome e la frase grande; sans per «Work, Agency, Careers, Store», «Let's talk» e il menu."}
+  },
+  "nuovi": []
+}

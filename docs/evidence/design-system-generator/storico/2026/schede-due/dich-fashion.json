@@ -1,0 +1,10 @@
+{
+  "sito": "dich-fashion",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito a schermo scuro con un'immagine pixelata e il comando DISCOVER al centro, testi monospaziati ai lati e una riga in basso («Turn up the volume, baby. The future won't wait.»); le foto non mostrano prodotti né il titolo registrato.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "nelle foto non c'è nessuna parola grande: il titolo registrato («FUTURE MODE OF DICH») non compare; la pagina è nera con un'immagine pixelata e il pulsante DISCOVER."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "si vede una sola voce, monospazio piccolo (DISCOVER, testi laterali, riga in basso): manca un testo grande da confrontare."}
+  },
+  "nuovi": []
+}

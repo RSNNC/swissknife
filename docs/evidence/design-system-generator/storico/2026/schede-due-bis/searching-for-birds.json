@@ -1,0 +1,18 @@
+{
+  "sito": "searching-for-birds",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in un articolo a capitoli («Searching for Birds») che cosa cerca la gente su Google quando cerca uccelli, con grafici di Google Trends e illustrazioni.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo «Searching for Birds», tre parole in un sans leggero, occupa quasi metà della larghezza e più di un quarto dell'altezza della prima schermata, sopra le illustrazioni."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "Titoli e etichette in sans geometrico («PART ONE», «I Am Not a Bird Person») contro il testo che spiega in serif («It's kind of intimidating…»): due famiglie, con le grazie e senza, ognuna con il suo compito."
+    }
+  },
+  "nuovi": []
+}

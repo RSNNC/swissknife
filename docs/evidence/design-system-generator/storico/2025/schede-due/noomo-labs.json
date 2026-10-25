@@ -1,0 +1,10 @@
+{
+  "sito": "noomo-labs",
+  "foto_guardate": 12,
+  "cosa_fa": "Esperienza immersiva con suono in una sola schermata: il titolo «IMMERSE ME IN →» e un pulsante START sopra una sfera, con l'avviso che il suono rende l'esperienza più immersiva.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "«IMMERSE ME IN →», in un condensato nero, occupa circa la metà della larghezza (52%) ed è l'unico titolo della schermata."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "il titolo è un condensato nero e la didascalia in fondo è in monospazio: due famiglie diverse, una per il messaggio e una per l'avviso."}
+  },
+  "nuovi": []
+}

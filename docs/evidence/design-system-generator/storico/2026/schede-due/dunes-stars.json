@@ -1,0 +1,10 @@
+{
+  "sito": "dunes-stars",
+  "foto_guardate": 12,
+  "cosa_fa": "Organizza viaggi di lusso nel deserto dell'Oman (Rub Al Khali) con guide, fuoristrada e campi, per chi cerca un'avventura su misura.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "lo slogan della prima schermata «the adventure of a lifetime», cinque parole su due righe, occupa circa il 70% della larghezza del telefono sopra la foto del fuoristrada"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "titolo largo e sottile («Explore the vastness of the Empty Quarter») contro il paragrafo regolare e stretto («Step into a world…») e i comandi in sans regolare"}
+  },
+  "nuovi": []
+}

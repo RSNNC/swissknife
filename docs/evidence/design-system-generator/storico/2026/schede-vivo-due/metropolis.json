@@ -1,0 +1,10 @@
+{
+  "sito": "metropolis",
+  "foto_guardate": 11,
+  "cosa_fa": "Pagina di «Metropolis Test Drive», un servizio per auto: una scheda bianca su una città grigia, con «See how it works» e «How to sign up» per capire la tecnologia e iscriversi.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«Metropolis Test Drive» sta dentro una scheda: il nome occupa circa il 23% della larghezza del computer (c-02) e circa il 45% di quella del telefono (t-03), sotto la metà."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola grottesca a spaziatura stretta per titolo, testo e tasti; il titolo cambia solo dimensione. Nel conteggio non c'è la foto t-02, che manca dalla cartella."}
+  },
+  "nuovi": []
+}

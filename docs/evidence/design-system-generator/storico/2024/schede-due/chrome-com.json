@@ -1,0 +1,10 @@
+{
+  "sito": "chrome-com",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta Chrome come browser personalizzabile e veloce, con il tasto per scaricarlo e le sezioni su prestazioni, IA e sicurezza, per chi usa il web ogni giorno.",
+  "meccanismi": {
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-05", "nota": "Le etichette piccole in maiuscolo spaziato («GENERATIVE THEMES», «SEARCH GENERATIVE EXPERIENCE») stanno accanto a titoli in testo normale grande, nella stessa famiglia."}
+  },
+  "nuovi": []
+}

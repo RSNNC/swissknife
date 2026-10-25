@@ -10,7 +10,7 @@
    "App Excellence"
   ],
   "progetti_unici": 55,
-  "nelle_schede": "30 progetti di 17 categorie visitati da persona con le schede degli elementi (622 righe); gli altri 25 visitati in una seconda passata, senza schede (progetto-a/design-system docs/ricerca-webby-2026/categorie-complete.md)",
+  "nelle_schede": "30 progetti di 17 categorie visitati con i gesti con le schede degli elementi (622 righe); gli altri 25 visitati in una seconda passata, senza schede (progetto-a/design-system docs/ricerca-webby-2026/categorie-complete.md)",
   "chi_ha_raccolto": "ricerca per il design system progetto-a, 20-21 ottobre 2026; ricalcoli e storico il 25 ottobre 2026",
   "misura": "19 siti dei gruppi di mestiere dei siti (Features & Design, Mobile Features & Design) su 36: quelli con una copia d'archivio non rotta e presa fra un anno prima e 90 giorni dopo l'annuncio dei vincitori (storico/LEGGIMI.md)"
  },
@@ -20,8 +20,8 @@
   "misura-vincitori-archivio"
  ],
  "metodi_descritti": {
-  "schede": "visita da persona e scheda degli elementi (ricerca per progetto-a, 30 vincitori di 17 categorie): qui solo i meccanismi che non si vedono dalle foto",
-  "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2026-04-21, solo per i 6 meccanismi di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
+  "schede": "visita con i gesti e scheda degli elementi (ricerca per progetto-a, 30 vincitori di 17 categorie): qui solo i meccanismi che non si vedono dalle foto",
+  "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2026-04-21, solo per i meccanismi affidabili di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
   "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3) dalla copia d'archivio più vicina al 2026-04-21, giorno del comunicato ufficiale dei vincitori della 30ª edizione («30th Annual Webby Awards Announce 2026 Winners», New York, 21 aprile 2026); siti del gruppo «sito» con copie non rotte"
  },
  "categorie": [
@@ -869,6 +869,27 @@
    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 28"
   },
   {
+   "id": "parola-gigante-come-cartello",
+   "nome": "Parola gigante come cartello del posto",
+   "dimensioni": [
+    "tipografia",
+    "impaginazione"
+   ],
+   "siti": 6,
+   "campione": 30,
+   "categorie": 5,
+   "chi": [
+    "ottografie",
+    "followart",
+    "netflix-ads",
+    "dich-fashion",
+    "the-wildlife-society",
+    "jesko-jets"
+   ],
+   "rilevato": "schede",
+   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 29"
+  },
+  {
    "id": "confronto-in-colonne-allineate",
    "nome": "Confronto in colonne allineate, testate che restano, trattino dove manca",
    "dimensioni": [
@@ -982,35 +1003,11 @@
     "wildlife-society"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
-   "persona": {
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "visita": {
     "siti": 16,
     "campione": 30,
     "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 4"
-   }
-  },
-  {
-   "id": "due-voci-di-scrittura",
-   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
-   "dimensioni": [
-    "tipografia"
-   ],
-   "siti": 5,
-   "campione": 17,
-   "non_si_vede": 2,
-   "chi": [
-    "follow-art",
-    "locomotive-lisa",
-    "lonely-planet-venice",
-    "searching-for-birds",
-    "wildlife-society"
-   ],
-   "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
-   "persona": {
-    "siti": 16,
-    "campione": 30,
-    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 5"
    }
   },
   {
@@ -1031,8 +1028,8 @@
     "wildlife-society"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
-   "persona": {
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "visita": {
     "siti": 9,
     "campione": 30,
     "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 16"
@@ -1055,8 +1052,8 @@
     "searching-for-birds"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
-   "persona": {
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "visita": {
     "siti": 7,
     "campione": 30,
     "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 23"
@@ -1077,34 +1074,39 @@
     "searching-for-birds"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
-   "persona": {
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "visita": {
     "siti": 6,
     "campione": 30,
     "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 27"
    }
   },
   {
-   "id": "parola-gigante-come-cartello",
-   "nome": "Parola gigante come cartello del posto",
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
    "dimensioni": [
-    "tipografia",
-    "impaginazione"
+    "tipografia"
    ],
-   "siti": 3,
+   "siti": 9,
    "campione": 17,
-   "non_si_vede": 2,
+   "non_si_vede": 1,
    "chi": [
-    "chronically-online",
+    "age-of-incarceration",
+    "dunes-stars",
     "follow-art",
-    "iphone-17-pro"
+    "jesko-jets",
+    "locomotive-lisa",
+    "lonely-planet-venice",
+    "reuters-cozy-comfort",
+    "searching-for-birds",
+    "wildlife-society"
    ],
    "rilevato": "schede-da-foto",
-   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
-   "persona": {
-    "siti": 6,
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /tmp/schede-unite-2026-7jkat5hn",
+   "visita": {
+    "siti": 16,
     "campione": 30,
-    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 29"
+    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 5"
    }
   },
   {
@@ -1500,7 +1502,7 @@
   }
  ],
  "lacune": [
-  "I 28 meccanismi che vivono nei gesti si vedono solo con le visite da persona: ci sono solo nel 2026 (ricerca per progetto-a) e diventano confrontabili dal 2027.",
+  "I 29 meccanismi che dalle foto non si contano si vedono solo con le visite con i gesti: ci sono solo nel 2026 (ricerca per progetto-a) e diventano confrontabili dal 2027.",
   "Misure e foto vengono dalla copia d'archivio: su 36 siti, 15 copie sono rotte e 2 si aprivano solo dal vivo, fuori dalla finestra delle date; restano 19. Sulle copie sane archivio e vivo concordano sull'84–100% dei siti per ogni tendenza; la scelta delle copie sane sposta alcune quote fino a 12 punti (taratura in calibrazione/archivio-contro-vivo-2026.json nelle prove, regola del margine in LEGGIMI.md).",
   "Le app restano fuori dal confronto: i loro link portano quasi sempre a pagine di marketing, di agenzie, a video o allo store.",
   "I Webby non pubblicano la motivazione dei singoli premi."
