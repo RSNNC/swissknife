@@ -1,0 +1,169 @@
+{
+ "creato": "storico/calibrazione/accordo-letture.py",
+ "siti": 74,
+ "meccanismi": {
+  "azione-principale-ferma": {
+   "giudicati_da_tutte_e_due": 56,
+   "accordo": 0.93,
+   "kappa": 0.86,
+   "si_prima": 31,
+   "si_seconda": 27,
+   "non_si_vede_in_una_sola": 10,
+   "diverse": [
+    "2024/raw-materials-an-unusual-design-company: si → no",
+    "2024/sculpting-harmony: si → no",
+    "2024/secrets-of-the-elephants: si → no",
+    "2025/rijksmuseum-collection-online: si → no"
+   ]
+  },
+  "fondo-caldo-color-carta": {
+   "giudicati_da_tutte_e_due": 65,
+   "accordo": 0.91,
+   "kappa": 0.7,
+   "si_prima": 10,
+   "si_seconda": 14,
+   "non_si_vede_in_una_sola": 5,
+   "diverse": [
+    "2024/android: no → si",
+    "2024/chrome-com: no → si",
+    "2024/energy-profits-history-making-profits-wo: no → si",
+    "2024/sculpting-harmony: no → si",
+    "2024/the-catch: si → no",
+    "2026/reuters-cozy-comfort: no → si"
+   ]
+  },
+  "segno-fatto-a-mano": {
+   "giudicati_da_tutte_e_due": 67,
+   "accordo": 0.96,
+   "kappa": 0.77,
+   "si_prima": 8,
+   "si_seconda": 7,
+   "non_si_vede_in_una_sola": 2,
+   "diverse": [
+    "2024/gsap: si → no",
+    "2024/secrets-of-the-elephants: no → si",
+    "2025/aw-portfolio: si → no"
+   ]
+  },
+  "tondo-si-tocca-rettangolo-contenuto": {
+   "giudicati_da_tutte_e_due": 56,
+   "accordo": 0.73,
+   "kappa": 0.48,
+   "si_prima": 33,
+   "si_seconda": 22,
+   "non_si_vede_in_una_sola": 12,
+   "diverse": [
+    "2024/a-light-in-the-woods: si → no",
+    "2024/chrome-com: si → no",
+    "2024/google-fonts-redesign: si → no",
+    "2024/google-store: si → no",
+    "2024/iv-state-of-audio-and-voice-iv-estado-de: si → no",
+    "2024/make-a-song-with-suno: si → no",
+    "2024/threads-web: si → no",
+    "2025/laurameroni: no → si",
+    "2025/noomo-labs: si → no",
+    "2025/reown: si → no",
+    "2025/rijksmuseum-collection-online: si → no",
+    "2025/shopify-winter-25-edition: no → si",
+    "2026/chronically-online: si → no",
+    "2026/docusign-brand: si → no",
+    "2026/jesko-jets: si → no"
+   ]
+  },
+  "parola-gigante-come-cartello": {
+   "giudicati_da_tutte_e_due": 53,
+   "accordo": 0.64,
+   "kappa": 0.36,
+   "si_prima": 33,
+   "si_seconda": 14,
+   "non_si_vede_in_una_sola": 17,
+   "diverse": [
+    "2024/a-light-in-the-woods: si → no",
+    "2024/apple-vision-pro: si → no",
+    "2024/energy-profits-history-making-profits-wo: si → no",
+    "2024/google-store: si → no",
+    "2024/gsap: si → no",
+    "2024/iv-state-of-audio-and-voice-iv-estado-de: si → no",
+    "2024/jeff-koons-moon-phases: si → no",
+    "2024/locomotive: si → no",
+    "2024/make-a-song-with-suno: si → no",
+    "2024/secrets-of-the-elephants: si → no",
+    "2025/best-pictures-of-the-year-2024: si → no",
+    "2025/home-of-the-brave: si → no",
+    "2025/kraft-heinz: si → no",
+    "2025/reown: si → no",
+    "2025/sing-sing: si → no",
+    "2026/age-of-incarceration: si → no",
+    "2026/dunes-stars: si → no",
+    "2026/jesko-jets: si → no",
+    "2026/pixis: si → no"
+   ]
+  },
+  "due-voci-di-scrittura": {
+   "giudicati_da_tutte_e_due": 56,
+   "accordo": 0.73,
+   "kappa": 0.5,
+   "si_prima": 36,
+   "si_seconda": 21,
+   "non_si_vede_in_una_sola": 12,
+   "diverse": [
+    "2024/chrome-com: si → no",
+    "2024/energy-profits-history-making-profits-wo: si → no",
+    "2024/google-store: si → no",
+    "2024/gsap: si → no",
+    "2024/iv-state-of-audio-and-voice-iv-estado-de: si → no",
+    "2024/jeff-koons-moon-phases: si → no",
+    "2024/lusion: si → no",
+    "2024/petronas-integrated-report: si → no",
+    "2024/raw-materials-an-unusual-design-company: si → no",
+    "2025/mac-mini: si → no",
+    "2025/pinterest-predicts-2025: si → no",
+    "2025/song-psychic: si → no",
+    "2025/welcome-to-the-sweet-life-of-macaulay-cu: si → no",
+    "2026/chronically-online: si → no",
+    "2026/jesko-jets: si → no"
+   ]
+  }
+ },
+ "seconda_contro_terza": {
+  "siti": 30,
+  "meccanismi": {
+   "tondo-si-tocca-rettangolo-contenuto": {
+    "giudicati_da_tutte_e_due": 23,
+    "accordo": 0.91,
+    "kappa": 0.83,
+    "si_seconda": 10,
+    "si_terza": 12,
+    "non_si_vede_in_una_sola": 5,
+    "diverse": [
+     "2024/iv-state-of-audio-and-voice-iv-estado-de: no → si",
+     "2026/suno: no → si"
+    ]
+   },
+   "parola-gigante-come-cartello": {
+    "giudicati_da_tutte_e_due": 26,
+    "accordo": 0.88,
+    "kappa": 0.65,
+    "si_seconda": 5,
+    "si_terza": 6,
+    "non_si_vede_in_una_sola": 4,
+    "diverse": [
+     "2024/google-store: no → si",
+     "2024/the-magic-and-mastery-of-us-open-champio: si → no",
+     "2026/searching-for-birds: no → si"
+    ]
+   },
+   "due-voci-di-scrittura": {
+    "giudicati_da_tutte_e_due": 24,
+    "accordo": 0.96,
+    "kappa": 0.92,
+    "si_seconda": 13,
+    "si_terza": 14,
+    "non_si_vede_in_una_sola": 6,
+    "diverse": [
+     "2026/age-of-incarceration: no → si"
+    ]
+   }
+  }
+ }
+}

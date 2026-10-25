@@ -1,0 +1,173 @@
+{
+ "nome": "ouraring",
+ "url": "https://ouraring.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://ouraring.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:46:45.483Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 498,
+  "titolo": "Oura Ring. Smart Ring for Fitness, Stress, Sleep & Health.",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 8,
+   "fusioni": 0,
+   "gradienti": 11,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 9,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 8,
+   "schede": 5
+  },
+  "colore": {
+   "fondo": "#f7f1e8",
+   "fondoLuminanza": 0.885,
+   "fondoCaldo": true,
+   "coloriDiFondo": 2,
+   "accento": "#f7f1e8"
+  },
+  "tipografia": {
+   "h1": 96,
+   "testo": 14,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "AkkuratLL",
+    "Editorial New"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 852.546875,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 5579
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 50,
+   "continue": 0,
+   "regoleRidotto": 11
+  },
+  "icone": {
+   "piccole": 30,
+   "aLinea": 0,
+   "piene": 30
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260421074411",
+  "rifiutate": 7,
+  "ritentata": "dopo 3 richieste rifiutate dall'archivio"
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 522,
+  "titolo": "Oura Ring. Smart Ring for Fitness, Stress, Sleep & Health.",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 8,
+   "fusioni": 0,
+   "gradienti": 10,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 7,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 8,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#f7f1e8",
+   "fondoLuminanza": 0.885,
+   "fondoCaldo": true,
+   "coloriDiFondo": 2,
+   "accento": "#4a4741"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 14,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "AkkuratLL",
+    "Editorial New"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 326,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8726
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 33,
+   "continue": 0,
+   "regoleRidotto": 11
+  },
+  "icone": {
+   "piccole": 28,
+   "aLinea": 0,
+   "piene": 28
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260421074411",
+  "rifiutate": 32,
+  "ritentata": "dopo 32 richieste rifiutate dall'archivio"
+ }
+}

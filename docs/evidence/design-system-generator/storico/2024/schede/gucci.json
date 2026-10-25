@@ -1,0 +1,16 @@
+{
+  "sito": "gucci",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di moda: nelle foto si vede soltanto la finestra dei cookie e la scelta del paese, sopra uno sfondo sfocato; la pagina dei prodotti non si vede, quindi non si può dire come guida la persona oltre quella finestra.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "la finestra dei cookie copre il sito e la pagina non scorre in nessuna foto"},
+    "fondo-caldo-color-carta": {"esito": "non si vede", "nota": "il fondo visibile è la finestra bianca e uno sfondo sfocato, non il sito"},
+    "segno-fatto-a-mano": {"esito": "non si vede"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "nota": "nella finestra i pulsanti sono rettangoli; il resto della pagina è coperto"},
+    "parola-gigante-come-cartello": {"esito": "non si vede", "nota": "lettere enormi sullo sfondo, ma sfocate e dietro la finestra: non si legge se fanno da cartello"},
+    "due-voci-di-scrittura": {"esito": "non si vede"}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "prima del sito, una finestra chiede il paese e propone di passare a quello dell'utente", "per_la_persona": "porta alla versione del suo paese prima di vedere il sito", "foto": "c-01"}
+  ]
+}

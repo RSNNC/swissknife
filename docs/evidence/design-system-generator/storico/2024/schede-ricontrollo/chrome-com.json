@@ -1,0 +1,37 @@
+{
+  "sito": "chrome-com",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di presentazione di Chrome con il tasto «Download» sempre a portata: spiega con schede a tema (veloce, AI, sicurezza, personalizzazione) perché usarlo.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«Download» in una barra fissa in alto, nello stesso punto da c-03 a c-08; al telefono «Get Chrome» resta in basso (t-02…t-04)"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "scheda giallo chiaro dietro «Stay on top of tabs»"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "navigazione",
+      "elemento": "pillola fissa in alto (Fast, AI, Safe, Yours, By Google): la voce della sezione corrente si evidenzia mentre si scorre",
+      "per_la_persona": "dice in quale parte della pagina si è e permette di saltare alla sezione successiva",
+      "foto": "c-06"
+    }
+  ]
+}

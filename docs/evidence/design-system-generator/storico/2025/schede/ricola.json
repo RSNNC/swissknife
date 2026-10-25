@@ -1,0 +1,17 @@
+{
+  "sito": "ricola",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta l'azienda svizzera di caramelle alle erbe (oltre 60 prodotti, venduti in 45 mercati) e la sua sostenibilità, con un negozio, per chi scopre il marchio.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-04", "nota": "la barra in cima con le voci, il mercato e il carrello resta ferma mentre si scorre; su telefono menu e carrello restano in alto (t-02, t-03, t-04)"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-04", "nota": "«Learn more» ha un cerchio giallo con la freccia da toccare; le immagini delle schede sono rettangoli smussati senza cerchio"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "«Facts and Figures» e «Milestones» in grande, a larghezza di pagina; su telefono «2023» enorme sopra la foto dell'anno (t-03)"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "dati", "elemento": "i numeri in grande (60, 13, 45, 5, 100) con una riga di testo sotto ciascuno, in griglia", "per_la_persona": "legge i fatti a colpo d'occhio, senza tabelle", "foto": "c-03"},
+    {"famiglia": "navigazione", "elemento": "un indice verticale a destra con tre punti e l'anno attivo (2023, 2014, 1993) che cambia foto e titolo della storia", "per_la_persona": "sceglie l'anno e vede la storia di quell'anno", "foto": "c-05"}
+  ]
+}

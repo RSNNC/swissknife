@@ -1,0 +1,173 @@
+{
+ "nome": "chronically-online",
+ "url": "https://com.manychat.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://com.manychat.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:21:59.118Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1126,
+  "titolo": "Chronically Online Magazine",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 11,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 18,
+   "raggioSchede": 28.8,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ff4b00"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 13.5,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "CoFo Sans Mono",
+    "Rooftop",
+    "Inconsolata"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 54
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 298.84375,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 12138
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 296,
+   "continue": 13,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 21,
+   "aLinea": 0,
+   "piene": 21
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260414173259",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1072,
+  "titolo": "Chronically Online Magazine",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 11,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 20,
+   "raggioSchede": 32,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ff4b00"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 15,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "CoFo Sans Mono",
+    "Rooftop",
+    "Inconsolata"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 60
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 326,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 33021
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 296,
+   "continue": 13,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 21,
+   "aLinea": 0,
+   "piene": 21
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260414173259",
+  "rifiutate": 0
+ }
+}

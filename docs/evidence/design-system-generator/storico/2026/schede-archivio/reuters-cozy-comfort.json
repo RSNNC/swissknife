@@ -1,0 +1,16 @@
+{
+  "sito": "reuters-cozy-comfort",
+  "foto_guardate": 12,
+  "cosa_fa": "Reportage illustrato di Reuters sui videogiochi «cozy»: una scena pixel da scorrere e un testo che riporta una ricerca sul sollievo dallo stress, per chi legge per curiosità.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "non si vede"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "suono", "elemento": "un tasto per accendere il suono, fisso in alto a destra su ogni schermata, oltre a «Turn on sound» nell'eroe", "per_la_persona": "invita ad accendere l'atmosfera sonora prima di leggere", "foto": "c-01"}
+  ]
+}

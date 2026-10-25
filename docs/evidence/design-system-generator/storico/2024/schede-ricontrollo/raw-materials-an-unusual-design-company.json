@@ -1,0 +1,17 @@
+{
+  "sito": "raw-materials-an-unusual-design-company",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta lo studio Raw Materials, «An Unusual Design Company», che progetta prodotti digitali per marchi e leader ambiziosi, con sezioni numerate (Hello, Approach, Work, Talent, Careers, Contact) e casi di clienti.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "la barra a sinistra cambia a ogni sezione e «06 Contact» compare solo in c-01 e c-02, allo stesso scorrimento; nel telefono resta fissa solo la navigazione per sezione."},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-07", "nota": "il fondo dei testi è crema #F4EAE1 (tonalità circa 27°, non bianco), presente in c-04, c-07 e t-03."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "il marchio RM e i titoli sono forme geometriche regolari; nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "comandi (schede della barra, schede in basso nel telefono) e contenuti sono tutti rettangoli arrotondati della stessa forma; le pillole («01», «You are now entering») non sono comandi."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il marchio RM (sigla di Raw Materials) occupa quasi tutta la larghezza della prima foto."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola famiglia grottesca sans per titoli, testi e etichette; cambiano solo peso e grandezza."}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "barra laterale di schede numerate, ognuna di un colore pieno che indica la sezione", "per_la_persona": "dice dove si è e permette di saltare sezione", "foto": "c-01"},
+    {"famiglia": "movimento", "elemento": "il titolo di sezione «You are now entering (Hello) section» con contatore 01/01 resta in cima a ogni passaggio", "per_la_persona": "segna l'ingresso in una nuova parte del racconto", "foto": "c-01"}
+  ]
+}

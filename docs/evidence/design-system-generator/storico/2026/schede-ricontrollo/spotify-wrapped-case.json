@@ -1,0 +1,18 @@
+{
+  "sito": "spotify-wrapped-case",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta, a scorrimento, il lavoro di design di Spotify Wrapped 2025 con storie da sfogliare, risultati e il perché delle scelte visive, per chi vuole capire la campagna.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "il logo «Spotify» in alto compare solo in cima (c-01, t-01); negli scorrimenti (c-03…c-08, t-02…t-04) non resta nessun comando nello stesso punto"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo nero dietro i testi (c-03, c-08, t-03); i pannelli di colore (viola, lime, giallo) sono pieni e saturi, e le card chiare sono mockup illustrati, che non contano"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-06", "nota": "la clessidra e le onde delle card «Your listening age» sono linee continue e irregolari, disegnate a mano libera; anche il tratto rosso della lettera in c-08"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-06", "nota": "«Share this story» è a pillola scura e i punti del carosello sono tondi; le card dei telefoni sono rettangoli con angoli appena arrotondati"},
+    "parola-gigante-come-cartello": {"esito": "non si vede", "nota": "dubbio: la parola illustrata «wrapped» in c-08 è grande (circa tre quarti della larghezza) ma tagliata dal bordo e in un'illustrazione di sezione; «300M ENGAGED USERS» in t-04 è una statistica, non un'insegna"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "dubbio: i numeri e i titoli sono in un display largo e pesante, il testo in grotesk normale; potrebbe essere un'unica famiglia in due larghezze"}
+  },
+  "nuovi": [
+    {"famiglia": "avanzamento", "elemento": "carosello di storie con frecce e puntini sotto ogni scena", "per_la_persona": "dice quante storie ci sono e dove si è", "foto": "c-06"},
+    {"famiglia": "dati", "elemento": "la stessa schermata ripetuta con un numero diverso per ogni età d'ascolto (18, 33, 41, 56, 83)", "per_la_persona": "un risultato personale da condividere", "foto": "c-06"},
+    {"famiglia": "colore", "elemento": "ogni sezione ha un colore pieno di fondo (viola, lime, giallo, rosso) con le schede sopra", "per_la_persona": "cambia il tono di ogni passo senza cambiare schema", "foto": "c-05"}
+  ]
+}

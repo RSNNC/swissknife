@@ -1,0 +1,16 @@
+{
+  "sito": "the-catch",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconto a capitoli in scorrimento («THE CATCH», di Emily Sohn, Long Lead) su una giornata di torneo di pesca femminile e sulla giornalista Virginia Kraft, per lettori di lungo formato.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "la pagina scorre in tutte le foto; nessun comando d'azione resta fermo, solo «MENU» in alto."},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "il fondo dietro il testo è rosa salmone (c-05, circa #E78882) o nero, non carta."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "titoli in serif tipografico e fotografie; nessun tratto disegnato a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "i comandi sono testo («MENU», «PART 01», «Copy Link»); nessun tondo né pillola."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«THE CATCH» in lettere serif alte quanto la prima foto, larghe quasi tutta la larghezza."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "serif grande per il titolo e il testo, sans-serif piccola e maiuscola per «LONG LEAD PRESENTS», «BY EMILY SOHN» e «SCROLL»."}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "foto in cornice che compaiono su fondo nero a scorrimento, in collage libero", "per_la_persona": "accompagna la lettura senza fermarla", "foto": "c-03"}
+  ]
+}

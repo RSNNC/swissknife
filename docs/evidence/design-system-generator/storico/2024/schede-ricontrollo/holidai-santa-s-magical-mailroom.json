@@ -1,0 +1,37 @@
+{
+  "sito": "holidai-santa-s-magical-mailroom",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina d'ingresso a schermo intero per «Santa's Magical Mailroom», blu notte con neve: un solo invito, «START THE MAGIC», e nessun altro contenuto visibile nelle foto.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "il nome «Santa's Magical Mailroom», tre parole, in un logo alto circa il 44% dell'altezza della foto"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "logo in un display decorativo con svolazzi e «START THE MAGIC» in maiuscoletto sans spaziato e piccolo"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "movimento",
+      "elemento": "neve che cade lenta su un fondo blu notte a tutto schermo, sempre attiva",
+      "per_la_persona": "crea l'atmosfera prima di chiedere un gesto",
+      "foto": "c-01"
+    }
+  ]
+}

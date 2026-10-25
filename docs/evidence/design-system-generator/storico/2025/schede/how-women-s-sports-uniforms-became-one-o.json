@@ -1,0 +1,17 @@
+{
+  "sito": "how-women-s-sports-uniforms-became-one-o",
+  "foto_guardate": 12,
+  "cosa_fa": "Articolo di approfondimento su una rivista di salute e fitness, con foto e citazioni; per chi vuole leggere una storia lunga.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo grande in sans grassetto; «SAVE ARTICLE» e i comandi piccoli in maiuscolo; il corpo del testo in serif."}
+  },
+  "nuovi": [
+    {"famiglia": "testo", "elemento": "colonna di lettura stretta al centro; foto e didascalie stanno nella stessa colonna", "per_la_persona": "il testo resta in una riga comoda da leggere", "foto": "c-04"},
+    {"famiglia": "fiducia", "elemento": "fonte delle foto scritta piccola sotto ogni immagine («Getty Images», «Library of Congress»)", "per_la_persona": "chi legge sa da dove viene l'immagine", "foto": "c-08"}
+  ]
+}

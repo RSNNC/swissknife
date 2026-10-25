@@ -1,0 +1,364 @@
+{
+ "edizione": 2025,
+ "tipo": "Websites and Mobile Sites",
+ "raccolto": "2026-10-25, ricercatore vibe-next:research (Haiku), dalla galleria ufficiale (?years=1) e dalle 40 schede aperte",
+ "note": [
+  "22 categorie: 17 in Features & Design, uguali a quelle del 2026; 5 in Mobile Features & Design con il suffisso «(Mobile Features)».",
+  "«Best Mobile User Interface (Mobile Features)» c'è nel 2025 (e nel 2024) ma non nel 2026; «Mobile Innovation & Emerging Tech» c'è solo dal 2026.",
+  "La pagina ufficiale delle categorie letta il 25/10/2026 è quella della 31ª edizione (2027): segna come nuove «Best Digital Storytelling» e «Best Visual Design - Innovation». Non riguardano il 2025 né il 2026.",
+  "Le righe con «Webby Winner + People's Voice Winner» sono una scheda sola con i due premi. I link «View the work» non sono stati aperti dal ricercatore."
+ ],
+ "vincitori": [
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Data Visualization",
+   "premio": "Webby Winner",
+   "progetto": "NBC Big Board - Powering Data Journalism",
+   "autore": "Code and Theory",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-data-visualization/338330/nbc-big-board---powering-data-journalism",
+   "lavoro": "https://vimeo.com/1046518435"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Data Visualization",
+   "premio": "People's Voice Winner",
+   "progetto": "10 Years of Wrapped",
+   "autore": "Spotify",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-data-visualization/338531/10-years-of-wrapped",
+   "lavoro": "https://ourcasestudy.byspotify.com/wrapped-10year"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Home Page",
+   "premio": "Webby Winner",
+   "progetto": "AW Portfolio",
+   "autore": "Antoine Wodniack",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-home-page/332383/aw-portfolio",
+   "lavoro": "https://wodniack.dev"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Home Page",
+   "premio": "People's Voice Winner",
+   "progetto": "YOU=US",
+   "autore": "Locomotive",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-home-page/332472/youus",
+   "lavoro": "https://destigmatize.ca/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Individual Editorial Feature - Ind/Brand/Org",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "LMI: The Vincent van Gogh Experience",
+   "autore": "OddCommon",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-individual-editorial-feature-indbrandorg/336324/lmi-the-vincent-van-gogh-experience",
+   "lavoro": "https://elimar.lmigroupintl.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Individual Editorial Feature - Media Company",
+   "premio": "Webby Winner",
+   "progetto": "Home of the Brave",
+   "autore": "Long Lead & Decimal Studios",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-individual-editorial-feature-media-company/323606/home-of-the-brave",
+   "lavoro": "https://homeofthebrave.longlead.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Individual Editorial Feature - Media Company",
+   "premio": "People's Voice Winner",
+   "progetto": "Welcome to the Sweet Life of Macaulay Culkin and Brenda Song",
+   "autore": "Cosmopolitan Magazine",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-individual-editorial-feature-media-company/340509/welcome-to-the-sweet-life-of-macaulay-culkin-and-brenda-song",
+   "lavoro": "https://www.cosmopolitan.com/entertainment/celebs/a63361017/macaulay-culkin-brenda-song-couple-interview-2025/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Navigation/Structure",
+   "premio": "Webby Winner",
+   "progetto": "Reown",
+   "autore": "Not a Number",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-navigationstructure/324151/reown",
+   "lavoro": "http://reown.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Navigation/Structure",
+   "premio": "People's Voice Winner",
+   "progetto": "Ricola",
+   "autore": "DEPT®",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-navigationstructure/333037/ricola",
+   "lavoro": "https://www.ricola.com/en-gb/discover/our-story/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Practices",
+   "premio": "Webby Winner",
+   "progetto": "OddCommon Website",
+   "autore": "OddCommon",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-practices/336323/oddcommon-website",
+   "lavoro": "http://oddcommon.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Practices",
+   "premio": "People's Voice Winner",
+   "progetto": "Google Store",
+   "autore": "BASIC/DEPT®",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-practices/333023/google-store",
+   "lavoro": "https://store.google.com/?hl=en-US"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Trend, Insights or Impact Report",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Pinterest Predicts 2025",
+   "autore": "Pinterest",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-trend-insights-or-impact-report/334277/pinterest-predicts-2025",
+   "lavoro": "http://pinterestpredicts.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of AI",
+   "premio": "Webby Winner",
+   "progetto": "Shopify Winter '25 Edition",
+   "autore": "Shopify",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-ai/331432/shopify-winter-25-edition",
+   "lavoro": "https://www.shopify.com/ca/editions/winter2025/tv"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of AI",
+   "premio": "People's Voice Winner",
+   "progetto": "Noomo Beat",
+   "autore": "Noomo Agency",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-ai/324858/noomo-beat",
+   "lavoro": "https://beat.noomoagency.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Animation or Motion Graphics",
+   "premio": "Webby Winner",
+   "progetto": "LMI: The Vincent van Gogh Experience",
+   "autore": "OddCommon",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/336324/lmi-the-vincent-van-gogh-experience",
+   "lavoro": "https://elimar.lmigroupintl.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Animation or Motion Graphics",
+   "premio": "People's Voice Winner",
+   "progetto": "Noomo Labs",
+   "autore": "Noomo Agency",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/324856/noomo-labs",
+   "lavoro": "https://labs.noomoagency.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Photography",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Best Pictures of the Year 2024",
+   "autore": "National Geographic",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-photography/327039/best-pictures-of-the-year-2024",
+   "lavoro": "https://www.nationalgeographic.com/photography/graphics/pictures-of-the-year-2024"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Video or Moving Image",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Into the Amazon",
+   "autore": "National Geographic (Gladeye)",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-use-of-video-or-moving-image/324928/into-the-amazon",
+   "lavoro": "https://www.nationalgeographic.com/into-the-amazon/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best User Experience",
+   "premio": "Webby Winner",
+   "progetto": "Dropbox Brand Website",
+   "autore": "Dropbox",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-user-experience/333662/dropbox-brand-website",
+   "lavoro": "https://brand.dropbox.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best User Experience",
+   "premio": "People's Voice Winner",
+   "progetto": "10 Years of Wrapped",
+   "autore": "Spotify",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-user-experience/338531/10-years-of-wrapped",
+   "lavoro": "https://ourcasestudy.byspotify.com/wrapped-10year"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best User Interface",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Rijksmuseum Collection Online",
+   "autore": "Fabrique & Q42",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-user-interface/333807/rijksmuseum-collection-online",
+   "lavoro": "https://www.rijksmuseum.nl/en/collection"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Visual Design - Aesthetic",
+   "premio": "Webby Winner",
+   "progetto": "Immersive Garden",
+   "autore": "Immersive Garden",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-visual-design-aesthetic/333859/immersive-garden",
+   "lavoro": "https://www.immersive-g.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Visual Design - Aesthetic",
+   "premio": "People's Voice Winner",
+   "progetto": "LMI: The Vincent van Gogh Experience",
+   "autore": "OddCommon",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-visual-design-aesthetic/336324/lmi-the-vincent-van-gogh-experience",
+   "lavoro": "https://elimar.lmigroupintl.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Visual Design - Function",
+   "premio": "Webby Winner",
+   "progetto": "Bézier",
+   "autore": "Build in Amsterdam",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-visual-design-function/324140/bzier",
+   "lavoro": "https://bezier.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Visual Design - Function",
+   "premio": "People's Voice Winner",
+   "progetto": "iMac",
+   "autore": "Apple",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-visual-design-function/332645/imac",
+   "lavoro": "https://www.apple.com/imac/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Writing (Editorial)",
+   "premio": "Webby Winner",
+   "progetto": "Pat Tillman: The Battle Within",
+   "autore": "ESPN",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-writing-editorial/326815/pat-tillman-the-battle-within",
+   "lavoro": "https://www.espn.com/espn/feature/story/_/id/41849751/pat-tillman-friendly-fire-death-20-years-trauma-platoon"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Writing (Editorial)",
+   "premio": "People's Voice Winner",
+   "progetto": "How Women's Sports Uniforms Became One Of The Biggest Controversies At The 2024 Paris Olympics",
+   "autore": "Women's Health",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/best-writing-editorial/324919/how-womens-sports-uniforms-became-one-of-the-biggest-controversies-at-the-2024-paris-olympics",
+   "lavoro": "https://www.womenshealthmag.com/fitness/a61084678/womens-olympic-uniforms-nike-controversy/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Technical Achievement",
+   "premio": "Webby Winner",
+   "progetto": "Noomo Labs",
+   "autore": "Noomo Agency",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/technical-achievement/324856/noomo-labs",
+   "lavoro": "https://labs.noomoagency.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Technical Achievement",
+   "premio": "People's Voice Winner",
+   "progetto": "SIGNS",
+   "autore": "HELLO MONDAY/DEPT® & Nvidia",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/features-design/technical-achievement/342885/signs",
+   "lavoro": "https://sweetjellybeans.com/award-cases/signs/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile User Experience (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Sing Sing",
+   "autore": "27b",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/326399/sing-sing",
+   "lavoro": "https://singsing.movie"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile User Experience (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Song Psychic",
+   "autore": "Spotify",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/338529/song-psychic",
+   "lavoro": "https://ourcasestudy.byspotify.com/songpsychic"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile User Interface (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Flow Studio",
+   "autore": "Flow Studio",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-interface-mobile-features/327285/flow-studio",
+   "lavoro": "http://justgowiththeflow.com"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile User Interface (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "LAURAMERONI",
+   "autore": "Vergani&Gasco",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-user-interface-mobile-features/340382/laurameroni",
+   "lavoro": "https://www.laurameroni.com/en"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile Visual Design - Aesthetic (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Synthetic Theatre",
+   "autore": "Daniele Buffa",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-aesthetic-mobile-features/328658/synthetic-theatre",
+   "lavoro": "https://www.synthetictheatre.com/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile Visual Design - Aesthetic (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Good Things Vending",
+   "autore": "Good Things Vending & Secco Studio",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-aesthetic-mobile-features/333783/good-things-vending",
+   "lavoro": "http://goodthingsvending.com"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile Visual Design - Function (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Mac mini",
+   "autore": "Apple",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-function-mobile-features/332646/mac-mini",
+   "lavoro": "https://www.apple.com/mac-mini/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile Visual Design - Function (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Google Store",
+   "autore": "BASIC/DEPT®",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-function-mobile-features/333023/google-store",
+   "lavoro": "https://store.google.com/?hl=en-US"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Responsive/Adaptive Design for Mobile (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Dropbox Brand Website",
+   "autore": "Dropbox",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-responsiveadaptive-design-for-mobile-mobile-features/333662/dropbox-brand-website",
+   "lavoro": "https://brand.dropbox.com/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Responsive/Adaptive Design for Mobile (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Kraft Heinz",
+   "autore": "Kraft Heinz - Digital Experience",
+   "scheda": "https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-responsiveadaptive-design-for-mobile-mobile-features/338281/kraft-heinz",
+   "lavoro": "https://www.kraftheinz.com/en-us/"
+  }
+ ]
+}

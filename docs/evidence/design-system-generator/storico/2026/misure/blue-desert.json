@@ -1,0 +1,161 @@
+{
+ "nome": "blue-desert",
+ "url": "http://thebluedesert.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:13:41.283Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 119,
+  "titolo": "The Blue Desert",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#003a6f",
+   "fondoLuminanza": 0.042,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 21,
+   "testo": null,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "OT Jubilee Diamond",
+    "Hasthon"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 19,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 1,
+   "aLinea": 0,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 55,
+  "titolo": "The Blue Desert",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#003a6f",
+   "fondoLuminanza": 0.042,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 12,
+   "testo": 24,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "OT Jubilee Diamond",
+    "Hasthon"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 320.40625,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ }
+}

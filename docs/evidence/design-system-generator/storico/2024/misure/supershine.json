@@ -1,0 +1,172 @@
+{
+ "nome": "supershine",
+ "url": "https://supershine.design",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://supershine.design"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T11:47:35.310Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1498,
+  "titolo": "SUPERSHINE - Clearing skies with beautiful design!",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#efefef"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 16,
+   "famiglieCaricate": 6,
+   "famiglie": [
+    "obviously-compressed",
+    "obviously-condensed",
+    "obviously-narrow",
+    "obviously",
+    "obviously-wide",
+    "obviously-extended"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 21
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 1440,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 16328
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 64,
+   "continue": 30,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 5,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240422223207",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 980,
+  "nodi": 0,
+  "titolo": "",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": null,
+   "famiglieCaricate": 0,
+   "famiglie": []
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 2120
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": null,
+  "rifiutate": 0
+ }
+}

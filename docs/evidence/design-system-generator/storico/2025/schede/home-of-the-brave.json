@@ -1,0 +1,16 @@
+{
+  "sito": "home-of-the-brave",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconto video in sette capitoli («Part I» a «Part VII») aperto da un titolo a tutto schermo; per chi vuole guardare una storia a puntate, con crediti e iscrizione.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-03", "nota": "«Skip Intro» in basso al centro, nello stesso punto in t-03 e t-04 mentre il video scorre; è l'unica azione fissa."},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-01", "nota": "fondo crema chiaro intorno alle lettere del titolo nei fotogrammi del computer."},
+    "segno-fatto-a-mano": {"esito": "non si vede"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-03", "nota": "il tasto play è un tondo sopra il video; il video è un rettangolo."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«HOME OF THE BRAVE» in lettere enormi che riempiono la schermata, anche sul telefono (t-01)."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo enorme in carattere stretto; menu e comandi piccoli in maiuscolo («CREDITS», «SUBSCRIBE»)."}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "il titolo gigante scorre a lettere mentre si scorre: ogni fotogramma ne mostra un pezzo diverso", "per_la_persona": "lo scorrimento fa avanzare il racconto", "foto": "c-02"}
+  ]
+}

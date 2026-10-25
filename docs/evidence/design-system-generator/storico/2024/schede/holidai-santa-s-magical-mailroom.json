@@ -1,0 +1,14 @@
+{
+  "sito": "holidai-santa-s-magical-mailroom",
+  "foto_guardate": 12,
+  "cosa_fa": "Una schermata d'ingresso con neve che cade, il logo Santa's Magical Mailroom e un solo tasto, START THE MAGIC, per entrare nell'esperienza.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-01", "nota": "START THE MAGIC è l'unico tasto, in basso al centro, nello stesso punto in tutte e quattro le schermate del telefono"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "il tasto d'ingresso è un tondo con un fungo, sopra la scritta START THE MAGIC"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il logo SANTA'S MAGICAL MAILROOM occupa gran parte della schermata, al centro, come insegna"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "il logo grande e ornato in alto; sotto, piccolo e spaziato in maiuscolo, il comando START THE MAGIC"}
+  },
+  "nuovi": []
+}

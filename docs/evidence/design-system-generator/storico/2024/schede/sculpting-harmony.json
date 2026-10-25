@@ -1,0 +1,16 @@
+{
+  "sito": "sculpting-harmony",
+  "foto_guardate": 12,
+  "cosa_fa": "Una storia a scorrimento sul Walt Disney Concert Hall di Frank Gehry, raccontata con voce narrante, musica e disegni a mano, per chi vuole capire come nasce un'architettura.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-01", "nota": "solo sul telefono: la barra in alto con «SOUND ● ON» e «[MENU]» resta ferma a ogni scorrimento (t-01…t-04); è l'unico comando fisso, e il sito chiede di accendere il suono"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-01", "nota": "linee nere sottili e curve, disegnate come un tratto di penna su fondo arancio, che si ridisegnano a ogni fotogramma"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "il titolo «SCULPTING HARMONY» in lettere nere compresse occupa tutta la larghezza del telefono sul fondo arancio"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-01", "nota": "titolo gigante in maiuscolo; testo narrativo in serif piccolo; «SOUND ON» e «[MENU]» in maiuscolo piccolo come comandi"}
+  },
+  "nuovi": [
+    {"famiglia": "suono", "elemento": "un interruttore «SOUND ● ON» sempre in alto a destra, con l'invito «For the best experience, turn your sound on» sotto la narrazione", "per_la_persona": "dice che l'esperienza è pensata con l'audio e lascia accenderlo o spegnerlo con un tocco", "foto": "c-01"}
+  ]
+}

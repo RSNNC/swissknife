@@ -1,0 +1,171 @@
+{
+ "nome": "chrome-com",
+ "url": "https://www.google.com/chrome/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://www.google.com/chrome/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T12:23:32.966Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 836,
+  "titolo": "Google Chrome - The Fast & Secure Web Browser Built to be Yours",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 5,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 3
+  },
+  "forme": {
+   "pulsanti": 6,
+   "quotaPillole": 0.83,
+   "raggioPulsanti": 4,
+   "raggioSchede": 24,
+   "schede": 17
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 6,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": 18,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Google Sans",
+    "Google Sans Text"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 42
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 486,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 12637
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 182,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 45,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424000704",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 799,
+  "titolo": "Google Chrome - The Fast & Secure Web Browser Built to be Yours",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 5,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 3
+  },
+  "forme": {
+   "pulsanti": 6,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 24,
+   "schede": 18
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 5,
+   "accento": "#1a73e8"
+  },
+  "tipografia": {
+   "h1": 48,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Google Sans",
+    "Google Sans Text"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 310,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 11487
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 178,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 52,
+   "aLinea": 0,
+   "piene": 5
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424000704",
+  "rifiutate": 0
+ }
+}

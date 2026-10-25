@@ -1,0 +1,32 @@
+{
+  "sito": "the-spark",
+  "foto_guardate": 12,
+  "cosa_fa": "Esperienza web immersiva a scorrimento su un pacchetto di dati da scaricare («Press & hold to start»): nelle foto archiviate si vede solo il caricamento, e su telefono un avviso chiede uno schermo più grande.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede",
+      "nota": "nelle foto solo la schermata di caricamento o l'avviso di schermo piccolo; la pagina non scorre"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "non si vede",
+      "nota": "nelle foto solo la schermata di caricamento o l'avviso di schermo piccolo; la pagina non scorre"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "non si vede",
+      "nota": "nelle foto solo la schermata di caricamento o l'avviso di schermo piccolo; la pagina non scorre"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "nota": "nelle foto solo la schermata di caricamento o l'avviso di schermo piccolo; la pagina non scorre"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede",
+      "nota": "nelle foto solo la schermata di caricamento o l'avviso di schermo piccolo; la pagina non scorre"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "nota": "nelle foto solo la schermata di caricamento o l'avviso di schermo piccolo; la pagina non scorre"
+    }
+  },
+  "nuovi": []
+}

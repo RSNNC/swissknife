@@ -1,0 +1,17 @@
+{
+  "sito": "chronically-online",
+  "foto_guardate": 12,
+  "cosa_fa": "Rivista online di articoli sulla cultura dei creator e dei social, con una copertina a scorrimento e un indice di schede illustrate, per chi vuole leggere come funziona il web.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "in alto c'è una barra fissa con HOME, logo e menu, ma porta solo la navigazione; nessuna azione di pagina sta sempre nello stesso posto (READ NOW è sulla copertina)"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo nero in tutte le foto, desktop e telefono"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "illustrazioni e collage digitali, nessun segno a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-02", "nota": "READ NOW è una pillola bianca sopra la copertina; le schede sono rettangoli arrotondati di contenuto"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "CHRONICALLY ONLINE in maiuscolo grande al centro della pagina iniziale, come nome del posto"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "il titolo grande in maiuscolo convive con i nomi degli autori in piccolo, grigio e in maiuscolo sotto le schede"}
+  },
+  "nuovi": [
+    {"famiglia": "colore", "elemento": "un'etichetta blu FEATURED con l'icona del globo sulle schede in evidenza", "per_la_persona": "indica quali pezzi sono in evidenza senza bisogno di leggere", "foto": "c-04"},
+    {"famiglia": "risposta", "elemento": "la scheda sotto il puntatore si alza dentro un riquadro grigio scuro", "per_la_persona": "conferma che la scheda si può aprire prima di toccarla", "foto": "c-04"}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "sito": "android",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di Android che presenta il sistema e i telefoni con foto grandi, schede di prodotto con prezzo e pulsanti «Shop now».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "foto": "c-04",
+      "nota": "«Shop phones» sta nella barra in cima solo in c-01 e c-03; da c-04 a c-08 la pagina scorre e la barra non compare: nessun comando d'azione resta fermo. Nella versione telefono la barra ha solo ricerca e menu; il riquadro fisso «Get Started» in basso (t-01…t-04) è un sondaggio di terzi sopra la pagina, non un'azione del sito."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "Il testo «Galaxy S24 Ultra» e il prezzo stanno su una scheda crema/giallo chiaro (anche in t-04)."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Il robot verde è una figura regolare; titoli e pulsanti sono tipo sans pulito, nessun tratto disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "foto": "c-07",
+      "nota": "I comandi sono a pillola («Shop phones», «See all phones», «Shop now» con contorno). I contenuti sono rettangoli con angoli ben arrotondati (hero in c-04, schede in c-07): non sono né vivi né appena arrotondati, quindi il criterio non si applica in modo pulito."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Le parole grandi sono frasi di più di tre parole («Android lets you do you.», «Create your own Android Bot.»). Il nome «Android» nella barra è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-08",
+      "nota": "Il sito usa una sola famiglia sans per titoli, testi e comandi. L'unica altra famiglia è il sondaggio di terzi in t-01…t-04, che non è scelta del sito."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "colore",
+      "elemento": "ogni telefono ha la sua scheda di colore pastello (crema, menta, lavanda, azzurro)",
+      "per_la_persona": "riconosce il modello a colpo d'occhio e lo distingue dagli altri",
+      "foto": "c-07"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "sito": "chronically-online",
+  "foto_guardate": 12,
+  "cosa_fa": "Raccoglie pezzi di autori diversi in schede con immagine e titolo, da scorrere e aprire, con un carosello di copertine in cima.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "la barra in alto a pillola (c-01…c-08) resta nello stesso punto, ma contiene solo «HOME», il logo e il menu: nessun comando d'azione"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo nero dietro i testi (c-03, t-02); le immagini colorate delle schede non sono fondo di testo"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "gli scarabocchi gialli (c-03, t-03) sono dentro le immagini delle schede, non nell'interfaccia; linee e pillole dell'interfaccia sono regolari"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "«READ NOW» e le etichette «FEATURED» sono a pillola, ma anche le schede hanno angoli molto arrotondati (c-03, c-04): stessa forma"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-02", "nota": "«CHRONICALLY ONLINE», due parole, è largo circa il 76% della foto del telefono ed è il nome del sito, sopra le schede"},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "un solo carattere monospaziato per titoli, autori e corpo; cambiano solo la grandezza e il maiuscolo"}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "barra in alto a pillola con «HOME», il globo e il menu, sempre visibile", "per_la_persona": "tornare all'inizio o al menu da ogni punto della pagina", "foto": "c-05"},
+    {"famiglia": "forma", "elemento": "schede quadrate con angoli molto arrotondati e una piccola etichetta blu «FEATURED»", "per_la_persona": "distingue i pezzi in evidenza senza cambiare la griglia", "foto": "c-04"},
+    {"famiglia": "tipografia", "elemento": "un solo carattere monospaziato per titoli, autori e corpo", "per_la_persona": "dà un tono da archivio o da terminale, coerente in tutto il sito", "foto": "t-02"}
+  ]
+}

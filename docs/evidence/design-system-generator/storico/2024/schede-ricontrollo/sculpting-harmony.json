@@ -1,0 +1,51 @@
+{
+  "sito": "sculpting-harmony",
+  "foto_guardate": 12,
+  "cosa_fa": "Storia a scorrimento sul progetto di Frank Gehry per la Walt Disney Concert Hall, con narrazione di Frank Gehry e musica eseguita dalla LA Phil.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "foto": "t-02",
+      "nota": "Sul telefono la pagina scorre (t-01…t-04) e nella barra fissa restano solo «SOUND ON» e «[MENU]», nessun comando d'azione. Sul computer c-01…c-08 mostrano solo il caricamento («INITIALIZING…») con le linee disegnate."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il fondo dietro il testo «This story features narration…» è arancio chiaro e pieno (anche in t-01). È molto saturo, non carta: il criterio conta tinta e chiarezza, quindi lo segno come caldo."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Linee nere a tratto irregolare e spessore variabile, disegnate come a mano libera, sopra il fondo arancio."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "foto": "t-01",
+      "nota": "Non si vedono pulsanti a pillola né schede o riquadri: i comandi sono scritte («SOUND ON», «[MENU]») e il contenuto è testo e titolo."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "«SCULPTING HARMONY» in blocchi neri occupa quasi tutta la larghezza e circa metà dell'altezza del telefono; sono due parole, il nome della storia."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "Titolo in un sans pesante e compresso, grande; testo di racconto in serif; etichette e comandi («SOUND ON», «[MENU]») in monospaziato piccolo."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "suono",
+      "elemento": "invito a «turn your sound on» scritto sotto il titolo del caricamento",
+      "per_la_persona": "chiede di accendere l'audio prima di cominciare la narrazione",
+      "foto": "c-01"
+    },
+    {
+      "famiglia": "movimento",
+      "elemento": "le linee disegnate si spostano e cambiano mentre la pagina carica",
+      "per_la_persona": "il tempo di attesa diventa qualcosa da guardare",
+      "foto": "c-02"
+    }
+  ]
+}

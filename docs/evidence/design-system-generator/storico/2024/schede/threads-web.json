@@ -1,0 +1,16 @@
+{
+  "sito": "threads-web",
+  "foto_guardate": 12,
+  "cosa_fa": "Mostra il profilo pubblico di Threads, con i post, le risposte e i Mi piace, e il pulsante Log In per entrare nel social.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "barra in alto con «Log In» e le icone: resta ferma mentre il feed scorre sotto"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-04", "nota": "frecce ← e → in tondi grigi; i post sono rettangoli di contenuto"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "dati", "elemento": "sotto ogni post, il numero di risposte e di Mi piace", "per_la_persona": "vede quanto un post è seguito prima di leggerlo", "foto": "c-01"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sito": "sing-sing",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta il film «Sing Sing» con storie a schermo intero (mini documentario, trailer, biglietti «Get Tickets NOW!»), per chi vuole vederlo al cinema.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-04", "nota": "«GET TICKETS ↗» e «MENU» restano in alto a destra su ogni schermata, anche scorrendo; sul telefono (t-01…t-04) stesso posto"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-05", "nota": "«Get Tickets NOW!» occupa la larghezza dello schermo in lettere condensate; «Watch Mini Doc» e «Watch: Trailer» sono titoli giganti sopra il video"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titoli grandi e condensati per il messaggio; piccole maiuscole per i dati («NOW PLAYING EVERYWHERE», «X/Twitter», «Instagram»)"}
+  },
+  "nuovi": [
+    {"famiglia": "avanzamento", "elemento": "quattro segmenti sottili in basso indicano la storia attiva, con PREV e NEXT ai lati", "per_la_persona": "sa quante storie ci sono e dove si trova", "foto": "t-01"},
+    {"famiglia": "immagine", "elemento": "ogni storia è un'immagine a tutto schermo con il titolo sovrapposto in basso a sinistra", "per_la_persona": "legge il titolo sopra il video senza perdere la scena", "foto": "c-07"}
+  ]
+}

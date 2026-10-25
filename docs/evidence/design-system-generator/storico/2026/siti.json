@@ -1,0 +1,376 @@
+[
+ {
+  "nome": "aether1",
+  "url": "https://www.aether1.ai/",
+  "gruppo": "sito",
+  "qualita": "parziale",
+  "nota_qualita": "scena 3D ferma, lo scorrimento non cambia niente",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "affinity-studio",
+  "url": "https://www.affinity.studio/",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "nota_qualita": "«Please update your browser» nella copia",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "age-of-incarceration",
+  "url": "https://age-of-incarceration.longlead.com/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "bandlab",
+  "url": "https://www.bandlab.com/",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "beats-mobile",
+  "url": "https://www.beats-experience.com/",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "bedtime-donations",
+  "url": "https://bedtime-donations.com/casefilm.html",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "beeble",
+  "url": "https://app.beeble.ai/home",
+  "gruppo": "app",
+  "qualita": "rotta",
+  "nota_qualita": "«Something went wrong» nella copia",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "blue-desert",
+  "url": "http://thebluedesert.com/",
+  "gruppo": "sito",
+  "qualita": "parziale",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "bruno-simon",
+  "url": "https://bruno-simon.com/",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "chase",
+  "url": "https://www.chase.com/digital/mobile-banking",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "chrome-enterprise",
+  "url": "https://chromeenterprise.google/intl/en_us/download/",
+  "gruppo": "altro",
+  "nota": "Websites and Mobile Sites › General (Web Services & Applications): fuori dai gruppi di mestiere",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "chronically-online",
+  "url": "https://com.manychat.com/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "cosmos",
+  "url": "https://www.cosmos.so/",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "dich-fashion",
+  "url": "https://dich-fashion.webflow.io/",
+  "gruppo": "sito",
+  "qualita": "parziale",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "docusign-brand",
+  "url": "https://brand.docusign.com/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "dunes-stars",
+  "url": "https://www.dunesandstars.com/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "foam-talent",
+  "url": "https://www.foam.org/talent-2024",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "follow-art",
+  "url": "https://follow.art/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "google-cloud",
+  "url": "https://cloud.google.com/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "google-store",
+  "url": "https://store.google.com/?ucbcb=1&hl=en-US",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "igloo",
+  "url": "https://www.igloo.inc/",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "iphone-17-pro",
+  "url": "https://www.apple.com/iphone-17-pro/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "jesko-jets",
+  "url": "https://jeskojets.com/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "keebler-elves",
+  "url": "https://openformagic.com/elfudge",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "nota_qualita": "controllo dell'età",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "krisp-dev",
+  "url": "https://krisp.ai/developers/",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "ladygaga",
+  "url": "https://www.ladygaga.com/",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "lalal",
+  "url": "https://www.lalal.ai/",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "locomotive-lisa",
+  "url": "https://locomotive.ca/en",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "lonely-planet-venice",
+  "url": "https://www.lonelyplanet.com/articles/venice-overtourism",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "luna-writes",
+  "url": "http://www.lunawrites.ai/",
+  "gruppo": "app",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "metropolis",
+  "url": "https://testdrive.metropolis.io/",
+  "gruppo": "altro",
+  "nota": "Websites and Mobile Sites › General (Web Services & Applications): fuori dai gruppi di mestiere",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "natgeo-boteti",
+  "url": "https://www.nationalgeographic.com/photography/pictures-of-the-year-2025/graphics/day-to-night-stephen-wilkes",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "nota_qualita": "finestra dell'abbonamento sopra tutta la pagina",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "natgeo-poy-hub",
+  "url": "https://www.nationalgeographic.com/photography/graphics/hub-2025-pictures-of-the-year",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "netflix-ads",
+  "url": "https://advertising.netflix.com/en-us",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "operator",
+  "url": "https://www.fun-and-awe.io/operator",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "ottografie",
+  "url": "https://www.ottografie.nl/",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "oura-case",
+  "url": "https://45103872.hs-sites.com/a-more-intuitive-oura-app",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "ouraring",
+  "url": "https://ouraring.com/",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "pentagram-archive",
+  "url": "https://www.pentagram.com/archive",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "nota_qualita": "copia senza stile",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "pinterest-predicts",
+  "url": "https://business.pinterest.com/pinterest-predicts/",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "pixis",
+  "url": "https://pixis.ai/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "nota_qualita": "copia d'archivio con l'errore 500 del sito: misurato il sito vivo",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "reuters-cozy-comfort",
+  "url": "https://www.reuters.com/graphics/VIDEO-GAMES/MENTAL-HEALTH/akpeewkqgpr/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "searching-for-birds",
+  "url": "https://searchingforbirds.visualcinnamon.com/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "shopify-renaissance",
+  "url": "https://www.shopify.com/editions/winter2026",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "signs-ai",
+  "url": "https://signs-ai.com/",
+  "gruppo": "app",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "special-olympics-app",
+  "url": "https://wwt-special-olympics-usagames2026.app/",
+  "gruppo": "app",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "spotify-wrapped-case",
+  "url": "https://ourcasestudy.byspotify.com/2025wrapped",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "suno",
+  "url": "https://suno.com/",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "the-spark",
+  "url": "https://spark.thedigitalpanda.com",
+  "gruppo": "sito",
+  "qualita": "parziale",
+  "nota_qualita": "schermata d'avvio, lo scorrimento non cambia niente",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "the-way",
+  "url": "https://www.thewayapp.com/",
+  "gruppo": "app",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "wildlife-society",
+  "url": "https://wildlife.org",
+  "gruppo": "sito",
+  "qualita": "buona",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ },
+ {
+  "nome": "wwf-blue-corridors",
+  "url": "https://bluecorridors.org/",
+  "gruppo": "sito",
+  "qualita": "rotta",
+  "qualita_guardata": "2026-10-25, a occhio sulle foto c-01, c-03, c-05, c-07, t-01 della copia d'archivio più vicina al 21/4/2026 (misure-archivio); non riguarda la misura dal vivo"
+ }
+]

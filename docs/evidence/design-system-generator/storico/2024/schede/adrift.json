@@ -1,0 +1,16 @@
+{
+  "sito": "adrift",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in scorrimento a pieno schermo la storia di una barca comparsa nei Caraibi, con foto, video e testo in più lingue, per chi vuole leggerla passo passo.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "frase del racconto in serif, più grande; comandi piccoli in alto (36 Days, Watch the Video, Español, Français) in sans"}
+  },
+  "nuovi": [
+    {"famiglia": "gesto", "elemento": "freccia sottile in basso al centro sul primo schermo, che invita a scorrere", "per_la_persona": "dice che c'è altro sotto senza scrivere istruzioni", "foto": "c-01"}
+  ]
+}

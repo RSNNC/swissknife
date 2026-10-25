@@ -1,0 +1,17 @@
+{
+  "sito": "locomotive",
+  "foto_guardate": 12,
+  "cosa_fa": "Agenzia di design digitale («Digital-first Design Agency») che presenta lavori, carriera e store a chi cerca un partner per il proprio marchio, con il comando «Let's talk» sempre in vista.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "«Let's talk» sta nella barra fissa in alto a destra, nello stesso punto in c-01, c-02, c-03 e c-07, a scorrimenti diversi (nel telefono la barra fissa ha solo «Menu»)."},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "i fondi dietro il testo sono bianchi (sotto l'hero) o neri; nessun crema."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "l'icona piccola accanto al marchio è un arco con due tratti regolari; le forme grandi sono geometriche o pixel."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "i comandi sono testo («Let's talk», «Menu», «Work, Agency, Careers, Store»): nessun tondo né pillola."},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«Locomotive» occupa circa il 20% della larghezza; «Digital-first Design Agency» è più di tre parole; le lettere grandi di c-02 sono in animazione, non leggibili."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "serif display per «Locomotive» e «Digital-first Design Agency» (la L ha il piede); sans piccola per «Work, Agency, Careers, Store», «Let's talk» e «©2008-2024»."}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "il ritratto si scompone in blocchi di pixel e si ricompone a scorrimento", "per_la_persona": "segna il passaggio fra un'immagine e l'altra senza tagli bruschi", "foto": "c-05"},
+    {"famiglia": "tipografia", "elemento": "lettere giganti che scorrono e si spezzano in glitch (c-02)", "per_la_persona": "dà energia al primo ingresso, poi lascia il posto alla frase", "foto": "c-02"}
+  ]
+}

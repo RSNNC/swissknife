@@ -1,0 +1,468 @@
+{
+ "edizione": 2026,
+ "metodi": [
+  "schede-da-foto"
+ ],
+ "tendenze": [
+  {
+   "id": "azione-principale-ferma",
+   "nome": "L'azione principale ferma sempre nello stesso posto (in basso sotto il pollice, o in una barra fissa)",
+   "siti": 16,
+   "campione": 35,
+   "non_si_vede": 8,
+   "chi": [
+    "aether1",
+    "affinity-studio",
+    "docusign-brand",
+    "follow-art",
+    "google-cloud",
+    "jesko-jets",
+    "ladygaga",
+    "locomotive-lisa",
+    "netflix-ads",
+    "ottografie",
+    "pinterest-predicts",
+    "pixis",
+    "shopify-renaissance",
+    "suno",
+    "wildlife-society",
+    "wwf-blue-corridors"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 35 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede"
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
+   "siti": 23,
+   "campione": 35,
+   "non_si_vede": 3,
+   "chi": [
+    "aether1",
+    "beats-mobile",
+    "blue-desert",
+    "chronically-online",
+    "foam-talent",
+    "follow-art",
+    "google-cloud",
+    "jesko-jets",
+    "ladygaga",
+    "locomotive-lisa",
+    "lonely-planet-venice",
+    "natgeo-boteti",
+    "natgeo-poy-hub",
+    "netflix-ads",
+    "ottografie",
+    "pinterest-predicts",
+    "pixis",
+    "searching-for-birds",
+    "shopify-renaissance",
+    "spotify-wrapped-case",
+    "suno",
+    "wildlife-society",
+    "wwf-blue-corridors"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 35 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede"
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "nome": "Tondo o pillola = si tocca; rettangolo = contenuto",
+   "siti": 19,
+   "campione": 35,
+   "non_si_vede": 7,
+   "chi": [
+    "affinity-studio",
+    "beats-mobile",
+    "chronically-online",
+    "docusign-brand",
+    "dunes-stars",
+    "foam-talent",
+    "google-cloud",
+    "google-store",
+    "iphone-17-pro",
+    "jesko-jets",
+    "ladygaga",
+    "ottografie",
+    "pentagram-archive",
+    "pinterest-predicts",
+    "pixis",
+    "shopify-renaissance",
+    "spotify-wrapped-case",
+    "suno",
+    "wildlife-society"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 35 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede"
+  },
+  {
+   "id": "fondo-caldo-color-carta",
+   "nome": "Fondo caldo color carta o crema per leggere",
+   "siti": 7,
+   "campione": 35,
+   "non_si_vede": 1,
+   "chi": [
+    "age-of-incarceration",
+    "dunes-stars",
+    "jesko-jets",
+    "ottografie",
+    "pixis",
+    "searching-for-birds",
+    "shopify-renaissance"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 35 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede"
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "nome": "Segno fatto a mano (scarabocchi, pennello, linea unica) che rende umani dati e tecnologia",
+   "siti": 7,
+   "campione": 35,
+   "non_si_vede": 2,
+   "chi": [
+    "age-of-incarceration",
+    "bruno-simon",
+    "follow-art",
+    "ladygaga",
+    "pixis",
+    "searching-for-birds",
+    "spotify-wrapped-case"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 35 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede"
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "nome": "Parola gigante come cartello del posto",
+   "siti": 13,
+   "campione": 35,
+   "non_si_vede": 2,
+   "chi": [
+    "affinity-studio",
+    "blue-desert",
+    "foam-talent",
+    "follow-art",
+    "iphone-17-pro",
+    "jesko-jets",
+    "ladygaga",
+    "locomotive-lisa",
+    "ottografie",
+    "pinterest-predicts",
+    "shopify-renaissance",
+    "spotify-wrapped-case",
+    "wildlife-society"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 35 siti (1 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede"
+  }
+ ],
+ "non_contati_dalle_foto": [
+  "dove-sei-quanto-manca",
+  "corto-subito-lungo-a-richiesta",
+  "colore-pieno-per-sezione",
+  "una-cosa-per-schermata",
+  "un-colore-per-cio-che-si-tocca",
+  "porte-per-pubblici-diversi",
+  "movimento-che-spiega",
+  "indietro-senza-perdere-il-posto",
+  "prodotto-vero-che-funziona",
+  "cerchio-e-forma-radiale",
+  "dopo-ogni-azione-cosa-succede",
+  "persona-vera-che-guida",
+  "prove-con-misura-e-fonte",
+  "prezzo-e-consenso-onesti",
+  "stati-con-colore-e-parola",
+  "filtri-visibili",
+  "numeri-tradotti-in-frasi",
+  "esempi-al-posto-delle-istruzioni",
+  "scuro-per-raccontare-chiaro-per-fare",
+  "scheda-sempre-uguale",
+  "messa-a-fuoco",
+  "navigazione-per-compito",
+  "il-tempo-come-asse",
+  "confronto-in-colonne-allineate",
+  "dire-prima-quanto-impegno-serve",
+  "la-persona-entra-nella-scena",
+  "account-chiesto-tardi",
+  "assistente-a-domande-suggerite"
+ ],
+ "senza_niente_da_giudicare": [
+  "keebler-elves"
+ ],
+ "senza_esito": [],
+ "nuovi": [
+  {
+   "sito": "aether1",
+   "famiglia": "suono",
+   "elemento": "il suono parte solo dopo un tocco: «[ CLICK TO ENABLE SOUND ]» al centro della schermata, visibile in più fotogrammi prima dello scorrimento",
+   "per_la_persona": "chiede il permesso prima di far partire l'audio",
+   "foto": "c-04"
+  },
+  {
+   "sito": "aether1",
+   "famiglia": "navigazione",
+   "elemento": "etichetta fissa in basso a destra («[ DISCOVER SPECS ]», «[ SPECS ]» sul telefono), presente durante tutto lo scorrimento",
+   "per_la_persona": "porta alle specifiche da qualunque punto della pagina",
+   "foto": "c-02"
+  },
+  {
+   "sito": "age-of-incarceration",
+   "famiglia": "movimento",
+   "elemento": "il testo sfuma verso i bordi dello schermo mentre scorri, e resta chiaro al centro",
+   "per_la_persona": "tiene l'occhio sul paragrafo che sta leggendo",
+   "foto": "c-04"
+  },
+  {
+   "sito": "age-of-incarceration",
+   "famiglia": "immagine",
+   "elemento": "foto d'archivio in bianco e nero, in collage o a tutta larghezza, prima di ogni passaggio del racconto",
+   "per_la_persona": "vede le persone del racconto prima di leggerne la storia",
+   "foto": "c-01"
+  },
+  {
+   "sito": "beats-mobile",
+   "famiglia": "immagine",
+   "elemento": "il prodotto occupa da solo tutto il pannello, su un fondo quasi bianco, prima di qualsiasi testo",
+   "per_la_persona": "vede la cosa com'è prima di leggere",
+   "foto": "c-01"
+  },
+  {
+   "sito": "blue-desert",
+   "famiglia": "aiuto",
+   "elemento": "al telefono la pagina mostra solo un avviso che chiede di ruotare il telefono o di usare il desktop",
+   "per_la_persona": "dice che il racconto è pensato per il computer e non offre altro su telefono",
+   "foto": "t-01"
+  },
+  {
+   "sito": "bruno-simon",
+   "famiglia": "suono",
+   "elemento": "l'invito porta un'icona di altoparlante accanto alla scritta",
+   "per_la_persona": "dice prima che l'esperienza ha un suono, senza un testo di spiegazione",
+   "foto": "c-07"
+  },
+  {
+   "sito": "chronically-online",
+   "famiglia": "navigazione",
+   "elemento": "barra a pillola fissa in cima, con casa, logo-globo e menu, che resta mentre scorri",
+   "per_la_persona": "sa sempre dove tornare alla home e al menu senza cercarli",
+   "foto": "c-03"
+  },
+  {
+   "sito": "dich-fashion",
+   "famiglia": "testo",
+   "elemento": "il sito parla come un terminale: «C://SYSTEM_FILES», «ACCESS GRANTED», «D://DATA_CORE», «FILE DECRYPTED» ai lati dell'anello",
+   "per_la_persona": "fa sentire di entrare in un archivio riservato",
+   "foto": "c-01"
+  },
+  {
+   "sito": "dunes-stars",
+   "famiglia": "forma",
+   "elemento": "scheda nera appoggiata su una foto a tutto schermo, con una foto piccola in alto, titolo e testo sotto",
+   "per_la_persona": "tiene il testo leggibile sopra l'immagine e ripete la stessa struttura a ogni capitolo",
+   "foto": "c-07"
+  },
+  {
+   "sito": "dunes-stars",
+   "famiglia": "gesto",
+   "elemento": "«Starts here» nella curva in fondo alla prima schermata, che invita a scorrere",
+   "per_la_persona": "dice dove cominciare, senza istruzioni",
+   "foto": "c-01"
+  },
+  {
+   "sito": "foam-talent",
+   "famiglia": "struttura",
+   "elemento": "una bacheca di immagini a dimensioni diverse, sparse su fondo bianco, che cambiano posizione mentre si scorre",
+   "per_la_persona": "sfoglia le opere senza una lista da leggere, come davanti a una parete",
+   "foto": "c-05"
+  },
+  {
+   "sito": "follow-art",
+   "famiglia": "navigazione",
+   "elemento": "una freccia disegnata a mano accanto allo slogan indica di scorrere",
+   "per_la_persona": "dice dove andare senza un menu in vista",
+   "foto": "c-01"
+  },
+  {
+   "sito": "google-cloud",
+   "famiglia": "fiducia",
+   "elemento": "la barra dei cookie in basso ha un solo pulsante («OK, got it») e un link («Learn more») e resta visibile su ogni fotogramma",
+   "per_la_persona": "la scelta sui cookie è solo accettare, senza alternativa nella barra",
+   "foto": "c-01"
+  },
+  {
+   "sito": "google-store",
+   "famiglia": "fiducia",
+   "elemento": "quattro schede di garanzie con icona e una riga: permuta con rimborso, rate, consegne e resi gratuiti, miglior prezzo garantito",
+   "per_la_persona": "sa in anticipo che cosa succede se il prezzo o la consegna non vanno",
+   "foto": "c-05"
+  },
+  {
+   "sito": "iphone-17-pro",
+   "famiglia": "struttura",
+   "elemento": "prima dei contenuti una barra chiede il Paese ('Scegli il Paese o territorio…', Italia, 'Continua', X per chiudere)",
+   "per_la_persona": "chiede il Paese prima di mostrare prezzi e offerte",
+   "foto": "c-01"
+  },
+  {
+   "sito": "iphone-17-pro",
+   "famiglia": "gesto",
+   "elemento": "frecce tonde per scorrere le schede in orizzontale; quella indietro si spegne all'inizio",
+   "per_la_persona": "scorre senza barre, e la freccia spenta dice dove sei nel carosello",
+   "foto": "c-05"
+  },
+  {
+   "sito": "jesko-jets",
+   "famiglia": "testo",
+   "elemento": "frasi d'identità di due parole: «We are movement», «We are distinction»",
+   "per_la_persona": "capisce che tipo di servizio è prima dei dettagli",
+   "foto": "c-02"
+  },
+  {
+   "sito": "ladygaga",
+   "famiglia": "movimento",
+   "elemento": "lo scorrimento verticale della pagina fa scorrere in orizzontale una fila di uscite",
+   "per_la_persona": "sfoglia le uscite come un nastro, senza cambiare pagina",
+   "foto": "c-03"
+  },
+  {
+   "sito": "locomotive-lisa",
+   "famiglia": "immagine",
+   "elemento": "le persone compaiono come figure ritagliate su fondo nero, al posto delle fotografie",
+   "per_la_persona": "vede persone come figure senza sfondo, con un tono da studio",
+   "foto": "c-06"
+  },
+  {
+   "sito": "locomotive-lisa",
+   "famiglia": "immagine",
+   "elemento": "le immagini appaiono prima a blocchi pixelati (la foto d'apertura e i prodotti) e poi si mettono a fuoco",
+   "per_la_persona": "l'attesa dell'immagine si vede come immagine",
+   "foto": "t-02"
+  },
+  {
+   "sito": "lonely-planet-venice",
+   "famiglia": "testo",
+   "elemento": "riassunto in tre punti in cima all'articolo, marcato «SUMMARIZED BY AI»",
+   "per_la_persona": "capisce subito se il testo fa per lui",
+   "foto": "c-01"
+  },
+  {
+   "sito": "natgeo-boteti",
+   "famiglia": "suono",
+   "elemento": "l'audio si accende con un gesto prima del contenuto («BEGIN», «Best experienced with sound»)",
+   "per_la_persona": "il racconto arriva con la voce di chi l'ha fatto",
+   "foto": "c-03"
+  },
+  {
+   "sito": "netflix-ads",
+   "famiglia": "testo",
+   "elemento": "nome della serie in maiuscolo nell'angolo in alto a destra (WEDNESDAY, THE GENTLEMEN, SQUID GAME)",
+   "per_la_persona": "indica a quale serie si riferisce l'esempio di ogni schermata",
+   "foto": "c-03"
+  },
+  {
+   "sito": "ottografie",
+   "famiglia": "testo",
+   "elemento": "didascalia in maiuscolo sotto ogni immagine con il premio o il progetto («COIFFURE AWARD 2024», «BUG LUX»)",
+   "per_la_persona": "dice che cosa si vede senza aprire la foto",
+   "foto": "t-03"
+  },
+  {
+   "sito": "ottografie",
+   "famiglia": "avanzamento",
+   "elemento": "un'intro di immagini che si salta con «Skip» in basso",
+   "per_la_persona": "chi ha fretta va subito al lavoro",
+   "foto": "c-04"
+  },
+  {
+   "sito": "pinterest-predicts",
+   "famiglia": "immagine",
+   "elemento": "riquadri a bordo bianco sopra la foto indicano oggetti della tendenza (borse, guanti, accessori) dentro la scena",
+   "per_la_persona": "mostra quali oggetti fanno la tendenza senza testo",
+   "foto": "c-02"
+  },
+  {
+   "sito": "pinterest-predicts",
+   "famiglia": "navigazione",
+   "elemento": "sul telefono una striscia fissa in basso con le tendenze, quella aperta incorniciata",
+   "per_la_persona": "passa da una tendenza all'altra senza tornare alla lista",
+   "foto": "t-02"
+  },
+  {
+   "sito": "pixis",
+   "famiglia": "navigazione",
+   "elemento": "intro di frasi che si sostituiscono da sole, con «Skip intro ›» in basso",
+   "per_la_persona": "entra con il messaggio e può saltarlo",
+   "foto": "c-01"
+  },
+  {
+   "sito": "reuters-cozy-comfort",
+   "famiglia": "suono",
+   "elemento": "il suono si accende solo con un tocco su «Turn on sound», mai da solo",
+   "per_la_persona": "chi non vuole il suono non lo sente",
+   "foto": "c-01"
+  },
+  {
+   "sito": "searching-for-birds",
+   "famiglia": "testo",
+   "elemento": "colonna di note in corsivo piccolo accanto al testo principale, con precisazioni e fonti",
+   "per_la_persona": "tiene a parte le precisazioni e le eccezioni senza interrompere la lettura",
+   "foto": "c-04"
+  },
+  {
+   "sito": "shopify-renaissance",
+   "famiglia": "forma",
+   "elemento": "bordo di carta strappata tra un capitolo e l'altro: il cambio di sezione sembra una pagina strappata da un libro",
+   "per_la_persona": "vede che si passa a un altro capitolo senza leggere un'etichetta",
+   "foto": "c-05"
+  },
+  {
+   "sito": "spotify-wrapped-case",
+   "famiglia": "gesto",
+   "elemento": "pulsante «Share this story» in fondo a ogni storia",
+   "per_la_persona": "porta fuori dal sito la propria storia",
+   "foto": "c-06"
+  },
+  {
+   "sito": "suno",
+   "famiglia": "fiducia",
+   "elemento": "contatori di ascolti e di mi piace sotto ogni brano, tappabili",
+   "per_la_persona": "vede quanto un brano è piaciuto prima di ascoltarlo",
+   "foto": "c-03"
+  },
+  {
+   "sito": "the-spark",
+   "famiglia": "struttura",
+   "elemento": "sul telefono una schermata blocca la pagina ('OH SNAP!') e chiede di passare a uno schermo più grande",
+   "per_la_persona": "dice che l'esperienza non è fatta per il telefono, prima di mostrarla",
+   "foto": "t-01"
+  },
+  {
+   "sito": "the-spark",
+   "famiglia": "gesto",
+   "elemento": "per partire si preme e si tiene premuto il comando 'PRESS & HOLD TO START'",
+   "per_la_persona": "evita l'avvio per sbaglio, ma chiede un gesto che non si usa altrove",
+   "foto": "c-02"
+  },
+  {
+   "sito": "the-spark",
+   "famiglia": "suono",
+   "elemento": "interruttore del suono ON/OFF in alto a destra su ogni schermata",
+   "per_la_persona": "dà il controllo dell'audio prima di qualunque contenuto",
+   "foto": "c-02"
+  },
+  {
+   "sito": "wildlife-society",
+   "famiglia": "fiducia",
+   "elemento": "tre cifre grandi in fila (1.033+ professionisti, 16 gruppi, 464+ riviste e numeri) senza una fonte visibile",
+   "per_la_persona": "dà peso al sito prima di leggere",
+   "foto": "c-03"
+  },
+  {
+   "sito": "wwf-blue-corridors",
+   "famiglia": "fiducia",
+   "elemento": "griglia di loghi di istituti e università, in blu su fondo chiaro, sotto il racconto",
+   "per_la_persona": "mostra chi c'è dietro il progetto senza una persona da seguire",
+   "foto": "c-05"
+  }
+ ]
+}

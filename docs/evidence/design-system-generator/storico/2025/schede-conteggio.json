@@ -1,0 +1,410 @@
+{
+ "edizione": 2025,
+ "metodi": [
+  "schede-da-foto"
+ ],
+ "tendenze": [
+  {
+   "id": "azione-principale-ferma",
+   "nome": "L'azione principale ferma sempre nello stesso posto (in basso sotto il pollice, o in una barra fissa)",
+   "siti": 11,
+   "campione": 23,
+   "non_si_vede": 3,
+   "chi": [
+    "flow-studio",
+    "home-of-the-brave",
+    "imac",
+    "mac-mini",
+    "oddcommon-website",
+    "ricola",
+    "rijksmuseum-collection-online",
+    "shopify-winter-25-edition",
+    "sing-sing",
+    "synthetic-theatre",
+    "welcome-to-the-sweet-life-of-macaulay-cu"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 23 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede"
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
+   "siti": 16,
+   "campione": 23,
+   "non_si_vede": 1,
+   "chi": [
+    "aw-portfolio",
+    "best-pictures-of-the-year-2024",
+    "good-things-vending",
+    "home-of-the-brave",
+    "how-women-s-sports-uniforms-became-one-o",
+    "laurameroni",
+    "mac-mini",
+    "noomo-labs",
+    "oddcommon-website",
+    "pinterest-predicts-2025",
+    "reown",
+    "rijksmuseum-collection-online",
+    "sing-sing",
+    "song-psychic",
+    "synthetic-theatre",
+    "welcome-to-the-sweet-life-of-macaulay-cu"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 23 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede"
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "nome": "Tondo o pillola = si tocca; rettangolo = contenuto",
+   "siti": 11,
+   "campione": 23,
+   "non_si_vede": 0,
+   "chi": [
+    "home-of-the-brave",
+    "imac",
+    "kraft-heinz",
+    "mac-mini",
+    "noomo-labs",
+    "reown",
+    "ricola",
+    "rijksmuseum-collection-online",
+    "song-psychic",
+    "synthetic-theatre",
+    "welcome-to-the-sweet-life-of-macaulay-cu"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 23 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede"
+  },
+  {
+   "id": "fondo-caldo-color-carta",
+   "nome": "Fondo caldo color carta o crema per leggere",
+   "siti": 4,
+   "campione": 23,
+   "non_si_vede": 0,
+   "chi": [
+    "good-things-vending",
+    "home-of-the-brave",
+    "mac-mini",
+    "rijksmuseum-collection-online"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 23 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede"
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "nome": "Segno fatto a mano (scarabocchi, pennello, linea unica) che rende umani dati e tecnologia",
+   "siti": 1,
+   "campione": 23,
+   "non_si_vede": 1,
+   "chi": [
+    "aw-portfolio"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 23 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede"
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "nome": "Parola gigante come cartello del posto",
+   "siti": 14,
+   "campione": 23,
+   "non_si_vede": 2,
+   "chi": [
+    "aw-portfolio",
+    "best-pictures-of-the-year-2024",
+    "flow-studio",
+    "good-things-vending",
+    "home-of-the-brave",
+    "kraft-heinz",
+    "mac-mini",
+    "noomo-labs",
+    "reown",
+    "ricola",
+    "rijksmuseum-collection-online",
+    "sing-sing",
+    "song-psychic",
+    "synthetic-theatre"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 23 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede"
+  }
+ ],
+ "non_contati_dalle_foto": [
+  "dove-sei-quanto-manca",
+  "corto-subito-lungo-a-richiesta",
+  "colore-pieno-per-sezione",
+  "una-cosa-per-schermata",
+  "un-colore-per-cio-che-si-tocca",
+  "porte-per-pubblici-diversi",
+  "movimento-che-spiega",
+  "indietro-senza-perdere-il-posto",
+  "prodotto-vero-che-funziona",
+  "cerchio-e-forma-radiale",
+  "dopo-ogni-azione-cosa-succede",
+  "persona-vera-che-guida",
+  "prove-con-misura-e-fonte",
+  "prezzo-e-consenso-onesti",
+  "stati-con-colore-e-parola",
+  "filtri-visibili",
+  "numeri-tradotti-in-frasi",
+  "esempi-al-posto-delle-istruzioni",
+  "scuro-per-raccontare-chiaro-per-fare",
+  "scheda-sempre-uguale",
+  "messa-a-fuoco",
+  "navigazione-per-compito",
+  "il-tempo-come-asse",
+  "confronto-in-colonne-allineate",
+  "dire-prima-quanto-impegno-serve",
+  "la-persona-entra-nella-scena",
+  "account-chiesto-tardi",
+  "assistente-a-domande-suggerite"
+ ],
+ "senza_niente_da_giudicare": [],
+ "senza_esito": [],
+ "nuovi": [
+  {
+   "sito": "aw-portfolio",
+   "famiglia": "movimento",
+   "elemento": "scorrendo, le sezioni sembrano avanzare in un corridoio prospettico a griglia",
+   "per_la_persona": "porta avanti nella pagina e fa sentire il percorso come uno spazio da attraversare",
+   "foto": "c-03"
+  },
+  {
+   "sito": "best-pictures-of-the-year-2024",
+   "famiglia": "gesto",
+   "elemento": "per leggere l'articolo si chiede prima un solo campo email con un tasto giallo grande",
+   "per_la_persona": "dice subito che cosa serve per andare avanti, senza altre scelte",
+   "foto": "c-03"
+  },
+  {
+   "sito": "best-pictures-of-the-year-2024",
+   "famiglia": "colore",
+   "elemento": "il giallo è l'unico accento sui comandi (SUBMIT, SIGN IN, sottolineature) su fondo nero",
+   "per_la_persona": "indica dove agire",
+   "foto": "c-03"
+  },
+  {
+   "sito": "dropbox-brand-website",
+   "famiglia": "colore",
+   "elemento": "ogni capitolo è una tessera a colore pieno sua (Framework blu scuro, Voice & Tone giallo, Logo nero o celeste, Typography arancio)",
+   "per_la_persona": "riconosce la sezione dal colore prima di leggerne il nome",
+   "foto": "c-04"
+  },
+  {
+   "sito": "dropbox-brand-website",
+   "famiglia": "gesto",
+   "elemento": "una doppia freccia in basso a destra invita a scorrere",
+   "per_la_persona": "dice che sotto c'è dell'altro senza altre parole",
+   "foto": "c-01"
+  },
+  {
+   "sito": "flow-studio",
+   "famiglia": "avanzamento",
+   "elemento": "i progetti sono numerati a tutta altezza (1 «Pass The Baton», 2 «Samsung Emirates»)",
+   "per_la_persona": "mostra l'ordine dei lavori e quanti ce ne sono",
+   "foto": "c-06"
+  },
+  {
+   "sito": "flow-studio",
+   "famiglia": "gesto",
+   "elemento": "passando sull'immagine di un progetto compare «(View)» con il nome del progetto",
+   "per_la_persona": "dice che l'immagine si apre prima di cliccarla",
+   "foto": "c-06"
+  },
+  {
+   "sito": "flow-studio",
+   "famiglia": "dati",
+   "elemento": "il reel dichiara la durata sotto il titolo («Play Reel (00:33)») prima di partire",
+   "per_la_persona": "sa quanto dura prima di premere play",
+   "foto": "c-01"
+  },
+  {
+   "sito": "good-things-vending",
+   "famiglia": "dati",
+   "elemento": "il prezzo in dollari sta sotto ogni oggetto, in maiuscolo piccolo («PRICE: $ 5.00 USD»)",
+   "per_la_persona": "sa quanto costa prima di aprire la scheda",
+   "foto": "c-05"
+  },
+  {
+   "sito": "good-things-vending",
+   "famiglia": "fiducia",
+   "elemento": "un distintivo rotondo fisso in basso a destra dice «Vote for us» con la dicitura Webby Nominee",
+   "per_la_persona": "ricorda il riconoscimento in ogni momento dello scorrimento",
+   "foto": "c-03"
+  },
+  {
+   "sito": "home-of-the-brave",
+   "famiglia": "movimento",
+   "elemento": "il titolo gigante scorre a lettere mentre si scorre: ogni fotogramma ne mostra un pezzo diverso",
+   "per_la_persona": "lo scorrimento fa avanzare il racconto",
+   "foto": "c-02"
+  },
+  {
+   "sito": "how-women-s-sports-uniforms-became-one-o",
+   "famiglia": "testo",
+   "elemento": "colonna di lettura stretta al centro; foto e didascalie stanno nella stessa colonna",
+   "per_la_persona": "il testo resta in una riga comoda da leggere",
+   "foto": "c-04"
+  },
+  {
+   "sito": "how-women-s-sports-uniforms-became-one-o",
+   "famiglia": "fiducia",
+   "elemento": "fonte delle foto scritta piccola sotto ogni immagine («Getty Images», «Library of Congress»)",
+   "per_la_persona": "chi legge sa da dove viene l'immagine",
+   "foto": "c-08"
+  },
+  {
+   "sito": "imac",
+   "famiglia": "avanzamento",
+   "elemento": "carosello di schede con frecce tonde, pulsante di pausa e puntini in basso",
+   "per_la_persona": "scorre da solo oppure si ferma e si sfoglia a mano",
+   "foto": "c-03"
+  },
+  {
+   "sito": "imac",
+   "famiglia": "colore",
+   "elemento": "la parola chiave del titolo ha un gradiente colorato («Apple Intelligence.», «privacy.»)",
+   "per_la_persona": "dice il tema della sezione senza altri segni",
+   "foto": "c-06"
+  },
+  {
+   "sito": "kraft-heinz",
+   "famiglia": "forma",
+   "elemento": "le sezioni passano con un bordo ondulato bianco o viola",
+   "per_la_persona": "segna il cambio di sezione con un movimento morbido",
+   "foto": "c-03"
+  },
+  {
+   "sito": "kraft-heinz",
+   "famiglia": "colore",
+   "elemento": "ogni sezione ha un colore pieno (viola, rosso, bianco)",
+   "per_la_persona": "si capisce dove si è dal colore dello sfondo",
+   "foto": "c-06"
+  },
+  {
+   "sito": "mac-mini",
+   "famiglia": "navigazione",
+   "elemento": "la fila di schede esce dal bordo destro e due frecce tonde la fanno scorrere",
+   "per_la_persona": "sapere che ci sono altre schede senza doverle cercare",
+   "foto": "c-05"
+  },
+  {
+   "sito": "noomo-labs",
+   "famiglia": "suono",
+   "elemento": "una pillola in basso con le onde e la scritta «ON», con sotto la frase che dice perché il suono serve",
+   "per_la_persona": "sapere che c'è il suono e perché, prima di entrare",
+   "foto": "c-03"
+  },
+  {
+   "sito": "reown",
+   "famiglia": "colore",
+   "elemento": "ogni prodotto ha un blocco di colore pieno (rosso, giallo, blu) con il suo oggetto, accanto alla scheda bianca con il testo",
+   "per_la_persona": "riconosce il prodotto dal colore prima di leggere il nome",
+   "foto": "c-04"
+  },
+  {
+   "sito": "reown",
+   "famiglia": "struttura",
+   "elemento": "una barra d'annuncio blu resta visibile mentre si scorre, con un pulsante «Learn more» e una X per chiuderla",
+   "per_la_persona": "segnala una novità senza coprire la pagina, e si può chiudere",
+   "foto": "c-01"
+  },
+  {
+   "sito": "ricola",
+   "famiglia": "dati",
+   "elemento": "i numeri in grande (60, 13, 45, 5, 100) con una riga di testo sotto ciascuno, in griglia",
+   "per_la_persona": "legge i fatti a colpo d'occhio, senza tabelle",
+   "foto": "c-03"
+  },
+  {
+   "sito": "ricola",
+   "famiglia": "navigazione",
+   "elemento": "un indice verticale a destra con tre punti e l'anno attivo (2023, 2014, 1993) che cambia foto e titolo della storia",
+   "per_la_persona": "sceglie l'anno e vede la storia di quell'anno",
+   "foto": "c-05"
+  },
+  {
+   "sito": "rijksmuseum-collection-online",
+   "famiglia": "immagine",
+   "elemento": "griglie a mosaico di opere di misure diverse, ciascuna con un quadratino rosso «+» per aggiungerla",
+   "per_la_persona": "scopre per accostamento e salva con un gesto",
+   "foto": "c-05"
+  },
+  {
+   "sito": "rijksmuseum-collection-online",
+   "famiglia": "colore",
+   "elemento": "un solo rosso riservato alle azioni: il bottone dei biglietti, i «+», «Get started»",
+   "per_la_persona": "trova subito dove agire in mezzo alle opere",
+   "foto": "c-01"
+  },
+  {
+   "sito": "shopify-winter-25-edition",
+   "famiglia": "navigazione",
+   "elemento": "a sinistra un elenco di etichette fra parentesi quadre ([Online], [Retail], [Checkout], [Marketing]…) che indica le sezioni delle novità",
+   "per_la_persona": "salta alla parte che gli interessa senza scorrere tutto",
+   "foto": "c-01"
+  },
+  {
+   "sito": "shopify-winter-25-edition",
+   "famiglia": "avanzamento",
+   "elemento": "un riquadro rosa al centro con la scritta «LOADING NOT BORING MODE» e una barra di avanzamento mentre la pagina si prepara",
+   "per_la_persona": "sa che la pagina sta caricando e non si è rotta",
+   "foto": "c-01"
+  },
+  {
+   "sito": "sing-sing",
+   "famiglia": "avanzamento",
+   "elemento": "quattro segmenti sottili in basso indicano la storia attiva, con PREV e NEXT ai lati",
+   "per_la_persona": "sa quante storie ci sono e dove si trova",
+   "foto": "t-01"
+  },
+  {
+   "sito": "sing-sing",
+   "famiglia": "immagine",
+   "elemento": "ogni storia è un'immagine a tutto schermo con il titolo sovrapposto in basso a sinistra",
+   "per_la_persona": "legge il titolo sopra il video senza perdere la scena",
+   "foto": "c-07"
+  },
+  {
+   "sito": "song-psychic",
+   "famiglia": "testo",
+   "elemento": "domande di esempio scritte in grande dentro schede verticali, con un pulsante «SUBMIT» in basso",
+   "per_la_persona": "capisce che cosa può chiedere guardando domande vere",
+   "foto": "c-05"
+  },
+  {
+   "sito": "song-psychic",
+   "famiglia": "risposta",
+   "elemento": "la risposta è una scheda verticale con la copertina di una canzone, sotto la domanda",
+   "per_la_persona": "riceve un consiglio come una canzone, non come un testo",
+   "foto": "c-06"
+  },
+  {
+   "sito": "synthetic-theatre",
+   "famiglia": "gesto",
+   "elemento": "una striscia di opere da trascinare in orizzontale («DRAG →»): quella al centro si ingrandisce",
+   "per_la_persona": "sceglie trascinando e vede subito quale opera è aperta",
+   "foto": "c-03"
+  },
+  {
+   "sito": "synthetic-theatre",
+   "famiglia": "movimento",
+   "elemento": "in basso un nastro che scorre con la scritta «NOW SCREENING» ripetuta",
+   "per_la_persona": "sa che la proiezione è in corso senza doverla leggere",
+   "foto": "c-01"
+  },
+  {
+   "sito": "welcome-to-the-sweet-life-of-macaulay-cu",
+   "famiglia": "immagine",
+   "elemento": "fotografie a tutta larghezza fra un blocco di testo e l'altro, con i crediti in corsivo piccolo sotto",
+   "per_la_persona": "segue il racconto attraverso le immagini e sa chi le ha fatte",
+   "foto": "c-07"
+  },
+  {
+   "sito": "welcome-to-the-sweet-life-of-macaulay-cu",
+   "famiglia": "struttura",
+   "elemento": "la copertina della rivista inserita a fianco del testo, con un pulsante rosso «GET THE MAG» sotto",
+   "per_la_persona": "passa dalla lettura all'acquisto della rivista senza uscire dall'articolo",
+   "foto": "t-04"
+  }
+ ]
+}

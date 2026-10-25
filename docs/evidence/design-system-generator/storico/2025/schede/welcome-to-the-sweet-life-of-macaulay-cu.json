@@ -1,0 +1,17 @@
+{
+  "sito": "welcome-to-the-sweet-life-of-macaulay-cu",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in un lungo articolo di magazine la storia d'amore di due celebrità (Macaulay Culkin e Brenda Song), con foto a tutta larghezza, per chi legge sul web e può abbonarsi o comprare la rivista.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-04", "nota": "sul computer la barra nera in alto con «SUBSCRIBE» in rosso resta ferma su tutte le schermate; sul telefono scompare scorrendo (t-02…t-04)"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-04", "nota": "«SAVE ARTICLE», «SUBSCRIBE» e «GET THE MAG» sono pillole rosse da toccare; le foto e il testo sono rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "titolo grande in sans; firma e pulsanti in piccolo maiuscolo, come «BY HUNTER HARRIS AND PHOTOGRAPHS BY RICHARD KERN» e «SAVE ARTICLE»"}
+  },
+  "nuovi": [
+    {"famiglia": "immagine", "elemento": "fotografie a tutta larghezza fra un blocco di testo e l'altro, con i crediti in corsivo piccolo sotto", "per_la_persona": "segue il racconto attraverso le immagini e sa chi le ha fatte", "foto": "c-07"},
+    {"famiglia": "struttura", "elemento": "la copertina della rivista inserita a fianco del testo, con un pulsante rosso «GET THE MAG» sotto", "per_la_persona": "passa dalla lettura all'acquisto della rivista senza uscire dall'articolo", "foto": "t-04"}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "sito": "dropbox-brand-website",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito delle linee guida di marca di Dropbox: una pagina a scorrimento con una tessera colorata per ogni capitolo (Framework, Voice & Tone, Logo, Typography, Iconography, Color, Imagery, Motion), per chi progetta e scrive per il brand.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "nessun comando fisso visibile; «Partner Info» compare nel testo catturato ma non in nessuna foto"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "fondi bianchi e tessere gialle e arancio piene e sature, non crema né color carta; caso di confine"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "diagrammi a linea geometrica e segni tipografici"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "tutto squadrato: le tessere cliccabili sono rettangoli come i contenuti"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "le parole grandi sono frasi di più di tre parole"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "una sola grottesca nelle diverse grandezze e pesi"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "navigazione",
+      "elemento": "indice a mosaico: una tessera colorata per capitolo, con il titolo",
+      "per_la_persona": "mostra tutti i capitoli in un colpo d'occhio",
+      "foto": "c-04"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+ "nome": "chase",
+ "url": "https://www.chase.com/digital/mobile-banking",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.chase.com/digital/mobile-banking"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:19:55.171Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1196,
+  "titolo": "Mobile banking features with Chase Mobile® App | Chase",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 9,
+   "quotaPillole": 0,
+   "raggioPulsanti": 4,
+   "raggioSchede": 0,
+   "schede": 14
+  },
+  "colore": {
+   "fondo": "#005eb8",
+   "fondoLuminanza": 0.115,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 32,
+   "testo": 12,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Open Sans",
+    "mds-chase-icons"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 549,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9206
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 1,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260418041826",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1088,
+  "titolo": "Mobile banking features with Chase Mobile® App | Chase",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 9,
+   "quotaPillole": 0,
+   "raggioPulsanti": 4,
+   "raggioSchede": 0,
+   "schede": 10
+  },
+  "colore": {
+   "fondo": "#005eb8",
+   "fondoLuminanza": 0.115,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 32,
+   "testo": 12,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Open Sans",
+    "mds-chase-icons"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 363,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 14497
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 1,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260418041826",
+  "rifiutate": 0
+ }
+}

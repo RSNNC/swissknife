@@ -1,0 +1,11 @@
+{
+  "sito": "make-a-song-with-suno",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta un servizio che crea una canzone da una frase: slogan in movimento, un solo comando «Make a song», pagine About e Team e un blog con gli annunci.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-03", "nota": "«Make a song» e «Blog» sono rettangoli con angoli appena arrotondati, non pillole; l'unica pillola è il comando «Sound» in c-01."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-03", "nota": "il titolo più grande è «Make a song with Suno.», cinque parole; il nome Suno nel menu è piccolo."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-07", "nota": "i titoli degli articoli sono in un serif espressivo, mentre date, tag e menu sono in un sans piccolo."}
+  },
+  "nuovi": []
+}

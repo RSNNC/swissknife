@@ -1,0 +1,173 @@
+{
+ "nome": "you-us",
+ "url": "https://destigmatize.ca/",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://destigmatize.ca/"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T12:26:01.714Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 965,
+  "titolo": "YOU=US",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 10,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 3,
+   "fusioni": 2,
+   "gradienti": 0,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 20,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 99
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": 15,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "TWKEverett",
+    "PPMonument",
+    "Ayer"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 33.578125
+  },
+  "impaginazione": {
+   "sticky": 11,
+   "larghezzaTesto": 277.53125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 28721
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 437,
+   "continue": 5,
+   "regoleRidotto": 49
+  },
+  "icone": {
+   "piccole": 9,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250425214705",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 949,
+  "titolo": "YOU=US",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 10,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 3,
+   "fusioni": 2,
+   "gradienti": 0,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 21,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 41
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 38,
+   "testo": 15,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "TWKEverett",
+    "PPMonument",
+    "Ayer"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 20
+  },
+  "impaginazione": {
+   "sticky": 8,
+   "larghezzaTesto": 303.75,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 21473
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 436,
+   "continue": 6,
+   "regoleRidotto": 49
+  },
+  "icone": {
+   "piccole": 9,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250425214705",
+  "rifiutate": 0
+ }
+}

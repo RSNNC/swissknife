@@ -1,0 +1,164 @@
+{
+ "nome": "the-spark",
+ "url": "https://spark.thedigitalpanda.com",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:35:31.721Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 114,
+  "titolo": "The Spark by The Digital Panda",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 5,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 31.5,
+   "testo": null,
+   "famiglieCaricate": 5,
+   "famiglie": [
+    "Pp mori",
+    "Vt 323",
+    "FHLecturisRoundedDP",
+    "VT323",
+    "Fhlecturisroundeddp"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 39,
+   "continue": 4,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 4,
+   "aLinea": 0,
+   "piene": 4
+  },
+  "consenso": null,
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 130,
+  "titolo": "The Spark by The Digital Panda",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 4,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 8.53125,
+   "testo": null,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Vt 323",
+    "FHLecturisRoundedDP"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 876
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 36,
+   "continue": 5,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 4,
+   "aLinea": 0,
+   "piene": 4
+  },
+  "consenso": null,
+  "bloccato": null
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "sito": "age-of-incarceration",
+  "foto_guardate": 12,
+  "cosa_fa": "Reportage lungo sull'incarcerazione di più di 125.000 persone di origine giapponese negli Stati Uniti durante la Seconda guerra mondiale, con testimonianze dei sopravvissuti.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "foto": "c-05",
+      "nota": "Nessuna barra o comando fisso in nessuna foto, né al computer (c-03…c-07) né al telefono (t-01…t-04): la pagina scorre e non c'è nulla che resti fermo."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "Dietro «Long Lead Presents», il titolo e i crediti c'è un fondo beige chiaro, tipo carta (c-01 è una foto, non conta)."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo «The Age of Incarceration» è una calligrafia a pennello, a tratto irregolare (anche il sottotitolo «The Beginning Despair» in c-06)."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "foto": "c-03",
+      "nota": "Non si vede nessun pulsante, filtro o comando cliccabile in nessuna foto: manca uno dei due termini da confrontare."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Il titolo è grande (occupa più della metà della larghezza), ma «The Age of Incarceration» ha quattro parole: il criterio ne conta al massimo tre. Il nome dell'autrice o del marchio «Long Lead» è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Il testo è tutto in serif (titoli, racconto, crediti), con grandezze e pesi diversi. La calligrafia del titolo è un disegno, non un carattere: conta in segno-fatto-a-mano."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "testo",
+      "elemento": "la prima lettera di ogni capitolo è grande e ornata, a sinistra del testo (capolettera)",
+      "per_la_persona": "segna dove comincia la parte nuova senza cambiare pagina",
+      "foto": "c-03"
+    },
+    {
+      "famiglia": "immagine",
+      "elemento": "copertina con un collage di fotografie d'archivio in ordine sparso, dietro il titolo",
+      "per_la_persona": "mette la storia dentro le persone prima del testo",
+      "foto": "c-01"
+    }
+  ]
+}

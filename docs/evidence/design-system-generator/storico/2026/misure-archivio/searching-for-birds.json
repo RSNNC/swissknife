@@ -1,0 +1,171 @@
+{
+ "nome": "searching-for-birds",
+ "url": "https://searchingforbirds.visualcinnamon.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://searchingforbirds.visualcinnamon.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:54:03.371Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 2934,
+  "titolo": "Searching for Birds",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 108,
+   "gradienti": 44,
+   "ombreMorbide": 5
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 4,
+   "raggioSchede": 0,
+   "schede": 19
+  },
+  "colore": {
+   "fondo": "#f4efe5",
+   "fondoLuminanza": 0.866,
+   "fondoCaldo": true,
+   "coloriDiFondo": 2,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 115.2,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Jost",
+    "Zilla Slab"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 38.234375
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 585,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 30153
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 79,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 7,
+   "aLinea": 1,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260423223501",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 391,
+  "nodi": 2502,
+  "titolo": "Searching for Birds",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 79,
+   "gradienti": 44,
+   "ombreMorbide": 5
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 0,
+   "raggioPulsanti": 4,
+   "raggioSchede": 2,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#f4efe5",
+   "fondoLuminanza": 0.866,
+   "fondoCaldo": true,
+   "coloriDiFondo": 6,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Jost",
+    "Zilla Slab"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 41.75
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 358,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 31686
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 79,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 7,
+   "aLinea": 1,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260423223501",
+  "rifiutate": 0
+ }
+}

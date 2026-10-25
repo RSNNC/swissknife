@@ -1,0 +1,45 @@
+{
+  "sito": "pinterest-predicts-2025",
+  "foto_guardate": 12,
+  "cosa_fa": "Rapporto sulle tendenze del 2025 presentato come una serie di tendenze con nome e immagine («Cherry Coded», «Aura Beauty», «Surreal Soirees»), per chi vuole anticipare la cultura.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "foto": "t-03",
+      "nota": "Sul telefono la pagina scorre (t-01…t-04) e in nessuna foto c'è una barra fissa o un comando d'azione. Al computer c-01…c-08 mostrano solo il logo di caricamento: non ci si basa su quelle per questo criterio."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "t-02",
+      "nota": "Fondo bianco dietro il testo in tutte le foto del telefono e nel caricamento del computer."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "t-01",
+      "nota": "Tipografia sans pulita e una sottolineatura dritta nel caricamento; nessun tratto a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "foto": "t-03",
+      "nota": "Nelle foto del telefono non si vede nessun pulsante: le voci cliccabili sono testo semplice. Le immagini hanno angoli arrotondati ma nessun comando tondo da confrontare."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "t-01",
+      "nota": "Il logo «Pinterest Predicts 2025» è piccolo nel telefono e al computer (circa un terzo della larghezza, poco più di una riga). Il titolo «See tomorrow's trends, today.» ha più di tre parole."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "t-02",
+      "nota": "Una sola famiglia sans per titoli, nomi, testi e comandi: cambiano grandezza e peso."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "struttura",
+      "elemento": "ogni tendenza è un'immagine grande a tutta larghezza con il nome in grassetto sotto, al centro",
+      "per_la_persona": "riconosce ogni tendenza per nome prima di leggere il resto",
+      "foto": "t-03"
+    }
+  ]
+}

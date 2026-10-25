@@ -1,0 +1,183 @@
+{
+ "nome": "google-fonts-redesign",
+ "url": "https://fonts.google.com/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://fonts.google.com/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T12:05:29.241Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1336,
+  "titolo": "Browse Fonts - Google Fonts",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 17,
+   "quotaPillole": 0.06,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 29
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#f8fafd"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": 14,
+   "famiglieCaricate": 100,
+   "famiglie": [
+    "Google Symbols Subset Subset",
+    "Google Sans Flex",
+    "Tofu",
+    "gf_Iceberg variant0",
+    "gf_Lobster variant0",
+    "gf_Fuzzy_Bubbles variant0",
+    "gf_Rubik_Glitch variant0",
+    "gf_Racing_Sans_One variant0"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 68
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 356,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 252015
+  },
+  "movimento": {
+   "durataMediana": 150,
+   "transizioni": 186,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 25,
+   "aLinea": 0,
+   "piene": 23
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo: la copia d'archivio non si apre",
+  "copia": null,
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 496,
+  "titolo": "Browse Fonts - Google Fonts",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 8,
+   "quotaPillole": 0.13,
+   "raggioPulsanti": 24,
+   "raggioSchede": 0,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#f8fafd"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": 12,
+   "famiglieCaricate": 94,
+   "famiglie": [
+    "Google Symbols Subset Subset",
+    "Google Sans Flex",
+    "Tofu",
+    "Google Symbols Category Filters",
+    "gf_Great_Vibes variant0",
+    "gf_Iceberg variant0",
+    "gf_Racing_Sans_One variant0",
+    "gf_Roboto variant0"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 112
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 278,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 252896
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 48,
+   "continue": 0,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 14,
+   "aLinea": 0,
+   "piene": 12
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo: la copia d'archivio non si apre",
+  "copia": null,
+  "rifiutate": 0
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "sito": "android",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta Android, le sue funzioni e i telefoni in vendita di più marche, per chi sceglie un telefono o vuole capire che cosa fa Android.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-07", "nota": "pillole «Shop now» e «Get started» marcate «si tocca»; le schede dei telefoni e le foto sono rettangoli arrotondati"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

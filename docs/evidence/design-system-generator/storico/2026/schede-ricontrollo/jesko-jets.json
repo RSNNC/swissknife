@@ -1,0 +1,16 @@
+{
+  "sito": "jesko-jets",
+  "foto_guardate": 12,
+  "cosa_fa": "Operatore di aviazione privata («Jesko Jets® is a private aviation operator», con oltre 5.000 missioni in più di 150 paesi) che invita a prenotare un volo con «Book the Flight» per dirigenti e clienti che cercano comfort e riservatezza.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "«Book the Flight» (pillola bianca con icona di aereo) sta in basso al centro, nello stesso punto in c-01, c-03, c-05 e c-07, a scorrimenti diversi; sul telefono resta fisso in basso."},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-07", "nota": "il gradiente sotto «Luxury that moves with you» arriva a crema #F3EAE1 (tono caldo), dietro il testo da leggere."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "marchio «Jesko Jets» in sans larga, icone geometriche e fotografie; nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "il comando è una pillola con tondo, ma i contenuti non sono riquadri rettangolari: immagini a tutto schermo, un oblò ovale (c-01) e blocchi di testo senza bordo."},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«Fly in … Luxury» (c-07) e «We are movement» sono slogan o claim, non il nome del sito o di un prodotto: caso di confine, come Google Store."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola famiglia sans larga per titoli, testi, menu e comandi."}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "il cielo dietro la finestra dell'aereo passa dal blu al crema scorrendo", "per_la_persona": "accompagna il viaggio dentro la pagina", "foto": "c-03"}
+  ]
+}

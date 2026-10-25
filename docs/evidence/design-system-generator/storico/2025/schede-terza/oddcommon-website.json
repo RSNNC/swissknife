@@ -1,0 +1,11 @@
+{
+  "sito": "oddcommon-website",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di un'agenzia digitale indipendente (B Corp certificata) che progetta marchi ed esperienze digitali, per aziende che cercano un'alternativa snella alle grandi agenzie.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "t-02", "nota": "«MENU» è a pillola, ma «LEARN MORE» è una barra rettangolare con la freccia in un quadrato giallo a spigoli vivi; i riquadri dei contenuti sono a spigoli vivi. Le otto foto del computer mostrano solo la barra di navigazione, senza contenuti"},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "t-03", "nota": "«Since 2021» è grande ma è un dato sull'agenzia, non il suo nome; il logo resta piccolo nella barra in alto"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-04", "nota": "titoli e testo in una grotesca; «NEWS», «MENU» e «LEARN MORE» in monospazio maiuscolo"}
+  },
+  "nuovi": []
+}

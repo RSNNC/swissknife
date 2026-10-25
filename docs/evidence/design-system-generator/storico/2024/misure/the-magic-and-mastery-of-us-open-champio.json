@@ -1,0 +1,177 @@
+{
+ "nome": "the-magic-and-mastery-of-us-open-champio",
+ "url": "https://www.espn.com/espn/feature/story/_/id/38087576/inside-carlos-alcaraz-2023-game-federer-djokovic-nadal",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://www.espn.com/espn/feature/story/_/id/38087576/inside-carlos-alcaraz-2023-game-federer-djokovic-nadal"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T12:16:35.407Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1540,
+  "titolo": "Inside US Open champion Carlos Alcaraz's game",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 16,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 50
+  },
+  "colore": {
+   "fondo": "#3b89f6",
+   "fondoLuminanza": 0.255,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 32,
+   "testo": 14,
+   "famiglieCaricate": 5,
+   "famiglie": [
+    "Publico Banner Web",
+    "HCo Tungsten",
+    "BentonSans",
+    "BentonSansMedium",
+    "BentonSansBold"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 335,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 44646
+  },
+  "movimento": {
+   "durataMediana": 450,
+   "transizioni": 545,
+   "continue": 96,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 8,
+   "aLinea": 5,
+   "piene": 2
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20231229175158",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1527,
+  "titolo": "Inside US Open champion Carlos Alcaraz's game",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 16,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 30
+  },
+  "colore": {
+   "fondo": "#3b89f6",
+   "fondoLuminanza": 0.255,
+   "fondoCaldo": false,
+   "coloriDiFondo": 5,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 32,
+   "testo": 14,
+   "famiglieCaricate": 5,
+   "famiglie": [
+    "Publico Banner Web",
+    "HCo Tungsten",
+    "BentonSans",
+    "BentonSansMedium",
+    "BentonSansBold"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 335,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 49853
+  },
+  "movimento": {
+   "durataMediana": 450,
+   "transizioni": 532,
+   "continue": 96,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 8,
+   "aLinea": 5,
+   "piene": 2
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20231229175158",
+  "rifiutate": 0
+ }
+}

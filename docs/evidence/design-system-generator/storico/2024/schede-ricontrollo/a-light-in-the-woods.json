@@ -1,0 +1,18 @@
+{
+  "sito": "a-light-in-the-woods",
+  "foto_guardate": 12,
+  "cosa_fa": "Porta dentro un racconto illustrato a capitoli: si entra da due pulsanti, «Books» ed «Explore», e il sito offre libri, un bestiario, una «Slow TV» e i canali di ascolto e di acquisto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "la pagina non scorre in nessuna foto: i pulsanti stanno al centro in tutte le foto, senza prova di fissità"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo grigio scuro dietro il testo (c-01), non crema né color carta"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "cornici e fregi agli angoli a linea regolare e stampata, non tratto a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "pulsanti a pillola (c-01) e contenuto centrale circolare: tutto tondo, nessun riquadro squadrato"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "il nome è di cinque parole; «A LIGHT» è alto circa il 7% e largo circa il 24%, «WOODS» largo circa il 22%: nessuna parte da tre parole raggiunge le soglie"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo in serif maiuscolo, grande; avvisi, comandi e cookie in monospazio piccolo"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "un filo verticale collega il disco centrale ai pulsanti", "per_la_persona": "porta l'occhio dal racconto al comando", "foto": "c-01"},
+    {"famiglia": "suono", "elemento": "interruttori del suono e dello schermo intero in una barra in basso", "per_la_persona": "chi entra sceglie audio e schermo prima di cominciare", "foto": "c-01"},
+    {"famiglia": "gesto", "elemento": "sul telefono verticale chiede di ruotarlo, con un'icona del telefono che gira", "per_la_persona": "dice perché il sito va visto in orizzontale", "foto": "t-01"}
+  ]
+}

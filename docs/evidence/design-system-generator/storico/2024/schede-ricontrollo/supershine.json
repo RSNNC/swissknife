@@ -1,0 +1,16 @@
+{
+  "sito": "supershine",
+  "foto_guardate": 12,
+  "cosa_fa": "Abbonamento a design illimitati: si richiede un progetto, si riceve entro 48 ore, con revisioni fino alla soddisfazione.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "immagine", "elemento": "schermate di prodotto inclinate e ondulate, in pila, su fondo bianco con nuvole disegnate", "per_la_persona": "mostra i progetti come oggetti da scorrere", "foto": "c-07"}
+  ]
+}

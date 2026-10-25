@@ -1,0 +1,39 @@
+{
+  "sito": "make-a-song-with-suno",
+  "foto_guardate": 12,
+  "cosa_fa": "Crea canzoni da una frase: la home mostra esempi di richieste che scorrono e porta a «Make a song»; il Blog annuncia canzoni complete in due minuti con v3.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "il pulsante «Make a song» sta nello stesso punto in alto a destra in c-01 e in c-07, mentre la pagina scorre: la barra è fissa"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "non si vede",
+      "nota": "sfondo (244,243,239) in c-01 e c-03: R−B=5, bianco appena caldo; tra «bianco» e «crema» la regola non decide"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "«Sound» è a pillola, ma il pulsante principale «Make a song» è un rettangolo con angoli appena smussati"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "grandi frasi d'esempio in serif stretta («Make a song about the moon.»); pulsanti, menu e «Sound» in sans piccolo"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "testo",
+      "elemento": "esempi di richieste in diagonale sullo sfondo; quello a fuoco ha un puntino arancio e si legge da solo",
+      "per_la_persona": "mostra come si scrive una richiesta, un esempio alla volta",
+      "foto": "c-01"
+    }
+  ]
+}

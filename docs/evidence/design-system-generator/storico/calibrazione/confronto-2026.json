@@ -1,0 +1,317 @@
+{
+ "siti_confrontati": [
+  "aether1",
+  "affinity-studio",
+  "bandlab",
+  "beats-mobile",
+  "chase",
+  "chrome-enterprise",
+  "cosmos",
+  "dich-fashion",
+  "dunes-stars",
+  "follow-art",
+  "google-store",
+  "igloo",
+  "jesko-jets",
+  "ladygaga",
+  "locomotive-lisa",
+  "metropolis",
+  "netflix-ads",
+  "operator",
+  "ottografie",
+  "oura-case",
+  "pentagram-archive",
+  "pixis",
+  "searching-for-birds",
+  "shopify-renaissance",
+  "spotify-wrapped-case",
+  "the-spark",
+  "the-way",
+  "wildlife-society",
+  "wwf-blue-corridors"
+ ],
+ "senza_scheda_da_foto": [
+  "thecut"
+ ],
+ "meccanismi": [
+  {
+   "id": "dove-sei-quanto-manca",
+   "visti_da_persona": 20,
+   "ritrovati_dalle_foto": 8,
+   "in_piu_dalle_foto": 2,
+   "non_si_vede": 5,
+   "siti": 29
+  },
+  {
+   "id": "corto-subito-lungo-a-richiesta",
+   "visti_da_persona": 18,
+   "ritrovati_dalle_foto": 1,
+   "in_piu_dalle_foto": 2,
+   "non_si_vede": 20,
+   "siti": 29
+  },
+  {
+   "id": "colore-pieno-per-sezione",
+   "visti_da_persona": 18,
+   "ritrovati_dalle_foto": 4,
+   "in_piu_dalle_foto": 1,
+   "non_si_vede": 5,
+   "siti": 29
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "visti_da_persona": 16,
+   "ritrovati_dalle_foto": 9,
+   "in_piu_dalle_foto": 7,
+   "non_si_vede": 2,
+   "siti": 29
+  },
+  {
+   "id": "azione-principale-ferma",
+   "visti_da_persona": 15,
+   "ritrovati_dalle_foto": 12,
+   "in_piu_dalle_foto": 3,
+   "non_si_vede": 6,
+   "siti": 29
+  },
+  {
+   "id": "una-cosa-per-schermata",
+   "visti_da_persona": 15,
+   "ritrovati_dalle_foto": 7,
+   "in_piu_dalle_foto": 8,
+   "non_si_vede": 3,
+   "siti": 29
+  },
+  {
+   "id": "un-colore-per-cio-che-si-tocca",
+   "visti_da_persona": 13,
+   "ritrovati_dalle_foto": 3,
+   "in_piu_dalle_foto": 3,
+   "non_si_vede": 4,
+   "siti": 29
+  },
+  {
+   "id": "porte-per-pubblici-diversi",
+   "visti_da_persona": 11,
+   "ritrovati_dalle_foto": 4,
+   "in_piu_dalle_foto": 2,
+   "non_si_vede": 3,
+   "siti": 29
+  },
+  {
+   "id": "movimento-che-spiega",
+   "visti_da_persona": 11,
+   "ritrovati_dalle_foto": 2,
+   "in_piu_dalle_foto": 7,
+   "non_si_vede": 20,
+   "siti": 29
+  },
+  {
+   "id": "indietro-senza-perdere-il-posto",
+   "visti_da_persona": 10,
+   "ritrovati_dalle_foto": 0,
+   "in_piu_dalle_foto": 0,
+   "non_si_vede": 29,
+   "siti": 29
+  },
+  {
+   "id": "prodotto-vero-che-funziona",
+   "visti_da_persona": 10,
+   "ritrovati_dalle_foto": 5,
+   "in_piu_dalle_foto": 8,
+   "non_si_vede": 6,
+   "siti": 29
+  },
+  {
+   "id": "prove-con-misura-e-fonte",
+   "visti_da_persona": 10,
+   "ritrovati_dalle_foto": 4,
+   "in_piu_dalle_foto": 3,
+   "non_si_vede": 5,
+   "siti": 29
+  },
+  {
+   "id": "cerchio-e-forma-radiale",
+   "visti_da_persona": 9,
+   "ritrovati_dalle_foto": 5,
+   "in_piu_dalle_foto": 4,
+   "non_si_vede": 0,
+   "siti": 29
+  },
+  {
+   "id": "dopo-ogni-azione-cosa-succede",
+   "visti_da_persona": 9,
+   "ritrovati_dalle_foto": 1,
+   "in_piu_dalle_foto": 0,
+   "non_si_vede": 28,
+   "siti": 29
+  },
+  {
+   "id": "persona-vera-che-guida",
+   "visti_da_persona": 9,
+   "ritrovati_dalle_foto": 4,
+   "in_piu_dalle_foto": 3,
+   "non_si_vede": 3,
+   "siti": 29
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "visti_da_persona": 8,
+   "ritrovati_dalle_foto": 6,
+   "in_piu_dalle_foto": 11,
+   "non_si_vede": 5,
+   "siti": 29
+  },
+  {
+   "id": "prezzo-e-consenso-onesti",
+   "visti_da_persona": 8,
+   "ritrovati_dalle_foto": 2,
+   "in_piu_dalle_foto": 3,
+   "non_si_vede": 14,
+   "siti": 29
+  },
+  {
+   "id": "stati-con-colore-e-parola",
+   "visti_da_persona": 8,
+   "ritrovati_dalle_foto": 3,
+   "in_piu_dalle_foto": 0,
+   "non_si_vede": 3,
+   "siti": 29
+  },
+  {
+   "id": "numeri-tradotti-in-frasi",
+   "visti_da_persona": 8,
+   "ritrovati_dalle_foto": 2,
+   "in_piu_dalle_foto": 2,
+   "non_si_vede": 1,
+   "siti": 29
+  },
+  {
+   "id": "esempi-al-posto-delle-istruzioni",
+   "visti_da_persona": 8,
+   "ritrovati_dalle_foto": 2,
+   "in_piu_dalle_foto": 2,
+   "non_si_vede": 4,
+   "siti": 29
+  },
+  {
+   "id": "filtri-visibili",
+   "visti_da_persona": 7,
+   "ritrovati_dalle_foto": 1,
+   "in_piu_dalle_foto": 1,
+   "non_si_vede": 5,
+   "siti": 29
+  },
+  {
+   "id": "scuro-per-raccontare-chiaro-per-fare",
+   "visti_da_persona": 7,
+   "ritrovati_dalle_foto": 1,
+   "in_piu_dalle_foto": 6,
+   "non_si_vede": 4,
+   "siti": 29
+  },
+  {
+   "id": "fondo-caldo-color-carta",
+   "visti_da_persona": 7,
+   "ritrovati_dalle_foto": 6,
+   "in_piu_dalle_foto": 3,
+   "non_si_vede": 1,
+   "siti": 29
+  },
+  {
+   "id": "messa-a-fuoco",
+   "visti_da_persona": 7,
+   "ritrovati_dalle_foto": 1,
+   "in_piu_dalle_foto": 7,
+   "non_si_vede": 9,
+   "siti": 29
+  },
+  {
+   "id": "scheda-sempre-uguale",
+   "visti_da_persona": 6,
+   "ritrovati_dalle_foto": 1,
+   "in_piu_dalle_foto": 14,
+   "non_si_vede": 1,
+   "siti": 29
+  },
+  {
+   "id": "navigazione-per-compito",
+   "visti_da_persona": 6,
+   "ritrovati_dalle_foto": 2,
+   "in_piu_dalle_foto": 2,
+   "non_si_vede": 9,
+   "siti": 29
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "visti_da_persona": 6,
+   "ritrovati_dalle_foto": 5,
+   "in_piu_dalle_foto": 1,
+   "non_si_vede": 0,
+   "siti": 29
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "visti_da_persona": 6,
+   "ritrovati_dalle_foto": 4,
+   "in_piu_dalle_foto": 6,
+   "non_si_vede": 0,
+   "siti": 29
+  },
+  {
+   "id": "il-tempo-come-asse",
+   "visti_da_persona": 5,
+   "ritrovati_dalle_foto": 3,
+   "in_piu_dalle_foto": 1,
+   "non_si_vede": 1,
+   "siti": 29
+  },
+  {
+   "id": "confronto-in-colonne-allineate",
+   "visti_da_persona": 5,
+   "ritrovati_dalle_foto": 1,
+   "in_piu_dalle_foto": 0,
+   "non_si_vede": 0,
+   "siti": 29
+  },
+  {
+   "id": "la-persona-entra-nella-scena",
+   "visti_da_persona": 5,
+   "ritrovati_dalle_foto": 1,
+   "in_piu_dalle_foto": 1,
+   "non_si_vede": 0,
+   "siti": 29
+  },
+  {
+   "id": "dire-prima-quanto-impegno-serve",
+   "visti_da_persona": 4,
+   "ritrovati_dalle_foto": 3,
+   "in_piu_dalle_foto": 1,
+   "non_si_vede": 13,
+   "siti": 29
+  },
+  {
+   "id": "account-chiesto-tardi",
+   "visti_da_persona": 4,
+   "ritrovati_dalle_foto": 0,
+   "in_piu_dalle_foto": 1,
+   "non_si_vede": 8,
+   "siti": 29
+  },
+  {
+   "id": "assistente-a-domande-suggerite",
+   "visti_da_persona": 3,
+   "ritrovati_dalle_foto": 0,
+   "in_piu_dalle_foto": 0,
+   "non_si_vede": 3,
+   "siti": 29
+  }
+ ],
+ "totale": {
+  "visti_da_persona": 312,
+  "ritrovati": 113,
+  "in_piu": 115,
+  "non_si_vede": 220,
+  "celle": 986
+ }
+}

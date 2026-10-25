@@ -1,0 +1,159 @@
+{
+ "nome": "lalal",
+ "url": "https://www.lalal.ai/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:25:39.905Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1067,
+  "titolo": "AI Vocal Remover & Instrumental Isolator | LALAL.AI",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 5,
+   "ombreMorbide": 5
+  },
+  "forme": {
+   "pulsanti": 22,
+   "quotaPillole": 0,
+   "raggioPulsanti": 6,
+   "raggioSchede": 8,
+   "schede": 24
+  },
+  "colore": {
+   "fondo": "#e8e8e8",
+   "fondoLuminanza": 0.807,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 48,
+   "testo": 24,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Roobert"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 653,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 7231
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 277,
+   "continue": 1,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 73,
+   "aLinea": 13,
+   "piene": 60
+  },
+  "consenso": "Allow all",
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1007,
+  "titolo": "AI Vocal Remover & Instrumental Isolator | LALAL.AI",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 7,
+   "ombreMorbide": 6
+  },
+  "forme": {
+   "pulsanti": 22,
+   "quotaPillole": 0,
+   "raggioPulsanti": 6,
+   "raggioSchede": 7,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#323033",
+   "fondoLuminanza": 0.03,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f8d231"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 20,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Roobert"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 53.5
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 342,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 10432
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 239,
+   "continue": 1,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 69,
+   "aLinea": 17,
+   "piene": 52
+  },
+  "consenso": "Allow all",
+  "bloccato": null
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "sito": "apple-vision-pro",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta il visore Apple Vision Pro con filmati a schermo intero e porta a un tour guidato, a una prova o all'acquisto, per chi sta valutando il prodotto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-04", "nota": "la barra del prodotto resta in cima mentre si scorre (c-03…c-08), con «Buy» blu sempre nello stesso posto; sul telefono la stessa barra con «Buy» (t-02…t-04)"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-08", "nota": "pillole «Take a closer look», «Buy» e «Book a demo» marcate «si tocca»; le foto sono rettangoli di contenuto"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«Vision Pro» grande al centro della prima schermata, nome del prodotto come insegna"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "pulsante pausa rotondo in alto a destra sui filmati che scorrono", "per_la_persona": "può fermare il movimento mentre legge il testo", "foto": "c-05"}
+  ]
+}

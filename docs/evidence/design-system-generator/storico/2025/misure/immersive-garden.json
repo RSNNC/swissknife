@@ -1,0 +1,171 @@
+{
+ "nome": "immersive-garden",
+ "url": "https://www.immersive-g.com/",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://www.immersive-g.com/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T12:38:47.002Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 556,
+  "titolo": "Immersive Garden",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#e8e8e8",
+   "fondoLuminanza": 0.807,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 44,
+   "testo": 22,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "PSTimes",
+    "HelveticaNeueRegular"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 4,
+   "larghezzaTesto": 340,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 193,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 2,
+   "aLinea": 0,
+   "piene": 2
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250416113836",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 406,
+  "titolo": "Immersive Garden",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#e8e8e8",
+   "fondoLuminanza": 0.807,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 34,
+   "testo": 20,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "PSTimes",
+    "HelveticaNeueRegular"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 326,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 1900,
+   "transizioni": 52,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250416113836",
+  "rifiutate": 0
+ }
+}

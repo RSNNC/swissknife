@@ -1,0 +1,11 @@
+{
+  "sito": "the-catch",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta a scorrimento, in dieci parti, la storia di una giornalista sportiva pioniera, per chi legge reportage lunghi.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-03", "nota": "i comandi visibili («SCROLL», «MENU», «VIEW», «PART 01») sono scritte senza forma tonda o a pillola; i contenuti sono rettangoli (immagini e riquadri di testo)"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«THE CATCH» occupa quasi tutta la larghezza della prima schermata ed è il titolo del racconto"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo e testo in serif; etichette piccole («LONG LEAD PRESENTS», «BY EMILY SOHN», «SCROLL») in sans-serif; in t-04 «PART 01» e «MENU» in sans-serif contro il testo in serif"}
+  },
+  "nuovi": []
+}

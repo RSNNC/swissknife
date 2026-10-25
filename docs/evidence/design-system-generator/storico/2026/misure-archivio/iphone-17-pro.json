@@ -1,0 +1,173 @@
+{
+ "nome": "iphone-17-pro",
+ "url": "https://www.apple.com/iphone-17-pro/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.apple.com/iphone-17-pro/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:33:14.944Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 2992,
+  "titolo": "iPhone 17 Pro and iPhone 17 Pro Max - Apple",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 17,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 22,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 10,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 28,
+   "schede": 52
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#0071e3"
+  },
+  "tipografia": {
+   "h1": 34,
+   "testo": 17,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "SF Pro Icons"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 41
+  },
+  "impaginazione": {
+   "sticky": 7,
+   "larghezzaTesto": 367,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 33709
+  },
+  "movimento": {
+   "durataMediana": 240,
+   "transizioni": 689,
+   "continue": 0,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 74,
+   "aLinea": 6,
+   "piene": 68
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260422052657",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 2551,
+  "titolo": "iPhone 17 Pro and iPhone 17 Pro Max - Apple",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 17,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 20,
+   "fusioni": 0,
+   "gradienti": 9,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 21,
+   "quotaPillole": 0.48,
+   "raggioPulsanti": 0,
+   "raggioSchede": 28,
+   "schede": 54
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f5f5f7"
+  },
+  "tipografia": {
+   "h1": 34,
+   "testo": 14,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "SF Pro Icons"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 9,
+   "larghezzaTesto": 262,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 34977
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 337,
+   "continue": 0,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 91,
+   "aLinea": 18,
+   "piene": 73
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260422052657",
+  "rifiutate": 0
+ }
+}

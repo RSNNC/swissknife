@@ -1,0 +1,17 @@
+{
+  "sito": "dropbox-brand-website",
+  "foto_guardate": 12,
+  "cosa_fa": "Linee guida del brand Dropbox: presenta a chi progetta la collezione di icone, illustrazioni, loghi, lingua e colori con cui Dropbox si riconosce, divisa in capitoli.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "colore", "elemento": "ogni capitolo è una tessera a colore pieno sua (Framework blu scuro, Voice & Tone giallo, Logo nero o celeste, Typography arancio)", "per_la_persona": "riconosce la sezione dal colore prima di leggerne il nome", "foto": "c-04"},
+    {"famiglia": "gesto", "elemento": "una doppia freccia in basso a destra invita a scorrere", "per_la_persona": "dice che sotto c'è dell'altro senza altre parole", "foto": "c-01"}
+  ]
+}

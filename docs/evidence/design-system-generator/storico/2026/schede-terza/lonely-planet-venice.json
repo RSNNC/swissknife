@@ -1,0 +1,11 @@
+{
+  "sito": "lonely-planet-venice",
+  "foto_guardate": 12,
+  "cosa_fa": "Articolo di una rivista di viaggi sul turismo di massa a Venezia: titolo, autrice e data, testo lungo in colonna con foto, sezioni con titoli in maiuscolo e un pulsante Share.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "«SHARE» in alto a destra è una pillola scura; la foto dell'articolo e la briciola «TRAVEL STORIES › ITALY › VENICE» sono rettangoli con angoli squadrati."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-01", "nota": "il titolo è una frase di otto parole; il marchio in alto e «VENICE» nella briciola sono piccoli."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "il titolo e il testo sono in un sans grottesco, mentre la briciola è in un monospaziato piccolo: due famiglie diverse."}
+  },
+  "nuovi": []
+}

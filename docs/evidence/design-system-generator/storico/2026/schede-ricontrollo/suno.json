@@ -1,0 +1,35 @@
+{
+  "sito": "suno",
+  "foto_guardate": 12,
+  "cosa_fa": "Generatore di musica con l'AI: si scrive una richiesta in una casella per creare un brano, con piani gratuiti e a pagamento, e l'invito principale è «Sign Up».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "«Sign Up» in una barra fissa in alto, nello stesso punto in c-01 e da c-03 a c-08 mentre il sito scorre"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "testo",
+      "elemento": "casella di richiesta con un esempio che si scrive da solo («Make a house song about quitting your job») e un cursore",
+      "per_la_persona": "mostra come si scrive una richiesta prima che la persona la scriva",
+      "foto": "c-01"
+    }
+  ]
+}

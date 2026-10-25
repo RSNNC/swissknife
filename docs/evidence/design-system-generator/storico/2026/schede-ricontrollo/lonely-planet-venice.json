@@ -1,0 +1,18 @@
+{
+  "sito": "lonely-planet-venice",
+  "foto_guardate": 12,
+  "cosa_fa": "È un articolo di guida di Lonely Planet sull'overtourism a Venezia, con consigli su prenotazioni, periodo e spesa, per chi sta per partire.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "«SHARE» e la barra con «DESTINATIONS», «BOOKS», «CART» stanno in cima (c-01, c-02, t-01); negli scorrimenti (c-03…c-08, t-02…t-04) non resta nessun comando nello stesso punto"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo grigio chiarissimo neutro in cima (c-01) e bianco nel testo (c-03…c-08): non crema né color carta"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "nessun segno disegnato a mano: logo, testo e fotografie"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "nota": "dubbio: «SHARE» è a pillola scura e le foto sono rettangoli a angoli vivi (c-01, c-06), ma le briciole «TRAVEL STORIES > ITALY > VENICE» sono in riquadri squadrati cliccabili: forma mista"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "il titolo grande è una frase di più di tre parole («Lonely Planet's guide to overtourism in Venice»); il logo in alto è piccolo"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo in grotesk bold grande; le briciole «TRAVEL STORIES > ITALY > VENICE» in monospazio piccolo"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "titolo centrato con autore e data, poi la foto grande a tutta larghezza", "per_la_persona": "dice di che cosa parla l'articolo prima di leggerlo", "foto": "c-01"},
+    {"famiglia": "testo", "elemento": "un titolo di sezione con l'avvertenza pratica («Consult the calendar before you book»)", "per_la_persona": "avvisa prima di prenotare, non dopo", "foto": "c-06"},
+    {"famiglia": "fiducia", "elemento": "didascalie con il credito della fotografia sotto ogni immagine («Marco Fine/Shutterstock»)", "per_la_persona": "dichiara da dove viene ogni immagine", "foto": "c-03"}
+  ]
+}

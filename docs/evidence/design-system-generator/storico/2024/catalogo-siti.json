@@ -1,0 +1,364 @@
+{
+ "edizione": 2024,
+ "tipo": "Websites and Mobile Sites",
+ "raccolto": "2026-10-25, ricercatore vibe-next:research (Haiku), dalla galleria ufficiale winners.webbyawards.com (?years=2) e dalle 39 schede aperte",
+ "note": [
+  "Il gruppo mobile si chiama «Mobile Features & Design» nella galleria e «Mobile Specific Features & Design» nei comunicati del 2024; le categorie mobili hanno il suffisso «(Mobile Features)».",
+  "Rispetto al 2026: 16 categorie di Features & Design uguali; «Best Trend, Insights or Impact Report» non c'è nel 2024 (compare nel 2025). Fra le mobili «Best Mobile User Interface (Mobile Features)» c'è nel 2024 e 2025 ma non nel 2026; «Mobile Innovation & Emerging Tech» compare solo nel 2026.",
+  "Police Scorecard: autore indicato in modo diverso fra scheda e elenco. I link «View the work» vengono dal testo estratto delle pagine.",
+  "L'API api.recogmedia.net non è stata trovata (radice 404): i dati vengono dalla galleria."
+ ],
+ "vincitori": [
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Data Visualization",
+   "premio": "Webby Winner",
+   "progetto": "Energy Profits: History-making profits. World-ending emissions.",
+   "autore": "Jory&Co",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-data-visualization/284873/energy-profits-historymaking-profits-worldending-emissions",
+   "lavoro": "https://energy-profits.org/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Data Visualization",
+   "premio": "People's Voice Winner",
+   "progetto": "IV State of Audio and Voice (IV estado del audio y la voz)",
+   "autore": "Prodigioso Volcán",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-data-visualization/276856/iv-state-of-audio-and-voice-iv-estado-del-audio-y-la-voz",
+   "lavoro": "https://www.prodigiosovolcan.com/pv/sismogramas/informe-voz-2022/index.html"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Home Page",
+   "premio": "Webby Winner",
+   "progetto": "Make A Song With Suno",
+   "autore": "Feels Like",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-home-page/295084/make-a-song-with-suno",
+   "lavoro": "https://suno.com/about/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Home Page",
+   "premio": "People's Voice Winner",
+   "progetto": "SUPERSHINE",
+   "autore": "RADCAT",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-home-page/281588/supershine",
+   "lavoro": "https://supershine.design"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Individual Editorial Feature - Ind/Brand/Org",
+   "premio": "Webby Winner",
+   "progetto": "State of AI Report",
+   "autore": "Vention",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-individual-editorial-feature-indbrandorg/280457/state-of-ai-report",
+   "lavoro": "https://ventionteams.com/blog/ai-report/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Individual Editorial Feature - Ind/Brand/Org",
+   "premio": "People's Voice Winner",
+   "progetto": "Preserving Black Heritage: Eatonville",
+   "autore": "SPLC",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-individual-editorial-feature-indbrandorg/276168/preserving-black-heritage-eatonville",
+   "lavoro": "https://www.splcenter.org/news/2022/11/18/historically-black-community-eatonville-florida"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Individual Editorial Feature - Media Company",
+   "premio": "Webby Winner",
+   "progetto": "The Catch",
+   "autore": "Long Lead & Gladeye",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-individual-editorial-feature-media-company/287098/the-catch",
+   "lavoro": "http://thecatch.longlead.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Individual Editorial Feature - Media Company",
+   "premio": "People's Voice Winner",
+   "progetto": "Adrift",
+   "autore": "The Associated Press",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-individual-editorial-feature-media-company/280757/adrift",
+   "lavoro": "https://projects.apnews.com/features/2023/adrift/index.html"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Navigation/Structure",
+   "premio": "Webby Winner",
+   "progetto": "Raw Materials — an unusual design company",
+   "autore": "Raw Materials",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-navigationstructure/281127/raw-materials--an-unusual-design-company",
+   "lavoro": "http://www.therawmaterials.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Navigation/Structure",
+   "premio": "People's Voice Winner",
+   "progetto": "Police Scorecard",
+   "autore": "Police Data Archive / Mapping Police Violence (fonti in conflitto)",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-navigationstructure/298167/police-scorecard",
+   "lavoro": "https://policescorecard.org/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Practices",
+   "premio": "Webby Winner",
+   "progetto": "MetaMask Learn",
+   "autore": "Antinomy Studio",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-practices/274522/metamask-learn",
+   "lavoro": "https://learn.metamask.io"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Practices",
+   "premio": "People's Voice Winner",
+   "progetto": "Google Store",
+   "autore": "BASIC/DEPT®",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-practices/280679/google-store",
+   "lavoro": "https://store.google.com/us/?hl=en-US"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of AI",
+   "premio": "Webby Winner",
+   "progetto": "Climate Realism",
+   "autore": "Leo Burnett Germany",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-ai/294439/climate-realism",
+   "lavoro": "https://happyjudging.com/#climaterealism"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of AI",
+   "premio": "People's Voice Winner",
+   "progetto": "HolidAI: Santa's Magical Mailroom",
+   "autore": "Hunt, Gather",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-ai/294595/holidai-santas-magical-mailroom",
+   "lavoro": "https://www.santasmagicalmailroom.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Animation or Motion Graphics",
+   "premio": "Webby Winner",
+   "progetto": "GSAP",
+   "autore": "ToyFight Ltd",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/280302/gsap",
+   "lavoro": "http://gsap.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Animation or Motion Graphics",
+   "premio": "People's Voice Winner",
+   "progetto": "KidSuper World by basement studio",
+   "autore": "basement.studio",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/290817/kidsuper-world-by-basement-studio",
+   "lavoro": "https://kidsuper.world/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Photography",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Lifting Ukraine",
+   "autore": "Long Lead & Decimal Studios",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-photography/297859/lifting-ukraine",
+   "lavoro": "https://liftingukraine.longlead.com"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Video or Moving Image",
+   "premio": "Webby Winner",
+   "progetto": "SHUPATTO BAGS BRAND SITE",
+   "autore": "mount inc.",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-video-or-moving-image/294110/shupatto-bags-brand-site",
+   "lavoro": "https://www.shupatto.com/en/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Use of Video or Moving Image",
+   "premio": "People's Voice Winner",
+   "progetto": "PETRONAS Integrated Report",
+   "autore": "Fishermen Integrated",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-video-or-moving-image/280183/petronas-integrated-report",
+   "lavoro": "https://www.petronas.com/integrated-report-2022/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best User Experience",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Spotify Web Player",
+   "autore": "Spotify",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-user-experience/287544/spotify-web-player",
+   "lavoro": "https://webplayer.byspotify.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best User Interface",
+   "premio": "Webby Winner",
+   "progetto": "Google Fonts redesign",
+   "autore": "Google Fonts",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-user-interface/280800/google-fonts-redesign",
+   "lavoro": "https://fonts.google.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best User Interface",
+   "premio": "People's Voice Winner",
+   "progetto": "Jeff Koons: Moon Phases",
+   "autore": "BASIC/DEPT®",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-user-interface/298175/jeff-koons-moon-phases",
+   "lavoro": "https://jeffkoonsmoonphases.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Visual Design - Aesthetic",
+   "premio": "Webby Winner",
+   "progetto": "Sculpting Harmony",
+   "autore": "Getty and Resn",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-visual-design-aesthetic/279895/sculpting-harmony",
+   "lavoro": "https://gehry.getty.edu/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Visual Design - Aesthetic",
+   "premio": "People's Voice Winner",
+   "progetto": "A Light in the Woods",
+   "autore": "Bear Machine Music",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-visual-design-aesthetic/281310/a-light-in-the-woods",
+   "lavoro": "https://alightinthewoods.net/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Visual Design - Function",
+   "premio": "Webby Winner",
+   "progetto": "Cowboy",
+   "autore": "Cowboy Internal Design and Development Team",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-visual-design-function/280677/cowboy",
+   "lavoro": "https://cowboy.com/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Visual Design - Function",
+   "premio": "People's Voice Winner",
+   "progetto": "Gucci",
+   "autore": "BASIC/DEPT®",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-visual-design-function/289967/gucci",
+   "lavoro": "https://www.gucci.com/ca/en/"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Best Writing (Editorial)",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Secrets of the Elephants",
+   "autore": "National Geographic",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-writing-editorial/281336/secrets-of-the-elephants",
+   "lavoro": "https://www.nationalgeographic.com/premium/graphics/asian-elephants-behavior-coexistence-survival-feature"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Technical Achievement",
+   "premio": "Webby Winner",
+   "progetto": "Locomotive",
+   "autore": "Locomotive",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/technical-achievement/279971/locomotive",
+   "lavoro": "https://locomotive.ca/en"
+  },
+  {
+   "gruppo": "Features & Design",
+   "categoria": "Technical Achievement",
+   "premio": "People's Voice Winner",
+   "progetto": "Wish Tree for Yoko Ono",
+   "autore": "Sean Ono Lennon / Loud Beings",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/technical-achievement/289185/wish-tree-for-yoko-ono",
+   "lavoro": "https://wishtreeforyokoono.com"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile User Experience (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "The Magic and Mastery of US Open Champion Carlos Alcaraz",
+   "autore": "ESPN",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/288076/the-magic-and-mastery-of-us-open-champion-carlos-alcaraz",
+   "lavoro": "https://www.espn.com/espn/feature/story/_/id/38087576/inside-carlos-alcaraz-2023-game-federer-djokovic-nadal"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile User Experience (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Timex",
+   "autore": "Domaine",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-mobile-user-experience-mobile-features/274772/timex",
+   "lavoro": "http://timex.com"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile User Interface (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Gucci Ancora Fashion Show 2024",
+   "autore": "BASIC/DEPT®",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-mobile-user-interface-mobile-features/290028/gucci-ancora-fashion-show-2024",
+   "lavoro": "https://www.gucci.com/ca/en/ms/gucci-ancora-spring-summer-24/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile User Interface (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Threads Web",
+   "autore": "Instagram",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-mobile-user-interface-mobile-features/294935/threads-web",
+   "lavoro": "http://threads.net/@threads"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile Visual Design - Aesthetic (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Lusion",
+   "autore": "Lusion",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-aesthetic-mobile-features/281405/lusion",
+   "lavoro": "https://lusion.co/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile Visual Design - Aesthetic (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Android",
+   "autore": "Huge",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-aesthetic-mobile-features/289440/android",
+   "lavoro": "https://www.android.com/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile Visual Design - Function (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Apple Vision Pro",
+   "autore": "Apple",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-function-mobile-features/280708/apple-vision-pro",
+   "lavoro": "https://www.apple.com/apple-vision-pro/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Mobile Visual Design - Function (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Gucci Ancora Fashion Show 2024",
+   "autore": "BASIC/DEPT®",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-function-mobile-features/290028/gucci-ancora-fashion-show-2024",
+   "lavoro": "https://www.gucci.com/ca/en/ms/gucci-ancora-spring-summer-24/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Responsive/Adaptive Design for Mobile (Mobile Features)",
+   "premio": "Webby Winner",
+   "progetto": "Chrome.com",
+   "autore": "Huge",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-responsiveadaptive-design-for-mobile-mobile-features/289331/chromecom",
+   "lavoro": "https://www.google.com/chrome/"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "categoria": "Best Responsive/Adaptive Design for Mobile (Mobile Features)",
+   "premio": "People's Voice Winner",
+   "progetto": "Threads Web",
+   "autore": "Instagram",
+   "scheda": "https://winners.webbyawards.com/2024/websites-and-mobile-sites/mobile-features-design/best-responsiveadaptive-design-for-mobile-mobile-features/294935/threads-web",
+   "lavoro": "http://threads.net/@threads"
+  }
+ ]
+}

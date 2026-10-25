@@ -1,0 +1,682 @@
+{
+ "edizione": 2025,
+ "consultato": "2026-10-25",
+ "fonte": "winners.webbyawards.com (galleria con ?years=1) e le schede dei vincitori; siti misurati dalla copia della Wayback Machine più vicina al 2025-04-22, giorno del comunicato ufficiale dei vincitori della 29ª edizione («29th Annual Webby Awards Announce 2025 Winners», New York, 22 aprile 2025)",
+ "campione": {
+  "progetti_unici": 49,
+  "descrizione": "Gruppi di mestiere dei siti (Features & Design, Mobile Features & Design) e delle app (App Features), Webby Winner e People's Voice. Il confronto fra le edizioni si fa sui siti; le app solo nelle categorie.",
+  "chi_ha_raccolto": "ricercatori vibe-next:research (Haiku) per i cataloghi; misure, foto e schede il 25/10/2026",
+  "misura": "20 siti dei gruppi di mestiere dei siti (Features & Design, Mobile Features & Design) su 31: quelli con una copia d'archivio non rotta e presa fra un anno prima e 90 giorni dopo l'annuncio dei vincitori (storico/LEGGIMI.md)"
+ },
+ "metodi": [
+  "schede-da-foto",
+  "misura-vincitori-archivio"
+ ],
+ "metodi_descritti": {
+  "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2025-04-22, solo per i 6 meccanismi di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
+  "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3) dalla copia d'archivio più vicina al 2025-04-22"
+ },
+ "categorie": [
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Data Visualization"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Home Page"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Individual Editorial Feature - Ind/Brand/Org"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Individual Editorial Feature - Media Company"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Navigation/Structure"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Practices"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Trend, Insights or Impact Report"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Use of AI"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Use of Animation or Motion Graphics"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Use of Photography"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Use of Video or Moving Image"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best User Experience"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best User Interface"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Visual Design - Aesthetic"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Visual Design - Function"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Best Writing (Editorial)"
+  },
+  {
+   "gruppo": "Features & Design",
+   "gruppo_ufficiale": "Features & Design",
+   "nome": "Technical Achievement"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "gruppo_ufficiale": "Mobile Features & Design",
+   "nome": "Best Mobile User Experience"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "gruppo_ufficiale": "Mobile Features & Design",
+   "nome": "Best Mobile User Interface"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "gruppo_ufficiale": "Mobile Features & Design",
+   "nome": "Best Mobile Visual Design - Aesthetic"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "gruppo_ufficiale": "Mobile Features & Design",
+   "nome": "Best Mobile Visual Design - Function"
+  },
+  {
+   "gruppo": "Mobile Features & Design",
+   "gruppo_ufficiale": "Mobile Features & Design",
+   "nome": "Best Responsive/Adaptive Design for Mobile"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Best Visual Design - Aesthetic"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Best Visual Design - Function"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Best User Interface"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Best User Experience"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Best Use of AI & Machine Learning"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Best Practices"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Technical Achievement"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Experimental & Innovation"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Connected Products & Wearables"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Best Streaming Service"
+  },
+  {
+   "gruppo": "App",
+   "gruppo_ufficiale": "Apps & Software › App Features",
+   "nome": "Best Browser Extension",
+   "senza_vincitori_visti": true
+  }
+ ],
+ "tendenze": [
+  {
+   "id": "azione-principale-ferma",
+   "nome": "L'azione principale ferma sempre nello stesso posto (in basso sotto il pollice, o in una barra fissa)",
+   "dimensioni": [
+    "navigazione",
+    "impaginazione"
+   ],
+   "siti": 10,
+   "campione": 20,
+   "non_si_vede": 4,
+   "chi": [
+    "flow-studio",
+    "home-of-the-brave",
+    "how-women-s-sports-uniforms-became-one-o",
+    "imac",
+    "mac-mini",
+    "ricola",
+    "shopify-winter-25-edition",
+    "sing-sing",
+    "synthetic-theatre",
+    "welcome-to-the-sweet-life-of-macaulay-cu"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
+   "dimensioni": [
+    "tipografia"
+   ],
+   "siti": 8,
+   "campione": 20,
+   "non_si_vede": 5,
+   "chi": [
+    "aw-portfolio",
+    "good-things-vending",
+    "laurameroni",
+    "noomo-labs",
+    "oddcommon-website",
+    "reown",
+    "sing-sing",
+    "synthetic-theatre"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "nome": "Tondo o pillola = si tocca; rettangolo = contenuto",
+   "dimensioni": [
+    "forme"
+   ],
+   "siti": 8,
+   "campione": 20,
+   "non_si_vede": 0,
+   "chi": [
+    "home-of-the-brave",
+    "imac",
+    "laurameroni",
+    "mac-mini",
+    "ricola",
+    "shopify-winter-25-edition",
+    "synthetic-theatre",
+    "welcome-to-the-sweet-life-of-macaulay-cu"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+  },
+  {
+   "id": "fondo-caldo-color-carta",
+   "nome": "Fondo caldo color carta o crema per leggere",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 2,
+   "campione": 20,
+   "non_si_vede": 2,
+   "chi": [
+    "good-things-vending",
+    "mac-mini"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "nome": "Segno fatto a mano (scarabocchi, pennello, linea unica) che rende umani dati e tecnologia",
+   "dimensioni": [
+    "immagini"
+   ],
+   "siti": 0,
+   "campione": 20,
+   "non_si_vede": 0,
+   "chi": [],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "nome": "Parola gigante come cartello del posto",
+   "dimensioni": [
+    "tipografia",
+    "impaginazione"
+   ],
+   "siti": 5,
+   "campione": 20,
+   "non_si_vede": 3,
+   "chi": [
+    "flow-studio",
+    "good-things-vending",
+    "mac-mini",
+    "ricola",
+    "rijksmuseum-collection-online"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 20 siti, /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/schede-ricontrollo"
+  },
+  {
+   "id": "scena-3d-webgl",
+   "nome": "Una scena 3D in WebGL nella pagina",
+   "dimensioni": [
+    "tecnologie",
+    "immagini"
+   ],
+   "siti": 3,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "video-nella-pagina",
+   "nome": "Video nella pagina",
+   "dimensioni": [
+    "immagini"
+   ],
+   "siti": 13,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "sfocatura-dietro",
+   "nome": "Sfocatura di ciò che sta dietro (backdrop-filter)",
+   "dimensioni": [
+    "materiali"
+   ],
+   "siti": 5,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "fusione-dei-livelli",
+   "nome": "Livelli fusi (mix-blend-mode)",
+   "dimensioni": [
+    "materiali"
+   ],
+   "siti": 6,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "gradienti",
+   "nome": "Sfumature e gradienti sulle superfici",
+   "dimensioni": [
+    "materiali",
+    "colore"
+   ],
+   "siti": 7,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "ombre-morbide",
+   "nome": "Ombre morbide",
+   "dimensioni": [
+    "materiali"
+   ],
+   "siti": 0,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "pezzi-fermi-mentre-scorri",
+   "nome": "Pezzi fermi mentre la pagina scorre (sticky)",
+   "dimensioni": [
+    "impaginazione",
+    "navigazione"
+   ],
+   "siti": 16,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "azione-ferma-in-basso-al-telefono",
+   "nome": "Un'azione ferma in basso al telefono",
+   "dimensioni": [
+    "navigazione",
+    "impaginazione"
+   ],
+   "siti": 1,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "animazioni-legate-allo-scorrimento",
+   "nome": "Animazioni legate allo scorrimento in CSS (scroll e view timeline)",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 5,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "view-transitions",
+   "nome": "Passaggi fra viste con le View Transitions",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 3,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "animazioni-lottie",
+   "nome": "Animazioni Lottie",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 2,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "scorrimento-morbido-con-libreria",
+   "nome": "Scorrimento morbido con una libreria",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 5,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "gsap",
+   "nome": "Animazioni con GSAP",
+   "dimensioni": [
+    "movimento",
+    "tecnologie"
+   ],
+   "siti": 1,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "animazioni-continue",
+   "nome": "Almeno un'animazione che non finisce",
+   "dimensioni": [
+    "movimento"
+   ],
+   "siti": 7,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "regole-movimento-ridotto",
+   "nome": "Regole per «riduci il movimento» nei fogli di stile",
+   "dimensioni": [
+    "accessibilita",
+    "movimento"
+   ],
+   "siti": 10,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "pulsanti-a-pillola",
+   "nome": "Pulsanti a pillola (angoli tondi quanto metà dell'altezza)",
+   "dimensioni": [
+    "forme"
+   ],
+   "siti": 5,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "tema-scuro",
+   "nome": "Pagina scura (fondo con luminanza sotto 0,2)",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 9,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "fondo-pagina-caldo",
+   "nome": "Fondo della pagina caldo, color carta o crema (misurato)",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 2,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "icone-piene",
+   "nome": "Icone piccole piene più che a linea",
+   "dimensioni": [
+    "forme",
+    "immagini"
+   ],
+   "siti": 13,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "icone-a-linea",
+   "nome": "Icone piccole a linea più che piene",
+   "dimensioni": [
+    "forme",
+    "immagini"
+   ],
+   "siti": 2,
+   "campione": 20,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  }
+ ],
+ "misure": [
+  {
+   "id": "durata-transizioni",
+   "nome": "Durata delle transizioni dichiarate (mediana delle mediane per sito)",
+   "dimensione": "movimento",
+   "valore": 300,
+   "unita": "ms",
+   "q1": 240,
+   "q3": 425,
+   "campione": 20,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "titolo-h1-computer",
+   "nome": "Corpo del titolo h1 al computer (1440 px)",
+   "dimensione": "tipografia",
+   "valore": 41,
+   "unita": "px",
+   "q1": 25.5,
+   "q3": 85,
+   "campione": 16,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "titolo-h1-telefono",
+   "nome": "Corpo del titolo h1 al telefono (390 px)",
+   "dimensione": "tipografia",
+   "valore": 34,
+   "unita": "px",
+   "q1": 18,
+   "q3": 49.3,
+   "campione": 16,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "corpo-del-testo",
+   "nome": "Corpo del testo corrente al computer",
+   "dimensione": "tipografia",
+   "valore": 19,
+   "unita": "px",
+   "q1": 14.3,
+   "q3": 20.8,
+   "campione": 18,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "famiglie-di-caratteri",
+   "nome": "Famiglie di caratteri caricate per pagina",
+   "dimensione": "tipografia",
+   "valore": 3,
+   "unita": "famiglie",
+   "q1": 2,
+   "q3": 3.3,
+   "campione": 20,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "raggio-dei-pulsanti",
+   "nome": "Raggio degli angoli dei pulsanti (non a pillola)",
+   "dimensione": "forme",
+   "valore": 3,
+   "unita": "px",
+   "q1": 0,
+   "q3": 5,
+   "campione": 8,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure",
+   "avvertenza": "dall'archivio è poco affidabile: sugli stessi 8 siti del 2026 archivio e vivo coincidono entro il 15% solo in 5 (mediana 5.0 contro 5.0 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
+  },
+  {
+   "id": "raggio-delle-schede",
+   "nome": "Raggio degli angoli delle schede e dei riquadri",
+   "dimensione": "forme",
+   "valore": 2,
+   "unita": "px",
+   "q1": 0,
+   "q3": 19.5,
+   "campione": 18,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure",
+   "avvertenza": "dall'archivio è poco affidabile: sugli stessi 16 siti del 2026 archivio e vivo coincidono entro il 15% solo in 6 (mediana 0.0 contro 0.0 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
+  },
+  {
+   "id": "altezza-dei-tasti-telefono",
+   "nome": "Altezza dei tasti al telefono",
+   "dimensione": "dimensioni",
+   "valore": 39.7,
+   "unita": "px",
+   "q1": 36,
+   "q3": 49.5,
+   "campione": 14,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+  },
+  {
+   "id": "larghezza-del-testo",
+   "nome": "Larghezza dei paragrafi al computer",
+   "dimensione": "impaginazione",
+   "valore": 410,
+   "unita": "px",
+   "q1": 310,
+   "q3": 510.5,
+   "campione": 18,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure",
+   "avvertenza": "dall'archivio è poco affidabile: sugli stessi 14 siti del 2026 archivio e vivo coincidono entro il 15% solo in 9 (mediana 363.5 contro 469.5 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
+  },
+  {
+   "id": "colori-di-fondo",
+   "nome": "Colori di fondo distinti e non grigi per pagina",
+   "dimensione": "colore",
+   "valore": 1,
+   "unita": "colori",
+   "q1": 1,
+   "q3": 3,
+   "campione": 20,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure",
+   "avvertenza": "dall'archivio è poco affidabile: sugli stessi 19 siti del 2026 archivio e vivo coincidono entro il 15% solo in 10 (mediana 1 contro 1 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
+  }
+ ],
+ "lacune": [
+  "Copie d'archivio guardate una per una: le rotte restano fuori (2025/siti.json nelle prove, campo qualita). La scelta delle copie sane può spostare alcune quote fino a 12 punti (taratura sul 2026).",
+  "Solo i 6 meccanismi che si vedono dalle foto: i 28 legati ai gesti non si ricostruiscono dall'archivio, dove le interazioni si rompono.",
+  "Le app: catalogo raccolto, ma escluse dal confronto (link a pagine di marketing, agenzie, video o store)."
+ ],
+ "cosa_cambia": [
+  "Rispetto al 2024 crescono le scelte di struttura (azione ferma, tondo per ciò che si tocca, due voci, regole per «riduci il movimento»), calano quelle di materia e di scena (3D, ombre, fondo caldo, Lottie). Il campione è di 20 siti: si legge come direzione, non come prova.",
+  "in crescita: l'azione principale ferma sempre nello stesso posto, da 33% a 50%",
+  "in crescita: due voci di scrittura, da 26% a 40%",
+  "in crescita: tondo o pillola = si tocca; rettangolo = contenuto, da 22% a 40%",
+  "in calo: fondo caldo color carta o crema per leggere, da 26% a 10%",
+  "in calo: una scena 3D in WebGL nella pagina, da 29% a 15%",
+  "in calo: ombre morbide, da 36% a 0%",
+  "in calo: animazioni Lottie, da 25% a 10%",
+  "in crescita: regole per «riduci il movimento» nei fogli di stile, da 29% a 50%",
+  "in crescita: icone piccole piene più che a linea, da 43% a 65%"
+ ]
+}

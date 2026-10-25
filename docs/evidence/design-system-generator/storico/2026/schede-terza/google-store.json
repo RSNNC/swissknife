@@ -1,0 +1,11 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Negozio online di prodotti Google (telefoni Pixel, orologi, auricolari): mostra i modelli, le promozioni e gli aggiornamenti, con pulsanti «Browse phones», «Explore» e «Learn more».",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "«Browse phones», «Explore» e «Learn more» sono pillole, la freccia del carosello è un cerchio; le schede prodotto sono rettangoli con angoli arrotondati ma non tondi (circa 16 px su 212 px di larghezza): il giudizio su «appena arrotondati» è al limite."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-06", "nota": "«Pixel Drop» è il nome di un programma di aggiornamenti dentro un'illustrazione; «Google Store» in alto è piccolo e «Ask more of your phone.» ha quattro parole."},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-03", "nota": "titoli, etichette e pulsanti usano un solo sans senza grazie; cambiano solo grandezza e peso."}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,173 @@
+{
+ "nome": "the-catch",
+ "url": "http://thecatch.longlead.com",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/http://thecatch.longlead.com"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T11:50:31.607Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1071,
+  "titolo": "Virginia Kraft: Sports Illustrated's Forgotten Pioneer",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 5,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 252,
+   "testo": 18,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "__gtAmercia_f509df",
+    "__monotypeModern_3e0d69",
+    "ltc-caslon-pro"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 13,
+   "larghezzaTesto": 552.328125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 72786
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 13,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 2,
+   "aLinea": 2,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240515202425",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1049,
+  "titolo": "Virginia Kraft: Sports Illustrated's Forgotten Pioneer",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 2,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 5,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 117,
+   "testo": 18,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "__gtAmercia_f509df",
+    "__monotypeModern_3e0d69",
+    "ltc-caslon-pro"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 24,
+   "larghezzaTesto": 337.484375,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 82519
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 5,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 2,
+   "aLinea": 2,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240515202425",
+  "rifiutate": 0
+ }
+}

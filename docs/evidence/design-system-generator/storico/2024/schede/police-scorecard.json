@@ -1,0 +1,14 @@
+{
+  "sito": "police-scorecard",
+  "foto_guardate": 12,
+  "cosa_fa": "Una classifica dei dipartimenti di polizia degli Stati Uniti, con dati e punteggi per ogni dipartimento e una guida per chi vuole fare pressione per cambiare le cose.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "numeri grandi con etichette piccole in maiuscolo (\"9,911 KILLINGS BY POLICE\") e \"SHOW MORE\" in maiuscolo come comando; il messaggio di apertura (c-01) è in frase di dimensione maggiore"}
+  },
+  "nuovi": []
+}

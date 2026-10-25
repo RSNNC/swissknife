@@ -1,0 +1,51 @@
+{
+  "sito": "energy-profits-history-making-profits-wo",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconto a scorrimento sui profitti e sulle emissioni delle grandi compagnie petrolifere, con cifre grandi, testi sulle responsabilità e il pulsante «Download Data».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "«Download Data» (scaricare) sta nella barra in cima nello stesso punto in c-01, c-02, c-03, c-04, c-05, c-07 e c-08, mentre la pagina scorre. Sul telefono la barra non lo ha."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "Le cifre «$19,757» e «$44,071» stanno su righe gialle chiare (quella di BP quasi crema). Il fondo è molto saturo sulla riga Chevron; il criterio conta tinta e chiarezza, quindi lo segno come caldo."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-04",
+      "nota": "Titoli, cifre e testi in sans netto; la sottolineatura di «record high» è una linea dritta da link."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "foto": "c-04",
+      "nota": "I pulsanti sono rettangoli con angoli vivi: «Download Data» nella barra (c-01) e nella fascia arancio (c-04)."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-04",
+      "nota": "Le parole più grandi sono cifre («$200billion», «$300billion») e frasi («History-making profits. World-ending emissions.»). Il nome «Energy Profits» è piccolo nella barra."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Una sola famiglia sans per titoli, cifre, etichette e menu: cambiano solo grandezza e peso."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "dati",
+      "elemento": "barre orizzontali di colore diverso per ogni azienda, con la cifra scritta dentro la barra",
+      "per_la_persona": "confronta le compagnie a colpo d'occhio prima di leggere",
+      "foto": "c-07"
+    },
+    {
+      "famiglia": "dati",
+      "elemento": "la cifra occupa quasi tutta la larghezza, sopra la frase che la spiega",
+      "per_la_persona": "vede il numero prima della spiegazione",
+      "foto": "c-04"
+    }
+  ]
+}

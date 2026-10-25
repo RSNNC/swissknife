@@ -1,0 +1,18 @@
+{
+  "sito": "laurameroni",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta una collezione di arredi e materiali (porte, cucine, illuminazione, arte) per architetti e per chi cerca pezzi unici, con cataloghi e rivenditori.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-03", "nota": "frecce tonde (grigia e nera) del carosello; le immagini dei prodotti sono rettangoli a spigoli vivi. Nelle stesse foto compaiono pulsanti rettangolari di un'altra pagina (logo vimeo, c-03…c-08): non contati"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-03", "nota": "titolo «Discover all the Products» con grazie, etichette delle categorie in sans grassetto"}
+  },
+  "nuovi": [
+    {"famiglia": "tipografia", "elemento": "lo slogan spezzato in blocchi, con due parole in rosso e il resto in bianco su fondo scuro", "per_la_persona": "vede la promessa del marchio in un colpo d'occhio", "foto": "c-03"},
+    {"famiglia": "navigazione", "elemento": "categorie del prodotto come griglia di foto quadrate con il nome sotto", "per_la_persona": "sceglie per ambiente (giorno, notte, porte, cucina, luce, arte) senza leggere un menu", "foto": "t-03"},
+    {"famiglia": "colore", "elemento": "un trattino o una sottolineatura rossa piena sotto i titoli di sezione", "per_la_persona": "vede dove continuare senza un tasto", "foto": "t-03"}
+  ]
+}

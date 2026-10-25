@@ -1,0 +1,16 @@
+{
+  "sito": "gucci",
+  "foto_guardate": 12,
+  "cosa_fa": "Marchio di moda di lusso: la pagina raccolta mostra soprattutto la finestra dei cookie e la scelta del paese («Visiting from United States?») sopra una foto sfocata.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "«Contact Us» e «MENU» compaiono solo nel testo raccolto; nelle foto la finestra li copre e non sono leggibili."},
+    "fondo-caldo-color-carta": {"esito": "non si vede", "nota": "l'unico fondo leggibile è la finestra bianca dei cookie, bianca e non calda; il sito dietro è sfocato."},
+    "segno-fatto-a-mano": {"esito": "non si vede", "nota": "nelle foto visibili non c'è nessun segno a mano; il contenuto dietro la finestra non si legge."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-01", "nota": "i pulsanti «Continue to Canada» e «Switch to United States» sono rettangoli con angoli vivi, anche nelle foto del telefono (t-01)."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il nome GUCCI, sfocato, è grande sullo sfondo: la lettera G è alta circa un quarto della foto e il nome è largo più della metà."},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "nelle foto leggibili titoli, comandi e testi della finestra sono nella stessa famiglia sans; il resto della pagina non si vede."}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "finestra di scelta del paese sopra il sito, con due pulsanti rettangolari per restare o cambiare paese", "per_la_persona": "chiede il paese prima di mostrare il contenuto", "foto": "c-01"}
+  ]
+}

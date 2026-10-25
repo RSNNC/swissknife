@@ -1,0 +1,171 @@
+{
+ "nome": "jesko-jets",
+ "url": "https://jeskojets.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://jeskojets.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:34:03.458Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1220,
+  "titolo": "Jesko Jets",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 8,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 2
+  },
+  "colore": {
+   "fondo": "#fff8ed",
+   "fondoLuminanza": 0.945,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": 11.9952,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "GT America Expanded",
+    "GT America Extended"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 47.96875
+  },
+  "impaginazione": {
+   "sticky": 5,
+   "larghezzaTesto": 288.015625,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 10896
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 37,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 14,
+   "aLinea": 0,
+   "piene": 14
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260411225410",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 729,
+  "titolo": "Jesko Jets",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": true,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 8,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#fff8ed",
+   "fondoLuminanza": 0.945,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 41.9367,
+   "testo": 12.5814,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "GT America Expanded",
+    "GT America Extended"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 50.296875
+  },
+  "impaginazione": {
+   "sticky": 4,
+   "larghezzaTesto": 339.6875,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 10962
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 36,
+   "continue": 1,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 16,
+   "aLinea": 0,
+   "piene": 16
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260411225410",
+  "rifiutate": 0
+ }
+}

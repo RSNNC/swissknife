@@ -1,0 +1,51 @@
+{
+  "sito": "shopify-winter-25-edition",
+  "foto_guardate": 12,
+  "cosa_fa": "Edizione online di Shopify presentata come elenco di aggiornamenti per chi gestisce un negozio online e in negozio, con voci per area e un interruttore «Boring / Not boring».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "«Start free trial» sta nella barra in alto nello stesso punto da c-01 a c-08, mentre la pagina scorre; sul telefono è nella barra fissa (t-01…t-04)."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Fondo bianco sotto il testo in tutte le foto desktop e telefono; il rosa del riquadro di caricamento non è crema, avorio, beige né giallo."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Tipografia monospaziata e sottolineature dritte; nessun tratto disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«Start free trial» è a pillola e le scelte «Boring / Not boring» sono tondi; le schermate e la foto del presentatore sono riquadri a angoli vivi. «Print» è un rettangolo, eccezione minore."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "«The Boring Edition» in monospaziato occupa circa il 7% della larghezza e il 12% dell'altezza della foto: sotto la soglia del criterio. Le frasi più grandi («Nothing new, everything improved.») superano le tre parole."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "foto": "c-01",
+      "nota": "Il monospaziato porta sia il titolo grande sia le voci piccole; la sans compare solo nella barra e sui comandi. Non si separano bene i ruoli: nel dubbio non segno né sì né no."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "navigazione",
+      "elemento": "indice a parentesi quadre nella colonna sinistra: [Online], [Retail], [Checkout]…",
+      "per_la_persona": "salta direttamente all'area che le serve",
+      "foto": "c-01"
+    },
+    {
+      "famiglia": "avanzamento",
+      "elemento": "riquadro rosa con barra di caricamento scritta in monospazio, sopra la pagina",
+      "per_la_persona": "dice che la modalità sta caricando, senza nasconderla",
+      "foto": "c-01"
+    }
+  ]
+}

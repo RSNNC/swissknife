@@ -1,0 +1,18 @@
+{
+  "sito": "flow-studio",
+  "foto_guardate": 12,
+  "cosa_fa": "Studio di design e produzione digitale: presenta il reel, i progetti numerati e l'approccio a 360 gradi, e invita a «Start a project» chi cerca un partner per un progetto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-05", "nota": "barra in alto con «Start a project» che resta sopra il testo mentre si scorre; su telefono (t-03, t-04) «Menu» resta fisso in alto"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«FLOW», il nome dello studio, enorme e nero lungo il fondo dell'apertura; in c-08 «DIGITAL» giganteggia in basso"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "avanzamento", "elemento": "i progetti sono numerati a tutta altezza (1 «Pass The Baton», 2 «Samsung Emirates»)", "per_la_persona": "mostra l'ordine dei lavori e quanti ce ne sono", "foto": "c-06"},
+    {"famiglia": "gesto", "elemento": "passando sull'immagine di un progetto compare «(View)» con il nome del progetto", "per_la_persona": "dice che l'immagine si apre prima di cliccarla", "foto": "c-06"},
+    {"famiglia": "dati", "elemento": "il reel dichiara la durata sotto il titolo («Play Reel (00:33)») prima di partire", "per_la_persona": "sa quanto dura prima di premere play", "foto": "c-01"}
+  ]
+}

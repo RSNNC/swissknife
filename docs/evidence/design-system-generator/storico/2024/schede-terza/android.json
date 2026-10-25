@@ -1,0 +1,23 @@
+{
+  "sito": "android",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di Android che presenta il sistema e i telefoni in vendita (Pixel e Galaxy), con titoli in forma di slogan e tasti «Shop now», «Shop phones» e «Get started» per chi sta scegliendo un telefono.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "I comandi («Shop now», «See all phones», «Shop phones») sono pillole e i riquadri dei prodotti hanno angoli appena arrotondati (circa 30 px su 475 px): caso al limite, ma il contrasto con i tasti si vede."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Il nome «Android» compare piccolo nel logo; i titoli grandi sono frasi di più di tre parole («Android lets you do you.», «Put more of you into your messages»)."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-07",
+      "nota": "Titoli, prezzi, tasti e menu sono nella stessa famiglia sans, cambia solo grandezza e peso."
+    }
+  },
+  "nuovi": []
+}

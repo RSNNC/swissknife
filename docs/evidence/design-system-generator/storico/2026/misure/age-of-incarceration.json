@@ -1,0 +1,159 @@
+{
+ "nome": "age-of-incarceration",
+ "url": "https://age-of-incarceration.longlead.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:11:59.212Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1371,
+  "titolo": "Japanese American Incarceration: Survivor Interviews",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#efece3",
+   "fondoLuminanza": 0.839,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 38,
+   "testo": 19,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Noto Serif"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 22,
+   "larghezzaTesto": 672.59375,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 40339
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 273,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 79,
+   "aLinea": 79,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1376,
+  "titolo": "Japanese American Incarceration: Survivor Interviews",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#efece3",
+   "fondoLuminanza": 0.839,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 32.49,
+   "testo": 12.825,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Noto Serif"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 15,
+   "larghezzaTesto": 347.25,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 28523
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 273,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 79,
+   "aLinea": 79,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ }
+}

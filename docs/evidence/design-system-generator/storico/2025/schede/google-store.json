@@ -1,0 +1,14 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Vetrina di prodotti Google (telefoni, orologi, auricolari, tablet) con immagini grandi e un «Learn more» per ogni blocco; per chi sceglie un dispositivo.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

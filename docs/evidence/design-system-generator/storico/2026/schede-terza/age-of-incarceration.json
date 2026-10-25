@@ -1,0 +1,11 @@
+{
+  "sito": "age-of-incarceration",
+  "foto_guardate": 12,
+  "cosa_fa": "Reportage lungo a scorrimento sulla detenzione di persone di origine giapponese negli Stati Uniti durante la Seconda guerra mondiale, con testimonianze di sopravvissuti e fotografie d'archivio, per chi legge di storia.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "nota": "nelle foto non compare nessun pulsante né comando: la pagina è solo testo, fotografie e il titolo, quindi il criterio non si può applicare"},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-01", "nota": "«The Age of Incarceration» è grande ma ha quattro parole; la parola «Incarceration» da sola è una parte del titolo"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "il titolo grande è in calligrafia a pennello; i crediti («Long Lead Presents», «Reporting and visuals by…») sono in serif piccolo"}
+  },
+  "nuovi": []
+}

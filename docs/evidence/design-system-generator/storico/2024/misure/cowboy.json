@@ -1,0 +1,169 @@
+{
+ "nome": "cowboy",
+ "url": "https://cowboy.com/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://cowboy.com/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T12:11:12.887Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 630,
+  "titolo": "Cowboy - The Ultimate Connected E-Bikes",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 6,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 11,
+   "quotaPillole": 0.82,
+   "raggioPulsanti": 0,
+   "raggioSchede": 4,
+   "schede": 6
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#1d1d1d"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 18,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Suisse Intl"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 46
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 370,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8228
+  },
+  "movimento": {
+   "durataMediana": 850,
+   "transizioni": 151,
+   "continue": 5,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 19,
+   "aLinea": 0,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424060125",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 637,
+  "titolo": "Cowboy - The Ultimate Connected E-Bikes",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 6,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 10,
+   "quotaPillole": 0.8,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 7
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#1d1d1d"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Suisse Intl"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 46
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 350,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 7225
+  },
+  "movimento": {
+   "durataMediana": 850,
+   "transizioni": 127,
+   "continue": 4,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 22,
+   "aLinea": 0,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424060125",
+  "rifiutate": 0
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "nome": "noomo-beat",
+ "url": "https://beat.noomoagency.com",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://beat.noomoagency.com"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T12:33:40.857Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 177,
+  "titolo": "Noomo Beat — Personalized AI Audiovisual Experience.",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 16,
+   "schede": 47
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 11,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 120.96,
+   "testo": 15,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Diatype Medium",
+    "Anton"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 908.34375,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 62,
+   "continue": 8,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250415141524",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 191,
+  "titolo": "Noomo Beat — Personalized AI Audiovisual Experience.",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 50,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 11,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 56,
+   "testo": 16,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Diatype Medium",
+    "Anton"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 390,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 65,
+   "continue": 8,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250415141524",
+  "rifiutate": 0
+ }
+}

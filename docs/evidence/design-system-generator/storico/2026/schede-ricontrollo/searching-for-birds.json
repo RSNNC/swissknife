@@ -1,0 +1,18 @@
+{
+  "sito": "searching-for-birds",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in un lungo articolo illustrato le ricerche degli americani sugli uccelli, con grafici di dati di Google Trends, per chi non è un esperto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-01", "nota": "fondo crema dietro il titolo «Searching for Birds» e dietro il testo degli articoli"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-01", "nota": "uccelli illustrati a pennello, con tratto e sfumature dipinte a mano nelle penne; non sono foto"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "nota": "i comandi visibili sono pillole e uova tonde nel grafico del nido e un campo di ricerca a rettangolo smussato; non ci sono schede o riquadri da confrontare"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-05", "nota": "titolo «I Am Not a Bird Person» in sans geometrica grassa, testo corrente in serif"}
+  },
+  "nuovi": [
+    {"famiglia": "dati", "elemento": "il nido con uova colorate dove ogni uovo è un uccello e la sua grandezza segue quanto è cercato", "per_la_persona": "legge la classifica come una scena invece che come una tabella", "foto": "c-06"},
+    {"famiglia": "struttura", "elemento": "capitoli numerati in rosso («PART ONE», «PART TWO») sopra il titolo", "per_la_persona": "sa dove si trova nel racconto", "foto": "c-05"},
+    {"famiglia": "testo", "elemento": "note piccole a fianco del testo, in corsivo serif, per i dettagli sui dati", "per_la_persona": "trova il dettaglio senza perdere il filo", "foto": "c-04"}
+  ]
+}

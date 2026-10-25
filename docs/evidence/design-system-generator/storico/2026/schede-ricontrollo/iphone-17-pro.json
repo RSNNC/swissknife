@@ -1,0 +1,51 @@
+{
+  "sito": "iphone-17-pro",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto dell'iPhone 17 Pro, con video e immagini a tutto schermo, titoli brevi, prezzo a rate e permuta, e i pulsanti «Buy» ed «Explore».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "Una barra secondaria con «iPhone 17 Pro», «Explore» e «Buy» (pillola blu) sta in alto nello stesso punto da c-04 a c-08, mentre la pagina scorre. Sul telefono la stessa barra resta in t-02…t-04. Il pulsante flottante «Compare» in basso non è un acquisto e non conta."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Fondi neri e grigio scuro («Get the highlights.» su grigio scuro): nessun crema, avorio o beige dietro i testi."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Titoli in sans regolare e il logo del prodotto in grassetto; nessun tratto a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«Buy» è una pillola blu, «Explore» e «Compare» sono pillole. I contenuti sono immagini e video a tutto schermo a angoli vivi (c-01, c-07); le schede di t-02 sono arrotondate in modo visibile, più che appena."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«iPhone 17 PRO» in arancio occupa circa metà della larghezza e un quarto dell'altezza della foto: tre parole, il nome del prodotto."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-04",
+      "nota": "Una sola famiglia sans per titoli, etichette («Design», «Cameras» in arancio piccolo), pulsanti e testi: cambiano solo grandezza, peso e colore."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "avanzamento",
+      "elemento": "barra di puntini sotto il video della galleria, con il pulsante di pausa accanto",
+      "per_la_persona": "sa in quale parte della galleria è e quanto manca",
+      "foto": "c-04"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "barra in alto con il nome del prodotto e i due comandi «Explore» e «Buy»",
+      "per_la_persona": "può comprare o esplorare in ogni momento, senza tornare in cima",
+      "foto": "c-05"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "sito": "adrift",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta a scorrimento una storia avvenuta nei Caraibi con frasi brevi, fotogrammi video verticali e un capitolo «Introduction», con il link «Watch the Video» per guardare il filmato.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "la barra con «36 Days», «Watch the Video», «Español» e «Français» compare solo in cima (c-01, c-02, t-01); negli scorrimenti (c-03…c-08, t-02…t-04) non resta nessun comando"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondi neri e blu-grigi del mare e dei fotogrammi (c-01…c-08, t-01…t-04), non crema né color carta"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "solo una freccia sottile e linee regolari; nessun tratto disegnato a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "i comandi sono testo semplice («36 Days», «Watch the Video»), senza forma tonda; l'etichetta «Introduction» è un rettangolo: nessun pulsante tondo"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "il titolo grande è una frase intera di più di tre parole; il nome «36 Days» è piccolo nella barra in alto"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "frasi grandi in serif («In the early morning hours…»), barra di navigazione in sans piccolo («36 Days», «Watch the Video»)"}
+  },
+  "nuovi": [
+    {"famiglia": "avanzamento", "elemento": "una linea sottile in alto che cresce scorrendo, con l'etichetta «Introduction» del capitolo", "per_la_persona": "dice dove si è nella storia", "foto": "t-03"},
+    {"famiglia": "immagine", "elemento": "fotogrammi verticali di video, nel formato del telefono, accanto alle frasi", "per_la_persona": "mostra il luogo e le persone senza testo lungo", "foto": "c-04"},
+    {"famiglia": "testo", "elemento": "una frase per schermata su fondo nero, con l'immagine accanto", "per_la_persona": "una cosa alla volta, con il tempo per leggerla", "foto": "c-06"}
+  ]
+}

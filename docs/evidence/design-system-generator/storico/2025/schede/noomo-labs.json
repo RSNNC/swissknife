@@ -1,0 +1,16 @@
+{
+  "sito": "noomo-labs",
+  "foto_guardate": 12,
+  "cosa_fa": "Un'esperienza immersiva a schermo intero con suono: un caricamento, poi un tondo START per entrare, con effetti sonori attivabili.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "il tondo START e la pillola in basso con le onde sono gli unici elementi che si vedono da toccare"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "«IMMERSE ME IN →» in caratteri condensati enormi, unico messaggio dell'unica schermata"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "«IMMERSE ME IN» enorme e condensato contro la riga piccola in maiuscolo monospazio in fondo"}
+  },
+  "nuovi": [
+    {"famiglia": "suono", "elemento": "una pillola in basso con le onde e la scritta «ON», con sotto la frase che dice perché il suono serve", "per_la_persona": "sapere che c'è il suono e perché, prima di entrare", "foto": "c-03"}
+  ]
+}

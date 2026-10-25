@@ -1,0 +1,16 @@
+{
+  "sito": "wildlife-society",
+  "foto_guardate": 12,
+  "cosa_fa": "Società per la fauna selvatica (The Wildlife Society) che raccoglie notizie, riviste peer-reviewed e annunci di lavoro per professionisti, studenti e sostenitori della conservazione, con «Join Our Pack» come invito.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-06", "nota": "«DONATE» è una linguetta fissa sul bordo destro, nello stesso punto in c-01 e c-06 a scorrimenti diversi; sul telefono sta nello stesso punto in t-01…t-04."},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "i fondi dietro il testo sono grigio-lavanda freddo (#EBEBF5, c-01), verde scuro (#282D1F) o bianco del banner dei cookie."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "il gufo del marchio è un disegno a tratto sottile e regolare dentro un cerchio (c-01); nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-06", "nota": "«Accept» e il pulsante cyan «…NEWS» sono pillole; le card delle notizie (c-06) sono rettangoli a spigoli vivi."},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«STRENGTH IN NUMBERS» (c-03) è uno slogan di tre parole, a metà larghezza, non il nome dell'organizzazione, che è piccolo nel marchio in alto a sinistra."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "serif (Cormorant-like) grande per «Join Our Pack. Data-Driven Wildlife Conservation»; sans piccola per il testo di presentazione, il menu e i comandi."}
+  },
+  "nuovi": [
+    {"famiglia": "tipografia", "elemento": "le parole del titolo stanno su blocchi scuri pieni, come un evidenziatore, sopra la foto chiara", "per_la_persona": "tiene leggibile il titolo su uno sfondo fotografico luminoso", "foto": "c-01"}
+  ]
+}

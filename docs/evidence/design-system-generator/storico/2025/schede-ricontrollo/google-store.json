@@ -1,0 +1,45 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Negozio online di Google che presenta i telefoni Pixel e gli accessori con immagini di prodotto su sfondo chiaro, slogan brevi e il pulsante «Learn more».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "La barra in alto (menu, ricerca, carrello) c'è in c-01 e c-02 ma sparisce da c-03 in poi; sul telefono sparisce da t-02. Il carosello «Next slide» è un controllo di scorrimento, non un'azione d'acquisto, e sta dentro la pagina."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-05",
+      "nota": "Le schede sono grigio chiarissimo, quasi neutro (c-01, c-05, t-01): non si vede tinta crema, avorio o gialla dietro il testo."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Tipografia sans pulita, pulsanti con bordo dritto, immagini di prodotto; nessun tratto disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "foto": "c-05",
+      "nota": "«Learn more» è un rettangolo a angoli vivi (c-05, t-01); le schede di contenuto sono arrotondate. I pulsanti sono rettangoli: il criterio dà no."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "t-01",
+      "nota": "«Magic, done bright.» (3 parole) è largo circa due terzi dello schermo del telefono, ma è uno slogan, non il nome del prodotto o del sito. Il nome del prodotto («The new Google Pixel 9a») è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-05",
+      "nota": "Una sola famiglia sans per titoli, testi piccoli, etichette e pulsanti."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "immagine",
+      "elemento": "i telefoni sono mostrati in fila, con tutte le finiture di colore, su fondo chiaro e grande",
+      "per_la_persona": "vede subito tutte le scelte di colore prima di aprire il prodotto",
+      "foto": "c-01"
+    }
+  ]
+}

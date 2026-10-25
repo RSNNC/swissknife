@@ -1,0 +1,169 @@
+{
+ "nome": "google-cloud",
+ "url": "https://cloud.google.com/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:22:58.775Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1426,
+  "titolo": "AI and Cloud Computing Services | Google Cloud",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 4
+  },
+  "forme": {
+   "pulsanti": 7,
+   "quotaPillole": 0.14,
+   "raggioPulsanti": 8,
+   "raggioSchede": 8,
+   "schede": 15
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 45,
+   "testo": 18,
+   "famiglieCaricate": 6,
+   "famiglie": [
+    "Google Sans Text",
+    "Roboto",
+    "Material Icons Extended",
+    "Google Material Icons",
+    "Google Sans",
+    "Google Symbols"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 56
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 384,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 6085
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 288,
+   "continue": 0,
+   "regoleRidotto": 66
+  },
+  "icone": {
+   "piccole": 10,
+   "aLinea": 0,
+   "piene": 3
+  },
+  "consenso": null,
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1362,
+  "titolo": "AI and Cloud Computing Services | Google Cloud",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 13,
+   "quotaPillole": 0.08,
+   "raggioPulsanti": 4,
+   "raggioSchede": 16,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#1a73e8"
+  },
+  "tipografia": {
+   "h1": 28,
+   "testo": 18,
+   "famiglieCaricate": 6,
+   "famiglie": [
+    "Google Sans Text",
+    "Roboto",
+    "Material Icons Extended",
+    "Google Material Icons",
+    "Google Sans",
+    "Google Symbols"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 50
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 236,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 9906
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 302,
+   "continue": 0,
+   "regoleRidotto": 66
+  },
+  "icone": {
+   "piccole": 7,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ }
+}

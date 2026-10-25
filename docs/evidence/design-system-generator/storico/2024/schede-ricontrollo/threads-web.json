@@ -1,0 +1,32 @@
+{
+  "sito": "threads-web",
+  "foto_guardate": 12,
+  "cosa_fa": "Feed pubblico del profilo ufficiale di Threads, con post, sondaggi e risposte; per partecipare invita ad accedere con Log In.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "il tasto Log In nero resta in alto a destra mentre il feed scorre (c-01 e c-03); caso di confine: l'accesso non è fra gli esempi del criterio"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "fondo bianco"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "i comandi sono rettangoli con angoli appena arrotondati (Log In, opzioni del sondaggio c-06) e icone semplici"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "il nome «Threads» è piccolo nel profilo"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "una sola famiglia sans"
+    }
+  },
+  "nuovi": []
+}

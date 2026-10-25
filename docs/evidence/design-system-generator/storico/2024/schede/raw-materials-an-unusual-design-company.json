@@ -1,0 +1,14 @@
+{
+  "sito": "raw-materials-an-unusual-design-company",
+  "foto_guardate": 12,
+  "cosa_fa": "Un'agenzia di design digitale che si presenta per sezioni colorate e spiega a leader e marchi ambiziosi come lavora e che cosa cambia con lei.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-01", "nota": "la navigazione è l'unico comando che resta fermo: sul telefono una barra in basso con le sezioni («00», «01 Hello», «02 Approach») resta a ogni scorrimento (t-01…t-04); sul computer una colonna di sezioni colorate sta fissa a sinistra (c-01…c-08)"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-01", "nota": "i pannelli chiari sono crema caldo (quasi carta), con il testo nero; le sezioni arancioni sono campiture piene"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "«Hello» in una parola grande sul pannello arancio segna la sezione in cui sei, con la frase «You are now entering (Hello) section»; in c-01 le lettere «RM» riempiono il riquadro"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "messaggi grandi («We Are Raw Materials», «Help ambitious leaders…») e dati piccoli e funzionali (contatori «01/02», barra «You are now entering…», nomi delle sezioni)"}
+  },
+  "nuovi": []
+}

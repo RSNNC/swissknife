@@ -1,0 +1,137 @@
+{
+  "sito": "oura-case",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta la riprogettazione dell'app Oura, con la sfida, l'approccio e la nuova identità visiva, mostrata con schermate e foto, per chi vuole capire come è stato fatto il lavoro.",
+  "meccanismi": {
+    "dove-sei-quanto-manca": {
+      "esito": "no"
+    },
+    "corto-subito-lungo-a-richiesta": {
+      "esito": "non si vede"
+    },
+    "colore-pieno-per-sezione": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "la sezione «The Challenge» è su blu-grigio pieno, «Our Approach» su nero, la sezione dei colori su crema"
+    },
+    "azione-principale-ferma": {
+      "esito": "no"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no"
+    },
+    "una-cosa-per-schermata": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "la prima schermata ha un solo messaggio e un solo pulsante, «Explore the app»"
+    },
+    "un-colore-per-cio-che-si-tocca": {
+      "esito": "non si vede"
+    },
+    "porte-per-pubblici-diversi": {
+      "esito": "no"
+    },
+    "movimento-che-spiega": {
+      "esito": "non si vede"
+    },
+    "indietro-senza-perdere-il-posto": {
+      "esito": "non si vede"
+    },
+    "prodotto-vero-che-funziona": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "nella foto una mano tiene il telefono con l'app: frequenza cardiaca 79 bpm e «Measure heart rate»"
+    },
+    "cerchio-e-forma-radiale": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "un arco da 0 a 100 con 68 al centro, sotto «READINESS» e «Easy does it»"
+    },
+    "dopo-ogni-azione-cosa-succede": {
+      "esito": "non si vede"
+    },
+    "persona-vera-che-guida": {
+      "esito": "no"
+    },
+    "prove-con-misura-e-fonte": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«Explore the app» è una pillola; le immagini e le schede sono rettangoli arrotondati"
+    },
+    "prezzo-e-consenso-onesti": {
+      "esito": "no"
+    },
+    "stati-con-colore-e-parola": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "nel telefono del prodotto «GOOD» in verde accanto a «Sleep»"
+    },
+    "filtri-visibili": {
+      "esito": "no"
+    },
+    "numeri-tradotti-in-frasi": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "ogni punteggio ha una frase sul giorno: 68 con «Easy does it», 75 con «Relax and recharge»"
+    },
+    "esempi-al-posto-delle-istruzioni": {
+      "esito": "no"
+    },
+    "scuro-per-raccontare-chiaro-per-fare": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "le sezioni del racconto sono nere o blu-grigio; la parte sul sistema di colore è su crema per leggere"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "non si vede"
+    },
+    "scheda-sempre-uguale": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "le schede del carosello hanno tutte la stessa struttura: arco, punteggio, titolo, testo e «Learn more»"
+    },
+    "messa-a-fuoco": {
+      "esito": "non si vede"
+    },
+    "navigazione-per-compito": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "il-tempo-come-asse": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "nel telefono del glucosio il grafico segue la giornata: 10am, 12pm, 2pm, 4pm"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no"
+    },
+    "confronto-in-colonne-allineate": {
+      "esito": "no"
+    },
+    "dire-prima-quanto-impegno-serve": {
+      "esito": "no"
+    },
+    "la-persona-entra-nella-scena": {
+      "esito": "no"
+    },
+    "account-chiesto-tardi": {
+      "esito": "no"
+    },
+    "assistente-a-domande-suggerite": {
+      "esito": "no"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "immagine",
+      "elemento": "ogni punteggio ha il suo paesaggio sfocato come sfondo (montagna, pianura, cielo) nelle schede del carosello",
+      "per_la_persona": "lo stato del giorno si legge anche come immagine, senza testo",
+      "foto": "c-06"
+    }
+  ]
+}

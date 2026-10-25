@@ -1,0 +1,17 @@
+{
+  "sito": "kraft-heinz",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di ricette e prodotti alimentari di marca, con schede cliccabili, un abbonamento «TasteVIP» e i social; per chi cerca ricette e segue i prodotti.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "le frecce e il pulsante del sacchetto sono tondi sulle schede; le schede sono rettangoli con angoli arrotondati (contenuto); «Join Now» è una pillola."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-07", "nota": "«Eat It Up» in lettere grandi a tutta larghezza tra due sezioni."},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "forma", "elemento": "le sezioni passano con un bordo ondulato bianco o viola", "per_la_persona": "segna il cambio di sezione con un movimento morbido", "foto": "c-03"},
+    {"famiglia": "colore", "elemento": "ogni sezione ha un colore pieno (viola, rosso, bianco)", "per_la_persona": "si capisce dove si è dal colore dello sfondo", "foto": "c-06"}
+  ]
+}

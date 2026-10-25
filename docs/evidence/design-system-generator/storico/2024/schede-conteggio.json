@@ -1,0 +1,381 @@
+{
+ "edizione": 2024,
+ "metodi": [
+  "schede-da-foto"
+ ],
+ "tendenze": [
+  {
+   "id": "azione-principale-ferma",
+   "nome": "L'azione principale ferma sempre nello stesso posto (in basso sotto il pollice, o in una barra fissa)",
+   "siti": 14,
+   "campione": 27,
+   "non_si_vede": 4,
+   "chi": [
+    "apple-vision-pro",
+    "chrome-com",
+    "energy-profits-history-making-profits-wo",
+    "google-fonts-redesign",
+    "gsap",
+    "holidai-santa-s-magical-mailroom",
+    "locomotive",
+    "make-a-song-with-suno",
+    "petronas-integrated-report",
+    "preserving-black-heritage-eatonville",
+    "raw-materials-an-unusual-design-company",
+    "sculpting-harmony",
+    "secrets-of-the-elephants",
+    "threads-web"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 27 siti (3 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede"
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
+   "siti": 20,
+   "campione": 27,
+   "non_si_vede": 1,
+   "chi": [
+    "a-light-in-the-woods",
+    "adrift",
+    "chrome-com",
+    "energy-profits-history-making-profits-wo",
+    "google-store",
+    "gsap",
+    "holidai-santa-s-magical-mailroom",
+    "iv-state-of-audio-and-voice-iv-estado-de",
+    "jeff-koons-moon-phases",
+    "locomotive",
+    "lusion",
+    "make-a-song-with-suno",
+    "petronas-integrated-report",
+    "police-scorecard",
+    "preserving-black-heritage-eatonville",
+    "raw-materials-an-unusual-design-company",
+    "sculpting-harmony",
+    "secrets-of-the-elephants",
+    "the-catch",
+    "the-magic-and-mastery-of-us-open-champio"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 27 siti (3 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede"
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "nome": "Tondo o pillola = si tocca; rettangolo = contenuto",
+   "siti": 16,
+   "campione": 27,
+   "non_si_vede": 1,
+   "chi": [
+    "a-light-in-the-woods",
+    "android",
+    "apple-vision-pro",
+    "chrome-com",
+    "cowboy",
+    "google-fonts-redesign",
+    "google-store",
+    "gsap",
+    "holidai-santa-s-magical-mailroom",
+    "iv-state-of-audio-and-voice-iv-estado-de",
+    "lusion",
+    "make-a-song-with-suno",
+    "petronas-integrated-report",
+    "spotify-web-player",
+    "the-magic-and-mastery-of-us-open-champio",
+    "threads-web"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 27 siti (3 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede"
+  },
+  {
+   "id": "fondo-caldo-color-carta",
+   "nome": "Fondo caldo color carta o crema per leggere",
+   "siti": 5,
+   "campione": 27,
+   "non_si_vede": 0,
+   "chi": [
+    "cowboy",
+    "iv-state-of-audio-and-voice-iv-estado-de",
+    "make-a-song-with-suno",
+    "raw-materials-an-unusual-design-company",
+    "the-catch"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 27 siti (3 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede"
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "nome": "Segno fatto a mano (scarabocchi, pennello, linea unica) che rende umani dati e tecnologia",
+   "siti": 2,
+   "campione": 27,
+   "non_si_vede": 0,
+   "chi": [
+    "gsap",
+    "sculpting-harmony"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 27 siti (3 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede"
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "nome": "Parola gigante come cartello del posto",
+   "siti": 16,
+   "campione": 27,
+   "non_si_vede": 2,
+   "chi": [
+    "a-light-in-the-woods",
+    "apple-vision-pro",
+    "energy-profits-history-making-profits-wo",
+    "google-store",
+    "gsap",
+    "holidai-santa-s-magical-mailroom",
+    "iv-state-of-audio-and-voice-iv-estado-de",
+    "jeff-koons-moon-phases",
+    "locomotive",
+    "lusion",
+    "make-a-song-with-suno",
+    "raw-materials-an-unusual-design-company",
+    "sculpting-harmony",
+    "secrets-of-the-elephants",
+    "the-catch",
+    "the-magic-and-mastery-of-us-open-champio"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 27 siti (3 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2024/schede"
+  }
+ ],
+ "non_contati_dalle_foto": [
+  "dove-sei-quanto-manca",
+  "corto-subito-lungo-a-richiesta",
+  "colore-pieno-per-sezione",
+  "una-cosa-per-schermata",
+  "un-colore-per-cio-che-si-tocca",
+  "porte-per-pubblici-diversi",
+  "movimento-che-spiega",
+  "indietro-senza-perdere-il-posto",
+  "prodotto-vero-che-funziona",
+  "cerchio-e-forma-radiale",
+  "dopo-ogni-azione-cosa-succede",
+  "persona-vera-che-guida",
+  "prove-con-misura-e-fonte",
+  "prezzo-e-consenso-onesti",
+  "stati-con-colore-e-parola",
+  "filtri-visibili",
+  "numeri-tradotti-in-frasi",
+  "esempi-al-posto-delle-istruzioni",
+  "scuro-per-raccontare-chiaro-per-fare",
+  "scheda-sempre-uguale",
+  "messa-a-fuoco",
+  "navigazione-per-compito",
+  "il-tempo-come-asse",
+  "confronto-in-colonne-allineate",
+  "dire-prima-quanto-impegno-serve",
+  "la-persona-entra-nella-scena",
+  "account-chiesto-tardi",
+  "assistente-a-domande-suggerite"
+ ],
+ "senza_niente_da_giudicare": [
+  "gucci-ancora-fashion-show-2024",
+  "gucci",
+  "supershine"
+ ],
+ "senza_esito": [],
+ "nuovi": [
+  {
+   "sito": "a-light-in-the-woods",
+   "famiglia": "gesto",
+   "elemento": "schermata che chiede di girare il telefono in orizzontale, con un'icona che ruota, al posto del sito",
+   "per_la_persona": "spiega come vedere il sito prima di mostrarlo",
+   "foto": "t-01"
+  },
+  {
+   "sito": "a-light-in-the-woods",
+   "famiglia": "suono",
+   "elemento": "in fondo due interruttori: suono acceso o spento, schermo intero sì o no",
+   "per_la_persona": "sceglie come ascoltare e vedere prima di entrare",
+   "foto": "c-01"
+  },
+  {
+   "sito": "adrift",
+   "famiglia": "gesto",
+   "elemento": "freccia sottile in basso al centro sul primo schermo, che invita a scorrere",
+   "per_la_persona": "dice che c'è altro sotto senza scrivere istruzioni",
+   "foto": "c-01"
+  },
+  {
+   "sito": "apple-vision-pro",
+   "famiglia": "movimento",
+   "elemento": "pulsante pausa rotondo in alto a destra sui filmati che scorrono",
+   "per_la_persona": "può fermare il movimento mentre legge il testo",
+   "foto": "c-05"
+  },
+  {
+   "sito": "chrome-com",
+   "famiglia": "movimento",
+   "elemento": "pulsante «Pause animation» (o «Play animation») piccolo in alto a destra delle sezioni animate",
+   "per_la_persona": "può fermare il movimento mentre legge",
+   "foto": "c-04"
+  },
+  {
+   "sito": "cowboy",
+   "famiglia": "dati",
+   "elemento": "finestra di iscrizione alla newsletter sopra la pagina al primo caricamento, con il campo email",
+   "per_la_persona": "la pagina resta coperta finché non lascia l'email o chiude la finestra",
+   "foto": "c-01"
+  },
+  {
+   "sito": "cowboy",
+   "famiglia": "aiuto",
+   "elemento": "barra in cima con «Which Cowboy is right for you? Take the quiz»",
+   "per_la_persona": "chi non sa quale modello scegliere può farsi guidare da un quiz",
+   "foto": "t-01"
+  },
+  {
+   "sito": "energy-profits-history-making-profits-wo",
+   "famiglia": "dati",
+   "elemento": "cifre a tutta larghezza in bande di colore pieno, una per azienda",
+   "per_la_persona": "confronta le aziende a colpo d'occhio, senza tabella",
+   "foto": "c-08"
+  },
+  {
+   "sito": "energy-profits-history-making-profits-wo",
+   "famiglia": "testo",
+   "elemento": "la cifra chiave esce dalla frase su un blocco rosso pieno",
+   "per_la_persona": "il numero da ricordare si distingue dal resto del testo",
+   "foto": "t-04"
+  },
+  {
+   "sito": "google-fonts-redesign",
+   "famiglia": "navigazione",
+   "elemento": "filtro per sensazione con parole come Calm, Loud, Playful, Vintage",
+   "per_la_persona": "sceglie il carattere da come deve sembrare, senza conoscerne il nome",
+   "foto": "c-01"
+  },
+  {
+   "sito": "google-fonts-redesign",
+   "famiglia": "testo",
+   "elemento": "ogni carattere mostra la stessa frase di prova a grandezza reale",
+   "per_la_persona": "confronta i caratteri guardandoli con lo stesso testo",
+   "foto": "c-01"
+  },
+  {
+   "sito": "google-store",
+   "famiglia": "struttura",
+   "elemento": "ogni blocco ha un'etichetta piccola, una frase grande e un solo pulsante «Learn more»",
+   "per_la_persona": "una sola scelta per blocco, senza confondere le opzioni",
+   "foto": "c-05"
+  },
+  {
+   "sito": "google-store",
+   "famiglia": "colore",
+   "elemento": "ogni sezione ha un fondo pastello pieno diverso (menta, azzurro, grigio chiaro)",
+   "per_la_persona": "separa le sezioni senza bordi né linee",
+   "foto": "c-04"
+  },
+  {
+   "sito": "gsap",
+   "famiglia": "colore",
+   "elemento": "parole chiave su adesivi inclinati a colore pieno (Super, Plug, Easing)",
+   "per_la_persona": "la parola che conta si distingue dal testo come un'etichetta appoggiata",
+   "foto": "c-06"
+  },
+  {
+   "sito": "gsap",
+   "famiglia": "fiducia",
+   "elemento": "distintivo «W. Site of the Day» fisso sul bordo sinistro in ogni scorrimento",
+   "per_la_persona": "segnala il riconoscimento mentre si scorre",
+   "foto": "c-01"
+  },
+  {
+   "sito": "iv-state-of-audio-and-voice-iv-estado-de",
+   "famiglia": "colore",
+   "elemento": "ogni categoria ha un colore suo: la pillola, il grafico e le sue cifre prendono lo stesso colore (arancio per il podcast, verde per gli audiolibri, blu per gli altavoces, rosso per gli assistenti)",
+   "per_la_persona": "riconosce la categoria a colpo d'occhio, anche senza leggere l'etichetta",
+   "foto": "c-05"
+  },
+  {
+   "sito": "jeff-koons-moon-phases",
+   "famiglia": "immagine",
+   "elemento": "fotografie e immagini 3D a tutta larghezza fanno da cesura fra un capitolo e l'altro, con il testo che riprende sotto",
+   "per_la_persona": "scandisce il ritmo della lettura e segna il passaggio a una parte nuova",
+   "foto": "c-05"
+  },
+  {
+   "sito": "locomotive",
+   "famiglia": "movimento",
+   "elemento": "le immagini compaiono a blocchi di pixel che si ricompongono",
+   "per_la_persona": "fa capire che l'immagine sta arrivando, senza una pagina vuota",
+   "foto": "c-01"
+  },
+  {
+   "sito": "lusion",
+   "famiglia": "avanzamento",
+   "elemento": "prima del sito, un contatore a tre cifre (006, 007… 100) con una barra bianca che si riempie",
+   "per_la_persona": "dice quanto manca e non lascia una pagina vuota",
+   "foto": "c-01"
+  },
+  {
+   "sito": "make-a-song-with-suno",
+   "famiglia": "testo",
+   "elemento": "frasi di esempio inclinate scorrono sullo sfondo e quella al centro, con un punto arancio, è l'idea attiva",
+   "per_la_persona": "suggerisce da dove partire, senza chiedere di scrivere da zero",
+   "foto": "c-01"
+  },
+  {
+   "sito": "sculpting-harmony",
+   "famiglia": "suono",
+   "elemento": "un interruttore «SOUND ● ON» sempre in alto a destra, con l'invito «For the best experience, turn your sound on» sotto la narrazione",
+   "per_la_persona": "dice che l'esperienza è pensata con l'audio e lascia accenderlo o spegnerlo con un tocco",
+   "foto": "c-01"
+  },
+  {
+   "sito": "spotify-web-player",
+   "famiglia": "struttura",
+   "elemento": "in più sezioni il titolo sta a sinistra e il testo a destra, con l'immagine del prodotto sotto",
+   "per_la_persona": "capisce di che cosa si parla prima di guardare la scena",
+   "foto": "c-04"
+  },
+  {
+   "sito": "the-catch",
+   "famiglia": "navigazione",
+   "elemento": "menu con le dieci parti numerate e i loro titoli",
+   "per_la_persona": "vede quante parti ci sono e può saltare a una",
+   "foto": "t-01"
+  },
+  {
+   "sito": "the-catch",
+   "famiglia": "struttura",
+   "elemento": "due immagini ferme ai lati della colonna di lettura mentre il testo scorre al centro",
+   "per_la_persona": "ha un punto fermo visivo mentre legge",
+   "foto": "c-05"
+  },
+  {
+   "sito": "the-magic-and-mastery-of-us-open-champio",
+   "famiglia": "struttura",
+   "elemento": "ogni passo è una schermata piena con una sola frase o un titolo, e il testo entra scorrendo",
+   "per_la_persona": "legge una cosa per volta",
+   "foto": "c-07"
+  },
+  {
+   "sito": "threads-web",
+   "famiglia": "dati",
+   "elemento": "sotto ogni post, il numero di risposte e di Mi piace",
+   "per_la_persona": "vede quanto un post è seguito prima di leggerlo",
+   "foto": "c-01"
+  },
+  {
+   "sito": "timex",
+   "famiglia": "struttura",
+   "elemento": "categorie in parole grandi, una per riga, sotto «Collection Highlights»",
+   "per_la_persona": "vede le strade possibili a colpo d'occhio",
+   "foto": "t-02"
+  },
+  {
+   "sito": "timex",
+   "famiglia": "navigazione",
+   "elemento": "due schede affiancate, per uomo e per donna, con «Shop Now» e una freccia",
+   "per_la_persona": "parte dai più venduti per uomo o per donna",
+   "foto": "c-03"
+  }
+ ]
+}

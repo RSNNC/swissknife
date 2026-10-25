@@ -1,0 +1,23 @@
+{
+  "sito": "synthetic-theatre",
+  "foto_guardate": 12,
+  "cosa_fa": "Vetrina di storie da sfogliare: si sceglie fra Screening, Archive e Manifesto, si scorrono le locandine con il trascinamento e si apre «Discover full story».",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-02",
+      "nota": "«DISCOVER FULL STORY» è una pillola a contorno, la barra dei tre tab è una capsula, «DRAG» è una pillola; le locandine e il riquadro centrale sono rettangoli squadrati."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-02",
+      "nota": "il titolo della pagina «FLORAL» è largo circa un quarto della foto e alto circa l'8%; il «FLOR» grande della t-01 sta dentro la locandina, quindi fa parte dell'illustrazione."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-02",
+      "nota": "il titolo è in un display a punti espressivo, mentre le didascalie, i numeri e i comandi sono in un monospaziato piccolo."
+    }
+  },
+  "nuovi": []
+}

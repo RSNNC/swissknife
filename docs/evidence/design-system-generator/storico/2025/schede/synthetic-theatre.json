@@ -1,0 +1,17 @@
+{
+  "sito": "synthetic-theatre",
+  "foto_guardate": 12,
+  "cosa_fa": "Propone storie di fantascienza in proiezione (il titolo «FLORAL», genere SCI-FI) da scorrere trascinando, con un archivio e un manifesto, per chi vuole entrare nella storia.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-01", "nota": "«DISCOVER FULL STORY» resta in basso al centro del telefono in ogni schermata (t-01…t-04), e in basso a destra al computer (c-01…c-08)"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-01", "nota": "i tasti occhio e menu sono cerchi; «DISCOVER FULL STORY» è una pillola; le immagini delle opere sono rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-02", "nota": "«FLORAL» in grande in basso a sinistra, il titolo della schermata, come cartello del pezzo"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo grande in un carattere a punti; etichette piccole in monospazio maiuscolo come «001/SCREENING», «GENRE: SCI-FI» e «DISCOVER FULL STORY»"}
+  },
+  "nuovi": [
+    {"famiglia": "gesto", "elemento": "una striscia di opere da trascinare in orizzontale («DRAG →»): quella al centro si ingrandisce", "per_la_persona": "sceglie trascinando e vede subito quale opera è aperta", "foto": "c-03"},
+    {"famiglia": "movimento", "elemento": "in basso un nastro che scorre con la scritta «NOW SCREENING» ripetuta", "per_la_persona": "sa che la proiezione è in corso senza doverla leggere", "foto": "c-01"}
+  ]
+}

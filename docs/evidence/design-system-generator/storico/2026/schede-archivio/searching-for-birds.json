@@ -1,0 +1,16 @@
+{
+  "sito": "searching-for-birds",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconto a capitoli con illustrazioni e grafici, sponsorizzato da Google Trends, che mostra quali uccelli cercano le persone negli Stati Uniti, per chi non è un birdwatcher.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-05", "nota": "il fondo è crema e il testo bruno scuro su tutta la lettura, come carta"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-06", "nota": "il grafico dei dati è un nido dipinto a pennello con uova colorate, che rende umani i numeri di ricerca"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede"},
+    "parola-gigante-come-cartello": {"esito": "non si vede"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-05", "nota": "etichetta piccola e maiuscola rossa «PART ONE» sopra il titolo grande «I Am Not a Bird Person»"}
+  },
+  "nuovi": [
+    {"famiglia": "dati", "elemento": "i risultati di ricerca sono uova in un nido, un uovo per specie con il suo numero di posto", "per_la_persona": "trasforma una classifica in una scena da esplorare, senza leggere una tabella", "foto": "c-06"}
+  ]
+}

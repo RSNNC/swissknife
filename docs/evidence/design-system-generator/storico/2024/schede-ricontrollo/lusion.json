@@ -1,0 +1,50 @@
+{
+  "sito": "lusion",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di presentazione con oggetti 3D: prima un caricamento a numeri, poi il nome LUSION e il titolo «Beyond Visions» sopra un oggetto 3D in un riquadro, con l'invito «Let's talk» nel testo raccolto.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede",
+      "nota": "«LET'S TALK» compare solo nel testo raccolto; le foto con la pagina sono tre (c-08, t-03, t-04) e nessuna lo mostra; per il resto c'è il caricamento."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-08",
+      "nota": "il fondo dietro i testi è lavanda chiarissimo, freddo, non crema né color carta."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-08",
+      "nota": "oggetti 3D lucidi e testi in un grotesk regolare; nessun segno disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "t-04",
+      "nota": "in alto a destra un tondo con «••»; il riquadro del 3D è un rettangolo con angoli appena arrotondati. Il tondo non è nel testo raccolto, quindi non è sicuro che sia un comando."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede",
+      "foto": "t-04",
+      "nota": "«Beyond Visions» è grande e di due parole, ma è uno slogan di apertura e l'unica parte visibile è «Beyond»; il nome LUSION è piccolo in alto a sinistra. Nel dubbio non si conta."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "t-04",
+      "nota": "LUSION, «SCROLL TO EXPLORE» e «Beyond Visions» sono nella stessa famiglia sans, con solo differenze di peso e maiuscolo."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "avanzamento",
+      "elemento": "caricamento a numeri da 000 a 100 su schermo nero, con una barra orizzontale che si riempie",
+      "per_la_persona": "mostra quanto manca prima di entrare nella pagina",
+      "foto": "c-01"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "riga «+ SCROLL TO EXPLORE +» sotto il riquadro del 3D, che invita a scorrere",
+      "per_la_persona": "dice che cosa fare subito dopo l'apertura",
+      "foto": "t-04"
+    }
+  ]
+}

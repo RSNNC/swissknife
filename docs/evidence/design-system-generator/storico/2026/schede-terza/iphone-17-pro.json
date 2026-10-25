@@ -1,0 +1,23 @@
+{
+  "sito": "iphone-17-pro",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto dell'iPhone 17 Pro: un eroe nero con il nome del modello, colori e prezzo con il tasto «Buy», poi caroselli con le caratteristiche (design, fotocamere, prestazioni) e confronti.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "I comandi («Buy», «Explore», «Compare iPhone design») sono pillole, con i pulsanti tondi dei caroselli; i contenuti («Heat-forged aluminum unibody design…») sono riquadri con angoli appena arrotondati (circa 5% della larghezza)."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "«PRO», parte del nome del prodotto «iPhone 17 PRO» (tre parole), è largo circa il 52% della foto: il nome del prodotto fa da insegna della pagina."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "foto": "c-01",
+      "nota": "L'eroe mescola due forme nella stessa scritta: «iPhone 17» in sans e «PRO» in un display largo e pesante. Il testo corrente (titoli, didascalie, tasti) è in SF. Non si vede se il display «PRO» è testo del sito o un'immagine del marchio di prodotto: nel dubbio non si conta."
+    }
+  },
+  "nuovi": []
+}

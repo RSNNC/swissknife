@@ -1,0 +1,17 @@
+{
+  "sito": "dunes-stars",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di un'esperienza di viaggio nel deserto dell'Oman (Rub Al Khali), con testi in serie e foto grandi, che invita a scoprire l'esperienza e a prenotare («Embark now») chi cerca un viaggio guidato di lusso.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-03", "nota": "sfondo crema sotto i titoli neri e il testo, mentre le sezioni scure restano nelle foto"},
+    "segno-fatto-a-mano": {"esito": "non si vede"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "«Embark now» è una pillola nera; le foto e le schede sono rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-07", "nota": "nella lista Drive / Camp / Gaze la tappa attiva («Camp») è in grande e le altre sono piccole e spente"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "titoli grandi in display sottile («Explore the vastness…») e comandi e menu piccoli in sans regolare («Experience», «Embark now»)"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "una linea tratteggiata arancio con due stelle alle estremità collega il testo alla foto successiva mentre si scorre", "per_la_persona": "porta lo sguardo dal racconto all'immagine senza un'etichetta", "foto": "c-05"},
+    {"famiglia": "navigazione", "elemento": "in fondo alla prima schermata una linguetta curva con la scritta «Starts here» invita a scorrere", "per_la_persona": "dice dove cominciare la pagina", "foto": "c-01"}
+  ]
+}

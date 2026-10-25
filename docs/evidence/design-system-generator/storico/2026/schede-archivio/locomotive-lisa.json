@@ -1,0 +1,16 @@
+{
+  "sito": "locomotive-lisa",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di un'agenzia di design digitale: mostra i progetti come una lista e porta a «Let's talk» e «Careers», per chi cerca un'agenzia o vuole lavorarci.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-05", "nota": "«Let's talk» sta nella barra in alto nello stesso posto in tutti i fotogrammi del computer, anche scorrendo"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-04", "nota": "i progetti di «Featured work» sono parole grandi in serif, una per riga, come voci di un indice"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "titoli grandi in serif («Theory Verse», «Scout Motors») e voci piccole in sans («Work, Agency, Careers, Store», «Seven Years Running 2018-2024»)"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "elenco di progetti in righe a tutta larghezza, ciascuna separata da un filetto", "per_la_persona": "si scorre un indice ordinato, una voce per riga", "foto": "c-04"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sito": "imac",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto del computer iMac con immagini, caratteristiche e confronto, che porta al pulsante «Buy»; per chi vuole scegliere e comprare.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "pulsante «Buy» nella barra locale fissa in alto, nello stesso posto in tutti i fotogrammi di scorrimento del computer; sul telefono anche in t-02, t-03 e t-04."},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "il pulsante di pausa del carosello è un tondo; «Buy» è una pillola; le schede dei prodotti sono rettangoli con angoli arrotondati (contenuto)."},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "avanzamento", "elemento": "carosello di schede con frecce tonde, pulsante di pausa e puntini in basso", "per_la_persona": "scorre da solo oppure si ferma e si sfoglia a mano", "foto": "c-03"},
+    {"famiglia": "colore", "elemento": "la parola chiave del titolo ha un gradiente colorato («Apple Intelligence.», «privacy.»)", "per_la_persona": "dice il tema della sezione senza altri segni", "foto": "c-06"}
+  ]
+}

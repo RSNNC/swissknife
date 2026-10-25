@@ -1,0 +1,11 @@
+{
+  "sito": "google-fonts-redesign",
+  "foto_guardate": 12,
+  "cosa_fa": "Catalogo di Google Fonts per trovare caratteri gratuiti: filtri per lingua e sentimento, anteprime con una frase di prova, ordinamento e vista a righe, griglia o campione per confrontare i font.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-01", "nota": "I comandi più usati sono rettangoli a angoli quasi vivi («Business», «Calm», «Playful», il selettore Row/Grid/Sample); solo «Filters» e il tasto in basso sono tondi. Anche le anteprime dei font sono rettangoli, quindi non c'è il contrasto tondo/rettangolo."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-03", "nota": "Le scritte grandi sono frasi di prova («Everyone has the right to freedom of thought») o nomi di font piccoli in etichetta; nessuna parola breve fa da insegna."},
+    "due-voci-di-scrittura": {"esito": "non si vede", "foto": "c-01", "nota": "La scritta grande sono campioni di caratteri del catalogo (Open Sans, Oswald, Russo One, scritture non latine), non la voce del sito. La voce del sito (menu, ricerca, etichette) è una sola famiglia sans, e il titolo h1 non compare nelle foto. Nel dubbio non si conta."}
+  },
+  "nuovi": []
+}

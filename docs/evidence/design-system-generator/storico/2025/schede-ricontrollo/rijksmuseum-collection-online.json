@@ -1,0 +1,45 @@
+{
+  "sito": "rijksmuseum-collection-online",
+  "foto_guardate": 12,
+  "cosa_fa": "Collezione online di un museo: si cerca fra oltre 840.000 opere e pubblicazioni, si sfoglia per temi e si aggiungono opere a una raccolta («Collect», «Comparer»).",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "l'unico comando che resta fermo in basso a sinistra (c-01…c-06, t-01…t-04) è la lente di ricerca, che non è tra le azioni del criterio; «Rijksmuseum tickets» sta solo in cima e sparisce scorrendo"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "non si vede",
+      "nota": "sezione «Visitor stories» in c-06: (240,235,232), R−B=8, bianco-grigio appena caldo; la regola non decide"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "«Get started», «All visitor stories», «Collect», «Comparer», il «+» e «Rijksmuseum tickets» sono rettangoli; sulle opere ci sono anche icone tonde (c-06), ma sono l'eccezione e non la regola dei comandi"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "«COLLECTION», nome della sezione, occupa circa l'88% della larghezza dello schermo del telefono"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "nota": "titoli in sans stretta e pesante, testo e comandi in sans regolare: non si distingue se siano due famiglie o due larghezze della stessa"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "gesto",
+      "elemento": "un «+» rosso in un quadrato sull'angolo di ogni opera per aggiungerla alla raccolta senza aprirla",
+      "per_la_persona": "raccoglie senza uscire dalla lista",
+      "foto": "t-04, c-05"
+    },
+    {
+      "famiglia": "testo",
+      "elemento": "domanda guida su una tessera, «What do you love? Try the art explorer»",
+      "per_la_persona": "parte da un interesse e non da una ricerca vuota",
+      "foto": "c-04"
+    }
+  ]
+}

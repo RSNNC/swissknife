@@ -1,0 +1,14 @@
+{
+  "sito": "preserving-black-heritage-eatonville",
+  "foto_guardate": 12,
+  "cosa_fa": "Articolo di approfondimento, con navigazione per temi e pulsanti per donare, su un sito storico afroamericano in Florida e la lotta per salvarlo.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-04", "nota": "il pulsante DONATE resta nella barra in cima, nello stesso punto, in t-01…t-04 mentre il testo scorre (sul desktop la barra non resta ferma)"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "si vedono una serif per il corpo e una sans pesante per titoli, etichette e menu; l'etichetta non è in una famiglia diversa dal messaggio grande, quindi nel dubbio non si conta"}
+  },
+  "nuovi": []
+}

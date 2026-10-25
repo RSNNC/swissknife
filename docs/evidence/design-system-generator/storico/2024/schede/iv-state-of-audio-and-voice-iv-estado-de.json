@@ -1,0 +1,16 @@
+{
+  "sito": "iv-state-of-audio-and-voice-iv-estado-de",
+  "foto_guardate": 12,
+  "cosa_fa": "Un rapporto a scorrimento sullo stato dell'audio e della voce in Spagna (Prodigioso Volcán): grafici per chi vuole leggere le cifre su podcast, audiolibri, altavoces e asistentes de voz.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-01", "nota": "fondo crema con testo nero nelle schermate in chiaro, dalla copertina ai grafici"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-05", "nota": "le pillole colorate PÓDCAST, AUDIOLIBROS, ALTAVOCES INTELIGENTES e ASISTENTES DE VOZ filtrano il grafico della sezione; il contenuto sta fuori dalle pillole"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il titolo IV ESTADO DEL AUDIO Y LA VOZ, in maiuscole grandi su tre righe, accanto al disegno dell'onda"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "titoli grandi e sottili in maiuscolo (EL AUDIO COMO PRODUCTO) e testo piccolo per le cifre e le note"}
+  },
+  "nuovi": [
+    {"famiglia": "colore", "elemento": "ogni categoria ha un colore suo: la pillola, il grafico e le sue cifre prendono lo stesso colore (arancio per il podcast, verde per gli audiolibri, blu per gli altavoces, rosso per gli assistenti)", "per_la_persona": "riconosce la categoria a colpo d'occhio, anche senza leggere l'etichetta", "foto": "c-05"}
+  ]
+}

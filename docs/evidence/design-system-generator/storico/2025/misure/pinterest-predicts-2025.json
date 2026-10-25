@@ -1,0 +1,169 @@
+{
+ "nome": "pinterest-predicts-2025",
+ "url": "http://pinterestpredicts.com",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/http://pinterestpredicts.com"
+ },
+ "categoria": null,
+ "premio": "Webby Winner + People's Voice Winner",
+ "misurato": "2026-10-25T12:32:08.635Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 4694,
+  "titolo": "Pinterest Predicts: The Top Pinterest Trends For 2025",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 40,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 20,
+   "quotaPillole": 0,
+   "raggioPulsanti": 16,
+   "raggioSchede": 18,
+   "schede": 82
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 11,
+   "accento": "#f1f1f1"
+  },
+  "tipografia": {
+   "h1": 64,
+   "testo": 18,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "PinSans"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 37
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 502,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 450,
+   "transizioni": 994,
+   "continue": 0,
+   "regoleRidotto": 15
+  },
+  "icone": {
+   "piccole": 182,
+   "aLinea": 0,
+   "piene": 182
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20251115021116",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 4690,
+  "titolo": "Pinterest Predicts: The Top Pinterest Trends For 2025",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 40,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 20,
+   "quotaPillole": 0,
+   "raggioPulsanti": 16,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 11,
+   "accento": "#f1f1f1"
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": 18,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "PinSans"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 37
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 310,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 450,
+   "transizioni": 966,
+   "continue": 0,
+   "regoleRidotto": 15
+  },
+  "icone": {
+   "piccole": 180,
+   "aLinea": 0,
+   "piene": 180
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20251115021116",
+  "rifiutate": 0
+ }
+}

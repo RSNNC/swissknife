@@ -1,0 +1,17 @@
+{
+  "sito": "gsap",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta una libreria JavaScript di animazione per professionisti: mostra con animazioni che cosa sa fare e porta a «Get GSAP», alla documentazione e agli strumenti, per chi sviluppa siti e interfacce.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "«Get GSAP» nella barra in alto fissa, nello stesso punto mentre si scorre (c-03…c-08); sul telefono «Get GSAP» è nel contenuto, solo «Menu» è fisso"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-05", "nota": "scarabocchi a linea sottile: una mano disegnata a contorno e un riccio accanto alle parole"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-01", "nota": "«Get GSAP» e «Menu» sono pillole con bordo che si toccano; adesivi ed etichette sono rettangoli di contenuto"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«Animate anything» enorme occupa la prima schermata e dice il tema del sito"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo enorme con sottotitolo e pulsanti piccoli e funzionali"}
+  },
+  "nuovi": [
+    {"famiglia": "colore", "elemento": "parole chiave su adesivi inclinati a colore pieno (Super, Plug, Easing)", "per_la_persona": "la parola che conta si distingue dal testo come un'etichetta appoggiata", "foto": "c-06"},
+    {"famiglia": "fiducia", "elemento": "distintivo «W. Site of the Day» fisso sul bordo sinistro in ogni scorrimento", "per_la_persona": "segnala il riconoscimento mentre si scorre", "foto": "c-01"}
+  ]
+}

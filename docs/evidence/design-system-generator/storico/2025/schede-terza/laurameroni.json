@@ -1,0 +1,11 @@
+{
+  "sito": "laurameroni",
+  "foto_guardate": 12,
+  "cosa_fa": "Catalogo di un marchio di arredamento: prodotti per sistemi giorno e notte, porte e pannelli, cucine, illuminazione e arte, con una citazione di apertura in serif.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-03", "nota": "le frecce del carosello sono due cerchi, e le foto dei prodotti sono rettangoli squadrati. La copia d'archivio mescola la pagina con la home di Vimeo (c-03 in basso, c-04–c-08, t-02 in basso): quelle parti non si giudicano."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-03", "nota": "il blocco «BEDIF FEREN TBEUN IQUE» è alto circa un quinto della foto ma è uno slogan di quattro parole, non un nome; «Products» e il logo in alto sono piccoli."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-03", "nota": "«Discover all the Products» e le citazioni sono in un serif, mentre le etichette «Day Systems» e «Night Systems» sono in un sans piccolo: due famiglie diverse."}
+  },
+  "nuovi": []
+}

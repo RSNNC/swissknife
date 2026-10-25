@@ -1,0 +1,17 @@
+{
+  "sito": "home-of-the-brave",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconto in sette parti («Part I» … «Part VII») aperto da un titolo gigante che scorre e da un video con «Skip Intro»; in alto «Credits» e «Subscribe».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "«SUBSCRIBE» in alto a destra sta nello stesso punto in c-01, c-02, c-03 e c-04 mentre le lettere del titolo scorrono"},
+    "fondo-caldo-color-carta": {"esito": "non si vede", "nota": "fondo (238,233,230) in c-01: R−B=8, bianco-grigio appena caldo; la regola non decide"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-06", "nota": "il pulsante play è un cerchio grigio; il video è un rettangolo ad angoli vivi; «Skip Intro», «Credits» e «Subscribe» sono testo senza forma"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "il nome «HOME OF THE BRAVE» è gigante ma ha quattro parole: il criterio ne conta al massimo tre"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "titolo in sans molto stretta e pesante, etichette in sans regolare: per il nome delle famiglie servirebbe un ingrandimento che le foto non danno"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "il titolo gigante scorre orizzontale a tutto schermo mentre si scorre, con foto dentro le lettere", "per_la_persona": "racconta il titolo a pezzi e il paesaggio è dentro il nome", "foto": "c-01, c-02, c-03, c-04, t-01"},
+    {"famiglia": "navigazione", "elemento": "«Skip Intro» in basso al centro sopra il video di apertura", "per_la_persona": "chi vuole salta subito al contenuto", "foto": "c-06, t-03"}
+  ]
+}

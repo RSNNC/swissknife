@@ -1,0 +1,47 @@
+{
+  "sito": "dunes-stars",
+  "foto_guardate": 12,
+  "cosa_fa": "Propone viaggi di lusso nel deserto dell'Oman (Empty Quarter), con guida, fuoristrada e campi, per chi cerca un'avventura su misura.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "la barra fissa in alto ha il logo, le voci Experience, About ed Enquire e due icone; «Embark now» non resta fermo, e «Enquire» è una voce di menu come le altre"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "fondo crema dietro il titolo «Explore the vastness of the Empty Quarter» e il testo «Step into a world»"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "non si vede",
+      "nota": "in c-05 il tratteggio arancio curvo con stelle agli estremi sembra un percorso vettoriale; non è deciso se conti come disegno a linea unica"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "pillola nera «Embark now»; l'immagine dell'auto e le schede scure sono rettangoli a spigoli vivi"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "«adventure» (c-01, t-01) e «lifetime» sono nel titolo «the adventure of a lifetime», cinque parole: non contano"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede",
+      "nota": "titoli in sans larga e leggera, testo corrente in sans normale: stessa classe, non è deciso se le due famiglie siano chiaramente diverse"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "movimento",
+      "elemento": "tratteggio arancio curvo con stelle agli estremi che collega il testo all'immagine",
+      "per_la_persona": "segue il percorso dal racconto alla foto",
+      "foto": "c-05"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "tre parole in fila a destra (Drive, Camp, Gaze) che si accendono una alla volta mentre si scorre",
+      "per_la_persona": "sa in quale parte del viaggio si trova",
+      "foto": "c-07"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "sito": "aether1",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta un dispositivo audio con un'animazione di anelli e i comandi noise control, equalizzatore e assistente AI, per chi vuole conoscere il prodotto e prenotarlo dal menu.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "il pulsante Ask Aether compare nei testi raccolti ma non in nessuna foto: il fondo dei fotogrammi è vuoto, non si può dire dove sta"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo blu-nero scuro in tutti i fotogrammi, desktop e telefono"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "solo anelli geometrici e punti luminosi, nessun tratto a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "nota": "il disegno è tondo ma nessuna foto mostra un tondo come pulsante; l'unica scritta che si tocca, [ CLICK TO ENABLE SOUND ], è un'etichetta"},
+    "parola-gigante-come-cartello": {"esito": "non si vede", "nota": "il titolo Sound Without Boundaries è nei testi raccolti ma non compare in nessuna foto"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "nelle foto ci sono solo etichette piccole in maiuscolo con parentesi quadre; la voce grande del messaggio non si vede"}
+  },
+  "nuovi": [
+    {"famiglia": "suono", "elemento": "il suono parte solo dopo un tocco sull'etichetta [ CLICK TO ENABLE SOUND ]", "per_la_persona": "decide lei quando far partire il suono", "foto": "c-03"}
+  ]
+}

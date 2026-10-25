@@ -1,0 +1,137 @@
+{
+  "sito": "locomotive-lisa",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta lo studio di design e sviluppo digitale Locomotive con i suoi progetti, la sua storia e un negozio di merchandising, per clienti che cercano un'agenzia di marca e per chi vuole lavorarci.",
+  "meccanismi": {
+    "dove-sei-quanto-manca": {
+      "esito": "no"
+    },
+    "corto-subito-lungo-a-richiesta": {
+      "esito": "non si vede"
+    },
+    "colore-pieno-per-sezione": {
+      "esito": "no"
+    },
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "«Let's talk» resta nella barra in alto su ogni fotogramma dello scorrimento, anche sul telefono con «Menu»"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "titoli di progetto grandi in serif; «Featured work», date e «Running» piccoli in sans"
+    },
+    "una-cosa-per-schermata": {
+      "esito": "non si vede"
+    },
+    "un-colore-per-cio-che-si-tocca": {
+      "esito": "no"
+    },
+    "porte-per-pubblici-diversi": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "nella barra: «Work» per i progetti, «Agency», «Careers» per chi cerca lavoro, «Store» per chi compra, «Let's talk» per i contatti"
+    },
+    "movimento-che-spiega": {
+      "esito": "non si vede"
+    },
+    "indietro-senza-perdere-il-posto": {
+      "esito": "non si vede"
+    },
+    "prodotto-vero-che-funziona": {
+      "esito": "non si vede"
+    },
+    "cerchio-e-forma-radiale": {
+      "esito": "no"
+    },
+    "dopo-ogni-azione-cosa-succede": {
+      "esito": "non si vede"
+    },
+    "persona-vera-che-guida": {
+      "esito": "no"
+    },
+    "prove-con-misura-e-fonte": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no"
+    },
+    "prezzo-e-consenso-onesti": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "accanto a «Buy now →» il prezzo «25 USD» è scritto prima dell'acquisto"
+    },
+    "stati-con-colore-e-parola": {
+      "esito": "no"
+    },
+    "filtri-visibili": {
+      "esito": "no"
+    },
+    "numeri-tradotti-in-frasi": {
+      "esito": "no"
+    },
+    "esempi-al-posto-delle-istruzioni": {
+      "esito": "no"
+    },
+    "scuro-per-raccontare-chiaro-per-fare": {
+      "esito": "si",
+      "foto": "c-02",
+      "nota": "l'apertura è su rosso pieno e scuro per raccontare; le pagine di lettura e di acquisto sono su bianco"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "scheda-sempre-uguale": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "i due prodotti hanno la stessa scheda: immagine, nome, «Buy now» e prezzo"
+    },
+    "messa-a-fuoco": {
+      "esito": "non si vede"
+    },
+    "navigazione-per-compito": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "il-tempo-come-asse": {
+      "esito": "no"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "il nome del progetto «Scout Motors» è scritto grande in cima alla pagina, come cartello del posto"
+    },
+    "confronto-in-colonne-allineate": {
+      "esito": "no"
+    },
+    "dire-prima-quanto-impegno-serve": {
+      "esito": "no"
+    },
+    "la-persona-entra-nella-scena": {
+      "esito": "no"
+    },
+    "account-chiesto-tardi": {
+      "esito": "no"
+    },
+    "assistente-a-domande-suggerite": {
+      "esito": "no"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "immagine",
+      "elemento": "le persone compaiono come figure ritagliate su fondo nero, al posto delle fotografie",
+      "per_la_persona": "vede persone come figure senza sfondo, con un tono da studio",
+      "foto": "c-06"
+    },
+    {
+      "famiglia": "immagine",
+      "elemento": "le immagini appaiono prima a blocchi pixelati (la foto d'apertura e i prodotti) e poi si mettono a fuoco",
+      "per_la_persona": "l'attesa dell'immagine si vede come immagine",
+      "foto": "t-02"
+    }
+  ]
+}

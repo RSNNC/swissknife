@@ -1,0 +1,16 @@
+{
+  "sito": "how-women-s-sports-uniforms-became-one-o",
+  "foto_guardate": 12,
+  "cosa_fa": "Articolo di approfondimento di una rivista su salute e fitness («Women's Health» nel logo) sulla storia delle uniformi delle atlete, con «Subscribe» e «Save article».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-07", "nota": "«Subscribe» nella barra nera in cima sta nello stesso punto in c-01, c-03, c-05 e c-07 mentre l'articolo scorre; uguale in t-01…t-02"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "sfondo bianco; il blocco della foto in c-04 è grigio freddo"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "«SAVE ARTICLE» e «Subscribe» sono rettangoli, anche le foto sono rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "il titolo è una frase di più di tre parole; il logo Women's Health nella barra è piccolo"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "due famiglie: sans grossa per titoli e comandi, serif per il testo, la data e l'autore; le etichette piccole non stanno tutte nella famiglia diversa dal titolo, quindi nel dubbio non si conta"}
+  },
+  "nuovi": [
+    {"famiglia": "testo", "elemento": "frasi chiave a metà articolo in grande sans, come titoli interni («Women were first allowed to participate...»)", "per_la_persona": "spezza il testo lungo con la frase che conta", "foto": "c-06, t-04"}
+  ]
+}

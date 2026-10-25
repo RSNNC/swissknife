@@ -1,0 +1,39 @@
+{
+  "sito": "police-scorecard",
+  "foto_guardate": 12,
+  "cosa_fa": "Analizza i dati di 13.147 dipartimenti di polizia degli Stati Uniti, ne mostra punteggi e classifiche e propone come chiedere cambiamenti.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "colore",
+      "elemento": "scala da 0 a 100 dal rosso al verde sopra la classifica",
+      "per_la_persona": "capisce a colpo d'occhio se un punteggio è peggiore o migliore",
+      "foto": "c-04"
+    },
+    {
+      "famiglia": "avanzamento",
+      "elemento": "tre passi con stato «completed» o «in progress» su una linea sfumata rosso-verde",
+      "per_la_persona": "vede a che punto è il lavoro",
+      "foto": "c-06"
+    }
+  ]
+}

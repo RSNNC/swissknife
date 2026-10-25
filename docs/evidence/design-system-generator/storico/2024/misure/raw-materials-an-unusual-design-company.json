@@ -1,0 +1,179 @@
+{
+ "nome": "raw-materials-an-unusual-design-company",
+ "url": "http://www.therawmaterials.com",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/http://www.therawmaterials.com"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T11:53:02.864Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 4747,
+  "titolo": "We Are Raw Materials | Unusual Wins",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 36,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 5,
+   "gradienti": 47,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 11,
+   "quotaPillole": 0.36,
+   "raggioPulsanti": 16,
+   "raggioSchede": 16,
+   "schede": 136
+  },
+  "colore": {
+   "fondo": "#f4e9e1",
+   "fondoLuminanza": 0.829,
+   "fondoCaldo": true,
+   "coloriDiFondo": 12,
+   "accento": "#ffff00"
+  },
+  "tipografia": {
+   "h1": 24.48,
+   "testo": 23.904,
+   "famiglieCaricate": 6,
+   "famiglie": [
+    "StabilGrotesk",
+    "RightGrotesk",
+    "KlarheitKurrent",
+    "Optimistic Text",
+    "HTQ-Waldenburg-FettSchmal",
+    "Moderat"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 104
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 516,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 924
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 98,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240423111352",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 4463,
+  "titolo": "We Are Raw Materials | Unusual Wins",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 36,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 5,
+   "gradienti": 42,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 11,
+   "quotaPillole": 0.36,
+   "raggioPulsanti": 16,
+   "raggioSchede": 16,
+   "schede": 17
+  },
+  "colore": {
+   "fondo": "#f4e9e1",
+   "fondoLuminanza": 0.829,
+   "fondoCaldo": true,
+   "coloriDiFondo": 12,
+   "accento": "#ffff00"
+  },
+  "tipografia": {
+   "h1": 14.43,
+   "testo": 14.04,
+   "famiglieCaricate": 6,
+   "famiglie": [
+    "StabilGrotesk",
+    "RightGrotesk",
+    "KlarheitKurrent",
+    "Optimistic Text",
+    "HTQ-Waldenburg-FettSchmal",
+    "Moderat"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 56
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 331.828125,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 856
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 74,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240423111352",
+  "rifiutate": 0
+ }
+}

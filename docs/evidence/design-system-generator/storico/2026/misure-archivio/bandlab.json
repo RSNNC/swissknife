@@ -1,0 +1,169 @@
+{
+ "nome": "bandlab",
+ "url": "https://www.bandlab.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.bandlab.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:14:39.689Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 780,
+  "titolo": "BandLab - Make Music Online",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 7,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 8,
+   "schede": 7
+  },
+  "colore": {
+   "fondo": "#f0f3f5",
+   "fondoLuminanza": 0.892,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 64,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "BandLab Sans"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 537.328125,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 5872
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 54,
+   "continue": 1,
+   "regoleRidotto": 6
+  },
+  "icone": {
+   "piccole": 90,
+   "aLinea": 0,
+   "piene": 90
+  },
+  "consenso": "Accept All",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260422102324",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 731,
+  "titolo": "BandLab - Make Music Online",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 6,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 8,
+   "schede": 3
+  },
+  "colore": {
+   "fondo": "#f0f3f5",
+   "fondoLuminanza": 0.892,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 32,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "BandLab Sans"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 358,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 5985
+  },
+  "movimento": {
+   "durataMediana": 250,
+   "transizioni": 50,
+   "continue": 1,
+   "regoleRidotto": 6
+  },
+  "icone": {
+   "piccole": 84,
+   "aLinea": 0,
+   "piene": 84
+  },
+  "consenso": "Accept All",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260422102324",
+  "rifiutate": 0
+ }
+}

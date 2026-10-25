@@ -1,0 +1,169 @@
+{
+ "nome": "rijksmuseum-collection-online",
+ "url": "https://www.rijksmuseum.nl/en/collection",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://www.rijksmuseum.nl/en/collection"
+ },
+ "categoria": null,
+ "premio": "Webby Winner + People's Voice Winner",
+ "misurato": "2026-10-25T12:37:59.761Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 483,
+  "titolo": "Collection - Rijksmuseum",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 43,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 10,
+   "quotaPillole": 0,
+   "raggioPulsanti": 2,
+   "raggioSchede": 0,
+   "schede": 9
+  },
+  "colore": {
+   "fondo": "#efeae7",
+   "fondoLuminanza": 0.83,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 137.65,
+   "testo": 18.4176,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "RijksText"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 50
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 272,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 6421
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 123,
+   "continue": 0,
+   "regoleRidotto": 72
+  },
+  "icone": {
+   "piccole": 4,
+   "aLinea": 0,
+   "piene": 4
+  },
+  "consenso": "Accept",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250423105335",
+  "rifiutate": 1
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 724,
+  "titolo": "Collection - Rijksmuseum",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 0,
+   "gradienti": 39,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 45,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 12
+  },
+  "colore": {
+   "fondo": "#efeae7",
+   "fondoLuminanza": 0.83,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": "#ffffff"
+  },
+  "tipografia": {
+   "h1": 68.25,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "RijksText"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 50
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 279.546875,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8624
+  },
+  "movimento": {
+   "durataMediana": 500,
+   "transizioni": 264,
+   "continue": 0,
+   "regoleRidotto": 72
+  },
+  "icone": {
+   "piccole": 52,
+   "aLinea": 12,
+   "piene": 28
+  },
+  "consenso": "Accept",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250423105335",
+  "rifiutate": 1
+ }
+}

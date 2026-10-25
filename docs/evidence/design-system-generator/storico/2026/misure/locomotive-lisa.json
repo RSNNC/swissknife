@@ -1,0 +1,161 @@
+{
+ "nome": "locomotive-lisa",
+ "url": "https://locomotive.ca/en",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:25:54.730Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 283,
+  "titolo": "Locomotive | Montreal web agency",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 1,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": true,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 2,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 70,
+   "testo": 26,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "HelveticaNowDisplay",
+    "LocomotiveNew"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 555,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 6629
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 10,
+   "continue": 2,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 241,
+  "titolo": "Locomotive | Montreal web agency",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 1,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": true,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 2,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 13
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 18,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "HelveticaNowDisplay",
+    "LocomotiveNew"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 260,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 5265
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 5,
+   "continue": 2,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ }
+}

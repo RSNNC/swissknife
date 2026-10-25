@@ -1,0 +1,16 @@
+{
+  "sito": "locomotive",
+  "foto_guardate": 12,
+  "cosa_fa": "Il sito di un'agenzia di design digitale (Locomotive): mostra il lavoro e il team con immagini a tutto schermo e propone «Let's talk» per parlare di un progetto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "«Let's talk» sta nella barra in alto a destra, nello stesso punto in ogni schermata di scorrimento"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il nome Locomotive® e Digital-first Design Agency in serif grande sopra il video, in basso a sinistra"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "il nome in serif grande e le voci piccole in sans (Work, Agency, Careers, Store; Let's talk)"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "le immagini compaiono a blocchi di pixel che si ricompongono", "per_la_persona": "fa capire che l'immagine sta arrivando, senza una pagina vuota", "foto": "c-01"}
+  ]
+}

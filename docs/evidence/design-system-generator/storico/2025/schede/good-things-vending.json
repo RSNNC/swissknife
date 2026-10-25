@@ -1,0 +1,17 @@
+{
+  "sito": "good-things-vending",
+  "foto_guardate": 12,
+  "cosa_fa": "Distributori automatici di oggetti d'artista (Good Things Vending): vende gli oggetti dei suoi artisti e invita chi fa arte o ha uno spazio a partecipare («Become an artist», «Host a machine»).",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-06", "nota": "il testo «Shop all of our offerings» e il titolo «You Can Never Have Too Many Good Things!» stanno su un fondo crema chiaro"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-04", "nota": "«GT MARKET» in grande, dentro un'insegna arancio sopra la tenda a righe"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-05", "nota": "titoli espressivi in grotesk largo contro «PRICE: $ 25.00 USD» e «VIEW ITEM» piccoli in maiuscolo mono"}
+  },
+  "nuovi": [
+    {"famiglia": "dati", "elemento": "il prezzo in dollari sta sotto ogni oggetto, in maiuscolo piccolo («PRICE: $ 5.00 USD»)", "per_la_persona": "sa quanto costa prima di aprire la scheda", "foto": "c-05"},
+    {"famiglia": "fiducia", "elemento": "un distintivo rotondo fisso in basso a destra dice «Vote for us» con la dicitura Webby Nominee", "per_la_persona": "ricorda il riconoscimento in ogni momento dello scorrimento", "foto": "c-03"}
+  ]
+}

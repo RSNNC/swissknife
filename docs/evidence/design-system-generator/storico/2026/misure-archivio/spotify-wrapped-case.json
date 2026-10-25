@@ -1,0 +1,169 @@
+{
+ "nome": "spotify-wrapped-case",
+ "url": "https://ourcasestudy.byspotify.com/2025wrapped",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://ourcasestudy.byspotify.com/2025wrapped"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:56:55.233Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 401,
+  "titolo": "2025 Wrapped",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 21
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 62.0583,
+   "testo": 20,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "SpotifyMixUI"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 792,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8593
+  },
+  "movimento": {
+   "durataMediana": 1000,
+   "transizioni": 62,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 8,
+   "aLinea": 8,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo: la copia d'archivio non si apre",
+  "copia": null,
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 402,
+  "titolo": "2025 Wrapped",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 8
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": 40.3107,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "SpotifyMixUI"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 356.625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 3357
+  },
+  "movimento": {
+   "durataMediana": 1000,
+   "transizioni": 106,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 8,
+   "aLinea": 8,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "vivo: la copia d'archivio non si apre",
+  "copia": null,
+  "rifiutate": 0
+ }
+}

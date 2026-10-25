@@ -1,0 +1,11 @@
+{
+  "sito": "supershine",
+  "foto_guardate": 12,
+  "cosa_fa": "Studio creativo con abbonamento a design illimitati: porta d'ingresso «Enter the sunshine», servizi («Offerings»), tre passi del processo (abbonamento, consegna entro 48 ore, revisioni) e vetrina di lavori con mockup.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "foto": "c-06", "nota": "Nelle foto i comandi del sito sono solo link di testo sottolineato («join the sun», «View Pricing»), senza forma di pulsante. I tasti a pillola che si vedono (es. «Find Pickups») stanno dentro le immagini dei mockup, non sono comandi del sito. La pagina sembra senza fogli di stile (testo in serif predefinito): non si giudica la forma."},
+    "parola-gigante-come-cartello": {"esito": "non si vede", "foto": "c-03", "nota": "Le schermate con più spazio (c-03, c-04, c-05) sono vuote o quasi, probabilmente per immagini non caricate; il logo SUPERSHINE visibile è piccolo (c-01). Non si può escludere un titolo grande mancato nelle foto."},
+    "due-voci-di-scrittura": {"esito": "non si vede", "foto": "c-06", "nota": "Si vede solo la serif predefinita del browser, che sembra un carattere non caricato: le due famiglie del progetto non compaiono. Il criterio non si applica a un carattere rotto."}
+  },
+  "nuovi": []
+}

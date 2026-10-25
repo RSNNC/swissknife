@@ -1,0 +1,173 @@
+{
+ "nome": "imac",
+ "url": "https://www.apple.com/imac/",
+ "archivio": {
+  "chiesta": "20250422",
+  "indirizzo": "https://web.archive.org/web/20250422if_/https://www.apple.com/imac/"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T12:40:32.850Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 2120,
+  "titolo": "iMac - Apple",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 11,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 5,
+   "fusioni": 2,
+   "gradienti": 15,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 3,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 28,
+   "schede": 22
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#0071e3"
+  },
+  "tipografia": {
+   "h1": 34,
+   "testo": 21,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "SF Pro Icons"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 43
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 400,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 26321
+  },
+  "movimento": {
+   "durataMediana": 240,
+   "transizioni": 613,
+   "continue": 0,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 47,
+   "aLinea": 0,
+   "piene": 47
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250422205525",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1656,
+  "titolo": "iMac - Apple",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 10,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 6,
+   "fusioni": 2,
+   "gradienti": 14,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 14,
+   "quotaPillole": 0.21,
+   "raggioPulsanti": 0,
+   "raggioSchede": 28,
+   "schede": 30
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#f5f5f7"
+  },
+  "tipografia": {
+   "h1": 34,
+   "testo": 17,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "SF Pro Icons"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 229,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 24121
+  },
+  "movimento": {
+   "durataMediana": 240,
+   "transizioni": 276,
+   "continue": 0,
+   "regoleRidotto": 5
+  },
+  "icone": {
+   "piccole": 51,
+   "aLinea": 13,
+   "piene": 38
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20250422205525",
+  "rifiutate": 0
+ }
+}

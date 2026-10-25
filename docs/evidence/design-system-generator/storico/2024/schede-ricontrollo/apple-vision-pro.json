@@ -1,0 +1,45 @@
+{
+  "sito": "apple-vision-pro",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto del visore Vision Pro, con video a tutto schermo, frasi brevi e pulsanti «Buy» e «Book a demo».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "«Buy» (pillola blu con «Buy Apple Vision Pro») sta in una barra in cima nello stesso punto da c-03 a c-08, mentre la pagina scorre; sul telefono «Buy» resta nella barra fissa in t-02…t-04."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-08",
+      "nota": "Fondi neri dietro i video, bianco in c-08 e in t-02/t-03, grigio freddo in t-04: nessun crema, avorio o beige dietro i testi."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-05",
+      "nota": "Solo tipografia regolare, fotografie e video; nessun tratto disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "t-04",
+      "nota": "I comandi sono pillole («Learn more about apps», «Buy», «Take a closer look», «Book a demo»). I contenuti sono riquadri a angoli vivi: il video a tutto schermo di t-04 e c-04."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "«Vision Pro» in c-01 è largo circa il 28% della foto: sotto la metà richiesta. Le frasi grandi («Welcome to the era of spatial computing.») hanno più di tre parole."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Una sola famiglia sans: titoli, menu e testi cambiano solo peso e grandezza."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "testo",
+      "elemento": "una frase breve appare sopra il video a tutto schermo e resta leggibile senza fondo",
+      "per_la_persona": "accompagna il filmato con una sola idea alla volta",
+      "foto": "c-06"
+    }
+  ]
+}

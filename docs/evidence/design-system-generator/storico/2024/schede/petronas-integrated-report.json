@@ -1,0 +1,14 @@
+{
+  "sito": "petronas-integrated-report",
+  "foto_guardate": 12,
+  "cosa_fa": "Il report integrato 2022 di una compagnia energetica: racconta per capitoli a tutto schermo lo scopo, i conti, le attività e la sostenibilità, a chi legge il report.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "sul computer la barra in alto con le sezioni e il pulsante di download resta ferma a ogni scorrimento (c-03…c-08); la barra laterale destra con tre icone sta fissa anch'essa"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "il pulsante «More Details» è una pillola verde con freccia e l'icona di download è un cerchio; il testo dei capitoli non sta in riquadri, quindi la metà «rettangolo = contenuto» non si vede"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titoli grandi in grassetto («2022», «Resolutely Progressive») e «SCROLL TO EXPLORE» piccolo in maiuscolo come comando"}
+  },
+  "nuovi": []
+}

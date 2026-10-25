@@ -1,0 +1,16 @@
+{
+  "sito": "lusion",
+  "foto_guardate": 12,
+  "cosa_fa": "Vetrina di un lavoro 3D: all'apertura un contatore di caricamento da 000 a 100, poi un'immagine 3D e il titolo «Beyond Vision», con l'invito a scorrere per esplorare.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-04", "nota": "un tondo bianco con due puntini in alto a destra, sopra l'immagine, è il comando del menu; l'immagine 3D sta in un rettangolo con angoli appena arrotondati"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-04", "nota": "«Beyond Vision» in grande sotto l'immagine 3D"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-04", "nota": "«Beyond Vision» grande e «SCROLL TO EXPLORE» piccolo in maiuscolo, con LUSION in piccolo in alto"}
+  },
+  "nuovi": [
+    {"famiglia": "avanzamento", "elemento": "prima del sito, un contatore a tre cifre (006, 007… 100) con una barra bianca che si riempie", "per_la_persona": "dice quanto manca e non lascia una pagina vuota", "foto": "c-01"}
+  ]
+}

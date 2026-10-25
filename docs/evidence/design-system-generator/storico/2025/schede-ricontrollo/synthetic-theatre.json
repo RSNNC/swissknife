@@ -1,0 +1,39 @@
+{
+  "sito": "synthetic-theatre",
+  "foto_guardate": 12,
+  "cosa_fa": "Archivio di storie visive «Synthetic Theatre»: una fila di poster da trascinare, con il titolo della storia in grande e «DISCOVER FULL STORY» per aprirla.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«DISCOVER FULL STORY» nello stesso punto da c-01 a c-08, in basso a destra; al telefono è in basso al centro (t-01…t-04)"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "comandi a pillola («001/SCREENING», «DISCOVER FULL STORY», «DRAG»); i poster sono rettangoli con angoli vivi"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«FLORAL» in un display a pixel grande; didascalie e comandi in monospazio piccolo"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "gesto",
+      "elemento": "fila orizzontale di poster da trascinare («DRAG»), con il poster centrale più grande",
+      "per_la_persona": "sceglie una storia trascinando, senza un elenco",
+      "foto": "c-05"
+    }
+  ]
+}

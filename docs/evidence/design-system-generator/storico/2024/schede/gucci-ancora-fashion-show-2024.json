@@ -1,0 +1,14 @@
+{
+  "sito": "gucci-ancora-fashion-show-2024",
+  "foto_guardate": 12,
+  "cosa_fa": "Nelle copie d'archivio la pagina non si apre: compare un errore del programma («Application error») su fondo rosso scuro con la sola finestra dei cookie, quindi non si vede che cosa fa il sito né per chi.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "pagina d'errore dell'archivio: nessuna azione da vedere"},
+    "fondo-caldo-color-carta": {"esito": "non si vede", "nota": "il fondo rosso scuro è l'errore dell'archivio, non il design del sito"},
+    "segno-fatto-a-mano": {"esito": "non si vede"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "nota": "si vedono solo il pulsante «OK» e «Cookies settings», rettangoli nella finestra dei cookie"},
+    "parola-gigante-come-cartello": {"esito": "non si vede"},
+    "due-voci-di-scrittura": {"esito": "non si vede"}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,17 @@
+{
+  "sito": "google-fonts-redesign",
+  "foto_guardate": 12,
+  "cosa_fa": "Il catalogo dei caratteri di Google Fonts: si cerca e si filtra per lingua e per sensazione (Calm, Loud, Playful), si confrontano le righe con la stessa frase di prova; per chi progetta siti e app.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-02", "nota": "barra in basso fissa (Fonts, Noto, Icons, Knowledge, FAQ) e campo Search in alto che non si spostano scorrendo"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "«Filters» in pillola e freccia in alto in cerchio si toccano; i risultati sono righe senza riquadro"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "filtro per sensazione con parole come Calm, Loud, Playful, Vintage", "per_la_persona": "sceglie il carattere da come deve sembrare, senza conoscerne il nome", "foto": "c-01"},
+    {"famiglia": "testo", "elemento": "ogni carattere mostra la stessa frase di prova a grandezza reale", "per_la_persona": "confronta i caratteri guardandoli con lo stesso testo", "foto": "c-01"}
+  ]
+}

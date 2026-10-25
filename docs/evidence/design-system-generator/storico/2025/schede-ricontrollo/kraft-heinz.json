@@ -1,0 +1,40 @@
+{
+  "sito": "kraft-heinz",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito delle marche alimentari Kraft Heinz: prodotti e ricette per l'estate, il programma TasteVIP con l'iscrizione (Join Now) e i social della marca.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "la barra con Log in è in cima (c-01, c-02); nelle foto scrollate non resta nessun comando fisso (c-06, c-07, t-02, t-03)"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "fondi viola, rossi, blu e bianchi"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "il logotipo KraftHeinz in corsivo pesante (c-04) è un marchio tipografico, non una scrittura a mano visibile; caso di confine"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "View All Recipes è una pillola, le frecce delle schede sono tonde; le schede dei ricettari sono rettangoli con angoli arrotondati, non a pillola"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "il marchio KraftHeinz nella striscia (c-04) è largo circa il 46% della foto, sotto la metà; il titolo principale ha quattro parole"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "una sola famiglia sans per titoli, schede e comandi; il corsivo è solo nel logo"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "movimento",
+      "elemento": "striscia di marchi in scorrimento orizzontale a metà pagina",
+      "per_la_persona": "mostra la famiglia di marchi senza un elenco",
+      "foto": "c-04"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sito": "docusign-brand",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina «Brand Guidelines» che mostra, con un video a sezioni (Motion, Illustrations, Photography), il sistema visivo del marchio a chi lavora alla comunicazione.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "tondo con il triangolo di riproduzione in basso a destra sopra la miniatura rettangolare del video; i riquadri del contenuto sono rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "una frase centrale cambia a scorrimento verticale («to family», «to healthcare», «to tech») mentre il riquadro del video resta fermo", "per_la_persona": "mostra in un colpo d'occhio a quanti contesti si applica il sistema", "foto": "c-01"},
+    {"famiglia": "navigazione", "elemento": "in basso a sinistra il nome della sezione e in basso a destra la miniatura del video, nello stesso posto in tutte le foto", "per_la_persona": "dice dove si è e che cosa c'è da riprodurre, senza un menu", "foto": "t-01"}
+  ]
+}

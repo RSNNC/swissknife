@@ -1,0 +1,16 @@
+{
+  "sito": "welcome-to-the-sweet-life-of-macaulay-cu",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconto di una coppia di celebrità in un articolo di rivista a scorrimento, con foto a tutto schermo e testo lungo, per lettori di cultura pop.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-04", "nota": "«SUBSCRIBE» (pillola rossa) sta nella barra nera fissa in alto a destra, nello stesso punto in c-01, c-04, c-07 e c-08, a scorrimenti diversi."},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "il fondo dietro il testo è bianco (#FFFFFF in c-04 e c-08); il rosa di c-05 è una foto."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "marchio «COSMOPOLITAN» in sans condensata, icone regolari; nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-04", "nota": "«SUBSCRIBE» e «SAVE ARTICLE» sono pillole rosse; le foto (c-01, c-05, c-08) sono rettangoli a spigoli vivi."},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«COSMOPOLITAN» è piccolo nella barra; sulla copertina di c-08 il marchio è una riproduzione di una copertina di rivista, non insegna della pagina."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "titolo e etichette sono in sans (grotesk per il titolo, sans larga e spaziata per menu e «BY HUNTER HARRIS»); il testo lungo è serif, ma le etichette piccole non sono in una famiglia diversa dal titolo."}
+  },
+  "nuovi": [
+    {"famiglia": "tipografia", "elemento": "il primo paragrafo apre con una lettera maiuscola grande in serif (la H di «Have you heard»)", "per_la_persona": "invita a cominciare a leggere", "foto": "c-04"}
+  ]
+}

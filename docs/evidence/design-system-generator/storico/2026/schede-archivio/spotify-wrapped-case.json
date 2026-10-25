@@ -1,0 +1,16 @@
+{
+  "sito": "spotify-wrapped-case",
+  "foto_guardate": 12,
+  "cosa_fa": "Caso di studio di Spotify sul suo «Wrapped 2025»: racconta le storie degli ascolti con grafica a scorrimento e spiega le scelte di design per chi vuole capire il progetto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-08", "nota": "scarabocchi a mano e la parola «wrapped» disegnata a pennello; il testo visibile dice «hand-drawn touches»"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-08", "nota": "la parola «wrapped» enorme riempie il riquadro della sezione «The human touch»"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-04", "nota": "«300M ENGAGED USERS» in display enorme, e in fondo voci piccole e maiuscole (LEGAL, PRIVACY POLICY, COOKIES)"}
+  },
+  "nuovi": [
+    {"famiglia": "gesto", "elemento": "ogni racconto finisce con un tasto a pillola «Share this story» per condividerlo", "per_la_persona": "chiude ogni storia con un'unica azione: condividerla", "foto": "c-05"}
+  ]
+}

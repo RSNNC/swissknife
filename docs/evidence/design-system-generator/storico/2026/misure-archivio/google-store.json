@@ -1,0 +1,171 @@
+{
+ "nome": "google-store",
+ "url": "https://store.google.com/?ucbcb=1&hl=en-US",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://store.google.com/?ucbcb=1&hl=en-US"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:30:49.337Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 2005,
+  "titolo": "Google Store for Google Made Devices & Accessories",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 4,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 67,
+   "quotaPillole": 0.43,
+   "raggioPulsanti": 24,
+   "raggioSchede": 24,
+   "schede": 65
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#f9f9f9"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": null,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Google Sans",
+    "Google Sans Flex"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 70
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8009
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 36,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 29,
+   "aLinea": 0,
+   "piene": 29
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260325105431",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1222,
+  "titolo": "Google Store for Google Made Devices & Accessories",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 4,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 2,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 17,
+   "quotaPillole": 0.94,
+   "raggioPulsanti": 0,
+   "raggioSchede": 20,
+   "schede": 16
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#0b57d0"
+  },
+  "tipografia": {
+   "h1": 16,
+   "testo": null,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Google Sans",
+    "Google Sans Flex"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 40
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 10221
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 37,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 19,
+   "aLinea": 0,
+   "piene": 19
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260325105431",
+  "rifiutate": 0
+ }
+}

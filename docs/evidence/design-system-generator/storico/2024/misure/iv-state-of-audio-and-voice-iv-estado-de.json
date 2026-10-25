@@ -1,0 +1,172 @@
+{
+ "nome": "iv-state-of-audio-and-voice-iv-estado-de",
+ "url": "https://www.prodigiosovolcan.com/pv/sismogramas/informe-voz-2022/index.html",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://www.prodigiosovolcan.com/pv/sismogramas/informe-voz-2022/index.html"
+ },
+ "categoria": null,
+ "premio": "People's Voice Winner",
+ "misurato": "2026-10-25T11:45:34.973Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 4960,
+  "titolo": "IV Estado del audio y la voz en España",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 28,
+   "quotaPillole": 0.89,
+   "raggioPulsanti": 0,
+   "raggioSchede": 500,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#f6f3e8",
+   "fondoLuminanza": 0.895,
+   "fondoCaldo": true,
+   "coloriDiFondo": 1,
+   "accento": "#292929"
+  },
+  "tipografia": {
+   "h1": 18,
+   "testo": 24,
+   "famiglieCaricate": 6,
+   "famiglie": [
+    "Pv sans",
+    "Pv sans neutral",
+    "Pv sans book",
+    "Anton",
+    "League Gothic",
+    "Roboto"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 40
+  },
+  "impaginazione": {
+   "sticky": 6,
+   "larghezzaTesto": 600,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9541
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 1,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 1,
+   "aLinea": 0,
+   "piene": 1
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240624022739",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 980,
+  "nodi": 0,
+  "titolo": "",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 0,
+   "quotaPillole": null,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 0,
+   "accento": null
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": null,
+   "famiglieCaricate": 0,
+   "famiglie": []
+  },
+  "dimensioni": {
+   "altezzaTasti": null
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": null,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 2120
+  },
+  "movimento": {
+   "durataMediana": null,
+   "transizioni": 0,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": null,
+  "rifiutate": 0
+ }
+}

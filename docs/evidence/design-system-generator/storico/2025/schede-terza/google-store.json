@@ -1,0 +1,11 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Vetrina di prodotti Google (telefoni, tablet, orologi, auricolari) che presenta i modelli e le offerte a chi vuole acquistare o scoprire un prodotto.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-01", "nota": "i pulsanti «Learn more» sono rettangoli con bordo sottile; l'unico comando tondo è la freccia «Next slide» del carosello (c-03)"},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-01", "nota": "«Magic, done bright.» (tre parole) è uno slogan, non il nome del posto, e occupa circa un terzo della larghezza"},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-05", "nota": "titoli, testi, etichette e pulsanti sono tutti in una sola sans-serif di pesi diversi"}
+  },
+  "nuovi": []
+}

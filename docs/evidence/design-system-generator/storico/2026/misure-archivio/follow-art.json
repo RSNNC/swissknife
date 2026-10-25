@@ -1,0 +1,171 @@
+{
+ "nome": "follow-art",
+ "url": "https://follow.art/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://follow.art/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:28:48.762Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 818,
+  "titolo": "FOLLOW.ART | Digital Infrastructure for Curators & Artists",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 3,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#8498ac",
+   "fondoLuminanza": 0.303,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 257,
+   "testo": 26,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "HeadingNow",
+    "Hardbop"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 50.1990966796875
+  },
+  "impaginazione": {
+   "sticky": 13,
+   "larghezzaTesto": 340,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 147,
+   "continue": 9,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 31,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": "Accept",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260519141428",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 694,
+  "titolo": "FOLLOW.ART | Digital Infrastructure for Curators & Artists",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 3,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 4
+  },
+  "colore": {
+   "fondo": "#8498ac",
+   "fondoLuminanza": 0.303,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 143,
+   "testo": 21,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "HeadingNow",
+    "Hardbop"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 60
+  },
+  "impaginazione": {
+   "sticky": 9,
+   "larghezzaTesto": 348.58453369140625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 114,
+   "continue": 9,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 27,
+   "aLinea": 0,
+   "piene": 1
+  },
+  "consenso": "Accept",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260519141428",
+  "rifiutate": 0
+ }
+}

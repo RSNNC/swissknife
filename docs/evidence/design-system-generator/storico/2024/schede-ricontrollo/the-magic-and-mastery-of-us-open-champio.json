@@ -1,0 +1,17 @@
+{
+  "sito": "the-magic-and-mastery-of-us-open-champio",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta a scorrimento la storia di un campione di tennis, il suo gioco e il paragone con i Big Three, con video e testi su sfondo blu.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-03", "nota": "la sola parola CREATIVITY, larga circa tre quarti dello schermo, è il titolo del capitolo"},
+    "due-voci-di-scrittura": {"esito": "non si vede"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "i blocchi di testo compaiono a scorrimento su sfondo blu pieno, con un cerchio con freccia per scendere", "per_la_persona": "sa che c'è altro e scende senza cercare un menu", "foto": "c-06"},
+    {"famiglia": "tipografia", "elemento": "una parola grande in maiuscolo condensato con ombra dura, sopra una riga piccola e il nome della persona", "per_la_persona": "capisce il tema del capitolo a colpo d'occhio", "foto": "t-03"}
+  ]
+}

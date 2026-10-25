@@ -1,0 +1,14 @@
+{
+  "sito": "pinterest-predicts-2025",
+  "foto_guardate": 12,
+  "cosa_fa": "Rapporto sulle tendenze del 2025 da scorrere: una tendenza alla volta, con immagine e titolo, per chi vuole anticipare la cultura.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "non si vede"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-01", "nota": "«See tomorrow's trends, today.» grande e in grassetto contro «Stay ahead of culture…» piccolo e regolare; stessa famiglia"}
+  },
+  "nuovi": []
+}

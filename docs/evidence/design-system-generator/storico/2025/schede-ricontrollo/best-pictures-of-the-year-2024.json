@@ -1,0 +1,18 @@
+{
+  "sito": "best-pictures-of-the-year-2024",
+  "foto_guardate": 12,
+  "cosa_fa": "Mostra la galleria «Pictures of the Year 2024» con le foto dell'anno; per leggere l'articolo chiede un'email, mentre la barra in alto propone «Subscribe» e «Login».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "«SUBSCRIBE» resta nella barra in alto in tutte le foto, ma il contenuto è sempre lo stesso muro dell'email: non si vede che la pagina scorra"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo nero pieno dietro il testo (c-01…c-08, t-01…t-04); il giallo è solo nel sottotitolo e nei pulsanti"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "nessun tratto a mano: marchio National Geographic e logo fotografico in linea regolare"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "«SUBSCRIBE», «SUBMIT» e il campo email sono rettangoli a angoli vivi"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "il titolo grande («PICTURES OF THE YEAR 2024», c-01) ha più di tre parole; «NATIONAL GEOGRAPHIC» in alto è piccolo"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "dubbio: il titolo è in un display largo e pesante, il sottotitolo e i comandi in grotesk normale; potrebbe essere un'unica famiglia in due larghezze, quindi non si conta"}
+  },
+  "nuovi": [
+    {"famiglia": "immagine", "elemento": "copertina nera con il titolo grande in maiuscolo e un marchio a otturatore giallo sotto", "per_la_persona": "annuncia il tema con un solo colpo d'occhio", "foto": "c-01"},
+    {"famiglia": "dati", "elemento": "muro dell'email: «Enter your email to read this article» con «Plus, get unlimited access»", "per_la_persona": "chiede l'email prima di leggere e dà l'accesso come motivo", "foto": "c-03"},
+    {"famiglia": "colore", "elemento": "il giallo è il colore di tutti i comandi principali (SUBMIT, Sign in, didascalia)", "per_la_persona": "dove c'è un'azione, il colore la segnala", "foto": "t-02"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sito": "the-magic-and-mastery-of-us-open-champio",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta a scorrimento, con video e capitoli su fondo blu, il gioco di Carlos Alcaraz confrontato con quello di Roger Federer, per chi segue il tennis.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-06", "nota": "la freccia in cerchio sotto il testo è tonda e il video (c-05) è un rettangolo a spigoli vivi; non si vede se la freccia si tocca"},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-07", "nota": "«CREATIVITY» è grande, ma fa parte del titolo «THE CREATIVITY OF ROGER FEDERER», di più di tre parole; «FILLING 'BIG' SHOES» occupa circa un quarto della larghezza"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-07", "nota": "«CREATIVITY» è in una sans condensata in grassetto con ombra; il testo e «ROGER FEDERER» sono in una grotesca normale"}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,16 @@
+{
+  "sito": "spotify-web-player",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta il lettore web di Spotify, con musica, video musicali, podcast e audiolibri, la libreria e la vista «Now Playing», per chi ascolta nel browser.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-06", "nota": "le pillole «Go deeper», «Video», «On tour» e «Merch» sono comandi; i pannelli sono rettangoli di contenuto"},
+    "parola-gigante-come-cartello": {"esito": "non si vede"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "in più sezioni il titolo sta a sinistra e il testo a destra, con l'immagine del prodotto sotto", "per_la_persona": "capisce di che cosa si parla prima di guardare la scena", "foto": "c-04"}
+  ]
+}

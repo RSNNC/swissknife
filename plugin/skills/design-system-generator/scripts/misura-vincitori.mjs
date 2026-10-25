@@ -7,6 +7,11 @@
 // Non sostituisce la visita da persona: misura ciò che si misura. I risultati vanno in `storico.mjs aggrega`.
 // Uso: node scripts/misura-vincitori.mjs <siti.json: [{"nome": "...", "url": "..."}]> <cartella dei risultati>
 //      [--finestra] (Chromium con la finestra, per i siti in WebGL che senza non si disegnano)   [--paralleli=2]
+//      [--archivio=AAAAMMGG] (misura la copia della Wayback Machine più vicina a quella data, senza la sua barra: per le
+//      edizioni passate, quando i siti sono cambiati; la data vera della copia va nel risultato. Con l'archivio
+//      --paralleli=1: con più visite insieme l'archivio rifiuta le richieste, 429, e le copie arrivano incomplete)
+//      [--foto] (salva anche le foto della visita, schermata per schermata, e i testi visibili: titoli, pulsanti, menu;
+//      servono alla scheda degli elementi fatta dalle foto, storico/LEGGIMI.md)
 import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {avvia} from './lib/comune.mjs';
@@ -16,9 +21,18 @@ const [elenco, fuori] = args.filter(a => !a.startsWith('--'));
 if (!elenco || !fuori) { console.error('Uso: node misura-vincitori.mjs <siti.json> <cartella dei risultati> [--finestra] [--paralleli=2]'); process.exit(2); }
 const finestra = args.includes('--finestra');
 const paralleli = +(args.find(a => a.startsWith('--paralleli='))?.split('=')[1] || 2);
+const foto = args.includes('--foto');
+const archivio = args.find(a => a.startsWith('--archivio='))?.split('=')[1] ?? null;
+const indirizzo = s => archivio ? `https://web.archive.org/web/${archivio}if_/${s.url}` : s.url;
 const siti = JSON.parse(readFileSync(elenco, 'utf8'));
 mkdirSync(fuori, {recursive: true});
-const b = await avvia('chromium', {finestra, args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required']});
+const ARGOMENTI = ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--disable-blink-features=AutomationControlled'];
+const b = await avvia('chromium', {finestra, args: ARGOMENTI});
+// Le verifiche anti-bot fermano spesso il browser senza finestra e lasciano passare quello con la finestra (follow.art,
+// 25/10/2026: bloccato senza finestra, passato in un secondo con la finestra). Il secondo browser si apre solo se serve.
+let bFinestra = null;
+const conFinestra = async () => bFinestra ??= await avvia('chromium', {finestra: true, args: ARGOMENTI});
+const ANTIBOT = /verify you are human|performing security verification|checking your browser|just a moment|attention required/i;
 
 // Tutto quello che si misura nella pagina. Gira dentro il browser.
 function misura() {
@@ -99,16 +113,67 @@ function misura() {
   };
 }
 
-async function visita(sito, viewport, telefono) {
-  const ctx = await b.newContext({viewport, locale: 'en-US', ...(telefono ? {isMobile: true, hasTouch: true, deviceScaleFactor: 2, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'} : {})});
+// i testi che dicono come la pagina guida la persona: titoli, pulsanti, voci di menu, etichette, nella schermata
+const testiVisibili = () => [...document.querySelectorAll('h1,h2,h3,button,[role=button],nav a,a[class*=btn],a[class*=button],label,[aria-current]')]
+  .filter(e => { const q = e.getBoundingClientRect(); return q.width && q.height && q.bottom > 0 && q.top < innerHeight; })
+  .map(e => `${e.tagName.toLowerCase()}${e.matches('button,[role=button],a') ? ' (si tocca)' : ''}: ${e.innerText.trim().replace(/\s+/g, ' ').slice(0, 90)}`).filter(x => !x.endsWith(': ')).slice(0, 40).join('\n');
+
+// Le finestre dei cookie: si accettano, come farebbe una persona, perché altrimenti coprono la pagina in ogni foto e
+// in ogni misura. Si prova nella pagina e nei suoi riquadri (molte finestre stanno in un iframe).
+const ACCETTA = /^\s*(accept|accept all|accept all cookies|accept cookies|allow all|allow all cookies|allow cookies|agree|i agree|i accept|agree and close|ok|okay|got it|accetta|accetta tutto|accetta tutti|accetto|alle akzeptieren|akzeptieren|tout accepter|accepter|j'accepte|aceptar|aceptar todo|aceitar|aceitar todos)\s*$/i;
+async function chiudiConsenso(p) {
+  for (const f of p.frames()) {
+    const l = f.locator('button, [role=button], a, input[type=button], input[type=submit]').filter({hasText: ACCETTA});
+    const n = await l.count().catch(() => 0);
+    for (let k = 0; k < n; k++) { const e = l.nth(k); if (await e.isVisible().catch(() => false)) { const testo = (await e.innerText().catch(() => '')).trim(); await e.click({timeout: 3000}).catch(() => {}); await p.waitForTimeout(900); return testo; } }
+  }
+  return null;
+}
+// Le pagine che non sono il sito: verifiche anti-bot e controlli dell'età. Si segnano e restano fuori dai conteggi.
+const BLOCCO = /hrm\. the wayback machine has not archived|wayback machine has not archived that url|this url has been excluded from the wayback machine|verify you are human|performing security verification|checking your browser|just a moment\.\.\.|attention required|are you \d+ years of age|age verification|enter your (date of birth|birthday)/i;
+
+async function visita(sito, viewport, telefono, browser = b) {
+  const ctx = await browser.newContext({viewport, locale: 'en-US', ...(telefono ? {isMobile: true, hasTouch: true, deviceScaleFactor: 2, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'} : {})});
   const p = await ctx.newPage();
+  // le richieste che l'archivio rifiuta (troppe insieme: 429) o non riesce a servire: con molte, la copia è incompleta
+  let rifiutate = 0;
+  if (archivio) p.on('response', r => { if (/web\.archive\.org/.test(r.url()) && (r.status() === 429 || r.status() >= 500)) rifiutate++; });
   try {
-    await p.goto(sito.url, {waitUntil: 'load', timeout: 60000}).catch(() => {});
+    await p.goto(indirizzo(sito), {waitUntil: 'load', timeout: archivio ? 120000 : 60000}).catch(() => {});
     await p.waitForTimeout(sito.attesa ?? 6000);
-    // un giro di scorrimento per far entrare ciò che arriva quando si vede, poi in cima
-    for (let k = 0; k < 4; k++) { await p.mouse.wheel(0, viewport.height); await p.waitForTimeout(500); }
+    // una copia d'archivio che non si apre (non c'è, o il sito è un'app che non riconosce l'indirizzo dell'archivio):
+    // si misura il sito vivo, e il risultato lo dice
+    let pagina = archivio ? 'archivio' : 'vivo';
+    // l'archivio a volte risponde con la sua pagina «Temporarily Offline» (25/10/2026: 3 siti su 52) e la misura la
+    // prenderebbe per il sito: si aspetta e si riprova una volta; se è ancora fuori servizio, si misura il sito vivo
+    const testo = async () => p.evaluate(() => document.body?.innerText.slice(0, 3000) ?? '').catch(() => '');
+    const ARCHIVIO_FERMO = /temporarily offline|internet archive services are temporarily/i;
+    if (archivio && ARCHIVIO_FERMO.test(await testo())) {
+      await p.waitForTimeout(30000); await p.goto(indirizzo(sito), {waitUntil: 'load', timeout: 120000}).catch(() => {}); await p.waitForTimeout(sito.attesa ?? 6000);
+      if (ARCHIVIO_FERMO.test(await testo())) {
+        await p.goto(sito.url, {waitUntil: 'load', timeout: 60000}).catch(() => {}); await p.waitForTimeout(sito.attesa ?? 6000);
+        pagina = 'vivo: l\'archivio era temporaneamente fuori servizio';
+      }
+    }
+    if (archivio && pagina === 'archivio' && /wayback machine has not archived|excluded from the wayback|page (?:doesn't|does not) exist|page not found|error 404|404 not found|403 error|^\s*500 error|internal server error|the request could not be satisfied/im.test(await p.evaluate(() => document.body?.innerText.slice(0, 3000) ?? '').catch(() => ''))) {
+      await p.goto(sito.url, {waitUntil: 'load', timeout: 60000}).catch(() => {}); await p.waitForTimeout(sito.attesa ?? 6000);
+      pagina = 'vivo: la copia d\'archivio non si apre';
+    }
+    // una pagina ancora quasi vuota sta caricando la sua intro: si aspetta ancora un po'
+    if ((await p.evaluate(() => document.body?.innerText.trim().length ?? 0).catch(() => 0)) < 40) await p.waitForTimeout(6000);
+    const consenso = await chiudiConsenso(p);
+    const blocco = (await p.evaluate(() => document.body?.innerText.slice(0, 3000) ?? '').catch(() => '')).match(BLOCCO)?.[0] ?? null;
+    const cartella = join(fuori, 'foto', sito.nome); let n = 0;
+    const scatta = async () => { if (!foto) return; mkdirSync(cartella, {recursive: true}); const nome = `${telefono ? 't' : 'c'}-${String(++n).padStart(2, '0')}`;
+      // le pagine in 3D a volte non danno la foto al primo colpo: si riprova una volta, con più tempo
+      await p.screenshot({path: join(cartella, `${nome}.jpg`), type: 'jpeg', quality: 70}).catch(async () => { await p.waitForTimeout(1500); await p.screenshot({path: join(cartella, `${nome}.jpg`), type: 'jpeg', quality: 70, timeout: 60000}).catch(() => {}); }); writeFileSync(join(cartella, `${nome}.txt`), await p.evaluate(testiVisibili).catch(() => '')); };
+    await scatta();
+    if (foto && !telefono) { await p.mouse.move(viewport.width * .5, viewport.height * .5); await p.mouse.move(viewport.width * .62, viewport.height * .45, {steps: 10}); await p.waitForTimeout(600); await scatta(); }
+    // un giro di scorrimento per far entrare ciò che arriva quando si vede (con le foto, una per passo), poi in cima
+    for (let k = 0; k < (foto ? 6 : 4); k++) { await p.mouse.wheel(0, viewport.height * .9); await p.waitForTimeout(foto ? 1200 : 500); if (k % (telefono ? 2 : 1) === 0) await scatta(); }
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(1200);
-    return await p.evaluate(misura);
+    const copia = archivio ? (p.url().match(/\/web\/(\d{8,14})/)?.[1] ?? null) : null;
+    return {...await p.evaluate(misura), consenso, bloccato: blocco, pagina, ...(archivio ? {copia, rifiutate} : {})};
   } finally { await ctx.close(); }
 }
 
@@ -117,11 +182,22 @@ await Promise.all(Array.from({length: paralleli}, async () => {
   while (coda.length) {
     const s = coda.shift(); const file = join(fuori, `${s.nome}.json`);
     if (existsSync(file) && !args.includes('--rifai')) { console.log(`${s.nome}: già misurato (--rifai per rifarlo)`); continue; }
-    const r = {nome: s.nome, url: s.url, categoria: s.categoria ?? null, premio: s.premio ?? null, misurato: new Date().toISOString(), strumento: 'misura-vincitori.mjs 1', finestra};
-    try { r.computer = await visita(s, {width: 1440, height: 900}, false); r.telefono = await visita(s, {width: 390, height: 844}, true); }
+    const r = {nome: s.nome, url: s.url, ...(archivio ? {archivio: {chiesta: archivio, indirizzo: indirizzo(s)}} : {}), categoria: s.categoria ?? null, premio: s.premio ?? null, misurato: new Date().toISOString(), strumento: 'misura-vincitori.mjs 3', finestra};
+    try {
+      r.computer = await visita(s, {width: 1440, height: 900}, false); r.telefono = await visita(s, {width: 390, height: 844}, true);
+      // l'archivio ha rifiutato molte richieste: si aspetta e si rifà la visita una volta, e il risultato lo dice
+      for (const [lato, viewport, tel] of [['computer', {width: 1440, height: 900}, false], ['telefono', {width: 390, height: 844}, true]]) {
+        if (archivio && r[lato].rifiutate >= 3) { const prima = r[lato].rifiutate; await new Promise(f => setTimeout(f, 30000)); r[lato] = {...await visita(s, viewport, tel), ritentata: `dopo ${prima} richieste rifiutate dall'archivio`}; }
+      }
+      // bloccato da una verifica anti-bot: si riprova con la finestra, e il risultato lo dice
+      for (const [lato, viewport, tel] of [['computer', {width: 1440, height: 900}, false], ['telefono', {width: 390, height: 844}, true]]) {
+        if (!finestra && ANTIBOT.test(r[lato].bloccato ?? '')) { const prima = r[lato].bloccato; r[lato] = {...await visita(s, viewport, tel, await conFinestra()), riprova: `con la finestra, dopo «${prima}»`}; }
+      }
+    }
     catch (e) { r.errore = String(e).split('\n')[0].slice(0, 200); }
     writeFileSync(file, JSON.stringify(r, null, 1));
-    console.log(`${s.nome}: ${r.errore ? 'ERRORE ' + r.errore : `fondo ${r.computer.colore.fondo}, pillole ${r.computer.forme.quotaPillole}, raggio ${r.computer.forme.raggioPulsanti}, h1 ${r.computer.tipografia.h1}, transizioni ${r.computer.movimento.durataMediana} ms, webgl ${r.computer.tecnologie.webgl}`}`);
+    console.log(`${s.nome}: ${r.errore ? 'ERRORE ' + r.errore : `${r.computer.bloccato ? `BLOCCATO al computer («${r.computer.bloccato}») ` : ''}${r.telefono.bloccato ? `BLOCCATO al telefono («${r.telefono.bloccato}») ` : ''}${r.computer.consenso ? `cookie: «${r.computer.consenso}» ` : ''}fondo ${r.computer.colore.fondo}, pillole ${r.computer.forme.quotaPillole}, raggio ${r.computer.forme.raggioPulsanti}, h1 ${r.computer.tipografia.h1}, transizioni ${r.computer.movimento.durataMediana} ms, webgl ${r.computer.tecnologie.webgl}`}`);
   }
 }));
 await b.close();
+if (bFinestra) await bFinestra.close();

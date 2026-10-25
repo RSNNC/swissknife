@@ -1,0 +1,17 @@
+{
+  "sito": "shopify-winter-25-edition",
+  "foto_guardate": 12,
+  "cosa_fa": "Elenca le 150 e più novità dell'edizione invernale 2025 di Shopify per chi usa la piattaforma, in due modalità, «Boring» e «Not boring».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-04", "nota": "la barra in cima resta ferma su ogni frame con «All Editions», «Search» e «Start free trial» a destra, anche scorrendo"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "non si vede"}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "a sinistra un elenco di etichette fra parentesi quadre ([Online], [Retail], [Checkout], [Marketing]…) che indica le sezioni delle novità", "per_la_persona": "salta alla parte che gli interessa senza scorrere tutto", "foto": "c-01"},
+    {"famiglia": "avanzamento", "elemento": "un riquadro rosa al centro con la scritta «LOADING NOT BORING MODE» e una barra di avanzamento mentre la pagina si prepara", "per_la_persona": "sa che la pagina sta caricando e non si è rotta", "foto": "c-01"}
+  ]
+}

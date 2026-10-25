@@ -1,0 +1,23 @@
+{
+  "sito": "wildlife-society",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito della società dei biologi della fauna selvatica: notizie, riviste, certificazioni e iscrizioni, per professionisti, studenti e sostenitori della fauna selvatica, con un tasto «Donate» sul bordo.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "I comandi («LEARN MORE», «Accept», «SEE + FILTER ALL NEWS») sono pillole mentre le notizie e le immagini (c-06) hanno angoli vivi, con due eccezioni: la linguetta «DONATE» sul bordo e un'immagine ritagliata in cerchio (c-04)."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-03",
+      "nota": "Il titolo grande «STRENGTH IN NUMBERS» è uno slogan di tre parole, circa 47% della larghezza e meno di un quinto dell'altezza: non è il nome del sito né di una sezione. Il nome dell'organizzazione compare piccolo nel logo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "I titoli grandi («Development for Professionals & Students») sono in un serif elegante, mentre titoli di scheda («TWS Certification»), testo e comandi sono in una sans."
+    }
+  },
+  "nuovi": []
+}

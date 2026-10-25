@@ -1,0 +1,16 @@
+{
+  "sito": "jeff-koons-moon-phases",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina-racconto del progetto d'arte Moon Phases di Jeff Koons, presentato da Pace Verso: scorrendo spiega il progetto in tre parti, con immagini a tutto schermo e testi lunghi da leggere.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "JEFF KOONS: MOON PHASES su due righe, a tutta larghezza, sopra la foto della luna"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "titolo grande («In Celebration of Human Imagination…») e testo piccolo a colonne, con l'etichetta OVERVIEW in maiuscolo piccolo"}
+  },
+  "nuovi": [
+    {"famiglia": "immagine", "elemento": "fotografie e immagini 3D a tutta larghezza fanno da cesura fra un capitolo e l'altro, con il testo che riprende sotto", "per_la_persona": "scandisce il ritmo della lettura e segna il passaggio a una parte nuova", "foto": "c-05"}
+  ]
+}

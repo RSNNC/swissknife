@@ -1,0 +1,41 @@
+{
+  "sito": "iv-state-of-audio-and-voice-iv-estado-de",
+  "foto_guardate": 12,
+  "cosa_fa": "Rapporto in spagnolo «IV Estado del audio y la voz» sull'uso di podcast, audiolibri, altavoces e asistentes de voz in Spagna: per chi legge, grafici per formato e filtri che ricolorano i dati.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "fondo crema, chiaro e tendente al giallo, dietro il titolo «IV Estado del audio y la voz»"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "dati",
+      "elemento": "filtri a pillola colorati per formato (pódcast, audiolibros, altavoces, asistentes) che ricolorano i grafici a barre",
+      "per_la_persona": "permette di confrontare un formato alla volta",
+      "foto": "c-08"
+    },
+    {
+      "famiglia": "immagine",
+      "elemento": "linea sottile a forma d'onda sonora accanto al titolo, come segno grafico ricorrente",
+      "per_la_persona": "richiama il tema dell'audio senza illustrazioni",
+      "foto": "c-01"
+    }
+  ]
+}

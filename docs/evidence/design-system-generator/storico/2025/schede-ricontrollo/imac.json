@@ -1,0 +1,34 @@
+{
+  "sito": "imac",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto dell'iMac (Apple): il desktop tutto-in-uno presentato con immagini a scorrimento e specifiche, con Buy sempre visibile nella barra in alto.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "Buy nella barra locale fissa in alto a destra, nello stesso punto nelle foto c-03 e c-06 a scorrimento diverso"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "fondo bianco; un alone arancio sfumato in c-06 e t-03 non è un fondo pieno dietro il testo"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "titoli in sans e testo con sfumatura colore"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "Buy è una pillola blu, il pulsante di pausa è tondo; le schede del prodotto sono rettangoli con angoli smussati"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "«Brilliant.» occupa circa un quinto della larghezza e meno di un decimo dell'altezza; il nome iMac è piccolo"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "una sola famiglia sans per titoli, testo e comandi"
+    }
+  },
+  "nuovi": []
+}

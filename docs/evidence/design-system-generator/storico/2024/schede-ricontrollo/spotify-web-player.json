@@ -1,0 +1,17 @@
+{
+  "sito": "spotify-web-player",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta il Web Player di Spotify per ascoltare musica, video, podcast e audiolibri nel browser, con le funzioni nuove della libreria e della vista di riproduzione.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-06", "nota": "pillole «Go deeper», «Video», «On tour», «Merch» e riquadri con angoli appena arrotondati"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "titolo a sinistra e testo a destra, sopra una fascia larga con l'immagine", "per_la_persona": "legge la funzione prima di vedere lo schermo", "foto": "c-03"},
+    {"famiglia": "dati", "elemento": "numeri grandi in riquadri scuri (9M +, 100M +, 5M +, 200,000) con una riga piccola sotto", "per_la_persona": "vede la scala dell'offerta a colpo d'occhio", "foto": "c-08"}
+  ]
+}

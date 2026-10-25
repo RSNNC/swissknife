@@ -1,0 +1,175 @@
+{
+ "nome": "wildlife-society",
+ "url": "https://wildlife.org",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://wildlife.org"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T14:01:13.080Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 585,
+  "titolo": "The Wildlife Society - For Wildlife Professionals, Students & Advocates",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 22,
+   "ombreMorbide": 3
+  },
+  "forme": {
+   "pulsanti": 17,
+   "quotaPillole": 0.71,
+   "raggioPulsanti": 2,
+   "raggioSchede": 0,
+   "schede": 10
+  },
+  "colore": {
+   "fondo": "#272e1d",
+   "fondoLuminanza": 0.025,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#272e1d"
+  },
+  "tipografia": {
+   "h1": 68.0544,
+   "testo": 14,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "Cormorant",
+    "Cormorant Infant",
+    "DM Sans",
+    "Lato"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 55
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 775,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9616
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 253,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 15,
+   "aLinea": 0,
+   "piene": 2
+  },
+  "consenso": "Allow All",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260421235728",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 464,
+  "titolo": "The Wildlife Society - For Wildlife Professionals, Students & Advocates",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": true,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 6,
+   "ombreMorbide": 3
+  },
+  "forme": {
+   "pulsanti": 18,
+   "quotaPillole": 0.72,
+   "raggioPulsanti": 2,
+   "raggioSchede": 0,
+   "schede": 7
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#00fbff"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 14,
+   "famiglieCaricate": 4,
+   "famiglie": [
+    "Cormorant",
+    "Cormorant Infant",
+    "DM Sans",
+    "Lato"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 47.09375
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 326,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9151
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 156,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 14,
+   "aLinea": 0,
+   "piene": 7
+  },
+  "consenso": "Allow All",
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260421235728",
+  "rifiutate": 0
+ }
+}

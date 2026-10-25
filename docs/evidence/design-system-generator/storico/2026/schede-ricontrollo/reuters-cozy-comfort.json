@@ -1,0 +1,17 @@
+{
+  "sito": "reuters-cozy-comfort",
+  "foto_guardate": 12,
+  "cosa_fa": "Reportage a scorrimento in forma di villaggio in pixel («Cozy comfort») sui giochi rilassanti, con un invito a creare il proprio personaggio e l'avviso sulla privacy.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "in c-03…c-08 e t-01…t-04 la pagina scorre; l'unico comando fisso è l'icona audio in alto a destra (non un'azione del criterio) e l'avviso privacy in basso con «Close»"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-05", "nota": "fumetto giallo chiaro (246,242,194) dietro «Welcome to Rootersville» e il testo, scuro sul chiaro"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "pixel art e font a pixel: tratto regolare, non disegnato a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "«Turn on sound» e «Close» sono rettangoli a bordo squadrato; solo l'icona audio è tonda"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«Cozy comfort» occupa circa il 37% della larghezza in c-01: sotto la metà"},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "in c-01 titolo, testo e «Turn on sound» stanno nella stessa font a pixel; la sans dell'articolo compare in altre sezioni, non come voce per etichette"}
+  },
+  "nuovi": [
+    {"famiglia": "testo", "elemento": "fumetti gialli nel villaggio con un invito («Welcome to Rootersville... Go meet the townfolk»)", "per_la_persona": "chi legge è invitato a entrare nel mondo", "foto": "c-05, c-06"},
+    {"famiglia": "gesto", "elemento": "creazione del personaggio (nome, colore, accessori) prima dell'articolo", "per_la_persona": "fa scegliere qualcosa prima di leggere", "foto": "c-03, t-02"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "sito": "cowboy",
+  "foto_guardate": 12,
+  "cosa_fa": "Vendita di biciclette con prova su strada, accessori e un modulo per restare aggiornati; ogni modello ha una sua pagina con prezzo e «Explore».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "in t-01…t-04 la pagina scorre e nessun comando resta nello stesso punto; sul desktop un modulo blocca lo scorrimento in tutte le foto, quindi non conta"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "t-03", "nota": "fondo crema (245,237,226) dietro «Rise up to ride in comfort» e il prezzo, testo scuro"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "«Sign up» e «ORDER NOW» sono a pillola; il modulo e le foto di prodotto sono rettangoli con angoli vivi"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«Shockingly smooth» è una frase di slogan, non il nome di sito o prodotto; il logo COWBOY. è piccolo"},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "un'unica famiglia sans per titoli, pulsanti e etichette"}
+  },
+  "nuovi": [
+    {"famiglia": "colore", "elemento": "il fondo cambia tinta con la bici mostrata: grigio-malva, verde-grigio, crema, verde chiaro", "per_la_persona": "ogni modello ha una sua atmosfera visiva", "foto": "t-01, t-02, t-03, t-04"}
+  ]
+}

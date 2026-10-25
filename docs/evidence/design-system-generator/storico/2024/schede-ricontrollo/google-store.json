@@ -1,0 +1,16 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 8,
+  "cosa_fa": "Vetrina d'acquisto del Google Store: telefoni Pixel, tablet, orologi e accessori, con pulsanti «Browse phones», «Buy» e «Learn more» per chi cerca un dispositivo.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "la pagina scorre (c-01, c-03, c-05, c-07); «Browse phones» è solo nella prima schermata, «Buy» e «Learn more» cambiano posto; la barra fissa in alto ha solo menu e icone. Le foto del telefono (t-01…t-04) sono bianche: nessun giudizio sul telefono."},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "i fondi dietro il testo sono menta freddo (#F4F9F3, c-01), azzurro (#E2EEFC, c-04) o bianco freddo (#F8F9FB, c-06)."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "solo fotografie di prodotto e tipografia sans; nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "i comandi sono rettangoli (pulsante «Browse phones», riquadri «Learn more» con bordo) e i contenuti sono rettangoli della stessa forma."},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«Minty fresh» (c-01) è largo più di metà ma è uno slogan di campagna per un colore, non il nome del sito o di un prodotto; caso di confine."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola famiglia sans per titoli, etichette e menu; cambiano peso e grandezza."}
+  },
+  "nuovi": [
+    {"famiglia": "tipografia", "elemento": "il titolo di campagna si incastra fra le parole con l'oggetto al centro («Minty — fresh», c-01)", "per_la_persona": "mette il prodotto dentro la frase", "foto": "c-01"}
+  ]
+}

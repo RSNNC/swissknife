@@ -1,0 +1,17 @@
+{
+  "sito": "good-things-vending",
+  "foto_guardate": 12,
+  "cosa_fa": "Vende oggetti da distributori automatici, con prezzi in dollari e sedi a Chicago, e propone pagine per diventare artista o ospitare una macchina.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "un adesivo «VOTE FOR US WEBBY NOMINEE» resta nello stesso punto in c-01…c-08; la sua destinazione non si vede, e il comando d'acquisto («SHOP GOOD THINGS», «SHOP ALL») non compare in due foto a scorrimento diverso"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-06", "nota": "fondo giallo chiaro, color crema, dietro il titolo «You Can Never Have Too Many Good Things!» e dietro il testo «Shop all of our offerings»"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il nome GOOD THINGS VENDING, in lettere larghe nell'intestazione, occupa più della metà della larghezza"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-06", "nota": "titolo in grotesk larga e tonda, testo e comandi («SHOP ALL», «VIEW ITEM») in monospazio"}
+  },
+  "nuovi": [
+    {"famiglia": "fiducia", "elemento": "adesivo tondo di premio fisso nell'angolo in basso a destra mentre si scorre", "per_la_persona": "vede il riconoscimento in ogni momento senza cercarlo", "foto": "c-03"},
+    {"famiglia": "dati", "elemento": "ogni oggetto è una scheda con foto, prezzo in dollari e «VIEW ITEM»", "per_la_persona": "legge il prezzo e apre l'oggetto dalla stessa scheda", "foto": "c-05"}
+  ]
+}

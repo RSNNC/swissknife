@@ -1,0 +1,17 @@
+{
+  "sito": "energy-profits-history-making-profits-wo",
+  "foto_guardate": 12,
+  "cosa_fa": "Mette in grandi cifre i profitti delle compagnie petrolifere accanto ai danni climatici e ai costi per chi è più povero, e offre il download dei dati trimestrali; per chi vuole capire il prezzo climatico dei profitti.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "«Download Data» nella barra fissa in alto, nello stesso punto in tutti gli scorrimenti (c-03…c-08); sul telefono non compare"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-04", "nota": "«$200billion» a tutta larghezza apre la sezione e ne dice il tema, come un cartello"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo e cifre enormi; nav, etichette e pulsante piccoli e funzionali"}
+  },
+  "nuovi": [
+    {"famiglia": "dati", "elemento": "cifre a tutta larghezza in bande di colore pieno, una per azienda", "per_la_persona": "confronta le aziende a colpo d'occhio, senza tabella", "foto": "c-08"},
+    {"famiglia": "testo", "elemento": "la cifra chiave esce dalla frase su un blocco rosso pieno", "per_la_persona": "il numero da ricordare si distingue dal resto del testo", "foto": "t-04"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Negozio online di telefoni, tablet, orologi e accessori Google: mostra i prodotti e le novità con immagini grandi e i pulsanti «Browse phones», «Explore» e «Learn more» per chi vuole scegliere un dispositivo.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "freccia tonda per scorrere i prodotti e pillole per le azioni («Browse phones», «Learn more»); le schede dei prodotti sono rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

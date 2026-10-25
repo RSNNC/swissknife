@@ -1,0 +1,193 @@
+{
+ "edizione": 2025,
+ "tipo": "Apps & Software (nel 2026: Apps, Software & Immersive)",
+ "raccolto": "2026-10-25, ricercatore vibe-next:research (Haiku), dalla galleria ufficiale e dalle schede aperte",
+ "note": [
+  "Il gruppo equivalente all'App Excellence del 2026 è «App Features» dentro «Apps & Software»: 10 categorie con vincitori.",
+  "Rinominate rispetto al 2026: «Connected Products & Wearables» → «Connected Products, Wearables, and IoT»; «Best Streaming Service» → «Best Streaming or Media Service». «Accessibility & Inclusion» non trovata nel 2025 (non trovata, non confermata assente).",
+  "Data dei vincitori: comunicato ufficiale del 22 aprile 2025 (29ª edizione).",
+  "tipo_link: «sito» = il sito del prodotto (si misura); «caso» = pagina dell'agenzia; «prototipo» = Figma; «video» = Vimeo; «store» = App Store. Solo «sito» entra nella misura delle app."
+ ],
+ "vincitori": [
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Visual Design - Aesthetic",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Strava - Year in Sport",
+   "autore": "HELLO MONDAY/DEPT®",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software/app-features/best-visual-design-aesthetic/332962/strava--year-in-sport",
+   "lavoro": "https://sweetjellybeans.com/award-cases/strava/",
+   "tipo_link": "caso"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Visual Design - Function",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Olympic Games Paris 2024 Official App",
+   "autore": "Olympics.com e comitato organizzatore Paris 2024",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-visual-design-function/339703/olympic-games-paris-2024-official-app",
+   "lavoro": "https://www.figma.com/proto/MQsPC7umkgwKvxmRL6MH0l/Paris_APP_Public",
+   "tipo_link": "prototipo"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best User Interface",
+   "premio": "Webby Winner",
+   "progetto": "Craft Docs",
+   "autore": "Craft Docs",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-user-interface/333811/craft-docs",
+   "lavoro": "https://www.craft.do/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best User Interface",
+   "premio": "People's Voice Winner",
+   "progetto": "Grill'd",
+   "autore": "DEPT®",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-user-interface/332974/grilld",
+   "lavoro": "https://www.deptagency.com/awards/changing-the-world-one-burger-at-a-time/",
+   "tipo_link": "caso"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best User Experience",
+   "premio": "Webby Winner",
+   "progetto": "Apple Fitness+",
+   "autore": "Apple",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-user-experience/322287/apple-fitness",
+   "lavoro": "https://www.apple.com/apple-fitness-plus/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best User Experience",
+   "premio": "People's Voice Winner",
+   "progetto": "What's Cooking? App",
+   "autore": "Kraft Heinz - Digital Experience",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-user-experience/338280/whats-cooking-app",
+   "lavoro": "https://www.whatscooking.com/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Use of AI & Machine Learning",
+   "premio": "Webby Winner",
+   "progetto": "Notion AI Assistant",
+   "autore": "BUCK",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-use-of-ai-machine-learning/332061/notion-ai-assistant",
+   "lavoro": "https://vimeo.com/1071864745",
+   "tipo_link": "video"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Use of AI & Machine Learning",
+   "premio": "People's Voice Winner",
+   "progetto": "Ebb by Headspace: An empathetic AI companion",
+   "autore": "Headspace",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-use-of-ai-machine-learning/340360/ebb-by-headspace-an-empathetic-ai-companion",
+   "lavoro": "https://www.headspace.com/ai-mental-health-companion",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Practices",
+   "premio": "Webby Winner",
+   "progetto": "Copilot Money",
+   "autore": "Copilot Money",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-practices/337284/copilot-money",
+   "lavoro": "http://copilot.money",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Practices",
+   "premio": "People's Voice Winner",
+   "progetto": "NBC Big Board - Powering Data Journalism",
+   "autore": "Code and Theory",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-practices/338331/nbc-big-board---powering-data-journalism",
+   "lavoro": "https://vimeo.com/1046518435",
+   "tipo_link": "video"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Technical Achievement",
+   "premio": "Webby Winner",
+   "progetto": "NBC Big Board - Powering Data Journalism",
+   "autore": "Code and Theory",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/technical-achievement/338331/nbc-big-board---powering-data-journalism",
+   "lavoro": "https://vimeo.com/1046518435",
+   "tipo_link": "video"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Technical Achievement",
+   "premio": "People's Voice Winner",
+   "progetto": "BandLab: Mobile Music Creation Without Limits",
+   "autore": "BandLab",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software/app-features/technical-achievement/333489/bandlab-mobile-music-creation-without-limits",
+   "lavoro": "https://www.bandlab.com",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Experimental & Innovation",
+   "premio": "Webby Winner",
+   "progetto": "Storyrabbit",
+   "autore": "Treefort Media",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/experimental-innovation/332883/storyrabbit",
+   "lavoro": "https://www.storyrabbit.ai/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Experimental & Innovation",
+   "premio": "People's Voice Winner",
+   "progetto": "Kali Healthcare",
+   "autore": "DEPT®",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/experimental-innovation/332975/kali-healthcare",
+   "lavoro": "https://www.deptagency.com/awards/revolutionizing-pregnancy-monitoring/",
+   "tipo_link": "caso"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Connected Products & Wearables",
+   "premio": "Webby Winner",
+   "progetto": "The SoundShirt",
+   "autore": "CUTECIRCUIT",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/connected-products-wearables/322659/the-soundshirt",
+   "lavoro": "https://cutecircuit.com/soundshirt/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Connected Products & Wearables",
+   "premio": "People's Voice Winner",
+   "progetto": "OURA",
+   "autore": "ŌURA",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/connected-products-wearables/323706/oura",
+   "lavoro": "https://ouraring.com/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Streaming Service",
+   "premio": "Webby Winner",
+   "progetto": "Kidoodle.TV",
+   "autore": "Kidoodle.TV",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-streaming-service/333476/kidoodletv",
+   "lavoro": "https://kidoodle.tv/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Streaming Service",
+   "premio": "People's Voice Winner",
+   "progetto": "My Drama: Watch short movies",
+   "autore": "HOLYWATER",
+   "scheda": "https://winners.webbyawards.com/2025/apps-software-immersive/app-features/best-streaming-service/339322/my-drama-watch-short-movies",
+   "lavoro": "https://apps.apple.com/us/app/my-drama-watch-shorts-movies/id6498713494",
+   "tipo_link": "store"
+  }
+ ]
+}

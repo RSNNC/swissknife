@@ -1,0 +1,31 @@
+{
+  "sito": "jeff-koons-moon-phases",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta il progetto «Moon Phases» di Jeff Koons, presentato da Pace Verso: 125 opere in tre componenti (una scultura sulla Luna, una sulla Terra e un NFT), raccontate a scorrimento su immagini a tutto schermo.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no",
+      "nota": "la barra fissa ha solo logo e menu; «Learn More» sull'artista non resta fermo"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "fondi neri dietro il testo (c-04, c-07)"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "nota": "il comando visibile è testo con una piccola freccia tonda; le pillole 01-03 (c-07) non risultano cliccabili dai testi"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "il titolo grande «JEFF KOONS: MOON PHASES» ha quattro parole"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "una sola famiglia grottesca, anche per le etichette"
+    }
+  },
+  "nuovi": []
+}

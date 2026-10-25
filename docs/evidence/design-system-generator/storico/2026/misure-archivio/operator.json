@@ -1,0 +1,171 @@
+{
+ "nome": "operator",
+ "url": "https://www.fun-and-awe.io/operator",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.fun-and-awe.io/operator"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T13:44:06.650Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 255,
+  "titolo": "Operator",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 11,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 2,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 13
+  },
+  "colore": {
+   "fondo": "#fbfaf5",
+   "fondoLuminanza": 0.955,
+   "fondoCaldo": true,
+   "coloriDiFondo": 0,
+   "accento": "#0c0c0c"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 26,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Portonovo Book",
+    "Portonovo Book Italic"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 50
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 800,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 11356
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 19,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260310030152",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 251,
+  "titolo": "Operator",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 11,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 2,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0.5,
+   "raggioPulsanti": 16,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#fbfaf5",
+   "fondoLuminanza": 0.955,
+   "fondoCaldo": true,
+   "coloriDiFondo": 0,
+   "accento": "#0c0c0c"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 16.77,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Portonovo Book",
+    "Portonovo Book Italic"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 53.328125
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 358.8125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8775
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 11,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260310030152",
+  "rifiutate": 0
+ }
+}

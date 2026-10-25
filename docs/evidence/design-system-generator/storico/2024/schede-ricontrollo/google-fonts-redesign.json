@@ -1,0 +1,33 @@
+{
+  "sito": "google-fonts-redesign",
+  "foto_guardate": 12,
+  "cosa_fa": "Catalogo di caratteri di Google Fonts: si cerca un font per lingua, sensazione o uso, si confrontano le anteprime e si mettono da parte le famiglie da scaricare.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "in alto, la barra con la ricerca, il cestino dei caratteri scelti e Filters resta nello stesso punto mentre l'elenco scorre (c-01 e c-03); caso di confine: il cestino è un'icona senza testo, il criterio non lo elenca fra gli esempi"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "nota": "fondi bianchi e grigi freddi"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "nota": "la scrittura a mano (Playwrite, c-05) compare solo come campione di un carattere in elenco, non nella grafica del sito"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "nota": "Filters e la ricerca sono a pillola, ma le scelte (Business, Calm…), Row/Grid e Sort by sono rettangoli a raggio piccolo (c-01)"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "il nome Google Fonts è piccolo; le parole grandi sono campioni di testo"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "la scrittura del sito è una sola sans; le famiglie diverse compaiono come campioni in elenco (c-05, c-07, c-08): caso di confine"
+    }
+  },
+  "nuovi": []
+}

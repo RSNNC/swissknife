@@ -1,0 +1,17 @@
+{
+  "sito": "rijksmuseum-collection-online",
+  "foto_guardate": 12,
+  "cosa_fa": "Permette di cercare e sfogliare la collezione del museo (840.302 tra opere e pubblicazioni) e di creare gallerie personali, per chi ama l'arte prima o dopo la visita.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-02", "nota": "il tasto di ricerca quadrato resta in basso a sinistra su tutte le schermate del telefono (t-01…t-04), e in basso a sinistra anche al computer"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-06", "nota": "solo la sezione «Visitor stories» è su un fondo crema chiaro; il resto del sito è scuro"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-07", "nota": "i comandi sulle immagini sono cerchi grigi o bianchi con un'icona; le opere e le gallerie sono rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«COLLECTION» in lettere enormi sulla prima schermata; poi «DISCOVER» e «ART WORKS» come titoli di ogni sezione"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-07", "nota": "titoli grandi in maiuscolo; etichette piccole in maiuscolo come «GALLERY OF HONOUR» e «COMPARER», e dati piccoli come «25 artworks | Faye Feller»"}
+  },
+  "nuovi": [
+    {"famiglia": "immagine", "elemento": "griglie a mosaico di opere di misure diverse, ciascuna con un quadratino rosso «+» per aggiungerla", "per_la_persona": "scopre per accostamento e salva con un gesto", "foto": "c-05"},
+    {"famiglia": "colore", "elemento": "un solo rosso riservato alle azioni: il bottone dei biglietti, i «+», «Get started»", "per_la_persona": "trova subito dove agire in mezzo alle opere", "foto": "c-01"}
+  ]
+}

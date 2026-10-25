@@ -1,0 +1,17 @@
+{
+  "sito": "cowboy",
+  "foto_guardate": 12,
+  "cosa_fa": "Vende biciclette presentando i modelli, con prova su strada, prenotazione e acquisto, per chi sta scegliendo una bici.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "t-03", "nota": "fondo avorio caldo dietro titolo e prezzo in una sezione; le altre sezioni sono foto scure"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-03", "nota": "pillole «Explore» marcate «si tocca» sopra la foto della bici; le foto e le schede sono rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "non si vede"}
+  },
+  "nuovi": [
+    {"famiglia": "dati", "elemento": "finestra di iscrizione alla newsletter sopra la pagina al primo caricamento, con il campo email", "per_la_persona": "la pagina resta coperta finché non lascia l'email o chiude la finestra", "foto": "c-01"},
+    {"famiglia": "aiuto", "elemento": "barra in cima con «Which Cowboy is right for you? Take the quiz»", "per_la_persona": "chi non sa quale modello scegliere può farsi guidare da un quiz", "foto": "t-01"}
+  ]
+}

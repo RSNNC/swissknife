@@ -76,7 +76,25 @@ try {
       assert.deepEqual([c.materiali.sfocature, c.materiali.gradienti, c.materiali.ombreMorbide], [1, 1, 1]); assert.equal(c.colore.fondo, '#f5efe3'); assert.equal(c.colore.fondoCaldo, true); assert.equal(c.colore.accento, '#3355ee');
       assert.equal(c.tipografia.h1, 48); assert.equal(c.tipografia.testo, 18); assert.equal(c.impaginazione.sticky, 1); assert.equal(c.impaginazione.larghezzaTesto, 600); assert.equal(c.movimento.durataMediana, 300); assert.equal(m.telefono.impaginazione.azioneFermaInBasso, true); });
     prova('aggrega: dalle misure dei siti alle tendenze e alle misure dell\'edizione', () => { const r = spawnSync(process.execPath, [resolve(qui, 'storico.mjs'), 'aggrega', join(root, 'misure'), '2027'], {encoding: 'utf8'}); assert.equal(r.status, 0, r.stderr);
-      const a = JSON.parse(r.stdout); assert.equal(a.tendenze.find(x => x.id === 'pulsanti-a-pillola').siti, 1); assert.equal(a.tendenze.find(x => x.id === 'fondo-caldo-color-carta').siti, 1); assert.equal(a.misure.find(x => x.id === 'raggio-delle-schede').valore, 12); });
+      const a = JSON.parse(r.stdout); assert.equal(a.tendenze.find(x => x.id === 'pulsanti-a-pillola').siti, 1); assert.equal(a.tendenze.find(x => x.id === 'fondo-pagina-caldo').siti, 1); assert.equal(a.misure.find(x => x.id === 'raggio-delle-schede').valore, 12); });
+    // ---------- misura-vincitori: la finestra dei cookie si accetta, la pagina di blocco resta fuori dai conteggi ----------
+    pagina('cookie.html', `<main><h1>Titolo</h1><p>Un paragrafo abbastanza lungo da contare come testo corrente della pagina di prova.</p></main>
+      <div id="banner" style="position:fixed;inset:auto 0 0 0;height:120px;background:#fff"><p>We use cookies.</p><button onclick="this.parentElement.remove()">Accept all</button></div>`);
+    pagina('blocco.html', `<main><h1>example.com</h1><p>Performing security verification. This website uses a security service to protect against malicious bots.</p></main>`);
+    writeFileSync(join(root, 'vincitori2.json'), JSON.stringify([{nome: 'cookie', url: base + 'cookie.html', attesa: 200}, {nome: 'blocco', url: base + 'blocco.html', attesa: 200}]));
+    spawnSync(process.execPath, [resolve(qui, 'misura-vincitori.mjs'), join(root, 'vincitori2.json'), join(root, 'misure2'), '--rifai'], {encoding: 'utf8', cwd: root});
+    prova('misura-vincitori: accetta la finestra dei cookie prima di misurare', () => { const m = JSON.parse(readFileSync(join(root, 'misure2', 'cookie.json'), 'utf8')); assert.equal(m.computer.consenso, 'Accept all'); assert.equal(m.computer.bloccato, null); });
+    prova('misura-vincitori e aggrega: la pagina di blocco è segnata e non entra nel campione', () => { const m = JSON.parse(readFileSync(join(root, 'misure2', 'blocco.json'), 'utf8')); assert.match(m.computer.bloccato, /security verification/i);
+      const r = spawnSync(process.execPath, [resolve(qui, 'storico.mjs'), 'aggrega', join(root, 'misure2'), '2027'], {encoding: 'utf8'}); assert.equal(JSON.parse(r.stdout).tendenze[0].campione, 1); });
+    // ---------- misura-vincitori: una verifica anti-bot che ferma solo il browser senza finestra si supera con la finestra ----------
+    if (process.env.WAYLAND_DISPLAY || process.env.DISPLAY) {
+      pagina('antibot.html', `<main id="m"></main><script>document.getElementById('m').innerHTML = /HeadlessChrome/.test(navigator.userAgent)
+        ? '<h1>example.com</h1><p>Performing security verification. This website uses a security service to protect against malicious bots.</p>'
+        : '<h1>Il sito vero</h1><p>Un paragrafo abbastanza lungo da contare come testo corrente della pagina, con più di ottanta lettere.</p>';</script>`);
+      writeFileSync(join(root, 'vincitori3.json'), JSON.stringify([{nome: 'antibot', url: base + 'antibot.html', attesa: 200}]));
+      spawnSync(process.execPath, [resolve(qui, 'misura-vincitori.mjs'), join(root, 'vincitori3.json'), join(root, 'misure3'), '--rifai'], {encoding: 'utf8', cwd: root, env: process.env});
+      prova('misura-vincitori: bloccato senza finestra, si riprova con la finestra e lo dice', () => { const m = JSON.parse(readFileSync(join(root, 'misure3', 'antibot.json'), 'utf8')); assert.equal(m.computer.bloccato, null); assert.match(m.computer.riprova, /con la finestra/); assert.equal(m.computer.tipografia.h1 > 0, true); });
+    } else console.log('nessuno schermo: saltata la prova del browser con la finestra');
     pagina('finti-prima.html', `<style>.p{position:relative;display:inline-block;height:40px;padding:0 20px;line-height:40px}.p::before{content:"";position:absolute;inset:0;z-index:-1;background:#072929;border-radius:999px}</style><a class="p" href="#">Vero</a><p><span class="p">Finto</span></p>`);
     prova('pulsanti finti: riconosce l\'aspetto anche quando il fondo lo disegna ::before', () => { const r = finti('finti-prima.html', 'progetto'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Finto/); assert.doesNotMatch(r.stdout, /Vero/); });
   }

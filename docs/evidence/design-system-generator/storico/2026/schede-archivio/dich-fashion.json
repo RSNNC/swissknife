@@ -1,0 +1,16 @@
+{
+  "sito": "dich-fashion",
+  "foto_guardate": 12,
+  "cosa_fa": "Dalle foto il sito è solo la schermata d'ingresso: un disco DISCOVER su un'immagine sfocata e lo slogan «turn up the volume, baby», senza che si veda il contenuto né per chi è.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "la pagina non scorre nelle foto: il disco DISCOVER sta al centro e non si sa se resta fermo"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo nero in tutte le foto"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "immagine sfocata e linee sottili, nessun segno a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "il disco nero «<<< DISCOVER >>>» al centro è il punto da toccare; l'immagine sotto è un rettangolo"},
+    "parola-gigante-come-cartello": {"esito": "non si vede", "nota": "nei testi raccolti c'è un titolo FUTURE MODE OF DICH, ma nessuna foto lo mostra"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "si vedono solo scritte piccole in maiuscolo ai lati e in basso; la voce grande non compare nelle foto"}
+  },
+  "nuovi": [
+    {"famiglia": "testo", "elemento": "scritte di stato ai lati dell'ingresso (ACCESS GRANTED, FILE DECRYPTED) che presentano l'entrata come uno sblocco", "per_la_persona": "l'ingresso sembra un'azione da compiere, non un semplice link", "foto": "c-01"}
+  ]
+}

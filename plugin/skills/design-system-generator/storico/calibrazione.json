@@ -1,0 +1,82 @@
+{
+ "_nota": "Quali meccanismi delle schede si possono contare dalle foto (metodo schede-da-foto). Due prove del 25/10/2026. 1) Foto contro persona: le schede da foto (Haiku) contro le schede fatte da persona per progetto-a, su 23 siti web del 2026: un meccanismo entra se ci sono almeno 5 siti visti da persona e le foto ne ritrovano almeno il 60%. 2) Due letture con gli stessi criteri (storico/scheda-da-foto.md, «I meccanismi affidabili, come si giudicano»), da agenti diversi e con gli anni mescolati: un meccanismo resta se il kappa di Cohen sui «si»/«no» è almeno 0,6. Gli altri meccanismi dalle foto non si contano: servono visite da persona con i gesti.",
+ "data": "2026-10-25",
+ "siti": 23,
+ "totale": {
+  "ritrovati": 89,
+  "visti_da_persona": 250,
+  "in_piu": 86
+ },
+ "affidabili": {
+  "azione-principale-ferma": {
+   "ritrovati": 9,
+   "visti_da_persona": 10,
+   "in_piu": 3,
+   "accordo_stessi_criteri": {
+    "siti": 56,
+    "accordo": 0.93,
+    "kappa": 0.86,
+    "letture": "prima (senza criteri scritti) e seconda: accordo misurato già con criteri diversi, quindi per difetto"
+   }
+  },
+  "fondo-caldo-color-carta": {
+   "ritrovati": 5,
+   "visti_da_persona": 6,
+   "in_piu": 1,
+   "accordo_stessi_criteri": {
+    "siti": 65,
+    "accordo": 0.91,
+    "kappa": 0.7,
+    "letture": "prima (senza criteri scritti) e seconda: accordo misurato già con criteri diversi, quindi per difetto"
+   }
+  },
+  "segno-fatto-a-mano": {
+   "ritrovati": 4,
+   "visti_da_persona": 5,
+   "in_piu": 1,
+   "accordo_stessi_criteri": {
+    "siti": 67,
+    "accordo": 0.96,
+    "kappa": 0.77,
+    "letture": "prima (senza criteri scritti) e seconda: accordo misurato già con criteri diversi, quindi per difetto"
+   }
+  },
+  "tondo-si-tocca-rettangolo-contenuto": {
+   "ritrovati": 4,
+   "visti_da_persona": 6,
+   "in_piu": 8,
+   "accordo_stessi_criteri": {
+    "siti": 23,
+    "accordo": 0.91,
+    "kappa": 0.83,
+    "letture": "seconda e terza, campione di 30 siti (10 per anno)"
+   }
+  },
+  "parola-gigante-come-cartello": {
+   "ritrovati": 4,
+   "visti_da_persona": 6,
+   "in_piu": 6,
+   "accordo_stessi_criteri": {
+    "siti": 26,
+    "accordo": 0.88,
+    "kappa": 0.65,
+    "letture": "seconda e terza, campione di 30 siti (10 per anno)"
+   }
+  },
+  "due-voci-di-scrittura": {
+   "ritrovati": 9,
+   "visti_da_persona": 14,
+   "in_piu": 5,
+   "accordo_stessi_criteri": {
+    "siti": 24,
+    "accordo": 0.96,
+    "kappa": 0.92,
+    "letture": "seconda e terza, campione di 30 siti (10 per anno)"
+   }
+  }
+ },
+ "fonte": "vibe-next docs/evidence/design-system-generator/storico/calibrazione/confronto-2026-solo-web.json (foto contro persona) e calibrazione/accordo-letture.json (accordo fra le letture)",
+ "regola_accordo": {
+  "kappa_minimo": 0.6
+ }
+}

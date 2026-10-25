@@ -1,0 +1,17 @@
+{
+  "sito": "iphone-17-pro",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di vendita di un iPhone 17 Pro: scorrendo mostra design e fotocamere per sezioni e porta a «Buy», «Compare» e «Switch from Android», per chi sta per comprare il telefono.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-03", "nota": "una barra in cima con «iPhone 17 Pro», «Explore» e «Buy» resta nello stesso posto mentre si scorre (stessa barra in c-04 e seguenti)"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-04", "nota": "i comandi sono pillole («Explore», «Buy», il carosello con il tondo del play); i riquadri dei prodotti sono rettangoli di contenuto"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«iPhone 17 PRO» in arancio enorme nel primo schermo: il nome del prodotto fa da cartello della pagina"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "un solo messaggio per schermata, a tutto schermo, che compare scorrendo («Design», «Take a closer look.», «A big zoom forward.»)", "per_la_persona": "una cosa alla volta, senza cambiare pagina", "foto": "c-04"},
+    {"famiglia": "avanzamento", "elemento": "carosello con puntini di avanzamento e pulsante di pausa sotto le schede", "per_la_persona": "mostra in che punto si è e lascia fermare lo scorrimento", "foto": "c-03"}
+  ]
+}

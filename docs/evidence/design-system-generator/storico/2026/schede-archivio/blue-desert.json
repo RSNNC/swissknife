@@ -1,0 +1,14 @@
+{
+  "sito": "blue-desert",
+  "foto_guardate": 12,
+  "cosa_fa": "Dalle foto non si vede il sito: il desktop resta sulla schermata LOADING e il telefono mostra solo l'invito a ruotare il dispositivo, quindi nessun meccanismo si può giudicare.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "solo schermata di caricamento (desktop) e invito a ruotare il telefono: nessuna azione è visibile"},
+    "fondo-caldo-color-carta": {"esito": "non si vede", "nota": "il fondo azzurro del caricamento non è la pagina del sito"},
+    "segno-fatto-a-mano": {"esito": "non si vede", "nota": "nessun contenuto del sito nelle foto"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "nota": "nessun contenuto del sito nelle foto"},
+    "parola-gigante-come-cartello": {"esito": "non si vede", "nota": "nessun contenuto del sito nelle foto"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "nelle foto ci sono solo la scritta LOADING e l'invito a ruotare il telefono"}
+  },
+  "nuovi": []
+}

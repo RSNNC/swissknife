@@ -1,0 +1,14 @@
+{
+  "sito": "suno",
+  "foto_guardate": 12,
+  "cosa_fa": "Generatore di canzoni con intelligenza artificiale: si scrive un'idea in una casella e si ottiene un brano; piani gratuiti e a pagamento per chi vuole creare di più o usare la musica commercialmente.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-07", "nota": "la barra in alto resta ferma mentre si scorre, con «Sign Up» a pillola sempre visibile, anche sopra i piani"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede"},
+    "parola-gigante-come-cartello": {"esito": "non si vede"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": []
+}

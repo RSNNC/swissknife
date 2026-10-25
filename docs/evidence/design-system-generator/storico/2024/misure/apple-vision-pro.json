@@ -1,0 +1,173 @@
+{
+ "nome": "apple-vision-pro",
+ "url": "https://www.apple.com/apple-vision-pro/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://www.apple.com/apple-vision-pro/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T12:22:41.013Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 2229,
+  "titolo": "Apple Vision Pro - Apple",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 1,
+   "video": 35,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 4,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 11,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": 0,
+   "schede": 10
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#ff5a00"
+  },
+  "tipografia": {
+   "h1": 34,
+   "testo": 21,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "SF Pro Icons"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 58
+  },
+  "impaginazione": {
+   "sticky": 15,
+   "larghezzaTesto": 697,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 36999
+  },
+  "movimento": {
+   "durataMediana": 240,
+   "transizioni": 666,
+   "continue": 8,
+   "regoleRidotto": 2
+  },
+  "icone": {
+   "piccole": 61,
+   "aLinea": 30,
+   "piene": 30
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424015636",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1759,
+  "titolo": "Apple Vision Pro - Apple",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 35,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 3,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 21,
+   "quotaPillole": 0.48,
+   "raggioPulsanti": 0,
+   "raggioSchede": 0,
+   "schede": 11
+  },
+  "colore": {
+   "fondo": "#000000",
+   "fondoLuminanza": 0,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#f5f5f7"
+  },
+  "tipografia": {
+   "h1": 34,
+   "testo": 17,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "SF Pro Display",
+    "SF Pro Text",
+    "SF Pro Icons"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 36
+  },
+  "impaginazione": {
+   "sticky": 3,
+   "larghezzaTesto": 260.390625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 23322
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 325,
+   "continue": 8,
+   "regoleRidotto": 2
+  },
+  "icone": {
+   "piccole": 64,
+   "aLinea": 41,
+   "piene": 23
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240424015636",
+  "rifiutate": 0
+ }
+}

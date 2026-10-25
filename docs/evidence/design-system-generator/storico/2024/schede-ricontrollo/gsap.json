@@ -1,0 +1,19 @@
+{
+  "sito": "gsap",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta GSAP, una libreria JavaScript per animare qualsiasi elemento di una pagina, rivolta a sviluppatori e professionisti, con il pulsante «Get GSAP» per averla.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-04", "nota": "«Get GSAP» nella barra in alto resta nello stesso punto in c-01, c-03, c-04 e c-05, cioè a scorrimenti diversi"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo nero quasi puro (c-01…c-05, t-01…t-04), non crema né color carta"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "le linee sono archi geometrici e icone a contorno regolari (c-03, c-05), non tratti a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-04", "nota": "«Get GSAP» è a pillola; le etichette «Animate Anything» e «That's right, Anything» sono riquadri con angoli appena arrotondati"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "la parola grande è lo slogan «Animate anything» (due parole, circa il 60% della larghezza): non è il nome; il nome GSAP è piccolo in alto a sinistra"},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola famiglia sans per titoli, testi e comandi; il marchio GSAP è un logo a parte"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "le parole si scompongono in lettere e si riassemblano, con un'etichetta che ruota", "per_la_persona": "mostra il movimento invece di descriverlo", "foto": "c-05"},
+    {"famiglia": "testo", "elemento": "la seconda etichetta risponde alla prima, «That's right, Anything»", "per_la_persona": "fa sentire un dialogo, non un elenco di funzioni", "foto": "c-04"},
+    {"famiglia": "immagine", "elemento": "forme astratte colorate (fiore, arco verde, clessidra) al posto di foto", "per_la_persona": "dà un'idea di animazione senza mostrare un prodotto", "foto": "c-04"},
+    {"famiglia": "fiducia", "elemento": "un'etichetta verticale sul bordo, «W.» con «Site of the Day»", "per_la_persona": "segnala un riconoscimento esterno sul sito", "foto": "c-01"}
+  ]
+}

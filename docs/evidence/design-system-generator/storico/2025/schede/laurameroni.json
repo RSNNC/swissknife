@@ -1,0 +1,14 @@
+{
+  "sito": "laurameroni",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta la collezione di mobili italiani di alta gamma, per architetti e progettisti, con prodotti per categoria, materiali e rivenditori.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-03", "nota": "titolo grande in serif («Discover all the Products») e etichette piccole in sans («Day Systems», «Kitchen»)"}
+  },
+  "nuovi": []
+}

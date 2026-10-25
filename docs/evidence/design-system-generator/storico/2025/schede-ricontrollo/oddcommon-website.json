@@ -1,0 +1,18 @@
+{
+  "sito": "oddcommon-website",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta OddCommon, un'agenzia digitale indipendente che esprime marchi e prodotti con esperienze digitali curate, con sezioni su lavori, competenze, persone, carriere e contatto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "la barra in basso con «CONTACT» resta nello stesso punto in c-01…c-08, ma nelle foto del computer il contenuto non compare mai: non si vede che la pagina scorra"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondo grigio chiarissimo, neutro e non caldo (c-01…c-08, t-01…t-04); il giallo dei blocchi (t-01, t-03) è pieno e saturo, non color carta"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "logo a forme piene, testi a carattere regolare e riquadri a linea sottile: nessun tratto a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "«MENU» è a pillola (t-02), ma «LEARN MORE», il comando della scheda, è un rettangolo con angoli vivi, della stessa forma delle schede"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "le parole grandi sono slogan o titoli di più parole («Digital experiences», «Anti good enough»); il logo a pallini è piccolo, circa il 18% della larghezza"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "t-02", "nota": "titoli e testo in grotesk grande; «MENU» e «LEARN MORE» in monospazio piccolo"}
+  },
+  "nuovi": [
+    {"famiglia": "colore", "elemento": "blocchi gialli pieni con una frase grande tagliata dal bordo", "per_la_persona": "un colpo d'occhio sul tema, senza spiegarlo", "foto": "t-01"},
+    {"famiglia": "testo", "elemento": "etichette gialle in maiuscolo sopra le schede, come «THIS IS US» e «NEWS»", "per_la_persona": "dice a quale sezione appartiene il blocco", "foto": "t-01"},
+    {"famiglia": "fiducia", "elemento": "il titolo di una notizia dichiara una certificazione («We're a certified B Corp™»)", "per_la_persona": "mette in primo piano un riconoscimento verificabile", "foto": "t-04"}
+  ]
+}

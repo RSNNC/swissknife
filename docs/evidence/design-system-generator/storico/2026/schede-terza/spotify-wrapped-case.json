@@ -1,0 +1,23 @@
+{
+  "sito": "spotify-wrapped-case",
+  "foto_guardate": 12,
+  "cosa_fa": "Caso di studio della campagna Spotify Wrapped 2025: racconto del lancio con storie a scorrimento orizzontale, pannelli colorati e risultati, per chi vuole vedere come è stata fatta.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "I comandi («Share this story», «Get your report», «Start your race») sono pillole, mentre i pannelli colorati di contenuto (verde, viola, giallo) sono rettangoli a angoli vivi."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "La parola «wrapped» disegnata in un'illustrazione occupa circa tre quarti della larghezza della foto; è il nome del prodotto, come dice il testo della pagina («Across all of Wrapped…»)."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-06",
+      "nota": "Il testo vero della pagina (titoli di sezione come «WELCOME TO THE PARTY» e «THE HUMAN TOUCH», corpo, comandi) è una sola sans, cambia solo peso e maiuscolo. La scritta larga «300M ENGAGED USERS» non compare nel testo raccolto: è probabilmente un'immagine, quindi non conta come voce del sito."
+    }
+  },
+  "nuovi": []
+}

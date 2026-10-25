@@ -1,0 +1,147 @@
+{
+  "sito": "special-olympics-app",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta la app Champions per i Giochi USA Special Olympics 2026 in Minnesota: programma, orientamento, risultati e incoraggiamenti per atleti, delegazioni, volontari e tifosi.",
+  "meccanismi": {
+    "dove-sei-quanto-manca": {
+      "esito": "no"
+    },
+    "corto-subito-lungo-a-richiesta": {
+      "esito": "non si vede"
+    },
+    "colore-pieno-per-sezione": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "ogni sezione ha il suo fondo pieno: blu, verde, verde scuro, giallo"
+    },
+    "azione-principale-ferma": {
+      "esito": "no"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede"
+    },
+    "una-cosa-per-schermata": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "ogni sezione ha un solo titolo, un solo paragrafo e un'immagine"
+    },
+    "un-colore-per-cio-che-si-tocca": {
+      "esito": "non si vede"
+    },
+    "porte-per-pubblici-diversi": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "il testo dice che l'app è «a single, role-based experience» per atleti, delegazioni, volontari e tifosi"
+    },
+    "movimento-che-spiega": {
+      "esito": "non si vede"
+    },
+    "indietro-senza-perdere-il-posto": {
+      "esito": "non si vede"
+    },
+    "prodotto-vero-che-funziona": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "due telefoni con l'app in uso: «Morning, The Games are just getting started!», «172 EVENTS», medaglia e «First Place»"
+    },
+    "cerchio-e-forma-radiale": {
+      "esito": "no"
+    },
+    "dopo-ogni-azione-cosa-succede": {
+      "esito": "non si vede"
+    },
+    "persona-vera-che-guida": {
+      "esito": "si",
+      "foto": "t-01",
+      "nota": "nel video una persona parla davanti alla camera, con sottotitoli"
+    },
+    "prove-con-misura-e-fonte": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "nel telefono «Follow» e «Send Cheers» sono pillole; i contenuti sono schede rettangolari"
+    },
+    "prezzo-e-consenso-onesti": {
+      "esito": "no"
+    },
+    "stati-con-colore-e-parola": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "la medaglia d'oro ha accanto la parola «First Place»"
+    },
+    "filtri-visibili": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "nel telefono «Filter Schedule» con le opzioni e «Filter Events 4» che conta i filtri attivi"
+    },
+    "numeri-tradotti-in-frasi": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«172 EVENTS» con «Explore Minnesota's competitions today!»"
+    },
+    "esempi-al-posto-delle-istruzioni": {
+      "esito": "no"
+    },
+    "scuro-per-raccontare-chiaro-per-fare": {
+      "esito": "no"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "scheda-sempre-uguale": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "le schede degli eventi hanno tutte la stessa struttura: sport, titolo, data, luogo"
+    },
+    "messa-a-fuoco": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "in «Your Itinerary» il giorno «Sun 21» è pieno di bianco, gli altri sono solo contorni"
+    },
+    "navigazione-per-compito": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "la barra in basso dell'app ha compiti: Home, Schedule, Map, Results, Cheers"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "non si vede"
+    },
+    "il-tempo-come-asse": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "in «Your Itinerary» la giornata è una fila di ore (6 am – 2 pm) e i giorni (Sat 20 – Wed 24) sono in alto"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede"
+    },
+    "confronto-in-colonne-allineate": {
+      "esito": "si",
+      "foto": "t-04",
+      "nota": "nel telefono il medagliere: colonne 1, 2, 3 e Total con i nomi degli stati sulle righe"
+    },
+    "dire-prima-quanto-impegno-serve": {
+      "esito": "no"
+    },
+    "la-persona-entra-nella-scena": {
+      "esito": "si",
+      "foto": "c-07",
+      "nota": "«YOUR NEXT EVENT» e «Your Itinerary» mostrano il programma personale di chi usa l'app"
+    },
+    "account-chiesto-tardi": {
+      "esito": "no"
+    },
+    "assistente-a-domande-suggerite": {
+      "esito": "non si vede"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "gesto",
+      "elemento": "avatar degli atleti con un distintivo rosso «+» sopra per seguirli",
+      "per_la_persona": "seguire qualcuno si fa dal suo volto, senza cercarlo",
+      "foto": "c-05"
+    }
+  ]
+}

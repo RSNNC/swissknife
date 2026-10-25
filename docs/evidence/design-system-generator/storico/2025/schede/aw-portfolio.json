@@ -1,0 +1,16 @@
+{
+  "sito": "aw-portfolio",
+  "foto_guardate": 12,
+  "cosa_fa": "Portfolio di uno sviluppatore creativo freelance: presenta chi è, i premi e i lavori, e invita a contattarlo («Hire me») per una collaborazione.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-04", "nota": "faccine disegnate a tratto irregolare sparse tra i premi, a fianco della griglia"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-06", "nota": "«ORK» gigante verticale dentro un arco, come insegna della sezione Work; in t-02 «CREATIVE DEVELOPER» a tutta larghezza"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "«AWWWARDS» in grotesk massiccio accanto a «AWARDS» e «(SOTD x 15)» piccoli, in maiuscolo o mono"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "scorrendo, le sezioni sembrano avanzare in un corridoio prospettico a griglia", "per_la_persona": "porta avanti nella pagina e fa sentire il percorso come uno spazio da attraversare", "foto": "c-03"}
+  ]
+}

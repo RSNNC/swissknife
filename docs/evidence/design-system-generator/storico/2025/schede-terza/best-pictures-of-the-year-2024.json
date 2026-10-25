@@ -1,0 +1,23 @@
+{
+  "sito": "best-pictures-of-the-year-2024",
+  "foto_guardate": 12,
+  "cosa_fa": "Galleria annuale di fotografie con copertina nera e titolo grande; per leggere l'articolo chiede prima l'email in un modulo con il tasto «SUBMIT» e il rimando «Sign in».",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede",
+      "foto": "c-03",
+      "nota": "I comandi visibili («SUBMIT», «SUBSCRIBE», «LOGIN», «MENU») sono rettangoli, ma non si vede nessun contenuto (immagine, scheda, riquadro): la galleria non si apre e le foto mostrano solo la copertina nera e il modulo. Il criterio richiede un contenuto visibile."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Il titolo grande «PICTURES OF THE YEAR 2024» ha più di tre parole, quindi non conta anche se grande. Il logo National Geographic è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "Il titolo di copertina, un h1 di testo in un display largo e geometrico, si distingue dalla sans normale del modulo, dell'intestazione e dei tasti (la famiglia del titolo non è verificabile dalla foto)."
+    }
+  },
+  "nuovi": []
+}

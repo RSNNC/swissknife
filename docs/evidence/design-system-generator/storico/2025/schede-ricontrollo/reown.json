@@ -1,0 +1,18 @@
+{
+  "sito": "reown",
+  "foto_guardate": 12,
+  "cosa_fa": "Dà a sviluppatori gli strumenti (AppKit, WalletKit) per costruire esperienze utente on-chain, con i pulsanti «Start building» e «Build for free» e la documentazione, più articoli e notizie sui prodotti.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "«Start building» compare solo nella prima schermata (c-01, t-01); «Build for free» in c-07 e c-08 cambia altezza con lo scorrimento; la barra in alto sparisce appena si scorre; il banner blu cambia posto da in basso a in alto (c-01, c-03)"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "le schede sono grigio chiaro neutro (c-03, c-05, t-03), non crema; i pannelli gialli (c-05, c-04) sono pieni e saturi, non color carta"},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "forme geometriche piene e cornici regolari; nessun tratto a mano"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "comandi a pillola («Learn more», «Docs», «Build for free», c-05, c-08) e contenuti con angoli molto arrotondati (c-05, c-08): stessa forma"},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«reown» in piè di pagina (c-08) sta in una pillola alta circa un quinto della foto, ma le lettere sono alte circa il 7% e larghe circa il 16%; i titoli sono frasi di più di tre parole"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-05", "nota": "titoli degli articoli in grotesk grande («How AppKit for Startups…»); etichette, comandi e il nome «WalletKit» in monospazio piccolo"}
+  },
+  "nuovi": [
+    {"famiglia": "colore", "elemento": "quattro colori pieni (rosso, giallo, blu, verde) in forme arrotondate come blocchi di prodotto", "per_la_persona": "distingue i prodotti senza testo", "foto": "c-05"},
+    {"famiglia": "immagine", "elemento": "mockup di telefono con la finestra di connessione di un wallet («… wants to connect», Cancel/Confirm)", "per_la_persona": "mostra come si presenta l'interazione per l'utente finale", "foto": "c-05"},
+    {"famiglia": "navigazione", "elemento": "piè di pagina a pillole con «.», «/» e «reown», e colonne di link in monospazio", "per_la_persona": "porta ai link senza menu nascosti", "foto": "c-08"}
+  ]
+}

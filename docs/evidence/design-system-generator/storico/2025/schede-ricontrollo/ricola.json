@@ -1,0 +1,17 @@
+{
+  "sito": "ricola",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in cifre e tappe il marchio di caramelle alle erbe prodotte in Svizzera, con la sua sostenibilità, le sue tappe storiche e i suoi prodotti.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "la barra in alto (menu, logo, icona del carrello «Open basket») resta nello stesso punto in c-01, c-03, c-05 e c-07; anche sui telefoni t-02…t-04 la stessa icona resta in alto"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-04", "nota": "pillola «Our Milestones» e freccia gialla tonda «Learn more»; le schede «Sustainability» sono rettangoli con angoli appena arrotondati"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-04", "nota": "«Learn about us», tre parole, larga circa il 60% dello schermo: titolo della sezione"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "dati", "elemento": "cifre grandi con una riga piccola sotto (60, 13, 45, 5, 100)", "per_la_persona": "legge i numeri in fila senza leggere tutto il testo", "foto": "c-03"},
+    {"famiglia": "avanzamento", "elemento": "tappe storiche con l'anno grande e la foto a fianco (2023, 2014, 1993)", "per_la_persona": "segue la storia del marchio anno per anno", "foto": "c-05"}
+  ]
+}

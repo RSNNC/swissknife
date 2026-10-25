@@ -1,0 +1,17 @@
+{
+  "sito": "noomo-labs",
+  "foto_guardate": 12,
+  "cosa_fa": "Esperienza in una schermata sola: una sfera al centro, la scritta «IMMERSE ME IN» e il pulsante «START»; prima compare un caricamento, poi un invito ad attivare gli effetti sonori.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "«START» sta sempre al centro, ma la pagina non scorre in nessuna foto: non si può vedere se resta fermo a scorrimenti diversi."},
+    "fondo-caldo-color-carta": {"esito": "no", "foto": "c-03", "nota": "il fondo è un gradiente da bianco a azzurro freddo, non crema né color carta."},
+    "segno-fatto-a-mano": {"esito": "no", "foto": "c-03", "nota": "scritta in grotesk condensato e monospazio; nessun segno disegnato a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-03", "nota": "tutto è tondo: il pulsante «START», la sfera e il pulsante del suono a pillola; non ci sono contenuti rettangolari."},
+    "parola-gigante-come-cartello": {"esito": "non si vede", "foto": "c-03", "nota": "«IMMERSE ME IN» è grande, tre parole e largo più della metà, ma è l'invito d'ingresso e non il nome; il nome NOOMO LABS è piccolo e compare solo nel caricamento (t-01). Nel dubbio non si conta."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "la scritta grande è in grotesk condensato, la piccola («START», «TO MAKE THIS EXPERIENCE…») è in monospazio: famiglie chiaramente diverse."}
+  },
+  "nuovi": [
+    {"famiglia": "avanzamento", "elemento": "caricamento con barra e percentuale («LOADING 95%») prima di entrare", "per_la_persona": "dice quanto manca prima dell'ingresso", "foto": "t-01"},
+    {"famiglia": "suono", "elemento": "interruttore del suono a pillola in basso, con onde e la scritta ON, sotto l'avviso che gli effetti sonori rendono l'esperienza più immersiva", "per_la_persona": "chiede il suono prima di entrare e lo lascia spegnere", "foto": "c-03"}
+  ]
+}

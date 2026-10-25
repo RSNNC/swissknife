@@ -1,0 +1,17 @@
+{
+  "sito": "google-store",
+  "foto_guardate": 12,
+  "cosa_fa": "Negozio online di Google: mostra in grandi blocchi la gamma Pixel, orologi, auricolari e abbonamenti, con pulsanti per sfogliare e comprare, per chi vuole scegliere e acquistare un prodotto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "in alto c'è una barra fissa con il carrello, ma «Browse phones», «Buy» e «Learn more» scorrono con il contenuto; i telefoni t-01…t-04 sono bianchi, giudicato solo al computer"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "la freccia tonda a destra del carosello «Popular on the Google Store» si tocca per scorrere; i pulsanti «Learn more» sono però rettangoli"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«Minty fresh» a lettere enormi attorno al telefono nella prima schermata"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "titolo grande «Help by Google. Health by Fitbit. Made for you.» e etichette piccole («Google Pixel Watch 2», «Learn more»)"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "ogni blocco ha un'etichetta piccola, una frase grande e un solo pulsante «Learn more»", "per_la_persona": "una sola scelta per blocco, senza confondere le opzioni", "foto": "c-05"},
+    {"famiglia": "colore", "elemento": "ogni sezione ha un fondo pastello pieno diverso (menta, azzurro, grigio chiaro)", "per_la_persona": "separa le sezioni senza bordi né linee", "foto": "c-04"}
+  ]
+}

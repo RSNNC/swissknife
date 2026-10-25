@@ -1,0 +1,14 @@
+{
+  "sito": "age-of-incarceration",
+  "foto_guardate": 12,
+  "cosa_fa": "Reportage a lungo formato con copertina e titolo a pennello che raccoglie le testimonianze di nove sopravvissuti alla detenzione dei giapponesi-americani durante la Seconda guerra mondiale, per chi vuole leggere la storia.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "nessuna barra e nessun pulsante in nessuna foto: la pagina scorre come un articolo"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-01", "nota": "la copertina e l'attacco sono su carta crema (c-01, t-01); il corpo degli articoli è su bianco"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-01", "nota": "il titolo The Age of Incarceration è in calligrafia a pennello; a pennello anche il titolo di capitolo The Beginning Despair in c-06"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "nessun tondo né pillola tra i comandi: nelle foto non ci sono controlli"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "il titolo a pennello occupa il centro della copertina ed è la prima cosa che si legge"},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola voce di testo serif: nessuna etichetta piccola in maiuscolo per dati o comandi"}
+  },
+  "nuovi": []
+}

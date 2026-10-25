@@ -1,0 +1,16 @@
+{
+  "sito": "follow-art",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta una carta digitale per artisti e curatori: condividere la propria pratica, costruire relazioni e ricevere sostegno economico; «Join» in basso per entrare.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-07", "nota": "«Join» nero in basso a destra sta nello stesso punto in c-03…c-08 mentre la pagina scorre; sul telefono è una barra fissa in basso (t-01…t-04)"},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "fondi arancio (246,120,59), grigio-salvia (143,149,137), malva (197,147,159): nessuno è crema, avorio o color carta"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-04", "nota": "anello bianco disegnato a mano attorno a «ES» di TESTIMONIALS, con la coda del tratto; in c-01 pennellate nere e arancio"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "«Join» è un rettangolo nero a spigoli vivi, come le foto"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«FOLLOW.ART», nome del sito, occupa tutta la larghezza e circa la metà dell'altezza dell'immagine"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "titoli in display condensato pesante («CURATORS AND ARTISTS»); testo e menu in grotesk regolare di altra costruzione («Share your practice», «About»)"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "titolo gigante inclinato che attraversa la pagina e rompe la griglia", "per_la_persona": "porta lo sguardo sul messaggio della sezione", "foto": "c-04, c-06"}
+  ]
+}

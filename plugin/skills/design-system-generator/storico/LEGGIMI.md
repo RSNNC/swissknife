@@ -11,10 +11,14 @@ cosa è stabile, che cosa è dell'anno e che cosa sta uscendo.
 |---|---|
 | `dimensioni.json` | le 21 dimensioni, chiavi fisse (impaginazione, navigazione, avanzamento, colore, materiali, forme, dimensioni, tipografia, immagini, movimento, interazione, risposta, parole, persone, dati, fiducia, aiuto, tecnologie, accessibilità, suono, prestazioni) |
 | `edizioni/AAAA.json` | un'edizione: il campione, i metodi, le categorie, le tendenze con quanti siti le usano, le misure, gli errori ricorrenti, le lacune, che cosa cambia |
+| `calibrazione.json` | quali meccanismi si possono contare dalle foto: il risultato del confronto con le visite da persona |
+| `scheda-da-foto.md` | come si compila la scheda degli elementi dalle foto di un sito, per il metodo `schede-da-foto` |
 | `MAPPA.md` | la mappa generata: per ogni dimensione le tendenze con la quota anno per anno, lo stato rispetto all'anno prima e la classe; le misure; le categorie; le lacune. **Non si modifica a mano** |
 
-Gli strumenti: `scripts/storico.mjs` (`controlla`, `mappa`, `aggrega`), `scripts/storico-test.mjs` (le controprove),
-`scripts/misura-vincitori.mjs` (la misura uniforme dei siti).
+Gli strumenti: `scripts/storico.mjs` (`controlla`, `mappa`, `aggrega`, `meccanismi`, `conta-schede`),
+`scripts/storico-test.mjs` (le controprove), `scripts/misura-vincitori.mjs` (la misura uniforme dei siti, anche
+dall'archivio), `scripts/fogli-foto.mjs` (i fogli delle foto per le schede), `scripts/strisce-copie.mjs` (le strisce
+per guardare le copie una per una).
 
 ## Come si usa in un progetto
 
@@ -57,7 +61,28 @@ Tre metodi, dichiarati in `metodi` dell'edizione; ogni tendenza dice con quale �
    - lo stesso meccanismo con una forma o valori cambiati tiene l'id e ha `aggiornata: "che cosa è cambiato"`;
    - un meccanismo che prende il posto di un altro ha un id nuovo e `sostituisce: "id di prima"`;
    - un meccanismo nuovo ha un id nuovo.
-3. **Le app** dalle schermate ufficiali dello store, dichiarato come tale: non è un uso dell'app.
+3. **La scheda dalle foto** (`schede-da-foto`), per confrontare le edizioni con lo stesso metodo anche dove la visita
+   da persona non c'è, **solo per i meccanismi che si vedono senza gesti** (`calibrazione.json`: sei su 34 nel confronto
+   del 25/10/2026). I meccanismi che vivono nei gesti si confrontano solo fra edizioni con visite da persona: `misura-vincitori.mjs --foto` fotografa ogni sito durante la misura, e la scheda si compila dalle
+   foto secondo `scheda-da-foto.md`, meccanismo per meccanismo (`si`, `no`, `non si vede`), con
+   `node scripts/storico.mjs meccanismi` per l'elenco e `node scripts/storico.mjs conta-schede` per il conteggio. Le
+   schede si possono dividere fra agenti, una per sito, con le stesse istruzioni.
+4. **Le app** dalle schermate ufficiali dello store, dichiarato come tale: non è un uso dell'app.
+
+Come si comporta la misura, uguale per ogni edizione:
+- **le finestre dei cookie** si accettano con il pulsante «accetta» (in più lingue), come farebbe una persona, prima
+  delle foto e delle misure; il risultato dice che cosa è stato premuto;
+- **le pagine che non sono il sito** (verifica anti-bot, controllo dell'età) si segnano come `bloccato` e restano
+  fuori dal campione di quel lato (computer o telefono);
+- **le intro**: se dopo l'attesa la pagina è ancora quasi vuota, si aspetta ancora;
+- **le verifiche anti-bot**: se la pagina ferma il browser senza finestra, la visita si rifà da sola con il browser con
+  la finestra (serve uno schermo) e il risultato lo dice (`riprova`); solo se resta bloccata esce dal campione;
+- **le edizioni passate** si misurano dalla copia dell'archivio del web più vicina alla data del premio
+  (`--archivio=AAAAMMGG`), perché i siti cambiano: misurare oggi un vincitore del 2024 vorrebbe dire misurare il suo
+  design di oggi. Se la copia non si apre (non c'è, o il sito è un'app che non riconosce l'indirizzo dell'archivio) si
+  misura il sito vivo e il risultato lo dice (`pagina`). Nell'archivio script, caratteri e 3D a volte non si caricano:
+  per sapere quanto questo sposta i numeri si misura anche l'ultima edizione dall'archivio e si confronta con la misura
+  dal vivo degli stessi siti.
 
 Le prove (foto, schede, risultati grezzi) stanno fuori dalla skill, nel repository di chi ha fatto la ricerca o in una
 cartella dedicata; `fonte` dice dove.
@@ -69,11 +94,18 @@ si scrive qui la data e il perché.
 
 - **Presente**: almeno il 10% del campione e almeno 3 siti.
 - **Stato rispetto all'anno prima**: *aggiunta* (non c'era); *confermata* (c'era, quota simile); *in crescita* o *in
-  calo* (la quota cambia di più di un terzo); *aggiornata* (stesso meccanismo, forma o valori cambiati, dichiarato);
+  calo* (la quota cambia di più di un terzo e di più di 12 punti; con un terzo ma non 12 punti: *confermata,
+  differenza entro il margine*. I 12 punti vengono dalla taratura del 25/10/2026, vedi «Le edizioni passate»); *aggiornata* (stesso meccanismo, forma o valori cambiati, dichiarato);
   *cambiata* (un'altra ne ha preso il posto); *scomparsa* (c'era, ora no); *prima misura* (rilevata con un metodo che
   l'anno prima non c'era: non è una novità della tendenza). Se lo stesso id è rilevato con un altro metodo, lo stato
   dice «metodo cambiato».
-- **Misure**: *confermata* entro il 15% del valore dell'anno prima, *aggiornata* oltre, con la differenza.
+- **Misure**: *confermata* entro il 15% del valore dell'anno prima **o** entro un minimo assoluto (4 px, 50 ms, una
+  famiglia, un colore: il 15% di un raggio da 2 px non dice niente) **o** se la nuova mediana cade fra il primo e il
+  terzo quartile dell'anno prima (con 15–30 siti la mediana oscilla: il titolo h1 al computer è passato da 57,5 a 41 a
+  69 px restando sempre nella metà centrale dell'anno prima); *aggiornata* oltre, con la differenza. Una misura
+  che la taratura dice poco affidabile dall'archivio (archivio e vivo coincidono entro il 15% in meno del 70% degli
+  stessi siti) porta un'`avvertenza`, che la mappa stampa sotto la tabella: il suo cambiamento non si legge come
+  tendenza. Nel 2026: larghezza dei paragrafi, raggi di pulsanti e schede, colori di fondo.
 - **Categorie**: *confermata*, *nuova*, *rinominata* (con `era`), assente.
 - **Classe**: *evergreen* se presente in almeno tre edizioni di fila fino all'ultima e nell'ultima almeno al 20%;
   *stabile* se in due di fila (o in tre ma sotto il 20% nell'ultima); *dell'anno* se solo nell'ultima; *in uscita* se
@@ -85,28 +117,67 @@ il suo campione e il suo metodo, e la mappa lo dice.
 ## Ogni anno, quando escono i vincitori
 
 1. **Il catalogo.** Dal catalogo ufficiale le categorie dei gruppi di mestiere, i Webby Winner e i People's Voice, la
-   scheda di ogni vincitore. Si scrivono le `categorie` (con `era` dove una è rinominata) e l'elenco dei siti per la
+   scheda di ogni vincitore. Nella galleria (`winners.webbyawards.com/winners/<tipo>/<gruppo>/<categoria>`) l'edizione
+   si sceglie con `?years=N`: 0 l'ultima, 1 quella prima, 2 due edizioni fa (verificato il 25/10/2026: `?years=2` è il
+   2024). `?year=2024` o `?years=2024` non funzionano e mostrano l'ultima edizione: è l'errore che ha lasciato incompleto
+   il primo catalogo app del 2024. Gli indirizzi con l'anno (`/2024/...`) funzionano solo per le schede dei vincitori.
+   I tipi e i gruppi cambiano nome negli anni (le app: «Apps & Software › App Features» nel 2024 e 2025, «Apps,
+   Software & Immersive › App Excellence» nel 2026): nella galleria compaiono con il nome dell'ultima edizione. Si scrivono le `categorie` (con `era` dove una è rinominata) e l'elenco dei siti per la
    misura.
-2. **La misura.** `misura-vincitori.mjs` su tutti i siti, poi `storico.mjs aggrega`.
-3. **Le visite.** Schede degli elementi e raggruppamento sugli id dello storico.
-4. **L'edizione.** `edizioni/AAAA.json` con campione, metodi, categorie, tendenze, misure, errori ricorrenti, lacune e
+2. **La misura.** `misura-vincitori.mjs <siti.json> <cartella> --archivio=AAAAMMGG --foto --paralleli=1`, con la data
+   del comunicato dei vincitori, e la stessa misura dal vivo per la taratura. Poi `fogli-foto.mjs` e
+   `strisce-copie.mjs` sulla cartella, e si guarda ogni riga delle strisce: `qualita` di ogni copia nell'elenco dei siti.
+3. **Le schede dalle foto.** Per i meccanismi affidabili, con i criteri di `scheda-da-foto.md`; gli agenti ricevono
+   siti di questa edizione e delle due prima mescolati, così un modo di giudicare non diventa una differenza fra anni.
+   Una parte dei siti si fa leggere due volte: il kappa per meccanismo va in `calibrazione.json`.
+4. **Le visite.** Schede degli elementi da persona e raggruppamento sugli id dello storico, almeno per le categorie di
+   interfaccia, esperienza, navigazione e movimento.
+5. **Le tarature.** Archivio contro vivo sull'ultima edizione: se il margine misurato supera i 12 punti, o una misura
+   non regge, si cambiano le regole e si ricalcola tutto.
+6. **L'edizione.** `edizioni/AAAA.json` con campione, metodi, categorie, tendenze, misure, errori ricorrenti, lacune e
    `cosa_cambia`: le cose che cambiano di più rispetto all'anno prima, in parole semplici.
-5. **Il controllo.** `node scripts/storico.mjs controlla`, `node scripts/storico.mjs mappa`,
+7. **Il controllo.** `node scripts/storico.mjs controlla`, `node scripts/storico.mjs mappa`,
    `node scripts/storico-test.mjs`.
-6. **La lettura.** Si legge `MAPPA.md`. Se una tendenza citata da un presidio (`references/presidi.md`) è in calo o in
+8. **La lettura.** Si legge `MAPPA.md`. Se una tendenza citata da un presidio (`references/presidi.md`) è in calo o in
    uscita, si rilegge il presidio: il principio può restare, l'esempio va aggiornato.
 
 ## Le edizioni passate
 
-Si possono ricostruire con le schede dei vincitori di quell'anno e, per i siti cambiati, con un archivio del web
-(Wayback Machine), dichiarato con un metodo a parte (`archivio`): script, caratteri e video spesso non si caricano
-dall'archivio, quindi quelle misure valgono meno e la mappa lo deve dire. Finché non ci sono almeno tre edizioni,
-nessuna tendenza può essere evergreen.
+Si ricostruiscono con il catalogo di quell'anno (galleria con `?years=N`) e con la copia dell'archivio del web alla data
+del premio, misurata e fotografata con `misura-vincitori.mjs --archivio=AAAAMMGG --foto --paralleli=1` (l'archivio
+rifiuta le visite in parallelo). La data è quella del **comunicato ufficiale dei vincitori** dell'edizione
+(webbyawards.com, «… Announce … Winners»), letta sul comunicato: 23 aprile 2024, 22 aprile 2025, 21 aprile 2026. Non la
+cerimonia, non una data stimata: con date diverse da un anno all'altro il confronto misura anche il tempo passato. Poi:
+1. **si guardano le copie**, una per una, sulle foto: nell'archivio molti siti in WebGL o tutti in JavaScript restano
+   neri, bianchi o fermi sul caricamento. Nell'elenco dei siti ogni copia ha `qualita`: `buona`, `parziale` (si vede,
+   ma qualcosa copre una parte: una finestra, un muro dell'email) o `rotta` (non si vede il sito). Le rotte restano
+   fuori da misure e schede;
+2. **le schede dalle foto** solo per i meccanismi affidabili;
+3. **lo stesso metodo per tutte le edizioni del confronto**: anche l'ultima si misura e si fotografa dall'archivio, e
+   la misura dal vivo resta come taratura (`calibrazione/archivio-contro-vivo-AAAA.json` nelle prove): dice quanto
+   l'archivio sposta ogni numero. Un numero che l'archivio sposta molto non si legge come tendenza.
+
+Quanto pesa l'archivio, dalla taratura del 25/10/2026 sul 2026 (21 siti con la copia sana, misurati anche dal vivo):
+- **sulle copie che si aprono** archivio e vivo dicono quasi le stesse cose: per ogni tendenza misurata concordano sull'84–100%
+  dei siti, e le mediane di corpi, durate e famiglie coincidono; la larghezza del testo no (364 contro 470 px);
+- **le copie rotte** sono tante (2024: 7 su 37; 2025: 8 su 31; 2026: 15 su 36) e non sono a caso, ma non sono i siti
+  in WebGL o con video, come si poteva pensare (WebGL 34% su tutti, 38% sui siti con la copia sana; video 43% e 43%).
+  Spostano altre quote, fino a 12 punti (pulsanti a pillola 31% → 43%, regole per «riduci il movimento» 34% → 43%).
+
+Per questo una tendenza è *in crescita* o *in calo* solo se la quota cambia di più di un terzo **e** di più di 12 punti
+(`REGOLE.margine`); sotto, la mappa dice «confermata, differenza entro il margine». La taratura si rifà a ogni edizione
+nuova (`calibrazione/archivio-contro-vivo.py` nelle prove): se il margine misurato cambia, si cambia la regola e si
+ricalcola tutto. Finché non ci sono almeno tre edizioni, nessuna tendenza può essere evergreen.
 
 ## Lo stato oggi
 
-Lo storico parte dall'edizione **2026**, raccolta per il design system progetto-a il 20 e 21 ottobre 2026 e ricalcolata il
-25 ottobre: 33 categorie, 55 progetti, 34 meccanismi dalle schede di 30 progetti e 15 tendenze misurate da due
-strumenti di progetto-a (27 pagine, 29 siti). Raggi, colori, gradienti, ombre e altezza dei tasti non erano misurati in
-modo uniforme: si misurano dal 2027 con `misura-vincitori.mjs`, oppure rimisurando il 2026. Le lacune sono
-nell'edizione e in fondo a `MAPPA.md`.
+Tre edizioni, **2024, 2025 e 2026**, ricostruite il 25/10/2026 con lo stesso metodo: catalogo dalla galleria, siti dei
+gruppi di mestiere misurati e fotografati dalla copia d'archivio del giorno dell'annuncio dei vincitori, copie guardate
+una per una, schede dalle foto per i 6 meccanismi affidabili con i criteri scritti e agenti con gli anni mescolati. Nel
+confronto restano 28, 20 e 19 siti. Nel 2026 ci sono anche i 28 meccanismi delle visite da persona per progetto-a, che
+diventano confrontabili quando ci sarà una seconda edizione con le visite.
+
+Le prove (cataloghi, misure, foto, schede, tarature e lo script che scrive le edizioni) sono in vibe-next,
+`docs/evidence/design-system-generator/storico/`: `costruisci-edizioni.py` riscrive le tre edizioni da quei materiali,
+`calibrazione/archivio-contro-vivo.py` e `calibrazione/accordo-letture.py` rifanno le tarature. Le lacune sono in ogni
+edizione e in fondo a `MAPPA.md`.

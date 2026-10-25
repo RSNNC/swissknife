@@ -1,0 +1,51 @@
+{
+  "sito": "google-cloud",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di Google Cloud per aziende e sviluppatori: prova con crediti gratuiti, prodotti di intelligenza artificiale e soluzioni per settore, con i pulsanti «Start free» e «Get started for free».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "«Start free» (pillola blu) sta nella barra in alto nello stesso punto da c-01 a c-08, mentre la pagina scorre. Sul telefono la barra fissa con «Start free» resta in t-01…t-04."
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no",
+      "foto": "c-06",
+      "nota": "Fondi bianchi, grigio freddo chiaro, nero e pannelli verdi e blu: nessun crema, avorio o beige dietro i testi."
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Tipografia sans pulita, icone regolari e pulsanti netti; nessun tratto disegnato a mano."
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "I comandi sono pillole («Get started for free», «Learn more about startup program», «Request a demo», «Start free»). I contenuti sono pannelli e schede a angoli appena arrotondati."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "t-01",
+      "nota": "«Build what's next» (3 parole) è largo circa tre quarti dello schermo del telefono, ma è uno slogan, non il nome del prodotto o del sito. «Google Cloud» nella barra è piccolo."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "foto": "c-06",
+      "nota": "Una sola famiglia sans per titoli, testi, pulsanti ed etichette. Cambiano solo grandezza e peso; il giallo di «industry solutions» è colore, non carattere."
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "colore",
+      "elemento": "ogni tipo di offerta ha un pannello pieno di colore suo: verde per la prova gratuita, blu per le startup",
+      "per_la_persona": "distingue a colpo d'occhio la prova gratuita dal programma per le startup",
+      "foto": "c-06"
+    },
+    {
+      "famiglia": "navigazione",
+      "elemento": "schede «What's new in AI», «Developers», «Business leaders» sopra le notizie",
+      "per_la_persona": "sceglie il percorso in base al proprio ruolo",
+      "foto": "t-02"
+    }
+  ]
+}

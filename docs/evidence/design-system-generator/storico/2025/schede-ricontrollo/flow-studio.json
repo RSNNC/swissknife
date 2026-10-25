@@ -1,0 +1,17 @@
+{
+  "sito": "flow-studio",
+  "foto_guardate": 12,
+  "cosa_fa": "Studio di design e produzione digitale: la home mostra il nome FLOW enorme sotto il titolo, poi i lavori numerati («Pass The Baton», «Samsung Emirates») e un invito fisso «Start a project» in alto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-05", "nota": "in alto a destra «Start a project» resta nello stesso punto in c-01, c-05 e c-08, a scorrimenti diversi, dentro una barra fissa con il menu."},
+    "fondo-caldo-color-carta": {"esito": "no", "foto": "c-04", "nota": "i fondi dietro i testi sono bianchi o grigio neutro (c-04, c-08); le zone calde sono fotografie."},
+    "segno-fatto-a-mano": {"esito": "no", "foto": "c-01", "nota": "il nome FLOW è un grotesk molto pesante e tutto il resto è tipografia regolare; nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-05", "nota": "i comandi sono link di testo sottolineati («Start a project», «More about our approach»), né tondi né a pillola; i contenuti sono rettangoli squadrati."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "FLOW, il nome dello studio, occupa circa l'ottanta per cento della larghezza e quasi un quarto dell'altezza della foto."},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-05", "nota": "il grotesk del nome FLOW è lo stesso del resto della pagina, più largo e più pesante; titoli, testi e comandi sono nella stessa famiglia."}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "lavori numerati su pannelli a metà schermo: «1 Pass The Baton», «2 Samsung Emirates», con l'immagine del lavoro a fianco", "per_la_persona": "fa scorrere i lavori come passi in ordine", "foto": "c-06"},
+    {"famiglia": "struttura", "elemento": "la home divide lo schermo in pannelli bianchi e neri, e il nome FLOW taglia la fotografia in verticale", "per_la_persona": "mette il nome dello studio come primo sguardo", "foto": "c-01"}
+  ]
+}

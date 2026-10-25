@@ -1,0 +1,17 @@
+{
+  "sito": "song-psychic",
+  "foto_guardate": 12,
+  "cosa_fa": "Esperienza di campagna a pagina unica: si scrive una domanda a «Song Psychic» e si riceve una canzone come risposta, con le fasi raccontate a scorrimento («The Experience», «The Campaign»).",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "foto": "c-03", "nota": "la pagina scorre (c-01, c-03, c-05, c-08) e nessun comando d'azione resta fermo; il logo Spotify in alto compare solo a inizio pagina. «ASK FOR ME» (c-04) sta dentro un telefono disegnato."},
+    "fondo-caldo-color-carta": {"esito": "no", "foto": "c-03", "nota": "i fondi dietro i testi sono neri; le zone colorate sono viola, blu e verde freddi."},
+    "segno-fatto-a-mano": {"esito": "no", "foto": "c-03", "nota": "il logo SONG PSYCHIC è un carattere deformato da un filtro ondulato, non un tratto disegnato a mano; il resto è tipografia regolare."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-05", "nota": "«SUBMIT» è una pillola nei telefoni disegnati e il tasto del video in t-04 è un cerchio; il riquadro viola di c-05 ha angoli vivi. Il poster di c-03 è ovale, quindi i contenuti non sono tutti rettangoli."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "«SONG PSYCHIC» nel poster è alto oltre un quinto della foto (la sola «PSYCHIC» supera il venti per cento) e fa da insegna del prodotto."},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-05", "nota": "l'unica scrittura espressiva è il logo; titoli, testi, etichette («Your Question:») e comandi sono nella stessa famiglia sans, con solo peso e grandezza diversi."}
+  },
+  "nuovi": [
+    {"famiglia": "risposta", "elemento": "la risposta è una copertina di canzone dentro una carta con «My Question» in alto e «The Answer» sotto", "per_la_persona": "la risposta è un oggetto da guardare, non una frase", "foto": "c-06"},
+    {"famiglia": "gesto", "elemento": "telefoni disegnati con una domanda grande al centro e un tasto «SUBMIT» a pillola sotto", "per_la_persona": "mostra che cosa scrivere e dove premere", "foto": "c-05"}
+  ]
+}

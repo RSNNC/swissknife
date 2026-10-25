@@ -1,0 +1,11 @@
+{
+  "sito": "cowboy",
+  "foto_guardate": 12,
+  "cosa_fa": "Vende biciclette elettriche (Cross ST, Cruiser ST): pagine di prodotto con prezzo, prova gratuita su appuntamento e ordine, più una finestra per iscriversi alla newsletter.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "«Sign up» è una pillola piena e la finestra con foto e pannello bianco ha angoli vivi; in t-04 «Explore» è una pillola e la foto in basso è un rettangolo squadrato."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "t-01", "nota": "i titoli grandi sono slogan di due o tre parole («Shockingly smooth», «Built for adventure»), non il nome del prodotto; «Cross ST» e il marchio «COWBOY.» sono piccoli."},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "t-04", "nota": "titoli, testi ed etichette usano una sola famiglia senza grazie; cambiano solo grandezza e peso."}
+  },
+  "nuovi": []
+}

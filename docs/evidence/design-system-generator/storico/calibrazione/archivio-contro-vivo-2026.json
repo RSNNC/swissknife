@@ -1,0 +1,614 @@
+{
+ "creato": "storico/calibrazione/archivio-contro-vivo.py",
+ "siti_confrontati": 21,
+ "siti": [
+  "aether1",
+  "age-of-incarceration",
+  "blue-desert",
+  "chronically-online",
+  "dich-fashion",
+  "docusign-brand",
+  "dunes-stars",
+  "follow-art",
+  "google-cloud",
+  "google-store",
+  "iphone-17-pro",
+  "jesko-jets",
+  "locomotive-lisa",
+  "lonely-planet-venice",
+  "pixis",
+  "reuters-cozy-comfort",
+  "searching-for-birds",
+  "spotify-wrapped-case",
+  "suno",
+  "the-spark",
+  "wildlife-society"
+ ],
+ "tendenze": [
+  {
+   "id": "scena-3d-webgl",
+   "campione": 19,
+   "vivo": 8,
+   "archivio": 9,
+   "tutti_e_due": 8,
+   "solo_vivo": [],
+   "solo_archivio": [
+    "iphone-17-pro"
+   ],
+   "accordo": 0.95
+  },
+  {
+   "id": "video-nella-pagina",
+   "campione": 19,
+   "vivo": 9,
+   "archivio": 10,
+   "tutti_e_due": 8,
+   "solo_vivo": [
+    "google-cloud"
+   ],
+   "solo_archivio": [
+    "follow-art",
+    "iphone-17-pro"
+   ],
+   "accordo": 0.84
+  },
+  {
+   "id": "sfocatura-dietro",
+   "campione": 19,
+   "vivo": 6,
+   "archivio": 6,
+   "tutti_e_due": 6,
+   "solo_vivo": [],
+   "solo_archivio": [],
+   "accordo": 1.0
+  },
+  {
+   "id": "fusione-dei-livelli",
+   "campione": 19,
+   "vivo": 4,
+   "archivio": 3,
+   "tutti_e_due": 3,
+   "solo_vivo": [
+    "lonely-planet-venice"
+   ],
+   "solo_archivio": [],
+   "accordo": 0.95
+  },
+  {
+   "id": "gradienti",
+   "campione": 19,
+   "vivo": 13,
+   "archivio": 15,
+   "tutti_e_due": 13,
+   "solo_vivo": [],
+   "solo_archivio": [
+    "iphone-17-pro",
+    "lonely-planet-venice"
+   ],
+   "accordo": 0.89
+  },
+  {
+   "id": "ombre-morbide",
+   "campione": 19,
+   "vivo": 7,
+   "archivio": 8,
+   "tutti_e_due": 6,
+   "solo_vivo": [
+    "google-store"
+   ],
+   "solo_archivio": [
+    "lonely-planet-venice",
+    "reuters-cozy-comfort"
+   ],
+   "accordo": 0.84
+  },
+  {
+   "id": "pezzi-fermi-mentre-scorri",
+   "campione": 19,
+   "vivo": 17,
+   "archivio": 17,
+   "tutti_e_due": 16,
+   "solo_vivo": [
+    "age-of-incarceration"
+   ],
+   "solo_archivio": [
+    "aether1"
+   ],
+   "accordo": 0.89
+  },
+  {
+   "id": "azione-ferma-in-basso-al-telefono",
+   "campione": 19,
+   "vivo": 4,
+   "archivio": 2,
+   "tutti_e_due": 2,
+   "solo_vivo": [
+    "blue-desert",
+    "google-cloud"
+   ],
+   "solo_archivio": [],
+   "accordo": 0.89
+  },
+  {
+   "id": "animazioni-legate-allo-scorrimento",
+   "campione": 19,
+   "vivo": 5,
+   "archivio": 5,
+   "tutti_e_due": 5,
+   "solo_vivo": [],
+   "solo_archivio": [],
+   "accordo": 1.0
+  },
+  {
+   "id": "view-transitions",
+   "campione": 19,
+   "vivo": 4,
+   "archivio": 5,
+   "tutti_e_due": 4,
+   "solo_vivo": [],
+   "solo_archivio": [
+    "lonely-planet-venice"
+   ],
+   "accordo": 0.95
+  },
+  {
+   "id": "animazioni-lottie",
+   "campione": 19,
+   "vivo": 3,
+   "archivio": 3,
+   "tutti_e_due": 3,
+   "solo_vivo": [],
+   "solo_archivio": [],
+   "accordo": 1.0
+  },
+  {
+   "id": "scorrimento-morbido-con-libreria",
+   "campione": 19,
+   "vivo": 5,
+   "archivio": 6,
+   "tutti_e_due": 5,
+   "solo_vivo": [],
+   "solo_archivio": [
+    "follow-art"
+   ],
+   "accordo": 0.95
+  },
+  {
+   "id": "gsap",
+   "campione": 19,
+   "vivo": 4,
+   "archivio": 4,
+   "tutti_e_due": 4,
+   "solo_vivo": [],
+   "solo_archivio": [],
+   "accordo": 1.0
+  },
+  {
+   "id": "animazioni-continue",
+   "campione": 19,
+   "vivo": 10,
+   "archivio": 10,
+   "tutti_e_due": 10,
+   "solo_vivo": [],
+   "solo_archivio": [],
+   "accordo": 1.0
+  },
+  {
+   "id": "regole-movimento-ridotto",
+   "campione": 19,
+   "vivo": 9,
+   "archivio": 8,
+   "tutti_e_due": 7,
+   "solo_vivo": [
+    "google-store",
+    "suno"
+   ],
+   "solo_archivio": [
+    "aether1"
+   ],
+   "accordo": 0.84
+  },
+  {
+   "id": "pulsanti-a-pillola",
+   "campione": 19,
+   "vivo": 8,
+   "archivio": 6,
+   "tutti_e_due": 6,
+   "solo_vivo": [
+    "google-store",
+    "suno"
+   ],
+   "solo_archivio": [],
+   "accordo": 0.89
+  },
+  {
+   "id": "tema-scuro",
+   "campione": 19,
+   "vivo": 9,
+   "archivio": 10,
+   "tutti_e_due": 9,
+   "solo_vivo": [],
+   "solo_archivio": [
+    "iphone-17-pro"
+   ],
+   "accordo": 0.95
+  },
+  {
+   "id": "fondo-pagina-caldo",
+   "campione": 19,
+   "vivo": 2,
+   "archivio": 1,
+   "tutti_e_due": 1,
+   "solo_vivo": [
+    "age-of-incarceration"
+   ],
+   "solo_archivio": [],
+   "accordo": 0.95
+  },
+  {
+   "id": "icone-piene",
+   "campione": 19,
+   "vivo": 13,
+   "archivio": 13,
+   "tutti_e_due": 12,
+   "solo_vivo": [
+    "blue-desert"
+   ],
+   "solo_archivio": [
+    "aether1"
+   ],
+   "accordo": 0.89
+  },
+  {
+   "id": "icone-a-linea",
+   "campione": 19,
+   "vivo": 3,
+   "archivio": 2,
+   "tutti_e_due": 2,
+   "solo_vivo": [
+    "age-of-incarceration"
+   ],
+   "solo_archivio": [],
+   "accordo": 0.95
+  }
+ ],
+ "misure": [
+  {
+   "id": "durata-transizioni",
+   "siti": 18,
+   "mediana_vivo": 275.0,
+   "mediana_archivio": 250.0,
+   "uguali_entro_15": 13,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "titolo-h1-computer",
+   "siti": 16,
+   "mediana_vivo": 71.0,
+   "mediana_archivio": 69.0272,
+   "uguali_entro_15": 14,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "titolo-h1-telefono",
+   "siti": 16,
+   "mediana_vivo": 39.813,
+   "mediana_archivio": 37.813,
+   "uguali_entro_15": 14,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "corpo-del-testo",
+   "siti": 14,
+   "mediana_vivo": 16.0,
+   "mediana_archivio": 16.0,
+   "uguali_entro_15": 13,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "famiglie-di-caratteri",
+   "siti": 19,
+   "mediana_vivo": 2,
+   "mediana_archivio": 2,
+   "uguali_entro_15": 16,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "raggio-dei-pulsanti",
+   "siti": 8,
+   "mediana_vivo": 5.0,
+   "mediana_archivio": 5.0,
+   "uguali_entro_15": 5,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "raggio-delle-schede",
+   "siti": 16,
+   "mediana_vivo": 0.0,
+   "mediana_archivio": 0.0,
+   "uguali_entro_15": 6,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "altezza-dei-tasti-telefono",
+   "siti": 13,
+   "mediana_vivo": 48,
+   "mediana_archivio": 42,
+   "uguali_entro_15": 11,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "larghezza-del-testo",
+   "siti": 14,
+   "mediana_vivo": 469.5,
+   "mediana_archivio": 363.5,
+   "uguali_entro_15": 9,
+   "scarto_relativo_mediano": 0.0
+  },
+  {
+   "id": "colori-di-fondo",
+   "siti": 19,
+   "mediana_vivo": 1,
+   "mediana_archivio": 1,
+   "uguali_entro_15": 10,
+   "scarto_relativo_mediano": 0.0
+  }
+ ],
+ "schede": [
+  {
+   "id": "azione-principale-ferma",
+   "si_si": 7,
+   "no_no": 8,
+   "si_vivo_no_archivio": [
+    "docusign-brand"
+   ],
+   "si_archivio_no_vivo": [
+    "iphone-17-pro"
+   ],
+   "non_si_vede_in_uno": 4
+  },
+  {
+   "id": "fondo-caldo-color-carta",
+   "si_si": 4,
+   "no_no": 14,
+   "si_vivo_no_archivio": [],
+   "si_archivio_no_vivo": [],
+   "non_si_vede_in_uno": 3
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "si_si": 5,
+   "no_no": 12,
+   "si_vivo_no_archivio": [],
+   "si_archivio_no_vivo": [],
+   "non_si_vede_in_uno": 4
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "si_si": 8,
+   "no_no": 5,
+   "si_vivo_no_archivio": [],
+   "si_archivio_no_vivo": [],
+   "non_si_vede_in_uno": 8
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "si_si": 5,
+   "no_no": 4,
+   "si_vivo_no_archivio": [],
+   "si_archivio_no_vivo": [
+    "dunes-stars",
+    "pixis"
+   ],
+   "non_si_vede_in_uno": 10
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "si_si": 8,
+   "no_no": 4,
+   "si_vivo_no_archivio": [
+    "google-cloud",
+    "pixis",
+    "suno"
+   ],
+   "si_archivio_no_vivo": [
+    "dunes-stars"
+   ],
+   "non_si_vede_in_uno": 5
+  }
+ ],
+ "selezione": [
+  {
+   "id": "scena-3d-webgl",
+   "tutti": "12/35",
+   "quota_tutti": 0.34,
+   "senza_rotte": "8/21",
+   "quota_senza_rotte": 0.38
+  },
+  {
+   "id": "video-nella-pagina",
+   "tutti": "15/35",
+   "quota_tutti": 0.43,
+   "senza_rotte": "9/21",
+   "quota_senza_rotte": 0.43
+  },
+  {
+   "id": "sfocatura-dietro",
+   "tutti": "13/35",
+   "quota_tutti": 0.37,
+   "senza_rotte": "6/21",
+   "quota_senza_rotte": 0.29
+  },
+  {
+   "id": "fusione-dei-livelli",
+   "tutti": "7/35",
+   "quota_tutti": 0.2,
+   "senza_rotte": "5/21",
+   "quota_senza_rotte": 0.24
+  },
+  {
+   "id": "gradienti",
+   "tutti": "22/35",
+   "quota_tutti": 0.63,
+   "senza_rotte": "14/21",
+   "quota_senza_rotte": 0.67
+  },
+  {
+   "id": "ombre-morbide",
+   "tutti": "11/35",
+   "quota_tutti": 0.31,
+   "senza_rotte": "7/21",
+   "quota_senza_rotte": 0.33
+  },
+  {
+   "id": "pezzi-fermi-mentre-scorri",
+   "tutti": "30/35",
+   "quota_tutti": 0.86,
+   "senza_rotte": "19/21",
+   "quota_senza_rotte": 0.9
+  },
+  {
+   "id": "azione-ferma-in-basso-al-telefono",
+   "tutti": "4/35",
+   "quota_tutti": 0.11,
+   "senza_rotte": "4/21",
+   "quota_senza_rotte": 0.19
+  },
+  {
+   "id": "animazioni-legate-allo-scorrimento",
+   "tutti": "7/35",
+   "quota_tutti": 0.2,
+   "senza_rotte": "5/21",
+   "quota_senza_rotte": 0.24
+  },
+  {
+   "id": "view-transitions",
+   "tutti": "4/35",
+   "quota_tutti": 0.11,
+   "senza_rotte": "4/21",
+   "quota_senza_rotte": 0.19
+  },
+  {
+   "id": "animazioni-lottie",
+   "tutti": "3/35",
+   "quota_tutti": 0.09,
+   "senza_rotte": "3/21",
+   "quota_senza_rotte": 0.14
+  },
+  {
+   "id": "scorrimento-morbido-con-libreria",
+   "tutti": "9/35",
+   "quota_tutti": 0.26,
+   "senza_rotte": "5/21",
+   "quota_senza_rotte": 0.24
+  },
+  {
+   "id": "gsap",
+   "tutti": "4/35",
+   "quota_tutti": 0.11,
+   "senza_rotte": "4/21",
+   "quota_senza_rotte": 0.19
+  },
+  {
+   "id": "animazioni-continue",
+   "tutti": "15/35",
+   "quota_tutti": 0.43,
+   "senza_rotte": "11/21",
+   "quota_senza_rotte": 0.52
+  },
+  {
+   "id": "regole-movimento-ridotto",
+   "tutti": "12/35",
+   "quota_tutti": 0.34,
+   "senza_rotte": "9/21",
+   "quota_senza_rotte": 0.43
+  },
+  {
+   "id": "pulsanti-a-pillola",
+   "tutti": "11/35",
+   "quota_tutti": 0.31,
+   "senza_rotte": "9/21",
+   "quota_senza_rotte": 0.43
+  },
+  {
+   "id": "tema-scuro",
+   "tutti": "17/35",
+   "quota_tutti": 0.49,
+   "senza_rotte": "10/21",
+   "quota_senza_rotte": 0.48
+  },
+  {
+   "id": "fondo-pagina-caldo",
+   "tutti": "4/35",
+   "quota_tutti": 0.11,
+   "senza_rotte": "3/21",
+   "quota_senza_rotte": 0.14
+  },
+  {
+   "id": "icone-piene",
+   "tutti": "20/35",
+   "quota_tutti": 0.57,
+   "senza_rotte": "14/21",
+   "quota_senza_rotte": 0.67
+  },
+  {
+   "id": "icone-a-linea",
+   "tutti": "6/35",
+   "quota_tutti": 0.17,
+   "senza_rotte": "4/21",
+   "quota_senza_rotte": 0.19
+  }
+ ],
+ "selezione_misure": [
+  {
+   "id": "durata-transizioni",
+   "tutti": 300,
+   "senza_rotte": 300
+  },
+  {
+   "id": "titolo-h1-computer",
+   "tutti": 69,
+   "senza_rotte": 69
+  },
+  {
+   "id": "titolo-h1-telefono",
+   "tutti": 39.8,
+   "senza_rotte": 39.8
+  },
+  {
+   "id": "corpo-del-testo",
+   "tutti": 16,
+   "senza_rotte": 16
+  },
+  {
+   "id": "famiglie-di-caratteri",
+   "tutti": 2,
+   "senza_rotte": 2
+  },
+  {
+   "id": "raggio-dei-pulsanti",
+   "tutti": 4,
+   "senza_rotte": 7
+  },
+  {
+   "id": "raggio-delle-schede",
+   "tutti": 2,
+   "senza_rotte": 0
+  },
+  {
+   "id": "altezza-dei-tasti-telefono",
+   "tutti": 41.9,
+   "senza_rotte": 45
+  },
+  {
+   "id": "larghezza-del-testo",
+   "tutti": 484.8,
+   "senza_rotte": 570
+  },
+  {
+   "id": "colori-di-fondo",
+   "tutti": 1,
+   "senza_rotte": 1
+  }
+ ]
+}

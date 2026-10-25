@@ -1,0 +1,143 @@
+{
+  "sito": "chase",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta i servizi bancari personali di Chase (conti, carte, prestiti, investimenti, pagamenti) e porta a scaricare l'app Chase Mobile, per chi cerca una banca digitale per la vita di tutti i giorni.",
+  "meccanismi": {
+    "dove-sei-quanto-manca": {
+      "esito": "no"
+    },
+    "corto-subito-lungo-a-richiesta": {
+      "esito": "non si vede"
+    },
+    "colore-pieno-per-sezione": {
+      "esito": "non si vede"
+    },
+    "azione-principale-ferma": {
+      "esito": "no"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no"
+    },
+    "una-cosa-per-schermata": {
+      "esito": "no"
+    },
+    "un-colore-per-cio-che-si-tocca": {
+      "esito": "si",
+      "foto": "c-02",
+      "nota": "pulsanti e link in blu («Sign in», «Download the app», «Discover how to deposit checks»); il resto della pagina è bianco e nero"
+    },
+    "porte-per-pubblici-diversi": {
+      "esito": "si",
+      "foto": "c-01",
+      "nota": "in alto «Personal», «Business», «Commercial» come porte separate per pubblico"
+    },
+    "movimento-che-spiega": {
+      "esito": "non si vede"
+    },
+    "indietro-senza-perdere-il-posto": {
+      "esito": "non si vede"
+    },
+    "prodotto-vero-che-funziona": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "nel telefono del QuickDeposit c'è la schermata di un deposito: fronte e retro dell'assegno da fotografare, con il pulsante «Next»"
+    },
+    "cerchio-e-forma-radiale": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "nel telefono di Credit Journey un arco graduato con il punteggio 780 al centro"
+    },
+    "dopo-ogni-azione-cosa-succede": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "nel mockup dell'avviso frodi, dopo «Yes!» compaiono «Delivered» e «Thank you, enjoy!»"
+    },
+    "persona-vera-che-guida": {
+      "esito": "no"
+    },
+    "prove-con-misura-e-fonte": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«More than 2,200 banking apps in the U.S. offer Zelle» con il rimando alla nota 4"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no"
+    },
+    "prezzo-e-consenso-onesti": {
+      "esito": "si",
+      "foto": "c-06",
+      "nota": "accanto a «Explore Pay Over Time» il testo dice la soglia di $100 e «just a fixed monthly fee»"
+    },
+    "stati-con-colore-e-parola": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "nel telefono di Credit Journey «Great» con segno verde e «Good» con punto verde"
+    },
+    "filtri-visibili": {
+      "esito": "no"
+    },
+    "numeri-tradotti-in-frasi": {
+      "esito": "no"
+    },
+    "esempi-al-posto-delle-istruzioni": {
+      "esito": "no"
+    },
+    "scuro-per-raccontare-chiaro-per-fare": {
+      "esito": "no"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "scheda-sempre-uguale": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "ogni prodotto ha lo stesso blocco: pannello blu con il telefono, titolo, testo e un solo pulsante"
+    },
+    "messa-a-fuoco": {
+      "esito": "si",
+      "foto": "c-03",
+      "nota": "tra «Fraud monitoring», «Secure technology» e «Lock and unlock your card» solo la prima è sottolineata in blu"
+    },
+    "navigazione-per-compito": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "il-tempo-come-asse": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "nel telefono del conto investimenti il grafico ha l'asse del tempo: 1D, 1W, 1M, 3M, 1Y, ALL"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no"
+    },
+    "confronto-in-colonne-allineate": {
+      "esito": "no"
+    },
+    "dire-prima-quanto-impegno-serve": {
+      "esito": "si",
+      "foto": "c-04",
+      "nota": "prima del pulsante: «Just take a picture of your check..., confirm the details, and submit»"
+    },
+    "la-persona-entra-nella-scena": {
+      "esito": "no"
+    },
+    "account-chiesto-tardi": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "il punteggio gratuito si ottiene con «no Chase account required»"
+    },
+    "assistente-a-domande-suggerite": {
+      "esito": "no"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "fiducia",
+      "elemento": "ogni affermazione porta un numero in apice che rimanda a una nota («Footnote 1», «Opens overlay») senza lasciare la pagina",
+      "per_la_persona": "vede da dove viene ogni affermazione, senza uscire dalla pagina",
+      "foto": "c-02"
+    }
+  ]
+}

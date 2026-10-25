@@ -1,0 +1,163 @@
+{
+ "nome": "wwf-blue-corridors",
+ "url": "https://bluecorridors.org/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:37:59.969Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 652,
+  "titolo": "Protecting Blue Corridors — Home",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 1,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 2,
+   "quotaPillole": 0,
+   "raggioPulsanti": 2.0625,
+   "raggioSchede": 0,
+   "schede": 10
+  },
+  "colore": {
+   "fondo": "#01295d",
+   "fondoLuminanza": 0.024,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#e9f2f7"
+  },
+  "tipografia": {
+   "h1": 201.875,
+   "testo": 17,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Inter",
+    "League Gothic",
+    "caps"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 59.625
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 468.0390625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 8724
+  },
+  "movimento": {
+   "durataMediana": 450,
+   "transizioni": 137,
+   "continue": 1,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 12,
+   "aLinea": 1,
+   "piene": 11
+  },
+  "consenso": null,
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 642,
+  "titolo": "Protecting Blue Corridors — Home",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 1,
+   "gradienti": 1,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 2.08,
+   "raggioSchede": 0,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#01295d",
+   "fondoLuminanza": 0.024,
+   "fondoCaldo": false,
+   "coloriDiFondo": 1,
+   "accento": "#e9f2f7"
+  },
+  "tipografia": {
+   "h1": 117.52,
+   "testo": 16.64,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "Inter",
+    "League Gothic",
+    "caps"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 21.8125
+  },
+  "impaginazione": {
+   "sticky": 2,
+   "larghezzaTesto": 356.8125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 13947
+  },
+  "movimento": {
+   "durataMediana": 450,
+   "transizioni": 138,
+   "continue": 1,
+   "regoleRidotto": 1
+  },
+  "icone": {
+   "piccole": 11,
+   "aLinea": 1,
+   "piene": 10
+  },
+  "consenso": null,
+  "bloccato": null
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "sito": "mac-mini",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto del Mac mini: in cima il nome grande, il prezzo e il pulsante Buy, poi punti salienti, design e specifiche, con la barra di navigazione che resta in alto.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "«Buy» nella barra è una pillola blu e in c-08 «Dive into materials and design» è una pillola; le foto e i riquadri hanno angoli squadrati o appena arrotondati."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«Mac mini», due parole, occupa circa un quarto dell'altezza della foto: è il nome del prodotto ed è l'insegna della pagina."},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-03", "nota": "titoli, testi, menu e pulsanti usano un solo sans senza grazie; cambiano solo grandezza e peso."}
+  },
+  "nuovi": []
+}

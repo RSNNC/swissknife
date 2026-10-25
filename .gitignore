@@ -38,3 +38,6 @@ corpus/
 references/
 # Shared on-demand skill folders copied by the launcher.
 /.agents/skills/design-system-generator/
+# Photos of measured Webby winners: large, kept locally next to the measurements.
+/docs/evidence/design-system-generator/storico/*/misure/foto/
+/docs/evidence/design-system-generator/storico/*/misure-*/foto/

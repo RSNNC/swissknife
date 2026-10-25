@@ -1,0 +1,17 @@
+{
+  "sito": "song-psychic",
+  "foto_guardate": 12,
+  "cosa_fa": "Un'esperienza interattiva di Spotify: si sceglie o si scrive una domanda e si riceve una risposta sotto forma di canzone, per chi cerca un consiglio in forma di gioco.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "t-04", "nota": "il tasto play è un cerchio sopra il video rettangolare; i puntini del carosello sono tondi; «ASK FOR ME» è una pillola"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-03", "nota": "«SONG PSYCHIC» in lettere grandi e luminose al centro della scena, come cartello della pagina"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "titoli grandi in viola per il messaggio; comandi piccoli in maiuscolo come «ASK FOR ME»"}
+  },
+  "nuovi": [
+    {"famiglia": "testo", "elemento": "domande di esempio scritte in grande dentro schede verticali, con un pulsante «SUBMIT» in basso", "per_la_persona": "capisce che cosa può chiedere guardando domande vere", "foto": "c-05"},
+    {"famiglia": "risposta", "elemento": "la risposta è una scheda verticale con la copertina di una canzone, sotto la domanda", "per_la_persona": "riceve un consiglio come una canzone, non come un testo", "foto": "c-06"}
+  ]
+}

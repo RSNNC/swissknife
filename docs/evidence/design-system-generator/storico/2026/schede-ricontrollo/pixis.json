@@ -1,0 +1,43 @@
+{
+  "sito": "pixis",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di Pixis, una piattaforma di pubblicità con l'IA per i brand: prodotti (Adroom, Prism, Visibility), soluzioni, storie dei clienti e richiesta di demo (Get a demo).",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "Get a demo, pillola scura nella barra in alto, nello stesso punto in c-05 (in cima) e c-08 (scrollata)"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "scheda beige chiara (circa 234,234,224) dietro «Jaw-dropping creative, on demand»; caso di confine: il fondo della pagina è quasi bianco con un tono verde (244,245,240)"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "freccia curva con un'asola disegnata a tratto verso Solutions; le croci sono segni geometrici"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "si",
+      "foto": "c-08",
+      "nota": "Get a demo e Solutions sono pillole, Explore è tondo; le schede sono rettangoli con angoli appena arrotondati"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "nota": "«Pixis!» è piccolo nel titolo; «bigger budgets» (t-01) è largo più di metà ma è uno slogan dell'intro, non l'insegna"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "no",
+      "nota": "una sola grottesca per titoli, menu, etichette e testo"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "comandi",
+      "elemento": "tasto tondo «Explore» che resta al centro mentre si scorre",
+      "per_la_persona": "invita a continuare senza tornare alla barra",
+      "foto": "c-06"
+    }
+  ]
+}

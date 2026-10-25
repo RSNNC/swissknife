@@ -1,0 +1,11 @@
+{
+  "sito": "follow-art",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta una carta digitale unica con cui artisti e curatori condividono il proprio lavoro e ricevono sostegno economico dal pubblico.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-01", "nota": "il comando principale «Join» è un rettangolo nero a spigoli vivi, come i riquadri dei contenuti; «Support» in t-03 sta dentro un'immagine, non è un comando del sito"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«FOLLOW.ART» (un nome) occupa quasi tutta la larghezza e metà altezza della prima schermata"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "titoli in una sans ultra-stretta e pesante («CURATORS AND ARTISTS»); testo, menu e «Join» in una grotesca normale"}
+  },
+  "nuovi": []
+}

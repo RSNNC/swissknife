@@ -1,0 +1,17 @@
+{
+  "sito": "the-catch",
+  "foto_guardate": 12,
+  "cosa_fa": "Racconta in dieci parti, a scorrimento, la storia di Emily Sohn su Virginia Kraft, giornalista sportiva, per chi legge racconti lunghi.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-05", "nota": "il testo lungo sta su un pannello rosa salmone caldo, non crema"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«THE CATCH» a tutta larghezza sulla copertina"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo serif grande; «LONG LEAD PRESENTS», «BY EMILY SOHN» e «SCROLL» piccoli in maiuscolo"}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "menu con le dieci parti numerate e i loro titoli", "per_la_persona": "vede quante parti ci sono e può saltare a una", "foto": "t-01"},
+    {"famiglia": "struttura", "elemento": "due immagini ferme ai lati della colonna di lettura mentre il testo scorre al centro", "per_la_persona": "ha un punto fermo visivo mentre legge", "foto": "c-05"}
+  ]
+}

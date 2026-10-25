@@ -1,0 +1,37 @@
+{
+  "sito": "locomotive-lisa",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di un'agenzia di design digitale («Digital-first Design Agency»): elenca lavori, carriere e negozio, e invita a contattarla con «Let's talk».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "«Let's talk» nella barra in alto, nello stesso punto da c-01 a c-08 mentre la pagina scorre"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "titoli in serif grande («Destigmatize», «All Work»); menu e testi piccoli in sans"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "struttura",
+      "elemento": "elenco dei lavori in righe a tutta larghezza, con il nome del progetto in serif grande e un filetto sotto ciascuno",
+      "per_la_persona": "ogni riga è un lavoro da scegliere",
+      "foto": "c-04"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sito": "reown",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito per sviluppatori che costruiscono l'esperienza utente di app e wallet on-chain: kit (AppKit, WalletKit), documentazione e articoli, con tasti «Start building», «Docs» e «Learn more».",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no",
+      "foto": "c-01",
+      "nota": "Tasti («Start building», «Docs», «Learn more») a pillola; anche i contenuti sono fatti tutti tondi: il grande riquadro dell'eroe è una pillola, le schede degli inizi (c-03) e le tessere hanno angoli molto arrotondati. Pulsanti e contenuti hanno la stessa forma."
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "no",
+      "foto": "c-08",
+      "nota": "Il marchio «reown» in fondo (c-08) sta in una pillola alta circa un quinto della foto, ma la parola stessa è alta circa un decimo: sotto la soglia. Gli altri nomi («WalletKit», «AppKit») sono piccoli; i titoli grandi sono frasi di più di tre parole."
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "c-05",
+      "nota": "Nelle schede degli articoli il titolo grande è in grotesca («How AppKit for Startups Helps Achieve Scaling and Growth») e data e categoria piccole in monospazio («03.19.2025», «Case Study, AppKit»)."
+    }
+  },
+  "nuovi": []
+}

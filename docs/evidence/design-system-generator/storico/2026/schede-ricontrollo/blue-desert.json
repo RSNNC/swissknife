@@ -1,0 +1,26 @@
+{
+  "sito": "blue-desert",
+  "foto_guardate": 12,
+  "cosa_fa": "Non si vede il sito: al computer resta la schermata «LOADING…» su un fondo azzurro sfumato, e al telefono compare un avviso che chiede di ruotare il dispositivo o di usare il desktop.",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "non si vede"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "non si vede"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "non si vede"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "non si vede"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "non si vede"
+    }
+  },
+  "nuovi": []
+}

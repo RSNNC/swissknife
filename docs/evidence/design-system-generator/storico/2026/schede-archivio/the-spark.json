@@ -1,0 +1,16 @@
+{
+  "sito": "the-spark",
+  "foto_guardate": 12,
+  "cosa_fa": "Esperienza narrativa a scorrimento, con suono, che si avvia tenendo premuto un tasto e consiglia un computer con le cuffie; sul telefono rifiuta di partire con «Oh snap!».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-01", "nota": "«Press & hold to start» in basso al centro, nello stesso punto in tutti i fotogrammi"},
+    "fondo-caldo-color-carta": {"esito": "non si vede"},
+    "segno-fatto-a-mano": {"esito": "non si vede"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede"},
+    "parola-gigante-come-cartello": {"esito": "non si vede"},
+    "due-voci-di-scrittura": {"esito": "non si vede"}
+  },
+  "nuovi": [
+    {"famiglia": "suono", "elemento": "un interruttore «SOUND ON OFF» fisso in alto a destra su ogni schermata", "per_la_persona": "lascia scegliere il suono prima di entrare nella scena", "foto": "c-01"}
+  ]
+}

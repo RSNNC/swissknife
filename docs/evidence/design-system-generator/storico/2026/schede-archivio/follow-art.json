@@ -1,0 +1,16 @@
+{
+  "sito": "follow-art",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta FOLLOW.ART, una carta digitale per curatori e artisti che serve a condividere la propria pratica, a farsi conoscere e a ricevere sostegno economico («Get financial support», «Support Me button»); il pulsante «Join» resta sempre visibile.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-04", "nota": "«Join» è un riquadro nero in basso a destra, nello stesso punto da c-01 a c-08; nel telefono è una barra nera fissa in basso"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-03", "nota": "un cerchio arancio dipinto a pennello dietro la foto e stelle disegnate a mano accanto a «ARTISTS»"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-04", "nota": "«TESTIMONIALS» in lettere enormi occupa quasi tutta la schermata e dice di che sezione si tratta"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-03", "nota": "titoli in maiuscolo stretto e molto grande, comandi e testo in sans piccolo e regolare («Join», «Share your practice.»)"}
+  },
+  "nuovi": [
+    {"famiglia": "immagine", "elemento": "una foto inclinata come una carta appoggiata, con il video «How FOLLOW.ART works?» e un tasto di riproduzione", "per_la_persona": "spiega il prodotto con un video invece di un testo lungo", "foto": "c-03"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "sito": "jesko-jets",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di un operatore di jet privati: per chi vuole volare in aereo privato racconta comfort e affidabilità per immagini e porta sempre a «Book the Flight».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-02", "nota": "la pillola «Book the Flight» sta fissa in basso al centro in tutti i fotogrammi, al computer e al telefono"},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-07", "nota": "nelle sezioni finali lo sfondo sfuma in un crema caldo (circa #fdf6ec) con testo scuro; non è il fondo di tutta la pagina, che resta fotografico"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "la pillola «Book the Flight» con il tondo dell'aereo è l'azione; il resto è testo senza riquadri"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«We are movement» e «We are distinction» in caratteri estesi enormi occupano il primo schermo"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titoli grandi in caratteri estesi; «SCROLL DOWN» e «TO START THE JOURNEY» piccoli e in maiuscolo, come comandi"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "il testo sfocato si mette a fuoco mentre si scorre («Fly in» e «Luxury» prima sfocati, poi nitidi)", "per_la_persona": "il testo arriva quando serve e si legge mentre si scorre", "foto": "c-06"}
+  ]
+}

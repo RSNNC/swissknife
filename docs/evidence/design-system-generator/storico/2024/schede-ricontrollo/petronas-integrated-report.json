@@ -1,0 +1,17 @@
+{
+  "sito": "petronas-integrated-report",
+  "foto_guardate": 12,
+  "cosa_fa": "Rapporto integrato annuale di una compagnia energetica: racconta il 2022 in sezioni a tutto schermo (scopo, dati finanziari, messaggi chiave, business, sostenibilità) con il pulsante «More Details».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-03", "nota": "in alto a destra un cerchio verde con l'icona di download resta nello stesso punto in c-01, c-03 e c-08, a scorrimenti diversi; il testo raccolto non lo elenca perché è solo un'icona."},
+    "fondo-caldo-color-carta": {"esito": "no", "foto": "c-01", "nota": "i fondi chiari sono bianchi e azzurro freddo (c-01, t-01); le sezioni scure sono fotografie."},
+    "segno-fatto-a-mano": {"esito": "no", "foto": "c-01", "nota": "illustrazione vettoriale piatta e caratteri tipografici regolari; nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "«More Details» è una pillola verde e il download è un cerchio; le immagini a tutto schermo e il grafico di c-04 hanno angoli vivi. Le immagini sono a tutto schermo, quindi il contenuto è un rettangolo per ragione di formato."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-01", "nota": "il nome PETRONAS è piccolo in alto a sinistra; «Resolutely Progressive» è un titolo di due parole, alto circa il sette per cento della foto."},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-03", "nota": "titoli, menu, «More Details» e «SCROLL TO EXPLORE» sono tutti in famiglie sans, con soli cambi di peso e maiuscolo."}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "sette pallini sul bordo sinistro, quello della sezione attiva in verde, che indicano dove si è nel racconto", "per_la_persona": "mostra in quale sezione si è e quante ne restano", "foto": "c-03"},
+    {"famiglia": "navigazione", "elemento": "tre quadrati viola fissi sul bordo destro con grafico, edificio e download", "per_la_persona": "porta alle parti del rapporto da qualunque sezione", "foto": "c-03"}
+  ]
+}

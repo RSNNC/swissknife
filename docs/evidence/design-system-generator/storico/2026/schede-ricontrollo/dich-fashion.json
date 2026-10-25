@@ -1,0 +1,17 @@
+{
+  "sito": "dich-fashion",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina a schermo nero con una sola azione: un'immagine pixelata con il tasto rotondo «DISCOVER» al centro, testi tecnici ai lati e «TURN UP THE VOLUME, BABY. THE FUTURE WON'T WAIT.» in basso.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "la pagina non scorre in nessuna foto (c-01…c-08 hanno la stessa impaginazione): non si può vedere se il comando resta fermo a scorrimenti diversi."},
+    "fondo-caldo-color-carta": {"esito": "no", "foto": "c-01", "nota": "il fondo è nero quasi puro su tutta la schermata; nessun fondo caldo dietro il testo."},
+    "segno-fatto-a-mano": {"esito": "no", "foto": "c-01", "nota": "testi in monospazio, un'immagine pixelata e linee sottili; nessun segno disegnato a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "«DISCOVER» è un cerchio nero con bordo chiaro; l'immagine pixelata dietro è un rettangolo con angoli vivi."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-01", "nota": "nelle foto non compare nessuna parola grande: il titolo «FUTURE MODE OF DICH» è nel testo raccolto ma non si vede."},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-01", "nota": "tutto il testo visibile è nello stesso monospazio, con solo cambi di grandezza."}
+  },
+  "nuovi": [
+    {"famiglia": "testo", "elemento": "testi tecnici su due colonne ai lati, come una console («ACCESS GRANTED», «FILE DECRYPTED»)", "per_la_persona": "dà un tono di sistema che si sblocca", "foto": "c-01"},
+    {"famiglia": "struttura", "elemento": "linee sottili a griglia con crocette agli angoli, che inquadrano la scena come un pannello", "per_la_persona": "fa sentire la schermata come uno strumento da aprire", "foto": "c-01"}
+  ]
+}

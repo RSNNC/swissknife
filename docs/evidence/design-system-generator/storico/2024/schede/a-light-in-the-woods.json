@@ -1,0 +1,17 @@
+{
+  "sito": "a-light-in-the-woods",
+  "foto_guardate": 12,
+  "cosa_fa": "Apre un mondo di storie da leggere e ascoltare, con libri, bestiario, audio e capitoli, per chi ama esplorare.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-01", "nota": "le pillole BOOKS ed EXPLORE sono i pulsanti (marcati «si tocca»); il cerchio dell'immagine non è un comando"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "A LIGHT - WOODS in maiuscole serif a tutta larghezza, come insegna del posto"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo serif grande; BOOKS, EXPLORE, ON/OFF e YES/NO piccoli in maiuscolo"}
+  },
+  "nuovi": [
+    {"famiglia": "gesto", "elemento": "schermata che chiede di girare il telefono in orizzontale, con un'icona che ruota, al posto del sito", "per_la_persona": "spiega come vedere il sito prima di mostrarlo", "foto": "t-01"},
+    {"famiglia": "suono", "elemento": "in fondo due interruttori: suono acceso o spento, schermo intero sì o no", "per_la_persona": "sceglie come ascoltare e vedere prima di entrare", "foto": "c-01"}
+  ]
+}

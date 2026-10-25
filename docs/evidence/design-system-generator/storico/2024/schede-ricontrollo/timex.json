@@ -1,0 +1,17 @@
+{
+  "sito": "timex",
+  "foto_guardate": 12,
+  "cosa_fa": "Vendita online di orologi: la home racconta una linea in plastica riciclata, poi mostra collezioni («New Arrivals», «Best Sellers») e schede prodotto con «Shop Now».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "foto": "c-03", "nota": "la barra con il menu compare solo in c-01 e c-02 (stesso scorrimento) e sparisce appena la pagina scorre; i «Shop Now» cambiano posizione da una foto all'altra (c-01, c-03, c-08)."},
+    "fondo-caldo-color-carta": {"esito": "no", "foto": "c-06", "nota": "i fondi dietro i testi sono bianchi e neutri (c-03, c-06, c-07); la foto calda dell'eroe non conta."},
+    "segno-fatto-a-mano": {"esito": "no", "foto": "c-06", "nota": "solo grotesk regolare e fotografie di prodotto; nessun tratto disegnato a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-01", "nota": "i pulsanti «Shop Now» sono rettangoli con angoli appena arrotondati, anche in t-01 e t-04: non sono tondi o a pillola."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-06", "nota": "il nome TIMEX è piccolo nella barra in alto; il titolo grande è una frase di undici parole, quindi non conta."},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-01", "nota": "titoli, menu, «Shop Now» e didascalie prodotto usano la stessa famiglia grotesk, con soli cambi di peso e grandezza."}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "il titolo a tutta pagina «Every watch has a soul and a story to be told.» resta al centro mentre le schede prodotto gli scorrono sopra", "per_la_persona": "porta lo sguardo dal racconto al prodotto", "foto": "c-07"},
+    {"famiglia": "navigazione", "elemento": "due scelte affiancate, «Men's Best Sellers» e «Women's Best Sellers», ciascuna con la propria freccia", "per_la_persona": "chiede subito per chi è l'orologio", "foto": "c-03"}
+  ]
+}

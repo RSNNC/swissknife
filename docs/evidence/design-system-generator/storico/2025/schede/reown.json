@@ -1,0 +1,17 @@
+{
+  "sito": "reown",
+  "foto_guardate": 12,
+  "cosa_fa": "Offre toolkit e documentazione per sviluppatori che costruiscono esperienze utente on-chain (wallet, accesso, pagamenti) per chi usa app di proprietà digitale.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-05", "nota": "le schede degli articoli sono rettangoli con una freccia tonda da toccare in basso a sinistra; i pulsanti sono pillole"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-08", "nota": "in fondo alla pagina il nome reown in lettere grandi dentro una pillola nera, più grande di ogni titolo"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "AppKit in grande come messaggio; etichette piccole come «Product» e pulsanti piccoli come comandi"}
+  },
+  "nuovi": [
+    {"famiglia": "colore", "elemento": "ogni prodotto ha un blocco di colore pieno (rosso, giallo, blu) con il suo oggetto, accanto alla scheda bianca con il testo", "per_la_persona": "riconosce il prodotto dal colore prima di leggere il nome", "foto": "c-04"},
+    {"famiglia": "struttura", "elemento": "una barra d'annuncio blu resta visibile mentre si scorre, con un pulsante «Learn more» e una X per chiuderla", "per_la_persona": "segnala una novità senza coprire la pagina, e si può chiudere", "foto": "c-01"}
+  ]
+}

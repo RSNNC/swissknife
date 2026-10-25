@@ -1,0 +1,16 @@
+{
+  "sito": "lonely-planet-venice",
+  "foto_guardate": 12,
+  "cosa_fa": "Articolo di una guida di viaggio sul turismo di massa a Venezia: per chi sta per prenotare, spiega in sezioni brevi che cosa controllare e quando andare.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "«TRAVEL STORIES > ITALY > VENICE» piccolo in maiuscolo monospazio sopra il titolo grande in grassetto; «SHARE» in maiuscolo nella pillola"}
+  },
+  "nuovi": [
+    {"famiglia": "testo", "elemento": "sezioni con titolo in maiuscolo che dicono che cosa fare («CONSULT THE CALENDAR BEFORE YOU BOOK», «TAKE YOUR TIME»)", "per_la_persona": "ogni sezione è un consiglio pratico detto in una riga", "foto": "c-06"}
+  ]
+}

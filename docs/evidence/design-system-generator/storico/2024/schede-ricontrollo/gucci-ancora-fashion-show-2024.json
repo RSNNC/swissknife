@@ -1,0 +1,14 @@
+{
+  "sito": "gucci-ancora-fashion-show-2024",
+  "foto_guardate": 12,
+  "cosa_fa": "Dalle foto non si capisce che cosa faccia: la pagina mostra solo un errore dell'applicazione e il banner dei cookie, senza contenuti del sito.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede", "nota": "solo errore dell'applicazione e banner dei cookie; non c'è pagina che scorra né comando del sito"},
+    "fondo-caldo-color-carta": {"esito": "non si vede", "nota": "il fondo visibile è rosso scuro (errore) e il banner è bianco: nessun testo da leggere su fondo caldo nel contenuto del sito"},
+    "segno-fatto-a-mano": {"esito": "non si vede", "nota": "non c'è grafica del sito, solo errore e banner"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "non si vede", "nota": "i pulsanti del banner («OK», «COOKIES SETTINGS») sono rettangoli, ma manca un contenuto del sito da confrontare"},
+    "parola-gigante-come-cartello": {"esito": "non si vede", "nota": "il nome del sito non compare: solo il messaggio di errore, piccolo"},
+    "due-voci-di-scrittura": {"esito": "non si vede", "nota": "una sola famiglia sans piccola nel banner e nell'errore; manca il messaggio grande"}
+  },
+  "nuovi": []
+}

@@ -1,0 +1,11 @@
+{
+  "sito": "aw-portfolio",
+  "foto_guardate": 12,
+  "cosa_fa": "Portfolio di uno sviluppatore creativo freelance, con premi e progetti, per agenzie e designer che cercano chi realizzi esperienze web.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "t-01", "nota": "i comandi sono testo («Hire me») o icone dentro celle squadrate in alto («◐», «in»); i contenuti sono rettangoli a spigoli vivi, quindi la stessa forma"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "t-01", "nota": "«CREATIVE DEVELOPER» (due parole) è largo quasi tutta la foto e apre la pagina; è il ruolo e non il nome, ma fa da insegna del sito"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-04", "nota": "«AWWWARDS» e «CSSDA» in sans condensata pesante; i dati dei premi («(SOTD x 15)», «Comm Arts Mag») in serif"}
+  },
+  "nuovi": []
+}

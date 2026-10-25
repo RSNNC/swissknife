@@ -1,0 +1,16 @@
+{
+  "sito": "mac-mini",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina prodotto del Mac mini: presenta il computer compatto con le caratteristiche, i confronti e il pulsante «Buy» per chi vuole acquistarlo.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-06", "nota": "«Buy» (pillola blu) sta nella barra fissa sotto il menu, a destra, nello stesso punto in c-03, c-05, c-06, c-07 e c-08, a scorrimenti diversi."},
+    "fondo-caldo-color-carta": {"esito": "si", "foto": "c-01", "nota": "il fondo della prima schermata è crema molto chiaro (#FCF7F4), non bianco né grigio freddo; è al limite del criterio, perché è quasi bianco."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "tipografia SF regolare, prodotto fotografato e icone geometriche; nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-03", "nota": "«Buy» è una pillola blu; pausa e frecce del carosello sono tonde; i pannelli dei contenuti sono rettangoli con angoli appena arrotondati."},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«Mac mini» in lettere nere alte circa un quinto del fotogramma, è il nome del prodotto."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola famiglia sans (SF) per il nome, i titoli, i comandi e le note."}
+  },
+  "nuovi": [
+    {"famiglia": "navigazione", "elemento": "una barra secondaria che compare sotto il menu con il nome del prodotto, le sezioni e il pulsante «Buy»", "per_la_persona": "porta all'acquisto da ogni punto della pagina", "foto": "c-03"}
+  ]
+}

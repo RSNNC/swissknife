@@ -151,10 +151,11 @@ cose da escludere, pezzi della pagina, gesti, e le scelte del progetto: `dietro`
 | `foto.mjs` | foto schermata per schermata a ogni misura, per guardarle a grandezza vera |
 | `mostra.mjs` | apre finestre vere (computer e telefono) sullo schermo di chi guarda |
 | `controlla-sorgenti.mjs` | valori solo nei token, caratteri dai token, nessun `font-size` a mano, la riga `text-scale` in ogni pagina; i vincoli estetici del progetto se dichiarati |
-| `misura-vincitori.mjs` | misura i vincitori di un'edizione sempre allo stesso modo, al computer e al telefono: forme, colore, materiali, tipografia, dimensioni, impaginazione, movimento, tecnologie, icone |
-| `storico.mjs` | lo storico delle tendenze: `controlla` le edizioni, `mappa` scrive `storico/MAPPA.md`, `aggrega` trasforma le misure dei siti in tendenze e misure di un'edizione |
-| `storico-test.mjs` | controprove dello storico: aggiunta, confermata, in crescita, in calo, aggiornata, cambiata, scomparsa, rinominata, evergreen solo dopo tre edizioni |
-| `profili-test.mjs` | controprove degli strumenti (20): le scelte di progetto-a non scattano fuori da progetto-a; la fonte unica, il ritorno com'era, le traduzioni, la misura dei vincitori sì |
+| `misura-vincitori.mjs` | misura i vincitori di un'edizione sempre allo stesso modo, al computer e al telefono: forme, colore, materiali, tipografia, dimensioni, impaginazione, movimento, tecnologie, icone; con `--foto` salva anche le foto e i testi per la scheda |
+| `fogli-foto.mjs`, `strisce-copie.mjs` | dalle foto di `misura-vincitori.mjs --foto`: i fogli di ogni sito per compilare la scheda, e le strisce per guardare le copie d'archivio una per una prima di contarle |
+| `storico.mjs` | lo storico delle tendenze: `controlla` le edizioni, `mappa` scrive `storico/MAPPA.md`, `aggrega` trasforma le misure dei siti in tendenze e misure di un'edizione, `meccanismi` e `conta-schede` servono alla scheda dalle foto |
+| `storico-test.mjs` | controprove dello storico (16): aggiunta, confermata, in crescita, in calo, aggiornata, cambiata, scomparsa, rinominata, evergreen solo dopo tre edizioni, il margine di 12 punti, le misure piccole e dentro la metà centrale, la finestra delle copie d'archivio, le schede senza niente da giudicare |
+| `profili-test.mjs` | controprove degli strumenti (23): le scelte di progetto-a non scattano fuori da progetto-a; la fonte unica, il ritorno com'era, le traduzioni, la misura dei vincitori sì |
 | `lib/comune.mjs`, `prepara-motori.sh`, `risolvi-deb.py` | avviare Chromium, Firefox e WebKit, anche senza permessi di amministratore |
 | `dispositivi.mjs`, `config.esempio.mjs` | l'elenco dei quindici dispositivi; il modello della configurazione del progetto |
 
@@ -189,6 +190,9 @@ Ognuna è costata almeno un giro sbagliato:
   apre con la sua finestra, la 404 voluta, il link che allarga apposta l'area del tocco), non del sito.
 - Una prova che non finisce non è una prova lenta: se dopo qualche minuto non c'è un risultato, si guarda se il
   browser lavora (CPU dei processi). Una copia di WebKit di un'altra versione di Playwright resta ferma senza errore.
+- Le verifiche anti-bot (Cloudflare e simili) fermano spesso il browser senza finestra e lasciano passare quello con la
+  finestra: follow.art, 25/10/2026, bloccato senza, passato in un secondo con. Prima di dire «il sito blocca» si
+  riprova con la finestra (`misura-vincitori.mjs` lo fa da solo); se resta bloccato, lo si dichiara.
 - `pkill -f` con una parola che compare nella riga di comando uccide anche la shell che lo lancia: si usano i PID.
 - Per leggere un pixel si fotografa l'elemento e si legge un punto sicuramente suo (il margine interno), non un angolo
   arrotondato: una lettura sbagliata ha fatto dire una cosa falsa sui motori.

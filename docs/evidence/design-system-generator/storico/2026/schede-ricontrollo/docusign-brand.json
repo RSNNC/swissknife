@@ -1,0 +1,17 @@
+{
+  "sito": "docusign-brand",
+  "foto_guardate": 12,
+  "cosa_fa": "Linee guida del brand DocuSign («Brand Guidelines»): sezioni di motion, illustrazioni e fotografia che mostrano come usare il marchio, per chi progetta o racconta il prodotto.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no", "nota": "le voci fisse sono «docusign», «Brand Guidelines» e «Menu»; nessun comando d'azione (acquisto, contatto, download) nelle foto."},
+    "fondo-caldo-color-carta": {"esito": "no", "nota": "i fondi sono viola scuro (#1C0051, #0C002A); nessun fondo caldo o carta."},
+    "segno-fatto-a-mano": {"esito": "no", "nota": "illustrazioni isometriche geometriche e fotografie; nessun tratto a mano."},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "nota": "i comandi visibili sono testo («Menu», «Close»); i contenuti sono rettangoli e quadrati; nessun tondo né pillola."},
+    "parola-gigante-come-cartello": {"esito": "no", "nota": "«Bringing agreements» è di due parole ma occupa circa il 19% della larghezza e un'altezza minima; il marchio è piccolo in alto a sinistra."},
+    "due-voci-di-scrittura": {"esito": "no", "nota": "una sola famiglia sans per il titolo di sezione, la lista che scorre, «Menu» e le etichette."}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "una lista verticale di settori («to healthcare», «to music»…) scorre dietro il titolo «Bringing agreements»", "per_la_persona": "mostra che il prodotto serve a ogni settore senza elencarli in una tabella", "foto": "c-01"},
+    {"famiglia": "movimento", "elemento": "le illustrazioni compaiono come una griglia di tessere quadrate viola che si compongono", "per_la_persona": "rende visibile il metodo del brand prima della regola", "foto": "c-06"}
+  ]
+}

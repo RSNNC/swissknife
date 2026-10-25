@@ -1,0 +1,17 @@
+{
+  "sito": "best-pictures-of-the-year-2024",
+  "foto_guardate": 12,
+  "cosa_fa": "Presenta le fotografie dell'anno 2024 della rivista National Geographic, ma per leggere l'articolo chiede prima un'email e propone l'abbonamento: le foto raccolte mostrano soprattutto questo muro d'accesso.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "non si vede"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-01", "nota": "«PICTURES OF THE YEAR» in maiuscole larghe e grandi sulla copertina, prima del muro dell'email"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo grande e largo sulla copertina; LOGIN, SUBSCRIBE, MENU e SUBMIT in maiuscolo piccolo e spaziato"}
+  },
+  "nuovi": [
+    {"famiglia": "gesto", "elemento": "per leggere l'articolo si chiede prima un solo campo email con un tasto giallo grande", "per_la_persona": "dice subito che cosa serve per andare avanti, senza altre scelte", "foto": "c-03"},
+    {"famiglia": "colore", "elemento": "il giallo è l'unico accento sui comandi (SUBMIT, SIGN IN, sottolineature) su fondo nero", "per_la_persona": "indica dove agire", "foto": "c-03"}
+  ]
+}

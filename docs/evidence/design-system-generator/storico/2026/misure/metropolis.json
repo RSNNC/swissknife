@@ -1,0 +1,159 @@
+{
+ "nome": "metropolis",
+ "url": "https://testdrive.metropolis.io/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:27:03.941Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 732,
+  "titolo": "Metropolis Test Drive",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 1,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 4,
+   "raggioSchede": 4,
+   "schede": 9
+  },
+  "colore": {
+   "fondo": "#eaeaea",
+   "fondoLuminanza": 0.823,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#5f59ff"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 19.2316,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "__TTHoves_184657"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 46.46875
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 287.15625,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 900
+  },
+  "movimento": {
+   "durataMediana": 600,
+   "transizioni": 504,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 16,
+   "aLinea": 0,
+   "piene": 16
+  },
+  "consenso": "Accept",
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 688,
+  "titolo": "Metropolis Test Drive",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 1,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": true,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 4,
+   "raggioSchede": 4,
+   "schede": 1
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#5f59ff"
+  },
+  "tipografia": {
+   "h1": 36,
+   "testo": 14.0737,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "__TTHoves_184657"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 39.078125
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 349.75,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 844
+  },
+  "movimento": {
+   "durataMediana": 600,
+   "transizioni": 439,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 26,
+   "aLinea": 0,
+   "piene": 26
+  },
+  "consenso": "Accept",
+  "bloccato": null
+ }
+}

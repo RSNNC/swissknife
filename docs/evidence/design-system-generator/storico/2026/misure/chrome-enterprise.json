@@ -1,0 +1,159 @@
+{
+ "nome": "chrome-enterprise",
+ "url": "https://chromeenterprise.google/intl/en_us/download/",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:15:00.705Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 758,
+  "titolo": "Enterprise Browser Download for Windows & Mac - Chrome Enterprise",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 47,
+   "quotaPillole": 0.36,
+   "raggioPulsanti": 4,
+   "raggioSchede": 0,
+   "schede": 58
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f8f9fa"
+  },
+  "tipografia": {
+   "h1": 72,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Google Sans Flex"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 24
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 521.328125,
+   "azioneFermaInBasso": true,
+   "altezzaPagina": 13575
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 106,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 65,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 738,
+  "titolo": "Enterprise Browser Download for Windows & Mac - Chrome Enterprise",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 2,
+   "scrollTimeline": true,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 2
+  },
+  "forme": {
+   "pulsanti": 40,
+   "quotaPillole": 0.3,
+   "raggioPulsanti": 4,
+   "raggioSchede": 24,
+   "schede": 11
+  },
+  "colore": {
+   "fondo": "#ffffff",
+   "fondoLuminanza": 1,
+   "fondoCaldo": false,
+   "coloriDiFondo": 3,
+   "accento": "#f8f9fa"
+  },
+  "tipografia": {
+   "h1": 44,
+   "testo": 16,
+   "famiglieCaricate": 1,
+   "famiglie": [
+    "Google Sans Flex"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 48
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 298,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 16643
+  },
+  "movimento": {
+   "durataMediana": 200,
+   "transizioni": 147,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 65,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "sito": "preserving-black-heritage-eatonville",
+  "foto_guardate": 12,
+  "cosa_fa": "Un lungo articolo di giornalismo civile sulla battaglia per salvare il sito storico di una comunità nera della Florida, per chi legge.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "t-02", "nota": "solo sul telefono: il pulsante DONATE sta in una barra in alto che resta ferma a ogni scorrimento (t-02, t-03, t-04); sul computer la barra scorre via"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "no"},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "titolo grande e pesante sopra la foto, mentre navigazione, pulsanti e il tag «FEATURES AND STORIES» sono piccoli in maiuscolo; il testo è in serif di lettura"}
+  },
+  "nuovi": []
+}

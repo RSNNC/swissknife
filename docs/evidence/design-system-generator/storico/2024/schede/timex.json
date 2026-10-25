@@ -1,0 +1,17 @@
+{
+  "sito": "timex",
+  "foto_guardate": 12,
+  "cosa_fa": "Vende orologi, cinturini e regali di Timex US, divisi per collezione e per uomo o donna, a chi cerca un orologio da comprare online.",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "no"},
+    "fondo-caldo-color-carta": {"esito": "no"},
+    "segno-fatto-a-mano": {"esito": "no"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no"},
+    "parola-gigante-come-cartello": {"esito": "non si vede"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "struttura", "elemento": "categorie in parole grandi, una per riga, sotto «Collection Highlights»", "per_la_persona": "vede le strade possibili a colpo d'occhio", "foto": "t-02"},
+    {"famiglia": "navigazione", "elemento": "due schede affiancate, per uomo e per donna, con «Shop Now» e una freccia", "per_la_persona": "parte dai più venduti per uomo o per donna", "foto": "c-03"}
+  ]
+}

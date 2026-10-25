@@ -1,0 +1,216 @@
+{
+ "edizione": 2024,
+ "tipo": "Apps & Software",
+ "raccolto": "2026-10-25, ricercatore vibe-next:research (Haiku), secondo giro con ?years=2 sulla galleria ufficiale e le schede aperte",
+ "completo": true,
+ "note": [
+  "App Features nel 2024: 15 categorie. 11 mostrano vincitori 2024; Best dApp, Best Use of Voice Technology, Integrated Mobile Experience e Technical Achievement non mostrano vincitori 2024 nella galleria (non si sa se non li avessero o se la galleria non li mostri).",
+  "Rispetto al 2026 (App Excellence): 8 categorie uguali, 2 rinominate (Best Streaming Service → Best Streaming or Media Service; Connected Products & Wearables → Connected Products, Wearables, and IoT); Best Use of Augmented Reality passa a Immersive Experiences; Best dApp, Voice, Web3 e Integrated Mobile Experience spariscono; Accessibility & Inclusion nasce nel 2026 (nel 2025 non risulta).",
+  "Il 2025 aggiunge Best Browser Extension e toglie dApp, Voice, Web3 e Integrated Mobile Experience.",
+  "Il primo giro di raccolta era incompleto perché usava ?year=2024, che la galleria ignora.",
+  "Fuori da App Features, verificati nel primo giro: Letterboxd (People's Voice, General Apps › Entertainment & Sports) e Adobe Premiere Pro Text-Based Editing (People's Voice, Software Services & Platforms › Creative Production).",
+  "Il link di Ollang AI (dubecos.com) non corrisponde al progetto: non verificato."
+ ],
+ "vincitori": [
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Practices",
+   "premio": "Webby Winner",
+   "progetto": "donut: the first global social donation network",
+   "autore": "donut",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-practices/304217/donut-the-first-global-social-donation-network",
+   "lavoro": "https://apple.co/4cIaDRK",
+   "tipo_link": "store"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Practices",
+   "premio": "People's Voice Winner",
+   "progetto": "WNBA Mobile App",
+   "autore": "WNBA",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-practices/280151/wnba-mobile-app",
+   "lavoro": "https://apps.apple.com/us/app/wnba-live-games-scores/id641992398",
+   "tipo_link": "store"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Streaming Service",
+   "premio": "Webby Winner",
+   "progetto": "A24 App",
+   "autore": "Type/Code",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-streaming-service/295030/a24-app",
+   "lavoro": "https://apps.apple.com/us/app/a24/id6446205568",
+   "tipo_link": "store"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Streaming Service",
+   "premio": "People's Voice Winner",
+   "progetto": "Spotify Web Player",
+   "autore": "Spotify",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-streaming-service/287545/spotify-web-player",
+   "lavoro": "https://webplayer.byspotify.com/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Use of AI & Machine Learning",
+   "premio": "Webby Winner",
+   "progetto": "Captions",
+   "autore": "Captions",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-use-of-ai-machine-learning/289696/captions",
+   "lavoro": "https://captions.ai/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Use of AI & Machine Learning",
+   "premio": "People's Voice Winner",
+   "progetto": "Ollang AI",
+   "autore": "Ollang Inc.",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-use-of-ai-machine-learning/286816/ollang-ai",
+   "lavoro": "https://dubecos.com/",
+   "tipo_link": "caso o altro"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Use of Augmented Reality",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Night Sky",
+   "autore": "iCandi Apps Ltd.",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-use-of-augmented-reality/282475/night-sky",
+   "lavoro": "http://nightsky.com",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Use of Web3 Technology",
+   "premio": "Webby Winner",
+   "progetto": "Loro Piana - The Gift of Kings",
+   "autore": "AKQA",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-use-of-web3-technology/296558/loro-piana--the-gift-of-kings",
+   "lavoro": "https://vimeo.com/911656745/92fd86cd44",
+   "tipo_link": "video"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Use of Web3 Technology",
+   "premio": "People's Voice Winner",
+   "progetto": "Stellar Aid Assist",
+   "autore": "Stellar Development Foundation",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-use-of-web3-technology/294541/stellar-aid-assist",
+   "lavoro": "https://stellar.org/use-cases/stellar-for-aid",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best User Experience",
+   "premio": "Webby Winner",
+   "progetto": "Apple Music",
+   "autore": "Apple",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-user-experience/288175/apple-music",
+   "lavoro": "https://www.apple.com/apple-music/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best User Experience",
+   "premio": "People's Voice Winner",
+   "progetto": "IHG One Rewards Mobile App",
+   "autore": "IHG Hotels & Resorts",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-user-experience/280532/ihg-one-rewards-mobile-app-a-new-digital-frontier-for-a-new-generation-of-travel",
+   "lavoro": "http://ihg.com/webby",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best User Interface",
+   "premio": "Webby Winner + People's Voice Winner",
+   "progetto": "Apple Podcasts",
+   "autore": "Apple",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-user-interface/280152/apple-podcasts",
+   "lavoro": "https://www.apple.com/apple-podcasts/",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Visual Design - Aesthetic",
+   "premio": "Webby Winner",
+   "progetto": "CocoonWeaver",
+   "autore": "The Origin AG",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-visual-design-aesthetic/283576/cocoonweaver",
+   "lavoro": "http://www.cocoonweaver.com",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Visual Design - Aesthetic",
+   "premio": "People's Voice Winner",
+   "progetto": "Hey Disney! A Magical Voice Assistant",
+   "autore": "The Walt Disney Company",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-visual-design-aesthetic/288554/hey-disney-a-magical-voice-assistant",
+   "lavoro": "http://amazon.com/heydisney",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Visual Design - Function",
+   "premio": "Webby Winner",
+   "progetto": "Runway iOS",
+   "autore": "Runway",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-visual-design-function/304396/runway-ios",
+   "lavoro": "https://apps.apple.com/us/app/runwayml/id1665024375",
+   "tipo_link": "store"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Best Visual Design - Function",
+   "premio": "People's Voice Winner",
+   "progetto": "WNBA Mobile App",
+   "autore": "WNBA",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/best-visual-design-function/280802/wnba-mobile-app",
+   "lavoro": "https://apps.apple.com/us/app/wnba-live-games-scores/id641992398",
+   "tipo_link": "store"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Connected Products & Wearables",
+   "premio": "Webby Winner",
+   "progetto": "OURA",
+   "autore": "ŌURA",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/connected-products-wearables/281382/oura",
+   "lavoro": "https://ouraring.com",
+   "tipo_link": "sito"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Connected Products & Wearables",
+   "premio": "People's Voice Winner",
+   "progetto": "Ranger Buddies Quest",
+   "autore": "Media.Monks & Pico Art International",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/connected-products-wearables/294666/ranger-buddies-quest",
+   "lavoro": "https://rbq.hello-jury.com/tech/",
+   "tipo_link": "caso o altro"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Experimental & Innovation",
+   "premio": "Webby Winner",
+   "progetto": "Eurofarma - Scrolling Therapy",
+   "autore": "Dentsu Creative",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/experimental-innovation/276965/eurofarma--scrolling-therapy",
+   "lavoro": "https://scrollingtherapy.spotlighted.net",
+   "tipo_link": "caso o altro"
+  },
+  {
+   "gruppo": "Apps & Software › App Features",
+   "categoria": "Experimental & Innovation",
+   "premio": "People's Voice Winner",
+   "progetto": "When You Can't Say It, Play It (Ad Council and Amazon)",
+   "autore": "Amazon Ads Brand Innovation Lab",
+   "scheda": "https://winners.webbyawards.com/2024/apps-software-immersive/app-features/experimental-innovation/298114/when-you-cant-say-it-play-it-ad-council-and-amazon",
+   "lavoro": "https://www.amazon.com/stores/page/6276C17F-26E4-49C3-818A-B0B9E95B4C8C",
+   "tipo_link": "caso o altro"
+  }
+ ]
+}

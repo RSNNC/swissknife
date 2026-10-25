@@ -1,7 +1,7 @@
 {
  "edizione": 2026,
  "consultato": "2026-10-20/21",
- "fonte": "winners.webbyawards.com/2026 e l'API che la alimenta (api.recogmedia.net), schede aperte una per una",
+ "fonte": "winners.webbyawards.com/2026 e l'API che la alimenta (api.recogmedia.net), schede aperte una per una | misure e foto: misura-vincitori.mjs 3 dalla copia della Wayback Machine più vicina al 2026-04-21; misure e schede dal vivo del 25/10/2026 come taratura (calibrazione/archivio-contro-vivo-2026.json nelle prove)",
  "campione": {
   "descrizione": "Le categorie di mestiere dei gruppi Features & Design e Mobile Features & Design (Websites and Mobile Sites) e App Excellence (Apps, Software & Immersive): Webby Winner della giuria e People's Voice del pubblico. 33 categorie, 55 progetti unici.",
   "gruppi": [
@@ -11,17 +11,18 @@
   ],
   "progetti_unici": 55,
   "nelle_schede": "30 progetti di 17 categorie visitati da persona con le schede degli elementi (622 righe); gli altri 25 visitati in una seconda passata, senza schede (progetto-a/design-system docs/ricerca-webby-2026/categorie-complete.md)",
-  "chi_ha_raccolto": "ricerca per il design system progetto-a, 20-21 ottobre 2026; ricalcoli e storico il 25 ottobre 2026"
+  "chi_ha_raccolto": "ricerca per il design system progetto-a, 20-21 ottobre 2026; ricalcoli e storico il 25 ottobre 2026",
+  "misura": "19 siti dei gruppi di mestiere dei siti (Features & Design, Mobile Features & Design) su 36: quelli con una copia d'archivio non rotta e presa fra un anno prima e 90 giorni dopo l'annuncio dei vincitori (storico/LEGGIMI.md)"
  },
  "metodi": [
   "schede",
-  "visita-progetto-a",
-  "misura-motion-progetto-a"
+  "schede-da-foto",
+  "misura-vincitori-archivio"
  ],
  "metodi_descritti": {
-  "schede": "visita da persona e scheda degli elementi con le famiglie fisse (riferimenti.md, sezione 3); ricorrenze raggruppate per meccanismo",
-  "visita-progetto-a": "ispezione tecnica della pagina a 1440 e 390 px (progetto-a/design-system docs/ricerca-webby-2026/strumenti/visita.mjs)",
-  "misura-motion-progetto-a": "misura del movimento a 1440 px, con e senza «riduci il movimento» (progetto-a/design-system docs/movimento-misure/misura-motion.mjs)"
+  "schede": "visita da persona e scheda degli elementi (ricerca per progetto-a, 30 vincitori di 17 categorie): qui solo i meccanismi che non si vedono dalle foto",
+  "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2026-04-21, solo per i 6 meccanismi di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
+  "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3) dalla copia d'archivio più vicina al 2026-04-21, giorno del comunicato ufficiale dei vincitori della 30ª edizione («30th Annual Webby Awards Announce 2026 Winners», New York, 21 aprile 2026); siti del gruppo «sito» con copie non rotte"
  },
  "categorie": [
   {
@@ -29,231 +30,266 @@
    "nome": "Best Data Visualization",
    "webby": "WWF - Blue Corridors",
    "pubblico": "Searching for Birds",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Home Page",
    "webby": "The Renaissance Edition",
    "pubblico": "Jesko Jets",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Individual Editorial Feature - Ind/Brand/Org",
    "webby": "The Blue Desert",
    "pubblico": "2025 Pictures of the Year",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Individual Editorial Feature - Media Company",
    "webby": "The Age of Incarceration",
    "pubblico": "Cozy Comfort",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Navigation/Structure",
    "webby": "Ottografie",
    "pubblico": "Netflix Ads",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Practices",
    "webby": "Docusign",
    "pubblico": null,
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Trend, Insights or Impact Report",
    "webby": "Pinterest Predicts 2026",
    "pubblico": null,
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Use of AI",
    "webby": "Suno Studio",
    "pubblico": "Google Cloud: A Generative Web Experience",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Use of Animation or Motion Graphics",
    "webby": "Aether 1",
    "pubblico": "The Spark",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Use of Photography",
    "webby": "Foam Talent 2024-2025",
    "pubblico": "2025 Pictures of the Year",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Use of Video or Moving Image",
    "webby": "iPhone 17 Pro / 17 Pro Max Product Site",
    "pubblico": "A Closer Look: The Boteti River",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best User Experience",
    "webby": "Pentagram Archive",
    "pubblico": "The Wildlife Society",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best User Interface",
    "webby": "DICH Fashion",
    "pubblico": "Google Store",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Visual Design - Aesthetic",
    "webby": "Igloo Inc",
    "pubblico": "The Renaissance Edition",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Visual Design - Function",
    "webby": "FOLLOW.ART",
    "pubblico": "Affinity Studio Website",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Best Writing (Editorial)",
    "webby": "Chronically Online Magazine by Manychat",
    "pubblico": "Lonely Planet's guide to overtourism in Venice",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Features & Design",
    "nome": "Technical Achievement",
    "webby": "Bruno's Portfolio",
    "pubblico": null,
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Features & Design"
   },
   {
    "gruppo": "Mobile Features & Design",
    "nome": "Best Mobile User Experience",
    "webby": "Beats: Mobile Product Experience",
    "pubblico": "Wrapped Product Experience",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Mobile Features & Design"
   },
   {
    "gruppo": "Mobile Features & Design",
    "nome": "Best Mobile Visual Design - Aesthetic",
    "webby": "Dunes & Stars",
    "pubblico": "Lady Gaga - A Digital Home for a Pop Icon",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Mobile Features & Design"
   },
   {
    "gruppo": "Mobile Features & Design",
    "nome": "Best Mobile Visual Design - Function",
    "webby": "LISA",
    "pubblico": "Google Store",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Mobile Features & Design"
   },
   {
    "gruppo": "Mobile Features & Design",
    "nome": "Best Responsive/Adaptive Design for Mobile",
    "webby": "Pixis",
    "pubblico": "Lady Gaga",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Mobile Features & Design"
   },
   {
    "gruppo": "Mobile Features & Design",
    "nome": "Mobile Innovation & Emerging Tech",
    "webby": "Keebler \"Meet the Elves\"",
    "pubblico": null,
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Mobile Features & Design"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Accessibility & Inclusion",
    "webby": "Signs",
    "pubblico": "Bedtime Donations",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Best Practices",
    "webby": "2026 Special Olympics USA Games Champions Mobile App",
    "pubblico": null,
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Best Streaming or Media Service",
    "webby": "The Audible app",
    "pubblico": "DramaShorts",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence",
+   "era": "Best Streaming Service"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Best Use of AI & Machine Learning",
    "webby": "Beeble AI",
    "pubblico": "LALAL.AI",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Best User Experience",
    "webby": "Chase Mobile App",
    "pubblico": "BandLab",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Best User Interface",
    "webby": "A More Intuitive OURA App",
    "pubblico": "theCut",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Best Visual Design - Aesthetic",
    "webby": "OPERATOR",
    "pubblico": "Cosmos",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Best Visual Design - Function",
    "webby": "A More Intuitive OURA App",
    "pubblico": "The Way Meditation App",
-   "nelle_schede": true
+   "nelle_schede": true,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Connected Products, Wearables, and IoT",
    "webby": "OURA",
    "pubblico": null,
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence",
+   "era": "Connected Products & Wearables"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Experimental & Innovation",
    "webby": "Luna: Storytime reimagined",
    "pubblico": "Lilo & Stitch: Livestream Stitch (ILM)",
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   },
   {
-   "gruppo": "App Excellence",
+   "gruppo": "App",
    "nome": "Technical Achievement",
    "webby": "Voice AI SDK by Krisp",
    "pubblico": null,
-   "nelle_schede": false
+   "nelle_schede": false,
+   "gruppo_ufficiale": "Apps, Software & Immersive › App Excellence"
   }
  ],
  "tendenze": [
@@ -357,67 +393,6 @@
    ],
    "rilevato": "schede",
    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 3"
-  },
-  {
-   "id": "azione-principale-ferma",
-   "nome": "L'azione principale ferma sempre nello stesso posto (in basso sotto il pollice, o in una barra fissa)",
-   "dimensioni": [
-    "navigazione",
-    "impaginazione"
-   ],
-   "siti": 16,
-   "campione": 30,
-   "categorie": 13,
-   "chi": [
-    "jesko-jets",
-    "ottografie",
-    "followart",
-    "google-store",
-    "affinity",
-    "pixis",
-    "aether1",
-    "netflix-ads",
-    "thecut",
-    "bandlab",
-    "the-wildlife-society",
-    "lady-gaga",
-    "chase",
-    "oura",
-    "the-way",
-    "cosmos"
-   ],
-   "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 4"
-  },
-  {
-   "id": "due-voci-di-scrittura",
-   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
-   "dimensioni": [
-    "tipografia"
-   ],
-   "siti": 16,
-   "campione": 30,
-   "categorie": 13,
-   "chi": [
-    "aether1",
-    "beats",
-    "wwf-blue-corridors",
-    "jesko-jets",
-    "shopify-renaissance",
-    "oura",
-    "searching-for-birds",
-    "lady-gaga",
-    "metropolis",
-    "affinity",
-    "followart",
-    "dich-fashion",
-    "spotify-wrapped",
-    "cosmos",
-    "chrome-enterprise",
-    "thespark"
-   ],
-   "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 5"
   },
   {
    "id": "una-cosa-per-schermata",
@@ -676,29 +651,6 @@
    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 15"
   },
   {
-   "id": "tondo-si-tocca-rettangolo-contenuto",
-   "nome": "Tondo o pillola = si tocca; rettangolo = contenuto",
-   "dimensioni": [
-    "forme"
-   ],
-   "siti": 9,
-   "campione": 30,
-   "categorie": 8,
-   "chi": [
-    "beats",
-    "ottografie",
-    "cosmos",
-    "google-store",
-    "pixis",
-    "lisa",
-    "bandlab",
-    "netflix-ads",
-    "thecut"
-   ],
-   "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 16"
-  },
-  {
    "id": "prezzo-e-consenso-onesti",
    "nome": "Prezzo e consenso onesti: condizioni accanto al pulsante, caselle separate e vuote, costi scritti prima",
    "dimensioni": [
@@ -834,27 +786,6 @@
    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 22"
   },
   {
-   "id": "fondo-caldo-color-carta",
-   "nome": "Fondo caldo color carta o crema per leggere",
-   "dimensioni": [
-    "colore"
-   ],
-   "siti": 7,
-   "campione": 30,
-   "categorie": 8,
-   "chi": [
-    "searching-for-birds",
-    "shopify-renaissance",
-    "ottografie",
-    "pixis",
-    "the-wildlife-society",
-    "dunes-stars",
-    "operator"
-   ],
-   "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 23"
-  },
-  {
    "id": "scheda-sempre-uguale",
    "nome": "Scheda sempre uguale per ogni elemento, per confrontare senza aprire",
    "dimensioni": [
@@ -918,26 +849,6 @@
    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 26"
   },
   {
-   "id": "segno-fatto-a-mano",
-   "nome": "Segno fatto a mano (scarabocchi, pennello, linea unica) che rende umani dati e tecnologia",
-   "dimensioni": [
-    "immagini"
-   ],
-   "siti": 6,
-   "campione": 30,
-   "categorie": 6,
-   "chi": [
-    "spotify-wrapped",
-    "pixis",
-    "followart",
-    "the-way",
-    "searching-for-birds",
-    "the-wildlife-society"
-   ],
-   "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 27"
-  },
-  {
    "id": "il-tempo-come-asse",
    "nome": "Il tempo come asse: oggi, domani, la giornata in fila, la cronologia",
    "dimensioni": [
@@ -956,27 +867,6 @@
    ],
    "rilevato": "schede",
    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 28"
-  },
-  {
-   "id": "parola-gigante-come-cartello",
-   "nome": "Parola gigante come cartello del posto",
-   "dimensioni": [
-    "tipografia",
-    "impaginazione"
-   ],
-   "siti": 6,
-   "campione": 30,
-   "categorie": 5,
-   "chi": [
-    "ottografie",
-    "followart",
-    "netflix-ads",
-    "dich-fashion",
-    "the-wildlife-society",
-    "jesko-jets"
-   ],
-   "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 29"
   },
   {
    "id": "confronto-in-colonne-allineate",
@@ -1073,16 +963,161 @@
    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 34"
   },
   {
+   "id": "azione-principale-ferma",
+   "nome": "L'azione principale ferma sempre nello stesso posto (in basso sotto il pollice, o in una barra fissa)",
+   "dimensioni": [
+    "navigazione",
+    "impaginazione"
+   ],
+   "siti": 7,
+   "campione": 17,
+   "non_si_vede": 2,
+   "chi": [
+    "follow-art",
+    "google-cloud",
+    "iphone-17-pro",
+    "jesko-jets",
+    "locomotive-lisa",
+    "suno",
+    "wildlife-society"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
+   "persona": {
+    "siti": 16,
+    "campione": 30,
+    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 4"
+   }
+  },
+  {
+   "id": "due-voci-di-scrittura",
+   "nome": "Due voci di scrittura: grande ed espressiva per il messaggio, piccola e funzionale (spesso maiuscolo) per dati e comandi",
+   "dimensioni": [
+    "tipografia"
+   ],
+   "siti": 5,
+   "campione": 17,
+   "non_si_vede": 2,
+   "chi": [
+    "follow-art",
+    "locomotive-lisa",
+    "lonely-planet-venice",
+    "searching-for-birds",
+    "wildlife-society"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
+   "persona": {
+    "siti": 16,
+    "campione": 30,
+    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 5"
+   }
+  },
+  {
+   "id": "tondo-si-tocca-rettangolo-contenuto",
+   "nome": "Tondo o pillola = si tocca; rettangolo = contenuto",
+   "dimensioni": [
+    "forme"
+   ],
+   "siti": 6,
+   "campione": 17,
+   "non_si_vede": 4,
+   "chi": [
+    "dich-fashion",
+    "dunes-stars",
+    "google-cloud",
+    "google-store",
+    "iphone-17-pro",
+    "wildlife-society"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
+   "persona": {
+    "siti": 9,
+    "campione": 30,
+    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 16"
+   }
+  },
+  {
+   "id": "fondo-caldo-color-carta",
+   "nome": "Fondo caldo color carta o crema per leggere",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 5,
+   "campione": 17,
+   "non_si_vede": 0,
+   "chi": [
+    "age-of-incarceration",
+    "dunes-stars",
+    "jesko-jets",
+    "reuters-cozy-comfort",
+    "searching-for-birds"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
+   "persona": {
+    "siti": 7,
+    "campione": 30,
+    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 23"
+   }
+  },
+  {
+   "id": "segno-fatto-a-mano",
+   "nome": "Segno fatto a mano (scarabocchi, pennello, linea unica) che rende umani dati e tecnologia",
+   "dimensioni": [
+    "immagini"
+   ],
+   "siti": 3,
+   "campione": 17,
+   "non_si_vede": 1,
+   "chi": [
+    "age-of-incarceration",
+    "follow-art",
+    "searching-for-birds"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
+   "persona": {
+    "siti": 6,
+    "campione": 30,
+    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 27"
+   }
+  },
+  {
+   "id": "parola-gigante-come-cartello",
+   "nome": "Parola gigante come cartello del posto",
+   "dimensioni": [
+    "tipografia",
+    "impaginazione"
+   ],
+   "siti": 3,
+   "campione": 17,
+   "non_si_vede": 2,
+   "chi": [
+    "chronically-online",
+    "follow-art",
+    "iphone-17-pro"
+   ],
+   "rilevato": "schede-da-foto",
+   "fonte": "schede da foto, 17 siti (2 senza niente da giudicare, fuori dal campione), /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/schede-ricontrollo",
+   "persona": {
+    "siti": 6,
+    "campione": 30,
+    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 29"
+   }
+  },
+  {
    "id": "scena-3d-webgl",
    "nome": "Una scena 3D in WebGL nella pagina",
    "dimensioni": [
     "tecnologie",
     "immagini"
    ],
-   "siti": 6,
-   "campione": 27,
-   "rilevato": "visita-progetto-a",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "siti": 9,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "video-nella-pagina",
@@ -1090,10 +1125,10 @@
    "dimensioni": [
     "immagini"
    ],
-   "siti": 13,
-   "campione": 27,
-   "rilevato": "visita-progetto-a",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "siti": 10,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "sfocatura-dietro",
@@ -1101,10 +1136,10 @@
    "dimensioni": [
     "materiali"
    ],
-   "siti": 9,
-   "campione": 27,
-   "rilevato": "visita-progetto-a",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "siti": 6,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "fusione-dei-livelli",
@@ -1112,10 +1147,33 @@
    "dimensioni": [
     "materiali"
    ],
-   "siti": 5,
-   "campione": 27,
-   "rilevato": "visita-progetto-a",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "siti": 3,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "gradienti",
+   "nome": "Sfumature e gradienti sulle superfici",
+   "dimensioni": [
+    "materiali",
+    "colore"
+   ],
+   "siti": 15,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "ombre-morbide",
+   "nome": "Ombre morbide",
+   "dimensioni": [
+    "materiali"
+   ],
+   "siti": 8,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "pezzi-fermi-mentre-scorri",
@@ -1124,10 +1182,22 @@
     "impaginazione",
     "navigazione"
    ],
-   "siti": 10,
-   "campione": 27,
-   "rilevato": "visita-progetto-a",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "siti": 17,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "azione-ferma-in-basso-al-telefono",
+   "nome": "Un'azione ferma in basso al telefono",
+   "dimensioni": [
+    "navigazione",
+    "impaginazione"
+   ],
+   "siti": 2,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "animazioni-legate-allo-scorrimento",
@@ -1136,10 +1206,10 @@
     "movimento",
     "tecnologie"
    ],
-   "siti": 6,
-   "campione": 27,
-   "rilevato": "visita-progetto-a",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "siti": 5,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "view-transitions",
@@ -1149,9 +1219,9 @@
     "tecnologie"
    ],
    "siti": 5,
-   "campione": 27,
-   "rilevato": "visita-progetto-a",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "animazioni-lottie",
@@ -1160,22 +1230,22 @@
     "movimento",
     "tecnologie"
    ],
-   "siti": 4,
-   "campione": 29,
-   "rilevato": "misura-motion-progetto-a",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+   "siti": 3,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "scorrimento-morbido-con-libreria",
-   "nome": "Scorrimento morbido con una libreria (Lenis 5, Locomotive 1)",
+   "nome": "Scorrimento morbido con una libreria",
    "dimensioni": [
     "movimento",
     "tecnologie"
    ],
    "siti": 6,
-   "campione": 29,
-   "rilevato": "misura-motion-progetto-a",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "gsap",
@@ -1184,10 +1254,10 @@
     "movimento",
     "tecnologie"
    ],
-   "siti": 3,
-   "campione": 29,
-   "rilevato": "misura-motion-progetto-a",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+   "siti": 4,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "animazioni-continue",
@@ -1195,10 +1265,10 @@
    "dimensioni": [
     "movimento"
    ],
-   "siti": 15,
-   "campione": 29,
-   "rilevato": "misura-motion-progetto-a",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+   "siti": 10,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "regole-movimento-ridotto",
@@ -1207,22 +1277,43 @@
     "accessibilita",
     "movimento"
    ],
-   "siti": 12,
-   "campione": 29,
-   "rilevato": "misura-motion-progetto-a",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+   "siti": 8,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
-   "id": "meno-movimento-con-la-preferenza",
-   "nome": "Con «riduci il movimento» acceso si muove davvero meno",
+   "id": "pulsanti-a-pillola",
+   "nome": "Pulsanti a pillola (angoli tondi quanto metà dell'altezza)",
    "dimensioni": [
-    "accessibilita",
-    "movimento"
+    "forme"
    ],
-   "siti": 5,
-   "campione": 29,
-   "rilevato": "misura-motion-progetto-a",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+   "siti": 6,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "tema-scuro",
+   "nome": "Pagina scura (fondo con luminanza sotto 0,2)",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 10,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "fondo-pagina-caldo",
+   "nome": "Fondo della pagina caldo, color carta o crema (misurato)",
+   "dimensioni": [
+    "colore"
+   ],
+   "siti": 1,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "icone-piene",
@@ -1232,9 +1323,9 @@
     "immagini"
    ],
    "siti": 13,
-   "campione": 21,
-   "rilevato": "misura-motion-progetto-a",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026; 21 siti hanno icone SVG piccole"
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "icone-a-linea",
@@ -1243,10 +1334,10 @@
     "forme",
     "immagini"
    ],
-   "siti": 5,
-   "campione": 21,
-   "rilevato": "misura-motion-progetto-a",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026; 21 siti hanno icone SVG piccole"
+   "siti": 2,
+   "campione": 19,
+   "rilevato": "misura-vincitori-archivio",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   }
  ],
  "errori_ricorrenti": [
@@ -1287,56 +1378,142 @@
    "id": "durata-transizioni",
    "nome": "Durata delle transizioni dichiarate (mediana delle mediane per sito)",
    "dimensione": "movimento",
-   "valore": 300,
+   "valore": 250,
    "unita": "ms",
    "q1": 200,
-   "q3": 475,
-   "campione": 25,
-   "metodo": "misura-motion.mjs di progetto-a: transition-duration di tutta la pagina, mediana per sito, poi fra i siti; quartili con statistics.quantiles di Python. Il documento di progetto-a riporta 450 come terzo quartile, con un altro metodo",
-   "fonte": "progetto-a/design-system docs/movimento-misure/risultati/*.json: 29 vincitori a 1440 px, ricalcolato il 25/10/2026"
+   "q3": 375,
+   "campione": 18,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "titolo-h1-computer",
    "nome": "Corpo del titolo h1 al computer (1440 px)",
    "dimensione": "tipografia",
-   "valore": 68.1,
+   "valore": 69,
    "unita": "px",
-   "q1": 31.5,
-   "q3": 115.2,
-   "campione": 19,
-   "metodo": "visita.mjs di progetto-a: font-size calcolato del primo h1; 19 pagine su 27 hanno un h1",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "q1": 33.4,
+   "q3": 80,
+   "campione": 16,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "titolo-h1-telefono",
    "nome": "Corpo del titolo h1 al telefono (390 px)",
    "dimensione": "tipografia",
-   "valore": 40,
+   "valore": 37.8,
    "unita": "px",
-   "q1": 16,
-   "q3": 44,
-   "campione": 19,
-   "metodo": "come sopra, a 390 px",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "q1": 20.7,
+   "q3": 43.5,
+   "campione": 16,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "corpo-del-testo",
+   "nome": "Corpo del testo corrente al computer",
+   "dimensione": "tipografia",
+   "valore": 16,
+   "unita": "px",
+   "q1": 14.1,
+   "q3": 18,
+   "campione": 14,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
   },
   {
    "id": "famiglie-di-caratteri",
-   "nome": "Famiglie di caratteri per pagina (fra le cinque più usate nei testi)",
+   "nome": "Famiglie di caratteri caricate per pagina",
    "dimensione": "tipografia",
-   "valore": 3,
+   "valore": 2,
    "unita": "famiglie",
-   "campione": 27,
-   "metodo": "visita.mjs di progetto-a: famiglie dichiarate sui testi; conta anche i caratteri di riserva (Times New Roman, Arial) quando quelli veri non si caricano: valore indicativo",
-   "fonte": "progetto-a/design-system docs/ricerca-webby-2026/siti/*/dati.json: 27 pagine di 25 vincitori web, ricalcolato il 25/10/2026"
+   "q1": 2,
+   "q3": 4,
+   "campione": 19,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "raggio-dei-pulsanti",
+   "nome": "Raggio degli angoli dei pulsanti (non a pillola)",
+   "dimensione": "forme",
+   "valore": 3,
+   "unita": "px",
+   "q1": 0,
+   "q3": 13.5,
+   "campione": 10,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio",
+   "avvertenza": "dall'archivio è poco affidabile: sugli stessi 8 siti del 2026 archivio e vivo coincidono entro il 15% solo in 5 (mediana 5.0 contro 5.0 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
+  },
+  {
+   "id": "raggio-delle-schede",
+   "nome": "Raggio degli angoli delle schede e dei riquadri",
+   "dimensione": "forme",
+   "valore": 0,
+   "unita": "px",
+   "q1": 0,
+   "q3": 24,
+   "campione": 16,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio",
+   "avvertenza": "dall'archivio è poco affidabile: sugli stessi 16 siti del 2026 archivio e vivo coincidono entro il 15% solo in 6 (mediana 0.0 contro 0.0 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
+  },
+  {
+   "id": "altezza-dei-tasti-telefono",
+   "nome": "Altezza dei tasti al telefono",
+   "dimensione": "dimensioni",
+   "valore": 42,
+   "unita": "px",
+   "q1": 40,
+   "q3": 49.3,
+   "campione": 14,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio"
+  },
+  {
+   "id": "larghezza-del-testo",
+   "nome": "Larghezza dei paragrafi al computer",
+   "dimensione": "impaginazione",
+   "valore": 363.5,
+   "unita": "px",
+   "q1": 290.7,
+   "q3": 641.3,
+   "campione": 14,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio",
+   "avvertenza": "dall'archivio è poco affidabile: sugli stessi 14 siti del 2026 archivio e vivo coincidono entro il 15% solo in 9 (mediana 363.5 contro 469.5 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
+  },
+  {
+   "id": "colori-di-fondo",
+   "nome": "Colori di fondo distinti e non grigi per pagina",
+   "dimensione": "colore",
+   "valore": 1,
+   "unita": "colori",
+   "q1": 0.5,
+   "q3": 2,
+   "campione": 19,
+   "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
+   "fonte": "misura-vincitori.mjs, 19 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2026/misure-archivio",
+   "avvertenza": "dall'archivio è poco affidabile: sugli stessi 19 siti del 2026 archivio e vivo coincidono entro il 15% solo in 10 (mediana 1 contro 1 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
   }
  ],
  "lacune": [
-  "Raggi degli angoli, colori (sfondo, accento, quanti colori), sfumature e gradienti, ombre, altezza dei tasti, corpo del testo e larghezza delle colonne non misurati in modo uniforme: dal 2027 si misurano con misura-vincitori.mjs; per avere il confronto subito si può rimisurare il 2026.",
-  "Le ricorrenze vengono da 30 progetti su 55: i 25 della seconda passata non hanno le schede degli elementi.",
-  "Le app sono viste dalle schermate ufficiali dell'App Store, non usate.",
-  "Le misure tecniche vengono da due campioni diversi (27 pagine di 25 vincitori web; 29 vincitori per il movimento), e il movimento solo al computer.",
-  "Parole e tono, persone e registri: solo nelle schede, senza misure.",
-  "I Webby non pubblicano la motivazione dei singoli premi: il «perché ha vinto» è una lettura di chi ha visitato."
+  "I 28 meccanismi che vivono nei gesti si vedono solo con le visite da persona: ci sono solo nel 2026 (ricerca per progetto-a) e diventano confrontabili dal 2027.",
+  "Misure e foto vengono dalla copia d'archivio: su 36 siti, 15 copie sono rotte e 2 si aprivano solo dal vivo, fuori dalla finestra delle date; restano 19. Sulle copie sane archivio e vivo concordano sull'84–100% dei siti per ogni tendenza; la scelta delle copie sane sposta alcune quote fino a 12 punti (taratura in calibrazione/archivio-contro-vivo-2026.json nelle prove, regola del margine in LEGGIMI.md).",
+  "Le app restano fuori dal confronto: i loro link portano quasi sempre a pagine di marketing, di agenzie, a video o allo store.",
+  "I Webby non pubblicano la motivazione dei singoli premi."
  ],
- "cosa_cambia": "Prima edizione dello storico: nessun confronto. Per dire che cosa è evergreen servono le edizioni precedenti (2025, 2024), da ricostruire."
+ "cosa_cambia": [
+  "Rispetto al 2025 torna la materia: gradienti, 3D, ombre, animazioni che non finiscono, fondo caldo e segno a mano. Le scelte di struttura cresciute nel 2025 restano. Il 2025 sembra l'anno sobrio fra due più ricchi; con 19–28 siti per anno non si può dire se è un caso del campione.",
+  "in crescita: fondo caldo color carta o crema per leggere, da 10% a 29%",
+  "in crescita: segno fatto a mano, da 0% a 18%",
+  "in crescita: una scena 3D in WebGL nella pagina, da 15% a 47%",
+  "in calo: livelli fusi, da 30% a 16%",
+  "in crescita: sfumature e gradienti sulle superfici, da 35% a 79%",
+  "in crescita: ombre morbide, da 0% a 42%",
+  "in crescita: animazioni con GSAP, da 5% a 21%",
+  "in crescita: almeno un'animazione che non finisce, da 35% a 53%"
+ ]
 }

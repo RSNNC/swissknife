@@ -1,0 +1,11 @@
+{
+  "sito": "google-cloud",
+  "foto_guardate": 12,
+  "cosa_fa": "Pagina di prodotto di una piattaforma cloud per sviluppatori e aziende, con prove gratuite, soluzioni per settore e l'invito a iniziare o a chiedere una demo.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-06", "nota": "i comandi («Get started for free», «Learn more about startup program», «Request a demo», «Start free») sono a pillola; le schede verdi e blu hanno angoli appena arrotondati"},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-01", "nota": "«Build what's next» è uno slogan, largo circa un terzo della foto; il marchio «Google Cloud» è piccolo nella barra in alto"},
+    "due-voci-di-scrittura": {"esito": "no", "foto": "c-06", "nota": "titoli, testo, pulsanti ed etichette sono tutti nella stessa sans; cambiano il peso e il colore delle parole, non la famiglia"}
+  },
+  "nuovi": []
+}

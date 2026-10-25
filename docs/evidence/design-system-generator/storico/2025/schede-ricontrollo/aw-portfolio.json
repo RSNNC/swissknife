@@ -1,0 +1,35 @@
+{
+  "sito": "aw-portfolio",
+  "foto_guardate": 12,
+  "cosa_fa": "Portfolio di uno sviluppatore creativo: racconta chi è, mostra premi e progetti in griglie di righe e celle, e invita a contattarlo con «Hire me».",
+  "meccanismi": {
+    "azione-principale-ferma": {
+      "esito": "no"
+    },
+    "fondo-caldo-color-carta": {
+      "esito": "no"
+    },
+    "segno-fatto-a-mano": {
+      "esito": "no"
+    },
+    "tondo-si-tocca-rettangolo-contenuto": {
+      "esito": "no"
+    },
+    "parola-gigante-come-cartello": {
+      "esito": "non si vede"
+    },
+    "due-voci-di-scrittura": {
+      "esito": "si",
+      "foto": "t-02",
+      "nota": "«CREATIVE DEVELOPER» in un grotesk condensato pesante; il testo corrente è in serif, la striscia binaria in monospazio"
+    }
+  },
+  "nuovi": [
+    {
+      "famiglia": "struttura",
+      "elemento": "pagina come corridoio prospettico di linee e celle, con premi e progetti nelle celle e righe diagonali di riempimento",
+      "per_la_persona": "fa scorrere i premi come elementi di una griglia",
+      "foto": "c-04"
+    }
+  ]
+}

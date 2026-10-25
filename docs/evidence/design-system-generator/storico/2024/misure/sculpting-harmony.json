@@ -1,0 +1,171 @@
+{
+ "nome": "sculpting-harmony",
+ "url": "https://gehry.getty.edu/",
+ "archivio": {
+  "chiesta": "20240423",
+  "indirizzo": "https://web.archive.org/web/20240423if_/https://gehry.getty.edu/"
+ },
+ "categoria": null,
+ "premio": "Webby Winner",
+ "misurato": "2026-10-25T12:07:11.939Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 1588,
+  "titolo": "Frank Gehry and the Walt Disney Concert Hall | Sculpting Harmony",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 19,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 9,
+   "gradienti": 13,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 8,
+   "quotaPillole": 0.88,
+   "raggioPulsanti": 0,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffa441",
+   "fondoLuminanza": 0.482,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 40,
+   "testo": 20,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Roboto Mono",
+    "Reckless"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 35
+  },
+  "impaginazione": {
+   "sticky": 21,
+   "larghezzaTesto": 448,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 49609
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 128,
+   "continue": 2,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 10,
+   "aLinea": 3,
+   "piene": 6
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240522231714",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 1259,
+  "titolo": "Frank Gehry and the Walt Disney Concert Hall | Sculpting Harmony",
+  "tecnologie": {
+   "webgl": true,
+   "canvas": 2,
+   "video": 8,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": true,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": true
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 1,
+   "gradienti": 13,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 7,
+   "quotaPillole": 1,
+   "raggioPulsanti": null,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#ffa441",
+   "fondoLuminanza": 0.482,
+   "fondoCaldo": false,
+   "coloriDiFondo": 4,
+   "accento": "#000000"
+  },
+  "tipografia": {
+   "h1": 52,
+   "testo": 18.72,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Roboto Mono",
+    "Reckless"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 36.78125
+  },
+  "impaginazione": {
+   "sticky": 20,
+   "larghezzaTesto": 358.8125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 43205
+  },
+  "movimento": {
+   "durataMediana": 400,
+   "transizioni": 111,
+   "continue": 2,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 4,
+   "aLinea": 3,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20240522231714",
+  "rifiutate": 0
+ }
+}

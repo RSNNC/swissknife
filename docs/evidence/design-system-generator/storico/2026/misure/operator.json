@@ -1,0 +1,161 @@
+{
+ "nome": "operator",
+ "url": "https://www.fun-and-awe.io/operator",
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T11:29:08.640Z",
+ "strumento": "misura-vincitori.mjs 2",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 307,
+  "titolo": "Operator",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 11,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 3,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 16,
+   "raggioSchede": 0,
+   "schede": 13
+  },
+  "colore": {
+   "fondo": "#fbfaf5",
+   "fondoLuminanza": 0.955,
+   "fondoCaldo": true,
+   "coloriDiFondo": 0,
+   "accento": "#0c0c0c"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 26,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Portonovo Book",
+    "Portonovo Book Italic"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 63.90625
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 800,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 12260
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 19,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 303,
+  "titolo": "Operator",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 11,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": true,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": true,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 1,
+   "fusioni": 3,
+   "gradienti": 0,
+   "ombreMorbide": 0
+  },
+  "forme": {
+   "pulsanti": 1,
+   "quotaPillole": 0,
+   "raggioPulsanti": 12.48,
+   "raggioSchede": null,
+   "schede": 0
+  },
+  "colore": {
+   "fondo": "#fbfaf5",
+   "fondoLuminanza": 0.955,
+   "fondoCaldo": true,
+   "coloriDiFondo": 0,
+   "accento": "#0c0c0c"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 16.77,
+   "famiglieCaricate": 2,
+   "famiglie": [
+    "Portonovo Book",
+    "Portonovo Book Italic"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 60
+  },
+  "impaginazione": {
+   "sticky": 0,
+   "larghezzaTesto": 358.8125,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9311
+  },
+  "movimento": {
+   "durataMediana": 100,
+   "transizioni": 11,
+   "continue": 0,
+   "regoleRidotto": 0
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null
+ }
+}

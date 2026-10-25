@@ -1,0 +1,11 @@
+{
+  "sito": "sing-sing",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito promozionale di un film: mini documentario, trailer e biglietti, a schermo intero su fondo scuro con scorrimento tra le schermate.",
+  "meccanismi": {
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "no", "foto": "c-05", "nota": "i comandi visibili («GET TICKETS ↗», «MENU») sono testo senza forma e non c'è nulla di tondo; i contenuti sono riquadri squadrati. PREV e NEXT compaiono nei testi raccolti ma non si vedono nelle foto."},
+    "parola-gigante-come-cartello": {"esito": "no", "foto": "c-01", "nota": "«Watch Mini Doc» (tre parole, circa un quinto dell'altezza) e «Get Tickets NOW!» sono titoli imperativi, non il nome del film o del sito; «SING SING» in alto è piccolo."},
+    "due-voci-di-scrittura": {"esito": "si", "foto": "c-01", "nota": "il messaggio grande è in un sans condensato pesante, mentre la descrizione piccola e i crediti sono in un serif: due famiglie diverse."}
+  },
+  "nuovi": []
+}

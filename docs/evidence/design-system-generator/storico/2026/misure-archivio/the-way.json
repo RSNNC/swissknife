@@ -1,0 +1,173 @@
+{
+ "nome": "the-way",
+ "url": "https://www.thewayapp.com/",
+ "archivio": {
+  "chiesta": "20260421",
+  "indirizzo": "https://web.archive.org/web/20260421if_/https://www.thewayapp.com/"
+ },
+ "categoria": null,
+ "premio": null,
+ "misurato": "2026-10-25T14:00:22.391Z",
+ "strumento": "misura-vincitori.mjs 3",
+ "finestra": false,
+ "computer": {
+  "larghezza": 1440,
+  "nodi": 483,
+  "titolo": "The Way App - Meditation that lasts a lifetime",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 14,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 30,
+   "schede": 13
+  },
+  "colore": {
+   "fondo": "#ffe4da",
+   "fondoLuminanza": 0.818,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#1c5349"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 24,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "ETmodules",
+    "FontAwesome",
+    "Nunito"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 49.90625
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 460,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 7618
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 44,
+   "continue": 0,
+   "regoleRidotto": 9
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260204181240",
+  "rifiutate": 0
+ },
+ "telefono": {
+  "larghezza": 390,
+  "nodi": 429,
+  "titolo": "The Way App - Meditation that lasts a lifetime",
+  "tecnologie": {
+   "webgl": false,
+   "canvas": 0,
+   "video": 0,
+   "scrollTimeline": false,
+   "viewTransitions": false,
+   "librerie": {
+    "gsap": false,
+    "lenis": false,
+    "locomotive": false,
+    "three": false,
+    "lottie": false,
+    "rive": false,
+    "spline": false,
+    "framer": false,
+    "webflow": false,
+    "next": false,
+    "nuxt": false
+   }
+  },
+  "materiali": {
+   "sfocature": 0,
+   "fusioni": 0,
+   "gradienti": 0,
+   "ombreMorbide": 1
+  },
+  "forme": {
+   "pulsanti": 14,
+   "quotaPillole": 0,
+   "raggioPulsanti": 0,
+   "raggioSchede": 30,
+   "schede": 12
+  },
+  "colore": {
+   "fondo": "#ffe4da",
+   "fondoLuminanza": 0.818,
+   "fondoCaldo": false,
+   "coloriDiFondo": 2,
+   "accento": "#1c5349"
+  },
+  "tipografia": {
+   "h1": null,
+   "testo": 18,
+   "famiglieCaricate": 3,
+   "famiglie": [
+    "ETmodules",
+    "FontAwesome",
+    "Nunito"
+   ]
+  },
+  "dimensioni": {
+   "altezzaTasti": 49.90625
+  },
+  "impaginazione": {
+   "sticky": 1,
+   "larghezzaTesto": 312,
+   "azioneFermaInBasso": false,
+   "altezzaPagina": 9727
+  },
+  "movimento": {
+   "durataMediana": 300,
+   "transizioni": 55,
+   "continue": 0,
+   "regoleRidotto": 9
+  },
+  "icone": {
+   "piccole": 0,
+   "aLinea": 0,
+   "piene": 0
+  },
+  "consenso": null,
+  "bloccato": null,
+  "pagina": "archivio",
+  "copia": "20260204181240",
+  "rifiutate": 0
+ }
+}

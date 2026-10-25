@@ -1,0 +1,16 @@
+{
+  "sito": "pixis",
+  "foto_guardate": 12,
+  "cosa_fa": "Sito di una piattaforma di pubblicità con intelligenza artificiale per marchi di largo consumo: presenta tre prodotti e porta a «Get a demo».",
+  "meccanismi": {
+    "azione-principale-ferma": {"esito": "si", "foto": "c-07", "nota": "«Get a demo» nella barra in alto resta nello stesso posto scorrendo; il tondo «Explore» sta fisso al centro nei fotogrammi c-06–c-08"},
+    "fondo-caldo-color-carta": {"esito": "non si vede"},
+    "segno-fatto-a-mano": {"esito": "si", "foto": "c-08", "nota": "una freccia sottile con un giro, tracciata come a penna, porta da «Jaw-dropping creative» a «Solutions»"},
+    "tondo-si-tocca-rettangolo-contenuto": {"esito": "si", "foto": "c-08", "nota": "il tondo «Explore» e la pillola «Solutions» sono comandi; le schede inclinate sono rettangoli di contenuto"},
+    "parola-gigante-come-cartello": {"esito": "si", "foto": "c-07", "nota": "la frase «Your ads gain the winning edge» è in caratteri enormi che scorrono a tutta larghezza; è una frase, non una parola sola"},
+    "due-voci-di-scrittura": {"esito": "no"}
+  },
+  "nuovi": [
+    {"famiglia": "movimento", "elemento": "il titolo gigante scorre orizzontale fra le schede inclinate mentre si scorre", "per_la_persona": "porta lo sguardo dal messaggio alle schede", "foto": "c-07"}
+  ]
+}
