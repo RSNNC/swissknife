@@ -1,4 +1,5 @@
 """Conservative local signals for research and clarification requests."""
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -88,9 +89,12 @@ DESIGN_SKILL = "design-system-generator"
 
 
 def design_context(runtime):
+    plugin_root = os.environ.get("PLUGIN_ROOT")
+    skill_path = (Path(plugin_root) / "skills" / DESIGN_SKILL / "SKILL.md" if plugin_root else
+                  Path(".agents") / "skills" / DESIGN_SKILL / "SKILL.md")
     load = (f"load the '{DESIGN_SKILL}' skill with the Skill tool (vibe-next:{DESIGN_SKILL})"
             if runtime == "claude" else
-            f"read .agents/skills/{DESIGN_SKILL}/SKILL.md and follow it")
+            f"read {skill_path} and follow it")
     return (
         "[vibe-next design: matched] This turn mentions interfaces or design. If the work concerns "
         f"something people see or touch (pages, apps, components, layout, motion, visual QA, a design system), "

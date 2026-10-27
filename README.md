@@ -70,6 +70,16 @@ outside that role to the researcher. Other agents keep their intentional model
 choices. The native Haiku route requires direct Anthropic configuration;
 family/provider overrides are rejected rather than assumed to mean latest.
 
+The same plugin hook commands support both hosts. They detect Codex through
+`PLUGIN_ROOT`, which takes precedence over the `CLAUDE_PLUGIN_ROOT` compatibility
+alias that Codex also supplies. Claude Code supplies `CLAUDE_PLUGIN_ROOT`.
+Outside a plugin hook, `CODEX_THREAD_ID` identifies a Codex invocation; otherwise
+an explicit `--runtime claude` or `--runtime codex` is required. The launcher's
+explicit choice always takes precedence. Unknown hosts produce an error instead
+of receiving the wrong model policy. Stop checks share the same output format.
+When running as a Codex plugin, design guidance points to the bundled skill;
+the launcher path continues to use the prepared project skill.
+
 Codex preparation queries `model/list` through app-server without starting a
 model turn, chooses the highest supported Luna version and writes the native
 custom-agent configuration. The role's model takes precedence over an explicit
@@ -96,6 +106,12 @@ Codex preparation maintains only:
 Other project settings and existing guidance are preserved. An existing
 unmanaged agent with the same name is not overwritten. Discovery failure or no
 Luna in the catalog stops preparation without selecting the main model instead.
+
+Installing the shared plugin's hooks and skills alone does not perform this
+Codex preparation. Use the launcher to generate the native Luna role; a second
+plugin is not needed. Changes to an installed plugin require updating that
+installation and starting a new session; editing this checkout does not update
+the installed cache or remove instructions already loaded into a conversation.
 
 Preparing configuration alone starts no model session:
 

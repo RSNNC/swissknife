@@ -23,6 +23,8 @@ spec.loader.exec_module(launcher)
 
 def hook(event, payload):
     env = dict(os.environ)
+    env.pop("PLUGIN_ROOT", None)
+    env["CLAUDE_PLUGIN_ROOT"] = str(ROOT / "plugin")
     for key in ("ANTHROPIC_DEFAULT_HAIKU_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL",
                 "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
                 "ANTHROPIC_BASE_URL"):

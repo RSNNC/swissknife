@@ -10,6 +10,23 @@ CLAUDE_ROLE = "vibe-next:research"
 CODEX_ROLE = "vibe_research"
 
 
+def resolve_runtime(requested):
+    """Prefer an explicit launcher choice, then the host's plugin identity."""
+    if requested != "auto":
+        return requested
+    # Codex sets PLUGIN_ROOT AND the CLAUDE_PLUGIN_ROOT compatibility alias.
+    # Testing only the latter misidentifies a Codex plugin as Claude Code.
+    if os.environ.get("PLUGIN_ROOT"):
+        return "codex"
+    if os.environ.get("CLAUDE_PLUGIN_ROOT"):
+        return "claude"
+    # Supports direct invocation from Codex outside a plugin hook. Plugin
+    # identity takes precedence over thread variables inherited from a parent.
+    if os.environ.get("CODEX_THREAD_ID"):
+        return "codex"
+    raise ValueError("Cannot identify hook host; pass --runtime claude or --runtime codex.")
+
+
 def routing_context(runtime):
     role = CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE
     family = "Haiku" if runtime == "claude" else "Luna"
@@ -129,7 +146,7 @@ def handle(data, runtime, event):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runtime", choices=["claude", "codex"], required=True)
+    parser.add_argument("--runtime", choices=["auto", "claude", "codex"], default="auto")
     parser.add_argument("--event", choices=["session", "prompt", "tool"], required=True)
     options = parser.parse_args()
     try:
@@ -141,7 +158,12 @@ def main():
             print("vibe-next: invalid research hook input", file=sys.stderr)
             return 2
         return 0
-    result = handle(data, options.runtime, options.event)
+    try:
+        runtime = resolve_runtime(options.runtime)
+    except ValueError as error:
+        print(f"vibe-next: {error}", file=sys.stderr)
+        return 2
+    result = handle(data, runtime, options.event)
     if result is not None:
         print(json.dumps(result))
     return 0

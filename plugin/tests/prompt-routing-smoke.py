@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Functional routing checks: actual hook output, no model calls or telemetry."""
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -13,10 +14,12 @@ from research_policy import routing_context
 
 
 def hook(runtime, data):
+    env = dict(os.environ)
+    env.pop("PLUGIN_ROOT", None)  # Exercise launcher/project skill paths here.
     result = subprocess.run([
         sys.executable, str(ROOT / "plugin" / "scripts" / "research_policy.py"),
         "--runtime", runtime, "--event", "prompt",
-    ], input=json.dumps(data), text=True, capture_output=True, check=True)
+    ], input=json.dumps(data), text=True, capture_output=True, check=True, env=env)
     return json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"] if result.stdout else ""
 
 
