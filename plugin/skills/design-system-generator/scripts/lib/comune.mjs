@@ -7,11 +7,14 @@ import {dirname, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 // ---------- Playwright ----------
+// require.resolve trova index.js, il file CommonJS: importato da qui, in Playwright 1.64 chromium, firefox e webkit
+// stanno solo in «default» (31/10/2026, prepara-motori.sh webkit si fermava su «executablePath» di undefined).
+const motori = m => (m.chromium ? m : m.default);
 export async function playwright() {
-  if (process.env.PLAYWRIGHT) return import(pathToFileURL(resolve(process.env.PLAYWRIGHT)).href);
+  if (process.env.PLAYWRIGHT) return motori(await import(pathToFileURL(resolve(process.env.PLAYWRIGHT)).href));
   try {
     const req = createRequire(resolve(process.cwd(), 'package.json'));
-    return import(pathToFileURL(req.resolve('playwright')).href);
+    return motori(await import(pathToFileURL(req.resolve('playwright')).href));
   } catch {
     console.error('Playwright non trovato. Lancia lo strumento dalla cartella del progetto che lo ha in node_modules, ' +
       'oppure indica il file con PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs');
@@ -72,8 +75,23 @@ export function pagina(p, errori) {
   // riconosce dall'indirizzo aperto, non da p.url(): WebKit scrive l'errore prima di aggiornarlo
   const aperte = new Set();
   p.on('request', r => { if (r.isNavigationRequest()) aperte.add(r.url()); });
-  p.on('console', m => { if (m.type() === 'error' && !(aperte.has(m.location()?.url) && /\b404\b/.test(m.text()))) errori.push(m.text()); });
+  p.on('console', m => {
+    if (m.type() !== 'error') return;
+    if (aperte.has(m.location()?.url) && /\b404\b/.test(m.text())) return;
+    if (p.__foto && /^Refused to apply a stylesheet/.test(m.text())) return;
+    errori.push(m.text());
+  });
+  const scatta = p.screenshot.bind(p);
+  p.screenshot = (...a) => inFoto(p, () => scatta(...a));
   return p;
+}
+// In WebKit ogni foto di Playwright mette un foglio di stile nella pagina, e una CSP senza 'unsafe-inline' lo rifiuta:
+// «Refused to apply a stylesheet…», anche con caret 'initial' (31/10/2026, su una pagina con la sola CSP; Chromium e
+// Firefox no). Il messaggio non dice da dove viene: si scarta solo mentre si fa una foto. p.screenshot passa già di
+// qui; le foto di un pezzo si avvolgono a mano: inFoto(p, () => p.locator(…).screenshot()).
+export async function inFoto(p, fatto) {
+  p.__foto = (p.__foto || 0) + 1;
+  try { return await fatto(); } finally { await new Promise(r => setTimeout(r, 150)); p.__foto--; }
 }
 // Prima di guardare: i caratteri caricati e due fotogrammi, così ciò che si è appena cambiato (con «dopo», o lo script
 // della pagina) è già disegnato. Guardando subito l'esame ha perso un testo che usciva dalla scheda (24/10, sul trust).

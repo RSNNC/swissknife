@@ -11,7 +11,7 @@
 //   che si spegne;
 // - copertura: 0.9 — al telefono ciò che va sopra copre al massimo quella quota dello schermo.
 // I pezzi sono quelli di «pezzi» in metodo.config.mjs. Uso: node scripts/sopra-qa.mjs [chromium|firefox|webkit] [filtro]
-import {config, url, filtra, avvia, tocco, pagina, assesta} from './lib/comune.mjs';
+import {config, url, filtra, avvia, tocco, pagina, assesta, inFoto} from './lib/comune.mjs';
 const c = await config();
 const [motore = 'chromium', filtro = ''] = process.argv.slice(2);
 const dietro = c.dietro ?? (c.profilo === 'progetto-a' ? 'filtro' : null);
@@ -42,7 +42,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) for (const pg of filtra(c.pagine
   await p.evaluate(() => { const d = document.createElement('dialog'); d.id = 'metodo-prova-sopra'; d.style.cssText = 'padding:32px;background:#fff;color:#000;border:0'; d.innerHTML = '<p>Prova</p><p>Prova</p>'; document.body.append(d); d.showModal(); });
   await p.waitForTimeout(800);
   const dopo = await fissi();
-  const foto = await p.locator('#metodo-prova-sopra').screenshot();
+  const foto = await inFoto(p, () => p.locator('#metodo-prova-sopra').screenshot());
   const pixel = await p.evaluate(async src => { const im = new Image(); im.src = src; await im.decode(); const k = document.createElement('canvas'); k.width = im.width; k.height = im.height; const g = k.getContext('2d'); g.drawImage(im, 0, 0); return [...g.getImageData(6, im.height >> 1, 1, 1).data].slice(0, 3); }, 'data:image/png;base64,' + foto.toString('base64'));
   if (dietro === 'filtro') {
     const s = await spentiTra(p, null);

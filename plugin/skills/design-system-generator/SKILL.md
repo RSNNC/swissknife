@@ -88,7 +88,7 @@ esteso, con gli errori che l'hanno fatta nascere, in `references/metodo.md`.
 6. **Provare su tutto, con la controprova.** Tre motori, i dispositivi del progetto (pieghevoli compresi), testo grande
    e zoom, gesti a metà, barra di scorrimento classica, tocco, movimento ridotto, destra a sinistra. Ogni prova nuova
    si fa fallire apposta. Ogni difetto trovato si cerca ovunque con un programma. Le simulazioni non sono telefoni veri:
-   dirlo.
+   dirlo. Le prove si vedono nel catalogo, non solo nelle cartelle (`references/catalogo.md`, sezione 16).
 7. **Mostrare, e chiedere bene.** Una cosa alla volta, in una finestra vera oltre alle foto, in parole semplici. I
    dubbi che cambiano il risultato si chiedono durante il lavoro, con la tua raccomandazione.
 8. **Dopo il sì: generalizzare.** La correzione approvata diventa regola del sistema (token e componenti, non la

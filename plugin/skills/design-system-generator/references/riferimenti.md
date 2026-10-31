@@ -1,0 +1,153 @@
+# Per chi si progetta, e da chi si impara
+
+Prima di questo file, la scheda del progetto ([progetto.md](progetto.md)): cosa fa, come, perché. Le persone e i
+riferimenti si scelgono a partire da lì, non dall'aspetto attuale del prodotto né da progetto-a.
+
+## 1. Le persone, con i livelli
+
+Un sistema che parla a tutti allo stesso modo non serve a nessuno: né a chi ha poca dimestichezza con il digitale, né
+al responsabile della privacy, né all'investitore. Quindi, prima di disegnare:
+
+**Le famiglie di persone.** Chi usa il prodotto e chi gli sta intorno: chi lo usa per lavoro, chi lo usa una volta, chi
+decide e compra, chi controlla (privacy, legale, IT, acquisti), chi vende, chi guarda da fuori (investitori, stampa).
+
+**Per ogni famiglia, i livelli**, costruiti dalle prove (documenti, codice, messaggi veri, decisioni), non inventati:
+- chi è (mestiere, età, competenza digitale, lingua), da che dispositivo, con quanta fretta;
+- quanto conosce già il prodotto (scopre, prova, usa ogni giorno, amministra);
+- cosa vuole, cosa misura, cosa teme, con frasi vere quando ci sono;
+- come gli si parla oggi, e cosa non funziona.
+Le lacune si dichiarano («nessun dato su …»).
+
+**Dove ci incontrano.** Ogni superficie (sito, vetrina, strumento di lavoro, documenti, messaggi, e-mail) con le
+persone che la guardano e lo scopo.
+
+**La stessa cosa detta a chi.** Una matrice: una riga per cosa da dire (che cosa fa il prodotto, chi decide, cosa
+succede ai dati, quanto costa), una colonna per persona, con il modo di dirla (corto o lungo, tecnico o semplice,
+subito o a richiesta, con quale prova).
+
+**I registri.** Le superfici di un prodotto non parlano tutte allo stesso modo. In progetto-a ne sono bastati due, con le
+stesse regole comuni; un altro progetto può averne di più (pratica personale, consultazione, amministrazione, racconto)
+e ricava i suoi valori dalla ricerca. La tabella di progetto-a, come esempio:
+
+| | Strumento di lavoro | Vetrina |
+|---|---|---|
+| Conta | il prossimo gesto | farsi capire da chi non conosce il prodotto |
+| Per schermata | poche cose, una in primo piano | un capitolo alla volta, con la prova dal vivo |
+| Titolo | piccolo e asciutto (o la domanda, se è una procedura) | grande, in due voci |
+| Movimento | rapido (100-250 ms) o espressivo per chi è alla prima volta | racconto (450-1000 ms), poi fermo |
+| Azione | il pulsante principale nel pannello, sotto il pollice | una, ferma in basso |
+
+**Ogni scelta di design dice per chi vale**: «vale per il candidato al primo CV, al telefono, per non avere paura di
+sbagliare». Una scelta senza questa riga è un gusto.
+
+## 2. Quali riferimenti: le categorie Webby e i vincitori
+
+1. **Chiedi prima alla persona** i suoi riferimenti (siti, app, premi) e cosa di una versione precedente si
+   avvicinava. Ogni riferimento indicato si usa, anche quello che non fa «wow».
+2. **Apri il catalogo ufficiale** (`webbyawards.com`, schede di `winners.webbyawards.com`) e usa l'edizione conclusa
+   più recente; i nomi delle categorie si leggono lì, non si inventano.
+3. **Scegli le categorie dai compiti del progetto**, per tre vie insieme: il settore o il problema affine, il
+   meccanismo affine (guidare un compito in pochi passi, confrontare dati, raccontare a chi non conosce il prodotto),
+   la competenza da studiare (navigazione, interazione, movimento, visualizzazione dei dati). Uno strumento di lavoro
+   impara da chi risolve un compito simile (le app), non dai siti vetrina. Scrivi per ogni categoria perché c'è e quale
+   parte del sistema deve informare. Le categorie e i vincitori di progetto-a non si riusano.
+4. **Verifica ogni vincitore**: categoria, edizione, riconoscimento (Webby o scelta del pubblico; una nomination non è
+   una vittoria) e il collegamento al prodotto premiato.
+5. **Apri il prodotto**, non la scheda del premio o il sito dell'agenzia. Quanti riferimenti servono lo dice la
+   copertura dei compiti, non un numero fisso; se una fonte non si può aprire, si dice e si cerca un altro vincitore per
+   lo stesso meccanismo. Una fonte non aperta non è una fonte analizzata.
+
+Le guide di piattaforma (Apple, Huawei, Tencent, Material) aiutano a capire o verificare un meccanismo; non
+sostituiscono i vincitori.
+
+## 3. I riferimenti: come si guardano
+
+**Prima la scheda del premio** (se il riferimento è un vincitore): cosa dice la giuria, per cosa ha vinto; se la
+scheda non lo dice, non si inventa.
+
+**Poi il sito, come lo usa una persona.** Chi arriva lì e cosa vuole fare; poi farlo davvero: un gesto, si guarda la foto, si
+decide il gesto dopo. Il percorso principale fino in fondo (fino al passo prima dell'invio: mai inviare moduli veri,
+comprare, iscriversi o lasciare dati veri). Poi le strade laterali: menu, indietro, ricominciare, cosa succede se
+sbagli, cosa c'è al passaggio del mouse, la versione da telefono.
+
+**Se il sito ferma lo strumento** (una verifica anti-bot, «Just a moment…», «Verify you are human»), si riapre con il
+browser con la finestra prima di dichiararlo non visitabile: spesso passa subito. Lo stesso vale per chi raccoglie le
+fonti senza browser (una ricerca che legge le pagine come testo): una pagina bloccata o disegnata da JavaScript non è
+una pagina senza contenuto.
+
+**I siti in 3D** (WebGL) si guardano con il browser con la finestra e la grafica in software
+(`--enable-unsafe-swiftshader`), lentamente; al massimo due insieme sulla stessa macchina.
+
+**Le app** si percorrono quando si può; altrimenti dalle schermate ufficiali dello store
+(`itunes.apple.com/lookup?id=…` → `screenshotUrls`), dalla scheda del premio, dall'eventuale video: si ricostruisce il
+percorso schermata per schermata, dicendo che viene dalle schermate e non è una prova interattiva.
+
+**Si scrive solo ciò che sta in una foto salvata** (o in una sequenza, o in una misura). Si distingue sempre ciò che
+si è visto, ciò che si è misurato, ciò che si è letto e ciò che si deduce. Ciò che non si è visto va in un elenco a
+parte, con il motivo.
+
+**Gli elenchi lunghi si dividono fra agenti in parallelo**, ognuno con il suo gruppo di riferimenti e queste istruzioni;
+chi coordina controlla le schede e porta un riepilogo solo.
+
+### Cosa si scrive per ogni riferimento
+
+1. **Scheda**: nome, categoria, indirizzo, modo (finestra o no, computer o telefono), cosa non si è visto e perché.
+2. **Per cosa ha vinto**, in pratica.
+3. **Chi lo usa e per fare cosa.**
+4. **Il percorso, passo per passo**: cosa vede, cosa fa, cosa succede dopo, con il rimando alla foto.
+5. **Come guida la persona**: quante cose chiede per schermata, dov'è la scelta principale, come sa dove si trova e
+   quanto manca, come torna indietro, come spiega (corto subito, lungo a richiesta?), che risposta dà a ogni azione,
+   cosa succede se sbagli o se non c'è niente, quanto si aspetta.
+6. **L'interfaccia al servizio del compito**: caratteri, colori, spazi, movimento, sempre legati a cosa fanno per la
+   persona («il viola compare solo su ciò che puoi toccare»), non un elenco di stile.
+7. **Cosa insegna**, persona per persona («chi deve … potrebbe …, come qui …»), e cosa **non** prendere e perché.
+8. **Il pubblico, con i livelli**, e come il sito parla in modo diverso a ognuno.
+9. **Esperienza e sensazioni**: i primi cinque secondi, il ritmo, chi ha il controllo, con che sensazione si esce, tre
+   aggettivi, il tono dei testi; perché quella sensazione serve a quel pubblico; che effetto farebbe a chi non è il
+   suo pubblico.
+10. **La scheda degli elementi**, confrontabile: una riga per elemento (da 8 a 20), con le colonne Famiglia ·
+    Elemento (con parole semplici: cosa si vede e come si comporta, non il nome di un componente) · Dove e quando ·
+    Cosa fa per la persona · Che sensazione dà · Foto.
+
+11. **Cosa serve al sistema**: per ogni sezione del catalogo che il riferimento informa (`catalogo.md`), gli stati
+    visti, le varianti, le misure e ciò che non si è potuto vedere.
+12. **Immagini in movimento, 3D, video, suono**, se ci sono: a cosa servono nel percorso, chi li controlla, cosa
+    succede se non si caricano. Un elenco di tecnologie non è questa analisi.
+
+Le **famiglie** sono sempre queste parole, perché poi si contano su tutti i riferimenti: `struttura`, `navigazione`,
+`forma`, `colore`, `tipografia`, `immagine`, `movimento`, `suono`, `testo`, `gesto`, `risposta`, `avanzamento`,
+`dati`, `fiducia`, `aiuto`.
+
+Domanda di controllo prima di chiudere un file: *se lo leggesse chi ha già bocciato quattro volte per superficialità,
+cosa direbbe?*
+
+### Le ricorrenze
+
+Alla fine un programma (o chi coordina) mette insieme le schede degli elementi e raggruppa le righe che descrivono **lo
+stesso meccanismo**, anche con stili diversi (l'anello che si consuma e l'arco da 0 a 100 sono la stessa idea). Un
+elemento che compare in molti riferimenti di categorie diverse è un segnale che funziona su pubblici diversi; uno
+solo è un gusto.
+
+### Lo storico: che cosa ricorre, anno per anno
+
+Le ricorrenze cambiano da un'edizione all'altra, quindi non si fissano qui: stanno nello storico (`storico/`), che tiene
+ogni edizione e la confronta con quelle prima, per 21 dimensioni (dall'impaginazione ai materiali, dai raggi alle
+parole). Prima di scegliere i riferimenti di un progetto si legge `storico/MAPPA.md`: le tendenze **evergreen** sono il
+punto di partenza più solido, quelle **dell'anno** si valutano per le persone del progetto, quelle **in uscita** si
+guardano con attenzione. Sono meccanismi, non stili: valgono con qualunque colore e carattere, e una ricorrenza non
+prova che un meccanismo funzioni, dice che lo usano in molti, su pubblici diversi.
+
+Nella ricerca del progetto le ricorrenze trovate si confrontano con la mappa (confermate, adattate, scartate con il
+motivo, nuove). Se la ricerca riguarda un'edizione che lo storico non ha ancora, o la completa, si aggiorna lo storico
+seguendo `storico/LEGGIMI.md`: gli id dello storico per i meccanismi già noti, id nuovi per quelli nuovi.
+
+## 4. Le misure del movimento
+
+Quando si definisce il movimento di un sistema nuovo, le durate e le curve si misurano sui riferimenti invece di
+sceglierle a sentimento: si aprono i siti, si scorre e si passa il mouse sui comandi, si registrano animazioni e
+transizioni in corso (durata, curva, ritardo, ripetizioni), ci si aggancia alle librerie che animano fotogramma per
+fotogramma (GSAP, Lenis), si riapre con «riduci il movimento» acceso, si calcolano le mediane sito per sito. Le scelte
+che non vengono da una misura si dichiarano come «scelta nostra, non misurata». Le mediane si confrontano fra gesti
+dello stesso tipo (un pulsante premuto, una pagina che cambia, un racconto): una mediana fra gesti diversi non dice
+niente. Le misure di progetto-a (25 siti, mediana 300 ms) sono in `presidi.md`, sezione 3: un esempio di risultato, non
+valori da riusare. Le misure di ogni edizione, con l'andamento negli anni, sono in `storico/MAPPA.md`, «Le misure».

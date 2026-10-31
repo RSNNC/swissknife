@@ -35,7 +35,7 @@ build/
 corpus/
 
 # Vendored prior-art clones for study (own git history, never ours to commit)
-references/
+/references/
 # Shared on-demand skill folders copied by the launcher.
 /.agents/skills/design-system-generator/
 # Photos of measured Webby winners: large, kept locally next to the measurements.

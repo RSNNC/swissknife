@@ -274,6 +274,7 @@ reader) that set the margins the map uses before calling anything a change.
 - [The trend history for 2024–2026 (0.40.0)](docs/UPDATE-0.40.0.md)
 - [Photo sheets checked against hand visits (0.40.1)](docs/UPDATE-0.40.1.md)
 - [Giant text measured instead of judged from photos (0.40.2)](docs/UPDATE-0.40.2.md)
+- [Skill references published, tests shown in the catalog (0.40.4)](docs/UPDATE-0.40.4.md)
 - [Refoundation decisions](docs/plans/REFOUNDATION-2026-10-12.md)
 - [Research model policy](docs/plans/RESEARCH-MODEL-POLICY-2026-10-12.md)
 - [Research evidence contract](docs/plans/RESEARCH-EVIDENCE-CONTRACT.md)
