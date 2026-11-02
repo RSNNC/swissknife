@@ -2,7 +2,7 @@
 // Gli strumenti devono trovare il difetto messo apposta, e le scelte di progetto-a non devono scattare fuori da progetto-a.
 // Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/profili-test.mjs
 // (senza PLAYWRIGHT si fanno solo le prove dei sorgenti, che non aprono un browser)
-import {mkdtempSync, writeFileSync, rmSync, readFileSync} from 'node:fs';
+import {mkdtempSync, writeFileSync, rmSync, readFileSync, readdirSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -95,6 +95,50 @@ try {
       spawnSync(process.execPath, [resolve(qui, 'misura-vincitori.mjs'), join(root, 'vincitori3.json'), join(root, 'misure3'), '--rifai'], {encoding: 'utf8', cwd: root, env: process.env});
       prova('misura-vincitori: bloccato senza finestra, si riprova con la finestra e lo dice', () => { const m = JSON.parse(readFileSync(join(root, 'misure3', 'antibot.json'), 'utf8')); assert.equal(m.computer.bloccato, null); assert.match(m.computer.riprova, /con la finestra/); assert.equal(m.computer.tipografia.h1 > 0, true); });
     } else console.log('nessuno schermo: saltata la prova del browser con la finestra');
+    // ---------- misura-movimento: valori noti, dagli eventi (anche i 90 ms), GSAP, a fotogrammi, «riduci il movimento» ----------
+    // Controprova: la pagina ferma non ha niente da misurare, e le stesse risposte guardate a intervalli (come la misura
+    // di prima) si perdono: la risposta da 90 ms finisce prima che la si guardi.
+    const lunga = '<section style="height:2400px"></section>';
+    pagina('mosso.html', `<style>a{display:inline-block;padding:10px;transition:color 90ms cubic-bezier(.4,0,.2,1)}a:hover{color:red}
+      .entra{animation:entra 400ms cubic-bezier(0,0,.2,1) both}@keyframes entra{from{opacity:0;transform:translateY(10px)}}.gira{animation:gira 2s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+      @media (prefers-reduced-motion: reduce){.entra,.gira{animation:none}}</style><h1 class="entra">Titolo</h1><div class="gira">*</div><a href="#a">Uno</a> <a href="#b">Due</a><div id="s"></div>${lunga}
+      <script>window.gsap={version:'3.prova',to(t,v){return v},timeline(){return{to(){return this}}}};
+      addEventListener('scroll',()=>{if(!window.f){window.f=1;gsap.to('.x',{duration:.8,ease:'expo.out',y:40,stagger:.08});}});
+      addEventListener('scroll',()=>{let k=0;const el=document.getElementById('s');const g=()=>{el.style.transform='translateY('+(k%7)+'px)';if(++k<12)requestAnimationFrame(g);};g();},{once:true});</script>`);
+    pagina('fermo.html', `<h1>Ferma</h1><p>Niente si muove.</p>${lunga}`);
+    writeFileSync(join(root, 'mossi.json'), JSON.stringify([{nome: 'mosso', url: base + 'mosso.html', attesa: 300}, {nome: 'fermo', url: base + 'fermo.html', attesa: 300}]));
+    const mm = spawnSync(process.execPath, [resolve(qui, 'misura-movimento.mjs'), join(root, 'mossi.json'), join(root, 'movimento'), '--rifai'], {encoding: 'utf8', cwd: root});
+    const mo = JSON.parse(readFileSync(join(root, 'movimento', 'mosso.json'), 'utf8')).computer, fe = JSON.parse(readFileSync(join(root, 'movimento', 'fermo.json'), 'utf8')).computer;
+    prova('misura-movimento: l\'arrivo con durata e curva, il passaggio da 90 ms, GSAP, ciò che cambia a ogni fotogramma', () => { assert.equal(mm.status, 0, mm.stderr);
+      const e = mo.arrivo.voci.find(v => v.prop === 'entra'); assert.equal(e?.durata, 400); assert.equal(e?.curva, 'cubic-bezier(0, 0, 0.2, 1)'); assert.ok(mo.arrivo.voci.some(v => v.ripetizioni === 'infinite'));
+      assert.ok(mo.passaggio.voci.some(v => v.prop === 'color' && v.durata === 90), JSON.stringify(mo.passaggio.voci));
+      assert.ok(mo.scorrimento.gsap.some(g => g.durata === 0.8 && g.curva === 'expo.out' && g.sfalsa === 0.08)); assert.ok(mo.scorrimento.fotogrammi.some(f => f.bersaglio === 'div#s'));
+      assert.equal(mo.ridotto.conPreferenza < mo.ridotto.senza, true); });
+    prova('misura-movimento: la pagina ferma non ha niente da misurare (controprova)', () => { for (const g of ['arrivo', 'scorrimento', 'passaggio']) assert.equal(fe[g].voci.length + fe[g].gsap.length + fe[g].fotogrammi.length, 0, g); });
+    prova('misura-movimento: guardando a intervalli, come prima, la risposta da 90 ms si perde (controprova)', () => {
+      const r = spawnSync(process.execPath, ['--input-type=module', '-e', `const pw = await import(${JSON.stringify(pathToFileURL(resolve(process.env.PLAYWRIGHT)).href)}); const m = pw.chromium ? pw : pw.default; const b = await m.chromium.launch(); const p = await b.newPage({viewport: {width: 1440, height: 900}}); await p.goto(${JSON.stringify(base + 'mosso.html')}); await p.waitForTimeout(500); let visti = 0; for (const s of await p.$$('a')) { await s.hover(); await p.waitForTimeout(120); visti += await p.evaluate(() => document.getAnimations().filter(a => a.transitionProperty === 'color').length); } console.log(visti); await b.close();`], {encoding: 'utf8'});
+      assert.equal(r.stdout.trim(), '0', r.stderr); });
+    prova('misura-movimento --riepilogo: mediane per gesto, curve, GSAP, «riduci il movimento»', () => { const r = spawnSync(process.execPath, [resolve(qui, 'misura-movimento.mjs'), '--riepilogo', join(root, 'movimento')], {encoding: 'utf8'}); assert.equal(r.status, 0, r.stderr);
+      const s = JSON.parse(readFileSync(join(root, 'movimento', 'riepilogo.json'), 'utf8')); assert.equal(s.gesti.arrivo.perSito.mosso, 400); assert.equal(s.gesti.passaggio.perSito.mosso, 90); assert.equal(s.curve['cubic-bezier(0, 0, 0.2, 1)'], 1);
+      assert.equal(s.gsap.siti, 1); assert.deepEqual(s.ridotto.rispetta, ['mosso']); assert.equal(s.continue, 1); });
+    // ---------- passo: un gesto alla volta, con che cosa si è mosso; il posto si libera ----------
+    pagina('passo.html', `<style>button{padding:12px 20px;font:16px sans-serif;transition:transform 90ms cubic-bezier(.34,1.56,.64,1)}button:hover{transform:scale(1.04)}
+      .scheda[data-apre]{animation:apre 420ms cubic-bezier(0,0,.2,1) both}@keyframes apre{from{opacity:0}}</style><h1>Prova</h1><button id="b">Apri la scheda</button><div class="scheda" hidden>Contenuto</div>
+      <script>b.onclick=()=>{const s=document.querySelector('.scheda');s.hidden=false;s.setAttribute('data-apre','')};</script>`);
+    const posti = join(root, 'posti'), foto = join(root, 'foto-passo');
+    const passo = (...a) => spawnSync(process.execPath, [resolve(qui, 'passo.mjs'), ...a], {encoding: 'utf8', cwd: root, env: {...process.env, METODO_POSTI: posti}, timeout: 120000});
+    const json = r => JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+    const posto = passo('prendi', 'leggero', 'prova').stdout.trim();
+    try {
+      passo(posto, 'avvia', 'desktop', foto);
+      const vai = json(passo(posto, 'vai', base + 'passo.html', '600')), muovi = json(passo(posto, 'muovi', '80', '108', '500')), clic = passo(posto, 'clic-testo', 'Apri la scheda', '600', '--fotogrammi=3,80');
+      prova('passo: la foto e i comandi in vista con le coordinate', () => { assert.ok(readdirSync(foto).some(f => /^001-vai\.jpg$/.test(f))); assert.ok(vai.comandi.some(c => /«Apri la scheda» @\d+,\d+/.test(c)), vai.comandi.join('|')); });
+      prova('passo: dopo il gesto dice che cosa si è mosso (il passaggio da 90 ms, l\'apertura da 420 ms) e fotografa la coreografia', () => {
+        assert.ok(muovi.movimento?.gruppi.some(g => g.prop === 'transform' && g.durata === 90), JSON.stringify(muovi.movimento));
+        assert.ok(json(clic).movimento?.gruppi.some(g => g.prop === 'apre' && g.durata === 420 && g.curva === 'cubic-bezier(0, 0, 0.2, 1)'));
+        assert.match(clic.stdout, /SEQUENZA 3 foto/); assert.ok(readdirSync(foto).some(f => /-seq-03\.jpg$/.test(f))); assert.ok(readdirSync(foto).some(f => /\.movimento\.json$/.test(f))); });
+    } finally { passo(posto, 'libera'); }
+    prova('passo: liberato il posto, il browser è chiuso e la cartella non c\'è più', () => { assert.equal(existsSync(join(posti, posto)), false); const ps = spawnSync('ps', ['-eo', 'args='], {encoding: 'utf8'}).stdout; assert.equal(ps.includes('--remote-debugging-port=9311') && ps.includes(posti), false); });
     pagina('finti-prima.html', `<style>.p{position:relative;display:inline-block;height:40px;padding:0 20px;line-height:40px}.p::before{content:"";position:absolute;inset:0;z-index:-1;background:#072929;border-radius:999px}</style><a class="p" href="#">Vero</a><p><span class="p">Finto</span></p>`);
     prova('pulsanti finti: riconosce l\'aspetto anche quando il fondo lo disegna ::before', () => { const r = finti('finti-prima.html', 'progetto'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Finto/); assert.doesNotMatch(r.stdout, /Vero/); });
   }

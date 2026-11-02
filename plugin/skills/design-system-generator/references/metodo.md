@@ -76,8 +76,12 @@ Dettagli in `references/riferimenti.md`.
   versione precedente si avvicinava.
 - Scegli le categorie Webby dai compiti del progetto e verifica i vincitori (`riferimenti.md`, sezione 2).
 - Ogni riferimento indicato si usa, anche quello che non fa «wow» (spesso insegna come si lavora).
-- Si percorre come una persona: un gesto, si guarda la foto, si decide il gesto dopo. Mai liste di clic scritte prima e
-  guardate dopo. Mai inviare moduli veri o lasciare dati veri.
+- Si percorre come una persona: un gesto, si guarda la foto, si decide il gesto dopo, con `scripts/passo.mjs` (il
+  browser resta aperto fra un gesto e l'altro; dopo ogni gesto dice che cosa si è mosso, con durata e curva; con
+  `--fotogrammi` fotografa la coreografia mentre succede). Mai liste di clic scritte prima e guardate dopo, né foto
+  automatiche al posto della visita. Mai inviare moduli veri o lasciare dati veri.
+- Il movimento si misura, non si guarda dalle foto: `scripts/misura-movimento.mjs` sui riferimenti, poi `--riepilogo`
+  (`riferimenti.md`, sezione 4).
 - I siti in 3D si guardano con la finestra e la grafica in software; «non visibile» non si scrive senza averci
   provato.
 - Le app: le schermate ufficiali dello store (`itunes.apple.com/lookup?id=…` → `screenshotUrls`) e la scheda del
@@ -104,6 +108,9 @@ siti di marketing («era ovvio che avresti dovuto visitare il sito vincitore»).
 **Fai.**
 - Parti dai meccanismi scelti e dai compiti della persona; per gli strumenti di lavoro prendi i riferimenti da chi
   risolve un compito simile (le app), non dai siti vetrina.
+- Parti dal repertorio (`repertorio.md`), non da zero: per ogni componente e schermata, famiglia per famiglia, ogni
+  meccanismo è adottato con i valori del progetto, adattato o «non serve» con il perché; il codice di `repertorio/` si
+  copia e si adatta, i ruoli prendono i valori misurati nella fase 3.
 - Tutti i valori nel file dei token; i componenti li consumano; la pagina fa solo impaginazione.
 - Ogni componente ha i suoi stati (fermo, passaggio, fuoco, premuto, spento, errore, attesa, vuoto), la sua entrata e
   la sua uscita, il suo riscontro.
@@ -117,7 +124,8 @@ sezione, ogni componente in tutti gli stati, ogni elemento con la sua scheda. Pr
 `catalogo.md`, «Quando è finito», con i numeri.
 
 **Errori.** Movimento e icone trattenuti «per mostrare prima la struttura»: «non ci sono perché volevi prima mostrarmi
-questo o perché li hai scartati?». Il colore del marchio usato fuori da logo e nome. Una pagina con testata, piede e
+questo o perché li hai scartati?». Un sistema corretto ma vuoto, costruito dalle sole correzioni senza il lavoro
+approvato: «nei design system che produci non c'è NULLA di quello che hai fatto su progetto-a» (31/10/2026). Il colore del marchio usato fuori da logo e nome. Una pagina con testata, piede e
 schede sue accanto a quelle del sistema («non sono sicuro tu abbia applicato nella sua interezza il design system»).
 Regole che nessuno potrebbe violare («giudica gli spazi dal compito»), al posto di regole vere: non guidano niente.
 

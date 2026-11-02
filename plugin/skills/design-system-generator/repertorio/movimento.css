@@ -1,0 +1,211 @@
+/* Il repertorio dei meccanismi, codice di riferimento (references/repertorio.md): come entrano ed escono le cose, come
+   rispondono ai gesti, come si muovono le icone, come si racconta, che cosa succede dietro ciò che va sopra.
+   Viene dal design system progetto-a (src/styles/components.css, 20-31/10/2026) senza il suo aspetto: qui ci sono solo
+   meccanismi. Tempi, curve, distanze e i pochi colori che servono (il fondo della scelta, l'azione) sono ruoli
+   (ruoli.css) che il progetto riempie con i suoi valori, misurati sui suoi riferimenti. Lo si copia nel progetto e si
+   adatta ai suoi componenti: i nomi delle classi sono quelli di movimento.mjs. */
+
+/* ---------- Entrare: una cosa nuova sale e compare, una volta ---------- */
+.entra { animation: entra var(--d-medio) var(--curva-entra) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(var(--sale)); } }
+/* Fra le pagine: la testata resta, il contenuto entra salendo. Solo «backwards»: finita l'entrata il contenuto non
+   resta trasformato, così le cose fisse che contiene restano fisse. */
+[data-pagina] { animation: entra var(--d-medio) var(--curva-entra) backwards; }
+[data-pagina][data-uscito] { opacity: 0; }
+
+/* ---------- Uscire: ogni cosa che entra ha la sua uscita ----------
+   L'uscita fa il percorso dell'entrata al contrario, più corta (--d-uscita) e accelerando (--curva-esce): chi chiude
+   vuole tornare subito a quello che faceva. La fa partire uscita() di movimento.mjs con data-uscita. Ogni componente
+   ha la sua forma; quella comune scende appena e svanisce. L'attributo ripetuto alza la precedenza sopra le
+   entrate dei singoli componenti (classe + attributo). */
+@keyframes esce-giu { to { opacity: 0; transform: translateY(var(--sale)); } }
+@keyframes chiude { to { opacity: 0; transform: translateY(var(--sale)) scale(.98); } }
+@keyframes velo-via { to { opacity: 0; } }
+@keyframes via-lato { to { opacity: 0; transform: translateX(var(--scivola)); } }
+@keyframes via-lato-rtl { to { opacity: 0; transform: translateX(calc(var(--scivola) * -1)); } }
+@keyframes sale-dal-basso { from { transform: translateY(100%); } }
+@keyframes scende { to { transform: translateY(100%); } }
+[data-uscita][data-uscita][data-uscita] { animation: esce-giu var(--d-uscita) var(--curva-esce) both; pointer-events: none; }
+
+/* La finestra: entra salendo appena con il velo, esce scendendo appena e il velo si schiarisce.
+   Al telefono (--stretto nel progetto: qui 40rem) è un foglio che sale dal basso e scende quando si chiude. */
+dialog.dialogo[open] { animation: apre var(--d-medio) var(--curva-entra) both; }
+dialog.dialogo::backdrop { background: var(--velo); }
+dialog.dialogo[open]::backdrop { animation: velo var(--d-medio) var(--curva) both; }
+@keyframes apre { from { opacity: 0; transform: translateY(var(--sale)) scale(.98); } }
+@keyframes velo { from { opacity: 0; } }
+dialog.dialogo[open][data-uscita] { animation: chiude var(--d-uscita) var(--curva-esce) both; }
+dialog.dialogo[open][data-uscita]::backdrop { animation: velo-via var(--d-uscita) var(--curva-esce) both; }
+@media (max-width: 40rem) {
+  dialog.dialogo { margin-block-end: 0; inline-size: 100%; max-inline-size: 100%; max-block-size: calc(100% * var(--copertura)); }
+  dialog.dialogo[open] { animation: sale-dal-basso var(--d-medio) var(--curva-racconto) both; }
+  dialog.dialogo[open][data-uscita] { animation: scende var(--d-uscita) var(--curva-esce) both; }
+}
+/* Il foglio di lato scivola via dal suo lato (da destra a sinistra al contrario) */
+dialog.foglio-lato[open] { animation: entra-lato var(--d-medio) var(--curva-entra) both; }
+@keyframes entra-lato { from { opacity: 0; transform: translateX(var(--scivola)); } }
+dialog.foglio-lato[open][data-uscita] { animation: via-lato var(--d-uscita) var(--curva-esce) both; }
+[dir="rtl"] dialog.foglio-lato[open][data-uscita] { animation-name: via-lato-rtl; }
+/* Il menu entra breve e svanisce scendendo appena */
+.menu:not([hidden]) { animation: entra var(--d-breve) var(--curva-entra) both; }
+.menu:not([hidden])[data-uscita] { animation: esce-giu var(--d-uscita) var(--curva-esce) both; }
+/* L'avviso sale; esce di lato. Una voce fatta esce dalla lista di lato: si vede che è sparita perché è fatta. */
+.avvisi { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 60; display: grid; gap: .5rem; justify-items: end; pointer-events: none; }
+.avviso { pointer-events: auto; animation: sale var(--d-medio) var(--curva-entra) both; }
+.avviso[data-uscita][data-uscita][data-uscita], [data-esce] { animation: via-lato var(--d-uscita) var(--curva-esce) both; }
+@keyframes sale { from { transform: translateY(100%); opacity: 0; } }
+
+/* ---------- Aprire scorrendo: la fisarmonica ---------- */
+.fisarmonica summary { cursor: pointer; list-style: none; }
+.fisarmonica summary::-webkit-details-marker { display: none; }
+.fisarmonica summary .iv-ruota { transition: transform var(--d-medio) var(--curva-molla); }
+.fisarmonica details[open] summary .iv-ruota { transform: rotate(45deg); transition-duration: var(--d-uscita); }
+.fisarmonica details[open] .risposta { animation: entra var(--d-medio) var(--curva-entra) both; }
+
+/* ---------- Scegliere: il segno della scelta scivola, il pannello arriva dal lato giusto ---------- */
+.schede, .segmenti { position: relative; isolation: isolate; }
+.segno-scelta { position: absolute; z-index: -1; top: 0; left: 0; inline-size: var(--segno-l, 0); block-size: var(--segno-a, 0); transform: translate(var(--segno-x, 0), var(--segno-y, 0)); border-radius: var(--raggio-scelta, 999px); background: var(--fondo-scelta); pointer-events: none; transition: transform var(--d-medio) var(--curva), inline-size var(--d-medio) var(--curva), block-size var(--d-medio) var(--curva); }
+.segno-scelta[data-fermo] { transition: none; }
+:is(.schede, .segmenti):has(> .segno-scelta:not([hidden])) > :is([aria-selected="true"], [aria-current="page"], [aria-checked="true"]) { background: transparent; }
+[data-scivola="avanti"] { animation: avanti var(--d-medio) var(--curva-entra) both; }
+[data-scivola="indietro"] { animation: indietro var(--d-medio) var(--curva-entra) both; }
+@keyframes avanti { from { opacity: 0; transform: translateX(var(--scivola)); } }
+@keyframes indietro { from { opacity: 0; transform: translateX(calc(var(--scivola) * -1)); } }
+[dir="rtl"] [data-scivola="avanti"] { animation-name: indietro; }
+[dir="rtl"] [data-scivola="indietro"] { animation-name: avanti; }
+/* La scelta si colora dal punto toccato */
+.pill-scelta { position: relative; isolation: isolate; overflow: hidden; }
+.pill-scelta::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--azione-velo); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path var(--d-medio) var(--curva-entra); }
+.pill-scelta[aria-pressed="true"]::before { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+
+/* ---------- Rispondere al gesto: ciò che tocchi reagisce subito ---------- */
+.premi { transition: transform var(--d-tocco) var(--curva-molla); }
+.premi:active:not(:disabled) { transform: scale(var(--premi)); }
+/* La spunta si disegna (prima il tratto corto, poi il lungo) e si cancella; il pallino cresce con un piccolo rimbalzo;
+   le cose piccole si stringono di più. Il disegno parte solo dopo un tocco (data-tocca). Con i colori forzati del
+   sistema operativo tornano quelle del browser. */
+.spunta { appearance: none; position: relative; display: inline-grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; margin: 0; border: 2px solid var(--linea-forte); border-radius: .25rem; background: transparent; transition: background var(--d-breve) var(--curva), border-color var(--d-breve) var(--curva), transform var(--d-tocco) var(--curva-molla); }
+.spunta:active:not(:disabled) { transform: scale(var(--premi-forte)); }
+.spunta:is(:checked, :indeterminate) { background: var(--azione); border-color: var(--azione); }
+.spunta[type="checkbox"]::before { content: ''; inline-size: 30%; block-size: 58%; border: solid var(--azione-su); border-width: 0 2px 2px 0; transform: translateY(-12%) rotate(45deg); clip-path: inset(100% 100% 0 0); }
+.spunta[type="checkbox"]:checked::before { clip-path: inset(0); }
+.spunta[type="checkbox"][data-tocca]:checked::before { animation: disegna-spunta var(--d-medio) var(--curva-entra) both; }
+.spunta[type="checkbox"][data-tocca]:not(:checked, :indeterminate)::before { animation: cancella-spunta var(--d-uscita) var(--curva-esce) both; }
+@keyframes disegna-spunta { 0% { clip-path: inset(100% 100% 0 0); } 40% { clip-path: inset(calc(100% - 2px) 0 0 0); } 100% { clip-path: inset(0); } }
+@keyframes cancella-spunta { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); } }
+.spunta[type="radio"] { border-radius: 50%; }
+.spunta[type="radio"]::before { content: ''; inline-size: 40%; block-size: 40%; border-radius: 50%; background: var(--azione-su); transform: scale(0); transition: transform var(--d-medio) var(--curva-molla); }
+.spunta[type="radio"]:checked::before { transform: none; }
+@media (forced-colors: active) { .spunta { appearance: auto; } .spunta::before { display: none; } }
+/* Ciò che è cambiato mentre non lo guardavi fa un piccolo salto, e il pulsante che riporta lì si accende un momento */
+[data-cambiato] { animation: pop var(--d-medio) var(--curva-molla); }
+@keyframes pop { 50% { transform: scale(1.25); } }
+/* Il tasto del gesto principale risponde prima di essere premuto: al passaggio le sue onde fanno un giro; alla prima
+   vista l'anello si allarga tre volte per dire «tienimi premuto» (data-insegna, si toglie al primo tocco); premuto si
+   gonfia e respira: è l'unico movimento continuo, e solo mentre il processo è in corso. */
+.tasto-vivo { position: relative; transition: transform var(--d-tocco) var(--curva-molla); }
+.tasto-vivo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--azione); opacity: 0; pointer-events: none; }
+.tasto-vivo[data-insegna]:not([aria-pressed="true"])::after { animation: ascolto var(--d-ascolto) var(--curva) 3; }
+.tasto-vivo[aria-pressed="true"] { transform: scale(1.06); }
+.tasto-vivo[aria-pressed="true"]::after { animation: ascolto var(--d-ascolto) var(--curva) infinite; }
+@keyframes ascolto { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
+
+/* ---------- Le icone vive: accennano il loro gesto al passaggio e col fuoco, una volta; il gesto intero quando
+   l'azione avviene. Le icone di stato non si muovono: compaiono con lo stato. ----------
+   Le parti dell'svg portano la classe del gesto: .iv-spinge (la freccia spinge), .iv-vola (parte e rientra),
+   .iv-squilla, .iv-matita, .iv-riga (le righe si scrivono, ognuna con --i), .iv-esce (verso l'alto a destra),
+   .iv-giu, .iv-indietro, .iv-ruota (chiudi), .iv-gira (ricomincia), .iv-traccia (si disegna), .iv-onda e .iv-punto
+   (processi). Il gesto intero: data-vola, data-squilla, data-scrive-foglio, data-gira, data-disegna sull'svg. */
+.iv * { transform-box: fill-box; transform-origin: center; }
+.iv-spinge, .iv-vola, .iv-esce, .iv-gira, .iv-giu, .iv-indietro, .iv-ruota { transition: transform var(--d-breve) var(--curva-molla); }
+:is(a, button, summary):is(:hover, :focus-visible) .iv-spinge { transform: translateX(var(--spinta)); }
+[dir="rtl"] :is(a, button, summary):is(:hover, :focus-visible) .iv-spinge { transform: translateX(calc(var(--spinta) * -1)); }
+:is(a, button, summary):is(:hover, :focus-visible) :is(.iv-vola, .iv-esce) { transform: translate(calc(var(--spinta) * .7), calc(var(--spinta) * -.7)); }
+:is(a, button, summary):is(:hover, :focus-visible) .iv-giu { transform: translateY(var(--spinta)); }
+:is(a, button, summary):is(:hover, :focus-visible) .iv-indietro { transform: translateX(calc(var(--spinta) * -1)); }
+:is(a, button, summary):is(:hover, :focus-visible) .iv-gira { transform: rotate(-35deg); }
+:is(a, button, summary):is(:hover, :focus-visible) .iv-ruota { transform: rotate(90deg); }
+:is(a, button, summary):is(:hover, :focus-visible) .iv-riga { animation: traccia var(--d-medio) var(--curva-entra) both; animation-delay: calc(var(--i, 0) * var(--d-sfalsa) * 2); }
+:is(a, button, summary):is(:hover, :focus-visible) .iv-squilla { animation: squilla var(--d-lungo) var(--curva) 1; }
+:is(a, button, summary):is(:hover, :focus-visible) .iv-matita { animation: matita var(--d-medio) var(--curva) 1; }
+.iv-traccia, .iv-riga { stroke-dasharray: 1; stroke-dashoffset: 0; }
+[data-disegna] .iv-traccia, .iv[data-disegna] .iv-traccia { animation: traccia var(--d-medio) var(--curva-entra) both; }
+[data-scrive-foglio] .iv-riga { animation: traccia var(--d-medio) var(--curva-entra) both; animation-delay: calc(var(--i, 0) * var(--d-sfalsa) * 2); }
+[data-vola] .iv-vola { animation: vola var(--d-lungo) var(--curva-esce) both; }
+[data-squilla] .iv-squilla { animation: squilla var(--d-lungo) var(--curva) both; }
+[data-gira] .iv-gira { animation: gira-indietro var(--d-lungo) var(--curva-racconto) both; }
+@keyframes traccia { from { stroke-dashoffset: 1; } }
+@keyframes vola { 45% { transform: translate(60%, -60%); opacity: 0; } 55% { transform: translate(-60%, 60%); opacity: 0; } }
+@keyframes squilla { 20% { transform: rotate(-14deg); } 40% { transform: rotate(11deg); } 60% { transform: rotate(-7deg); } 80% { transform: rotate(3deg); } }
+@keyframes matita { 30% { transform: rotate(-14deg) translateY(-6%); } 65% { transform: rotate(8deg); } }
+@keyframes gira-indietro { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+/* I processi in corso: le onde seguono la voce, i puntini dicono «sta scrivendo». Solo durante il processo. */
+.iv-onda { opacity: 0; }
+[aria-pressed="true"] > .iv .iv-onda, [data-ascolta] .iv-onda { animation: onda var(--d-ascolto) var(--curva) infinite; animation-delay: calc(var(--i, 0) * var(--d-medio)); }
+:is(a, button):is(:hover, :focus-visible):not([aria-pressed="true"]) > .iv .iv-onda { animation: onda var(--d-ascolto) var(--curva) 1; animation-delay: calc(var(--i, 0) * var(--d-medio)); }
+[data-scrive-ora] .iv-punto { animation: punto var(--d-ascolto) var(--curva) infinite; animation-delay: calc(var(--i, 0) * var(--d-medio)); }
+@keyframes onda { 0% { opacity: 0; transform: scaleY(.4); } 35% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scaleY(1.8); } }
+@keyframes punto { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-40%); } }
+
+/* ---------- Raccontare: coreografie, una volta ---------- */
+/* Cose che arrivano insieme arrivano una dopo l'altra (--i è il posto di ognuna) */
+.sfalsa > * { animation: entra var(--d-medio) var(--curva-entra) both; animation-delay: calc(var(--i, 0) * var(--d-sfalsa)); }
+/* La domanda arriva parola per parola (parolaPerParola() di movimento.mjs) */
+.parole > span { display: inline-block; animation: entra var(--d-breve) var(--curva-entra) both; animation-delay: calc(var(--i, 0) * var(--d-parola)); }
+/* Le righe arrivano una dopo l'altra mentre la macchina compila: si vede la cosa che si costruisce */
+[data-compila] > * { animation: entra var(--d-medio) var(--curva) both; animation-delay: calc(var(--i, 0) * var(--d-passo)); }
+/* Ciò che entra quando lo vedi, una volta (quandoVisto() mette data-visto); senza script si vede lo stesso */
+[data-entra] { opacity: 0; transform: translateY(var(--sale-racconto)); }
+[data-entra][data-visto] { opacity: 1; transform: none; transition: opacity var(--d-lungo) var(--curva-racconto), transform var(--d-lungo) var(--curva-racconto); transition-delay: calc(var(--i, 0) * var(--d-sfalsa) * 2); }
+.senza-js [data-entra] { opacity: 1; transform: none; }
+/* La frase che si accende parola per parola mentre scorri (frasiCheSiAccendono()) */
+[data-accende] > span { opacity: .22; transition: opacity var(--d-medio) var(--curva); }
+[data-accende] > span[data-acceso] { opacity: 1; }
+/* La parola grande del capitolo sale quando si vede */
+.copertina-capitolo[data-visto] .parola { animation: dalbasso var(--d-racconto) var(--curva-racconto) both; }
+@keyframes dalbasso { from { transform: translateY(30%); opacity: 0; } }
+/* La copertina del passo: il colore nuovo e il nome coprono la scena, si leggono, poi si aprono sulla domanda */
+.copertina { position: absolute; inset: 0; visibility: hidden; transform: translateY(100%); }
+.copertina[data-mostra] { visibility: visible; animation: copertina var(--d-copertina) var(--curva) both; }
+@keyframes copertina { 0% { transform: translateY(100%); } 22% { transform: none; } 78% { transform: none; } 100% { transform: translateY(-100%); } }
+
+/* ---------- Da un passo all'altro: ciò che resta sta fermo ---------- */
+.tappe > li { transition: opacity var(--d-lungo) var(--curva); }
+/* I pannelli che si alternano accanto al lavoro: cambiano solo le larghezze delle colonne (le colonne sono del progetto);
+   il pannello che si riapre compare quando la sua colonna è già larga */
+.alterna { transition: grid-template-columns var(--d-lungo) var(--curva-racconto); }
+:where(.alterna .alterna-primo, .alterna .alterna-secondo) > :where(:not([aria-hidden="true"])) { transition: opacity var(--d-medio) var(--curva-entra); }
+.alterna [data-apre] > :not([aria-hidden="true"]) { opacity: 0; }
+
+/* ---------- Ciò che va sopra e ciò che sta dietro ----------
+   Il foglio che sale dal basso lascia vedere la pagina di partenza (--copertura); il velo dietro, toccato, riporta lì. */
+.velo { position: absolute; inset: 0; background: var(--velo); opacity: 0; pointer-events: none; transition: opacity var(--d-medio) var(--curva); }
+.velo[data-acceso] { opacity: 1; pointer-events: auto; }
+.foglio-basso { position: absolute; inset-inline: 0; inset-block-end: 0; max-block-size: calc(100% * var(--copertura)); overflow: auto; transform: translateY(100%); visibility: hidden; transition: transform var(--d-medio) var(--curva), visibility 0s linear var(--d-medio); }
+.foglio-basso[data-aperto] { transform: none; visibility: visible; transition: transform var(--d-medio) var(--curva), visibility 0s; }
+/* Quello che resta dietro si spegne (una scelta del progetto: progetto-a sì; dietro: 'filtro' in metodo.config.mjs) e si
+   riaccende all'uscita. Si spengono i nipoti di body: le cose fisse stanno a quel livello, e un filtro su chi le
+   contiene le sposterebbe. La transizione del filtro ha precedenza zero (:where): chi ha una transizione sua la tiene
+   e ripete il filtro nella sua lista. */
+:where([data-dietro="spento"] body > :not(dialog, .avvisi) > :not(dialog), :has(> .velo) > :not(.velo)) { transition: filter var(--d-lungo) var(--curva); }
+[data-dietro="spento"]:has(dialog:modal:not([data-uscita])) body > :not(dialog, .avvisi) > :not(dialog) { filter: var(--spento); }
+:has(> .velo[data-acceso]) > :not(.velo, .foglio-basso) { filter: var(--spento); }
+
+/* ---------- I salti dentro la pagina scorrono (non lo scorrimento della persona) ---------- */
+@media (prefers-reduced-motion: no-preference) { :root { scroll-behavior: smooth; } }
+:root[data-movimento="ridotto"] { scroll-behavior: auto; }
+
+/* ---------- «Riduci il movimento»: tutto arriva subito, niente continua, niente si sposta ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: var(--d-nullo) !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: var(--d-nullo) !important; }
+  [data-entra] { opacity: 1; transform: none; }
+  [data-accende] > span { opacity: 1; }
+  :is(a, button, summary) :is(.iv-spinge, .iv-vola, .iv-esce, .iv-gira, .iv-giu, .iv-indietro, .iv-ruota) { transform: none !important; }
+  .tasto-vivo[aria-pressed="true"]::after { animation: none; opacity: 1; }
+}
+/* Lo stesso, scelto a mano con l'interruttore delle anteprime («Movimento: ridotto») */
+:root[data-movimento="ridotto"] *, :root[data-movimento="ridotto"] *::before, :root[data-movimento="ridotto"] *::after { animation-duration: var(--d-nullo) !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: var(--d-nullo) !important; }
+:root[data-movimento="ridotto"] [data-entra] { opacity: 1; transform: none; }
+:root[data-movimento="ridotto"] [data-accende] > span { opacity: 1; }
+:root[data-movimento="ridotto"] :is(a, button, summary) :is(.iv-spinge, .iv-vola, .iv-esce, .iv-gira, .iv-giu, .iv-indietro, .iv-ruota) { transform: none !important; }
+:root[data-movimento="ridotto"] .tasto-vivo[aria-pressed="true"]::after { animation: none; opacity: 1; }

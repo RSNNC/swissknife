@@ -14,7 +14,7 @@
 //      servono alla scheda degli elementi fatta dalle foto, storico/LEGGIMI.md)
 import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {avvia} from './lib/comune.mjs';
+import {avvia, chiudiConsenso} from './lib/comune.mjs';
 
 const args = process.argv.slice(2);
 const [elenco, fuori] = args.filter(a => !a.startsWith('--'));
@@ -130,17 +130,6 @@ const testiVisibili = () => [...document.querySelectorAll('h1,h2,h3,button,[role
   .filter(e => { const q = e.getBoundingClientRect(); return q.width && q.height && q.bottom > 0 && q.top < innerHeight; })
   .map(e => `${e.tagName.toLowerCase()}${e.matches('button,[role=button],a') ? ' (si tocca)' : ''}: ${e.innerText.trim().replace(/\s+/g, ' ').slice(0, 90)}`).filter(x => !x.endsWith(': ')).slice(0, 40).join('\n');
 
-// Le finestre dei cookie: si accettano, come farebbe una persona, perché altrimenti coprono la pagina in ogni foto e
-// in ogni misura. Si prova nella pagina e nei suoi riquadri (molte finestre stanno in un iframe).
-const ACCETTA = /^\s*(accept|accept all|accept all cookies|accept cookies|allow all|allow all cookies|allow cookies|agree|i agree|i accept|agree and close|ok|okay|got it|accetta|accetta tutto|accetta tutti|accetto|alle akzeptieren|akzeptieren|tout accepter|accepter|j'accepte|aceptar|aceptar todo|aceitar|aceitar todos)\s*$/i;
-async function chiudiConsenso(p) {
-  for (const f of p.frames()) {
-    const l = f.locator('button, [role=button], a, input[type=button], input[type=submit]').filter({hasText: ACCETTA});
-    const n = await l.count().catch(() => 0);
-    for (let k = 0; k < n; k++) { const e = l.nth(k); if (await e.isVisible().catch(() => false)) { const testo = (await e.innerText().catch(() => '')).trim(); await e.click({timeout: 3000}).catch(() => {}); await p.waitForTimeout(900); return testo; } }
-  }
-  return null;
-}
 // Le pagine che non sono il sito: verifiche anti-bot e controlli dell'età. Si segnano e restano fuori dai conteggi.
 const BLOCCO = /hrm\. the wayback machine has not archived|wayback machine has not archived that url|this url has been excluded from the wayback machine|verify you are human|performing security verification|checking your browser|just a moment\.\.\.|attention required|are you \d+ years of age|age verification|enter your (date of birth|birthday)/i;
 

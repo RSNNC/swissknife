@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<title>Il repertorio dei meccanismi: la prova</title>
+<link rel="stylesheet" href="ruoli.css">
+<link rel="stylesheet" href="movimento.css">
+<style>
+  /* L'aspetto di questa pagina è volutamente neutro: è una prova dei meccanismi, non una proposta grafica. */
+  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #1f1f1f; background: #f4f4f4; }
+  header, main > section { max-inline-size: 60rem; margin-inline: auto; padding: 1.5rem 1rem; }
+  header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  h1 { font-size: 1.5rem; margin: 0; } h2 { font-size: 1.125rem; margin: 0 0 .25rem; } p { margin: 0 0 .75rem; color: #555; }
+  section { border-block-start: 1px solid #ddd; }
+  button, .pill-scelta { font: inherit; padding: .5rem 1rem; border: 1px solid #8a8a8a; border-radius: 999px; background: #fff; color: inherit; cursor: pointer; display: inline-flex; gap: .5rem; align-items: center; }
+  .fila { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .iv { inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .scheda { background: #fff; border: 1px solid #ddd; border-radius: .75rem; padding: 1rem; }
+  dialog.dialogo { border: 0; border-radius: 1rem; padding: 1.25rem; inline-size: min(calc(100% - 2rem), 28rem); }
+  dialog.foglio-lato { margin: 0 0 0 auto; block-size: 100%; max-block-size: 100%; inline-size: min(100%, 22rem); border: 0; border-inline-start: 1px solid #ddd; padding: 1.25rem; }
+  .menu { margin: 0; padding: .25rem; list-style: none; background: #fff; border: 1px solid #ccc; border-radius: .5rem; min-inline-size: 10rem; }
+  .menu [role="menuitem"] { display: block; inline-size: 100%; text-align: start; border: 0; border-radius: .25rem; }
+  .avviso { display: flex; gap: .75rem; align-items: center; background: #1f1f1f; color: #fff; border-radius: .75rem; padding: .75rem 1rem; }
+  .avviso button { background: transparent; color: #fff; border-color: #777; }
+  .fisarmonica details { border-block-end: 1px solid #ddd; padding-block: .5rem; }
+  .fisarmonica summary { display: flex; justify-content: space-between; font-weight: 600; padding-block: .5rem; }
+  .schede { display: flex; gap: .25rem; padding: .25rem; background: #e8e8e8; border-radius: 999px; inline-size: fit-content; }
+  .schede > button { border: 0; background: transparent; }
+  .schede > [aria-selected="true"] { background: var(--fondo-scelta); }
+  .pannello { padding: 1rem 0; }
+  .tasto-vivo { border-radius: 50%; inline-size: 4rem; block-size: 4rem; justify-content: center; padding: 0; }
+  .tappe { display: flex; gap: .25rem; padding: 0; margin: 0 0 1rem; list-style: none; }
+  .tappe > li { flex: 1; block-size: .25rem; border-radius: 999px; background: #1f1f1f; opacity: .16; }
+  .tappe > li[data-fatta] { opacity: .55; } .tappe > li[aria-current="step"] { opacity: 1; }
+  .percorso { display: grid; gap: 1rem; } .percorso-scena { font-size: 1.25rem; font-weight: 600; } .percorso-corpo { min-block-size: 3rem; }
+  .palco { position: relative; overflow: hidden; block-size: 16rem; border-radius: .75rem; background: #fff; border: 1px solid #ddd; }
+  .palco > .scheda { margin: 1rem; }
+  .foglio-basso { background: #fff; border-radius: 1rem 1rem 0 0; padding: 1rem; box-shadow: 0 -1px 0 #ddd; }
+  .alterna { display: grid; grid-template-columns: 1fr 2fr 0fr; gap: .5rem; } .alterna[data-alterna="secondo"] { grid-template-columns: .25fr 2fr 1fr; }
+  .alterna > * { min-inline-size: 0; overflow: hidden; }
+  .racconto { display: grid; gap: 1rem; }
+  .copertina-capitolo { background: #e0e0e0; border-radius: 1rem; padding: 2rem 1rem; overflow: hidden; } .copertina-capitolo .parola { font-size: 3rem; font-weight: 700; display: block; }
+  [data-accende] { font-size: 1.5rem; font-weight: 600; }
+  .contenitore-copertina { position: relative; overflow: hidden; block-size: 6rem; border-radius: .75rem; background: #fff; border: 1px solid #ddd; }
+  .copertina { display: grid; place-items: center; background: #d6d6d6; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Il repertorio dei meccanismi</h1>
+  <div class="fila">
+    <label><input type="checkbox" id="dietro"> Dietro si spegne</label>
+    <button id="movimento" type="button">Movimento: pieno</button>
+  </div>
+</header>
+<main data-pagina>
+  <section id="sez-uscite">
+    <h2>Entrare e uscire</h2>
+    <p>Ogni cosa che entra ha la sua uscita, più corta e che accelera. Se si riapre mentre esce, l'uscita si ferma.</p>
+    <div class="fila">
+      <button id="apri-f1" type="button" data-apri-finestra="f1">Apri la finestra</button>
+      <button id="apri-f2" type="button">Apri il foglio di lato</button>
+      <button id="menu-b" type="button" aria-haspopup="menu" aria-controls="m1">Azioni <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-giu" d="M6 9l6 6 6-6"/></svg></button>
+      <button id="salva" type="button">Salva</button>
+      <button id="scambia" type="button">Al posto di</button>
+    </div>
+    <div class="scheda" id="vecchio" style="margin-block-start:1rem">La cosa di prima</div>
+    <div class="scheda" id="nuovo" hidden style="margin-block-start:1rem">La cosa nuova: è entrata dopo che l'altra è uscita</div>
+    <ul class="menu" id="m1" role="menu" hidden>
+      <li><button role="menuitem" type="button">Rinomina</button></li>
+      <li><button role="menuitem" type="button">Duplica</button></li>
+      <li><button role="menuitem" type="button">Archivia</button></li>
+    </ul>
+  </section>
+
+  <section id="sez-aperture">
+    <h2>Aprire scorrendo e scegliere</h2>
+    <p>La domanda si apre scorrendo e la riga sotto scende; aprendo l'altra dello stesso gruppo, la prima esce. Il segno della scelta scivola, il pannello arriva dal lato giusto.</p>
+    <div class="fisarmonica">
+      <details name="dom" id="d1"><summary>Che cosa succede ai miei dati? <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-ruota" d="M12 5v14M5 12h14"/></svg></summary><div class="risposta"><b>Restano tuoi.</b><p>La risposta lunga, a richiesta: dove stanno, per quanto, chi li vede.</p></div></details>
+      <details name="dom" id="d2"><summary>Quanto costa? <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-ruota" d="M12 5v14M5 12h14"/></svg></summary><div class="risposta"><b>Niente per provare.</b><p>Poi si paga per uso.</p></div></details>
+    </div>
+    <div class="schede" role="tablist" id="tabs" style="margin-block-start:1rem">
+      <button role="tab" type="button" id="t1" aria-selected="true" aria-controls="p1">Oggi</button>
+      <button role="tab" type="button" id="t2" aria-selected="false" aria-controls="p2">Questa settimana</button>
+      <button role="tab" type="button" id="t3" aria-selected="false" aria-controls="p3">Tutto</button>
+    </div>
+    <div class="pannello" id="p1">Tre cose da fare oggi.</div>
+    <div class="pannello" id="p2" hidden>Dodici cose questa settimana.</div>
+    <div class="pannello" id="p3" hidden>Tutto quello che c'è.</div>
+  </section>
+
+  <section id="sez-gesti">
+    <h2>Rispondere al gesto</h2>
+    <p>Ciò che tocchi reagisce subito. La spunta si disegna e si cancella; la scelta si colora dal punto toccato; il tasto del gesto principale risponde prima di essere premuto.</p>
+    <div class="fila">
+      <label><input class="spunta" type="checkbox" id="c1"> Ricordami</label>
+      <label><input class="spunta" type="checkbox" id="c2" checked> Già messa: non si ridisegna</label>
+      <label><input class="spunta" type="radio" name="r" id="r1"> Uno</label>
+      <label><input class="spunta" type="radio" name="r" id="r2"> Due</label>
+    </div>
+    <div class="fila" id="scelte" style="margin-block-start:1rem">
+      <button class="pill-scelta premi" type="button" aria-pressed="false">Al mattino <svg class="iv iv-spunta" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-traccia" pathLength="1" d="m4 12 5 5L20 6"/></svg></button>
+      <button class="pill-scelta premi" type="button" aria-pressed="false">Al pomeriggio <svg class="iv iv-spunta" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-traccia" pathLength="1" d="m4 12 5 5L20 6"/></svg></button>
+      <button class="tasto-vivo" id="voce" type="button" aria-pressed="false" data-insegna aria-label="Tieni premuto per parlare"><svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/><path class="iv-onda" style="--i:0" d="M3 9v4"/><path class="iv-onda" style="--i:1" d="M21 9v4"/></svg></button>
+      <span id="cambiato" class="scheda">3 nuove</span>
+    </div>
+  </section>
+
+  <section id="sez-icone">
+    <h2>Le icone vive</h2>
+    <p>Al passaggio e col fuoco accennano il loro gesto, una volta; il gesto intero quando l'azione avviene.</p>
+    <div class="fila" id="icone">
+      <button id="vai" type="button">Avanti <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-spinge" d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" data-gesto="data-vola">Manda <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-vola" d="M21 3 3 10l7 3 3 7z"/></svg></button>
+      <button type="button" data-gesto="data-squilla">Chiama <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-squilla" d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+      <button type="button" data-gesto="data-scrive-foglio">Prepara il foglio <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path class="iv-riga" pathLength="1" style="--i:0" d="M8 8h8"/><path class="iv-riga" pathLength="1" style="--i:1" d="M8 12h8"/><path class="iv-riga" pathLength="1" style="--i:2" d="M8 16h5"/></svg></button>
+      <button type="button">Modifica <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-matita" d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+      <a href="#sez-icone" data-senza-passaggio>Fuori dal sito <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 14v5H5V6h5"/><path class="iv-esce" d="M14 4h6v6M20 4l-9 9"/></svg></a>
+      <button type="button" data-gesto="data-gira">Ricomincia <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-gira" d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>
+      <button type="button" data-chiudi-prova>Chiudi <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-ruota" d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <span data-scrive-ora aria-label="Sta scrivendo"><svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><circle class="iv-punto" style="--i:0" cx="6" cy="12" r="1.5"/><circle class="iv-punto" style="--i:1" cx="12" cy="12" r="1.5"/><circle class="iv-punto" style="--i:2" cx="18" cy="12" r="1.5"/></svg></span>
+    </div>
+  </section>
+
+  <section id="sez-passaggi">
+    <h2>Da un passo all'altro non salta niente</h2>
+    <p>Le tappe in cima restano ferme e cambiano sul posto; la scena e il corpo del passo escono insieme ed entrano insieme. Se arriva un altro passo mentre escono, vale l'ultimo.</p>
+    <div class="percorso scheda" id="percorso">
+      <ol class="tappe" aria-label="Passo 1 di 3"><li aria-current="step"></li><li></li><li></li></ol>
+      <div class="percorso-scena" id="scena">Come ti chiami?</div>
+      <div class="percorso-corpo" id="corpo">Il nome che vuoi vedere nei messaggi.</div>
+      <div class="fila"><button id="passo-indietro" type="button">Indietro</button><button id="passo-avanti" type="button">Avanti</button></div>
+    </div>
+    <div class="fila" style="margin-block-start:1rem"><button id="vista-a" type="button">Vista A</button><button id="vista-b" type="button">Vista B</button></div>
+    <div class="scheda" id="vista" style="margin-block-start:.5rem">Vista A: la lista</div>
+    <div class="alterna scheda" id="alterna" style="margin-block-start:1rem">
+      <div class="alterna-primo"><div>Il primo pannello</div></div>
+      <div><div>Il lavoro, al centro</div></div>
+      <div class="alterna-secondo"><div>Il secondo pannello</div></div>
+    </div>
+    <div class="fila" style="margin-block-start:.5rem"><button id="alterna-b" type="button">Apri il secondo pannello</button></div>
+  </section>
+
+  <section id="sez-sopra">
+    <h2>Ciò che va sopra e ciò che sta dietro</h2>
+    <p>Il foglio che sale dal basso lascia in vista la pagina di partenza; toccarla riporta lì.</p>
+    <div class="palco" id="palco">
+      <div class="scheda">La pagina di partenza <button id="apri-basso" type="button">Apri il foglio</button></div>
+      <div class="velo" id="velo"></div>
+      <div class="foglio-basso" id="basso"><b>Il foglio</b><p>Tocca la pagina sopra per tornare lì.</p><button id="chiudi-basso" type="button">Fatto</button></div>
+    </div>
+  </section>
+
+  <section id="sez-racconto">
+    <h2>Raccontare, una volta</h2>
+    <p>Le cose arrivano una dopo l'altra; la domanda arriva parola per parola; le righe arrivano mentre la macchina compila; i numeri salgono quando si vedono.</p>
+    <div class="fila"><button id="arrivano" type="button">Fai arrivare</button><button id="copertina-b" type="button">Passo nuovo</button></div>
+    <div class="racconto" style="margin-block-start:1rem">
+      <ul class="sfalsa fila" id="sfalsa" style="list-style:none;padding:0"><li class="scheda" style="--i:0">Uno</li><li class="scheda" style="--i:1">Due</li><li class="scheda" style="--i:2">Tre</li><li class="scheda" style="--i:3">Quattro</li></ul>
+      <p id="domanda">In che zona cerchi lavoro, e da quando puoi cominciare?</p>
+      <dl class="scheda" id="compila"><dt style="--i:0">Nome</dt><dd style="--i:1">Ada</dd><dt style="--i:2">Zona</dt><dd style="--i:3">Milano</dd></dl>
+      <div class="contenitore-copertina"><div class="copertina" id="copertina">Passo 2 · Le lingue</div></div>
+      <p><b data-conta="128">128</b> persone hanno già provato.</p>
+      <div class="copertina-capitolo" data-osserva><span class="parola">Prova</span>non leggere</div>
+      <p data-accende>La frase si accende parola per parola mentre scorri, e resta accesa.</p>
+      <div class="scheda" data-entra style="--i:0">Entra quando la vedi</div>
+      <div class="scheda" data-entra style="--i:1">Anche questa, subito dopo</div>
+    </div>
+  </section>
+</main>
+
+<dialog class="dialogo" id="f1" aria-labelledby="f1-t">
+  <h2 id="f1-t">Archiviare la campagna?</h2>
+  <p>La campagna esce dall'elenco; i candidati restano e la ritrovi in «Archiviate».</p>
+  <div class="fila"><button id="f1-annulla" type="button" data-chiudi>Annulla</button><button id="f1-ok" type="button" data-chiudi>Archivia</button></div>
+</dialog>
+<dialog class="foglio-lato" id="f2" aria-labelledby="f2-t">
+  <h2 id="f2-t">Il dettaglio</h2>
+  <p>Accanto al lavoro, che resta acceso.</p>
+  <button id="f2-chiudi" type="button" data-chiudi>Chiudi <svg class="iv" viewBox="0 0 24 24" aria-hidden="true"><path class="iv-ruota" d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
+
+<script type="module">
+  import * as M from './movimento.mjs';
+  window.repertorio = M; // per le prove (scripts/repertorio-test.mjs)
+  const {$, $$} = M;
+  M.interruttoreMovimento($('#movimento'));
+  $('#dietro').addEventListener('change', e => { if (e.target.checked) document.documentElement.dataset.dietro = 'spento'; else delete document.documentElement.dataset.dietro; });
+  M.finestre(); M.menu(); M.fisarmoniche(); M.schede($('#tabs')); M.sceltaDalPunto(); M.misuraBarra();
+  $('#apri-f2').addEventListener('click', () => { M.annullaUscita($('#f2')); if (!$('#f2').open) $('#f2').show(); });
+  $('#salva').addEventListener('click', () => M.avvisa('Salvato', 'Lo ritrovi in Bozze. Fra un\'ora parte il promemoria.'));
+  $('#scambia').addEventListener('click', () => { const v = $('#vecchio'), n = $('#nuovo'); if (v.hidden) M.scambia(n, v); else M.scambia(v, n); });
+  for (const b of $$('#scelte .pill-scelta')) b.addEventListener('click', () => M.scegliIn($$('#scelte .pill-scelta'), b));
+  $('#voce').addEventListener('pointerdown', e => { e.currentTarget.removeAttribute('data-insegna'); e.currentTarget.setAttribute('aria-pressed', 'true'); });
+  for (const t of ['pointerup', 'pointerleave']) $('#voce').addEventListener(t, e => e.currentTarget.setAttribute('aria-pressed', 'false'));
+  for (const b of $$('#icone [data-gesto]')) b.addEventListener('click', () => M.riavvia(b.querySelector('svg'), b.dataset.gesto));
+  // il percorso a passi
+  const PASSI = [['Come ti chiami?', 'Il nome che vuoi vedere nei messaggi.'], ['Che lingue parli?', 'Scegli tutte quelle che usi al lavoro.'], ['Fatto', 'Ti scriviamo quando c\'è qualcosa per te.']];
+  let passo = 0;
+  const vaiAl = n => { passo = Math.max(0, Math.min(PASSI.length - 1, n)); M.segnaTappe($('#percorso .tappe'), passo, `Passo ${passo + 1} di ${PASSI.length}`); return M.cambiaPasso($('#percorso'), () => { $('#scena').textContent = PASSI[passo][0]; $('#corpo').textContent = PASSI[passo][1]; }); };
+  $('#percorso').classList.add('percorso');
+  $('#scena').classList.add('percorso-scena'); $('#corpo').classList.add('percorso-corpo');
+  $('#passo-avanti').addEventListener('click', () => vaiAl(passo + 1)); $('#passo-indietro').addEventListener('click', () => vaiAl(passo - 1));
+  window.vaiAlPasso = vaiAl;
+  $('#vista-a').addEventListener('click', () => M.cambiaVista($('#vista'), () => { $('#vista').textContent = 'Vista A: la lista'; }));
+  $('#vista-b').addEventListener('click', () => M.cambiaVista($('#vista'), () => { $('#vista').textContent = 'Vista B: il dettaglio'; }));
+  $('#alterna-b').addEventListener('click', () => { const c = $('#alterna'); M.alterna(c, c.getAttribute('data-alterna') === 'secondo' ? '' : 'secondo'); });
+  // il foglio dal basso
+  const apriBasso = si => { $('#velo').toggleAttribute('data-acceso', si); $('#basso').toggleAttribute('data-aperto', si); };
+  $('#apri-basso').addEventListener('click', () => apriBasso(true)); $('#chiudi-basso').addEventListener('click', () => apriBasso(false)); $('#velo').addEventListener('click', () => apriBasso(false));
+  // il racconto
+  M.parolaPerParola($('#domanda'));
+  $('#arrivano').addEventListener('click', () => { for (const el of [$('#sfalsa'), $('#domanda')]) { const c = el.className; el.className = ''; void el.offsetWidth; el.className = c; } M.riavvia($('#compila'), 'data-compila'); $('#cambiato').removeAttribute('data-cambiato'); void $('#cambiato').offsetWidth; $('#cambiato').setAttribute('data-cambiato', ''); });
+  $('#copertina-b').addEventListener('click', () => M.riavvia($('#copertina'), 'data-mostra'));
+  M.quandoVisto(); M.numeriCheSalgono(); M.frasiCheSiAccendono();
+  document.documentElement.dataset.pronta = '';
+</script>
+</body>
+</html>

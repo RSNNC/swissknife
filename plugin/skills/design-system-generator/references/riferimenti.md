@@ -70,6 +70,17 @@ decide il gesto dopo. Il percorso principale fino in fondo (fino al passo prima 
 comprare, iscriversi o lasciare dati veri). Poi le strade laterali: menu, indietro, ricominciare, cosa succede se
 sbagli, cosa c'è al passaggio del mouse, la versione da telefono.
 
+**Lo strumento è `scripts/passo.mjs`**: un browser che resta aperto fra un comando e l'altro, così il gesto dopo si
+decide guardando la foto di quello prima (a progetto-a la prima ricerca, fatta con clic scritti prima e foto guardate dopo,
+è stata bocciata: «hai copiato dei componenti un po' a caso… senza riflettere al tema UX e UI»). Si prende un posto
+(`prendi leggero|finestra <chi>`), si avvia (`avvia desktop|mobile <cartella>`), poi `vai`, `clic`, `clic-testo`,
+`muovi` (il passaggio del mouse), `tieni`, `scorri`, `trascina` (al telefono con il dito), `scrivi`, `tasto`,
+`indietro`; alla fine `libera`, sempre. Ogni comando salva la foto e stampa i comandi in vista con le coordinate della
+foto, e **che cosa si è mosso** con quel gesto: durata, ritardo, curva, che cosa cambia e dove, le animazioni GSAP, ciò
+che cambia a ogni fotogramma (salvato anche accanto alla foto). Con `--fotogrammi=8,80` fotografa la coreografia mentre
+succede: si guarda fotogramma per fotogramma che cosa esce, che cosa entra, che cosa resta fermo. Il movimento
+disegnato dentro un canvas (il 3D) non è nel DOM: lo dicono solo i fotogrammi.
+
 **Se il sito ferma lo strumento** (una verifica anti-bot, «Just a moment…», «Verify you are human»), si riapre con il
 browser con la finestra prima di dichiararlo non visitabile: spesso passa subito. Lo stesso vale per chi raccoglie le
 fonti senza browser (una ricerca che legge le pagine come testo): una pagina bloccata o disegnata da JavaScript non è
@@ -146,7 +157,13 @@ seguendo `storico/LEGGIMI.md`: gli id dello storico per i meccanismi già noti, 
 Quando si definisce il movimento di un sistema nuovo, le durate e le curve si misurano sui riferimenti invece di
 sceglierle a sentimento: si aprono i siti, si scorre e si passa il mouse sui comandi, si registrano animazioni e
 transizioni in corso (durata, curva, ritardo, ripetizioni), ci si aggancia alle librerie che animano fotogramma per
-fotogramma (GSAP, Lenis), si riapre con «riduci il movimento» acceso, si calcolano le mediane sito per sito. Le scelte
+fotogramma (GSAP, Lenis), si riapre con «riduci il movimento» acceso, si calcolano le mediane sito per sito.
+Lo fa `scripts/misura-movimento.mjs <siti.json> <cartella>` (con `--telefono` anche al telefono, con il dito); poi
+`--riepilogo <cartella>` dà, per l'arrivo, lo scorrimento e il passaggio, la mediana delle mediane e i quartili, le
+curve, che cosa si muove, gli sfalsamenti, GSAP, le animazioni continue e chi rispetta «riduci il movimento»: i numeri da
+cui i ruoli del repertorio (`repertorio.md`) prendono i valori del progetto. Annota dagli eventi del browser, quindi
+le risposte da 100 ms non si perdono (la misura di progetto-a guardava a intervalli e le perdeva). Non vede il movimento
+dentro un canvas, né per nome le librerie impacchettate (le loro animazioni sì: «a fotogrammi»). Le scelte
 che non vengono da una misura si dichiarano come «scelta nostra, non misurata». Le mediane si confrontano fra gesti
 dello stesso tipo (un pulsante premuto, una pagina che cambia, un racconto): una mediana fra gesti diversi non dice
 niente. Le misure di progetto-a (25 siti, mediana 300 ms) sono in `presidi.md`, sezione 3: un esempio di risultato, non

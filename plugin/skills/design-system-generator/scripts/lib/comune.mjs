@@ -211,3 +211,18 @@ export async function scorriTutta(p) {
   await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); });
   await p.waitForTimeout(400);
 }
+
+// ---------- Le finestre dei cookie ----------
+// Si accettano con il pulsante «accetta» (in più lingue), come farebbe una persona, perché altrimenti coprono la pagina
+// in ogni foto e in ogni misura. Si prova nella pagina e nei suoi riquadri (molte finestre stanno in un iframe); si
+// restituisce la scritta premuta, così il risultato dice che cosa è stato fatto. Lo usano misura-vincitori.mjs e
+// misura-movimento.mjs.
+export const ACCETTA = /^\s*(accept|accept all|accept all cookies|accept cookies|allow all|allow all cookies|allow cookies|agree|i agree|i accept|agree and close|ok|okay|got it|accetta|accetta tutto|accetta tutti|accetto|alle akzeptieren|akzeptieren|tout accepter|accepter|j'accepte|aceptar|aceptar todo|aceitar|aceitar todos)\s*$/i;
+export async function chiudiConsenso(p) {
+  for (const f of p.frames()) {
+    const l = f.locator('button, [role=button], a, input[type=button], input[type=submit]').filter({hasText: ACCETTA});
+    const n = await l.count().catch(() => 0);
+    for (let k = 0; k < n; k++) { const e = l.nth(k); if (await e.isVisible().catch(() => false)) { const testo = (await e.innerText().catch(() => '')).trim(); await e.click({timeout: 3000}).catch(() => {}); await p.waitForTimeout(900); return testo; } }
+  }
+  return null;
+}

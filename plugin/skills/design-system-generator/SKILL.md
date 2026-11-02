@@ -5,8 +5,9 @@ description: >-
   App) fino a un catalogo completo con lo stesso livello di dettaglio del sistema progetto-a: progetto e persone, vincitori
   Webby visitati davvero, token in una fonte sola, componenti in tutti gli stati, movimento, icone, ogni dispositivo,
   testo grande, prove con la controprova. Tiene lo storico delle tendenze dei vincitori anno per anno (che cosa è
-  evergreen, che cosa cambia, per impaginazione, colore, forme, movimento, tecnologie, parole e altro). Porta il metodo
-  e i presidi nati dalle correzioni, non l'aspetto di progetto-a.
+  evergreen, che cosa cambia, per impaginazione, colore, forme, movimento, tecnologie, parole e altro). Porta il metodo,
+  i presidi nati dalle correzioni e il repertorio dei meccanismi con il codice (entrate e uscite, risposte ai gesti,
+  icone vive), non i valori di progetto-a.
   Usala anche per il lavoro di ogni giorno sulle interfacce, pure senza la parola «design»: «sistema l'impaginazione»,
   «aggiungi un popup», «controlla su tutti i device», «manca l'animazione», «rendilo più elegante», UI, UX, CSS,
   responsive, visual QA.
@@ -20,7 +21,7 @@ progetto-a, portato da quattro direzioni bocciate a «il lavoro fatto sul design
 
 ## Cosa porta e cosa no
 
-La skill porta quattro cose, e una no:
+La skill porta cinque cose, e una no:
 
 1. **Il metodo**: come si capisce il progetto e le sue persone, come si studiano i riferimenti, come si costruisce, si
    guarda, si prova, si mostra, e come una correzione diventa regola.
@@ -28,11 +29,17 @@ La skill porta quattro cose, e una no:
    elemento (`references/catalogo.md`). Il livello di dettaglio di progetto-a è la misura.
 3. **I presidi**: i principi nati dalle correzioni, ognuno con come l'ha risolto progetto-a e come si verifica
    (`references/presidi.md`). Il principio vale ovunque; la soluzione di progetto-a è un esempio da confrontare.
-4. **Lo storico delle tendenze** dei vincitori Webby, edizione per edizione, con che cosa è evergreen, stabile, dell'anno
+4. **Il repertorio dei meccanismi**: il lavoro approvato di progetto-a, non solo le sue correzioni. Come entrano ed escono
+   le cose, come rispondono ai gesti, le icone vive, i passaggi, il racconto, ciò che va sopra, «riduci il movimento»,
+   ognuno con che cosa fa per la persona e la sua prova (`references/repertorio.md`), e il codice di riferimento da
+   copiare nel progetto (`repertorio/`: `movimento.mjs`, `movimento.css`, i ruoli in `ruoli.css`, la prova viva in
+   `prova.html`).
+5. **Lo storico delle tendenze** dei vincitori Webby, edizione per edizione, con che cosa è evergreen, stabile, dell'anno
    o in uscita in ogni dimensione (`storico/`). Le tendenze di un anno non diventano regole fisse.
-5. **Non si porta l'aspetto di progetto-a**: colori, carattere, forme, tempi e composizioni sono del progetto e nascono
-   dalla sua ricerca e dalle decisioni del suo proprietario. Il profilo di progetto-a è in `references/profilo-progetto-a.md` e vale
-   solo nei progetti progetto-a.
+6. **Non si portano i valori di progetto-a**: colori, carattere, durate e curve esatte, forme e composizioni sono del
+   progetto e nascono dalla sua ricerca e dalle decisioni del suo proprietario. Il confine (Davide, 31/10/2026): i
+   meccanismi si portano, i valori no. Il profilo di progetto-a è in `references/profilo-progetto-a.md` e vale solo nei progetti
+   progetto-a.
 
 Le regole del progetto (`AGENTS.md`, `CLAUDE.md`, memoria, decisioni scritte) vengono prima. Una decisione del
 proprietario (un carattere, un logo, una regola di accessibilità, un canale) è un vincolo da citare nel catalogo, non
@@ -44,7 +51,8 @@ un'«eredità» da rimettere in discussione per sembrare nuovi.
   `references/metodo.md` e si tiene aperto `references/catalogo.md` dall'inizio: il catalogo si scrive mentre si
   costruisce.
 - **Lavorare su un'interfaccia che ha già il suo sistema** (una pagina, un popup, un difetto, una prova): si leggono le
-  regole e il catalogo del progetto, poi `references/presidi.md`; si costruisce sul sistema, si guarda, si prova, e se
+  regole e il catalogo del progetto, poi `references/presidi.md` e, per ciò che entra, esce, si muove o risponde a un
+  gesto, `references/repertorio.md`; si costruisce sul sistema, si guarda, si prova, e se
   la correzione approvata è una regola nuova si porta nel sistema (fase 8). Non serve rifare la ricerca.
 
 ## Dove leggere cosa
@@ -54,6 +62,7 @@ un'«eredità» da rimettere in discussione per sembrare nuovi.
 | Sempre, all'inizio di un lavoro su interfacce | questo file, poi `references/presidi.md` |
 | Prima di creare o rifare un sistema | `references/progetto.md` (cosa fa il progetto, come, perché), `references/metodo.md` (le fasi), `references/riferimenti.md` (persone, vincitori Webby, ricorrenze, misure del movimento) |
 | Per sapere che cosa ricorre fra i vincitori, che cosa è evergreen e che cosa cambia di anno in anno | `storico/MAPPA.md`; per aggiornarlo con un'edizione nuova, `storico/LEGGIMI.md` |
+| Prima di costruire un componente o una schermata: entrate e uscite, gesti, icone, passaggi, racconto | `references/repertorio.md`; il codice in `repertorio/` si copia nel progetto, non si legge tutto |
 | Per sapere quando il sistema è finito | `references/catalogo.md` (sezioni, stati, scheda di un elemento, controllo finale) |
 | Prima di provare, o quando qualcosa «non si vede» nelle prove | `references/prove.md` e gli strumenti in `scripts/` |
 | Prima di scrivere testi visibili | `references/scrittura.md` |
@@ -76,11 +85,13 @@ esteso, con gli errori che l'hanno fatta nascere, in `references/metodo.md`.
 2. **Per chi, dove, per cosa.** Le persone con i loro livelli, le superfici, la tabella «la stessa cosa detta a chi».
    Ogni scelta dice per chi vale; una scelta senza questa riga è un gusto.
 3. **Riferimenti visitati davvero.** Categorie Webby scelte dai compiti del progetto, vincitori verificati e aperti,
-   percorsi come li fa una persona, un gesto alla volta, schede degli elementi, ricorrenze contate, movimento misurato. Si prende il
+   percorsi come li fa una persona, un gesto alla volta (`passo.mjs`), schede degli elementi, ricorrenze contate,
+   movimento misurato (`misura-movimento.mjs`). Si prende il
    meccanismo, non il componente. Si parte dalla mappa dello storico (`storico/MAPPA.md`): che cosa è evergreen, che
    cosa è dell'anno, che cosa sta uscendo; ciò che la ricerca trova su un'edizione nuova aggiorna lo storico.
-4. **Costruire sul sistema.** Una fonte sola di valori; componenti con tutti gli stati, l'entrata e l'uscita; il
-   movimento tarato per persona; il testo che regge l'ingrandimento; schermate vere delle persone. Il catalogo cresce
+4. **Costruire sul sistema.** Si parte dal repertorio, meccanismo per meccanismo: adottato, adattato o «non serve» con
+   il perché. Una fonte sola di valori; componenti con tutti gli stati, l'entrata e l'uscita; il movimento tarato per
+   persona; il testo che regge l'ingrandimento; schermate vere delle persone. Il catalogo cresce
    insieme, scheda per scheda.
 5. **Guardare, e giudicare con severità.** Foto a grandezza vera a ogni misura, guardate tutte; due passate, da
    grafico e da lettore; gesti provati cliccando. Domanda severa: *se me lo presentasse un altro, lo boccerei?* Si punta
@@ -151,12 +162,16 @@ cose da escludere, pezzi della pagina, gesti, e le scelte del progetto: `dietro`
 | `foto.mjs` | foto schermata per schermata a ogni misura, per guardarle a grandezza vera |
 | `mostra.mjs` | apre finestre vere (computer e telefono) sullo schermo di chi guarda |
 | `controlla-sorgenti.mjs` | valori solo nei token, caratteri dai token, nessun `font-size` a mano, la riga `text-scale` in ogni pagina; i vincoli estetici del progetto se dichiarati |
+| `passo.mjs` | la visita con i gesti: un browser che resta aperto, un gesto alla volta, la foto e i comandi in vista con le coordinate, e dopo ogni gesto che cosa si è mosso (durata, curva, GSAP, a fotogrammi); `--fotogrammi` fotografa la coreografia mentre succede |
+| `misura-movimento.mjs` | come si muovono i riferimenti, sempre con gli stessi tre gesti (arrivo, scorrimento, passaggio del mouse): ogni movimento con durata, ritardo, curva e che cosa cambia, GSAP e Lenis, ciò che cambia a ogni fotogramma, «riduci il movimento»; `--riepilogo` dà le mediane e le curve da cui il progetto prende i suoi valori |
 | `misura-vincitori.mjs` | misura i vincitori di un'edizione sempre allo stesso modo, al computer e al telefono: forme, colore, materiali, tipografia (anche il testo breve più grande, per il testo gigante), dimensioni, impaginazione, movimento, tecnologie, icone; con `--foto` salva anche le foto e i testi per la scheda |
 | `fogli-foto.mjs`, `strisce-copie.mjs` | dalle foto di `misura-vincitori.mjs --foto`: i fogli di ogni sito per compilare la scheda, e le strisce per guardare le copie d'archivio una per una prima di contarle |
 | `storico.mjs` | lo storico delle tendenze: `controlla` le edizioni, `mappa` scrive `storico/MAPPA.md`, `aggrega` trasforma le misure dei siti in tendenze e misure di un'edizione, `meccanismi` e `conta-schede` servono alla scheda dalle foto |
-| `storico-test.mjs` | controprove dello storico (16): aggiunta, confermata, in crescita, in calo, aggiornata, cambiata, scomparsa, rinominata, evergreen solo dopo tre edizioni, il margine di 12 punti, le misure piccole e dentro la metà centrale, la finestra delle copie d'archivio, le schede senza niente da giudicare |
-| `profili-test.mjs` | controprove degli strumenti (23): le scelte di progetto-a non scattano fuori da progetto-a; la fonte unica, il ritorno com'era, le traduzioni, la misura dei vincitori sì |
+| `storico-test.mjs` | controprove dello storico (17): aggiunta, confermata, in crescita, in calo, aggiornata, cambiata, scomparsa, rinominata, evergreen solo dopo tre edizioni, il margine di 12 punti, le misure piccole e dentro la metà centrale, la finestra delle copie d'archivio, le schede senza niente da giudicare |
+| `repertorio-test.mjs` | il repertorio in tre motori, a metà gesto e dopo (uscite, riaperture, fisarmoniche, il segno della scelta, le spunte, le icone vive, i passaggi, ciò che sta dietro, «riduci il movimento»), e la controprova su sei copie guastate apposta |
+| `profili-test.mjs` | controprove degli strumenti (30): le scelte di progetto-a non scattano fuori da progetto-a; la fonte unica, il ritorno com'era, le traduzioni, la misura dei vincitori sì; la misura del movimento (anche la risposta da 90 ms che a intervalli si perde) e la visita un gesto alla volta |
 | `lib/comune.mjs`, `prepara-motori.sh`, `risolvi-deb.py` | avviare Chromium, Firefox e WebKit, anche senza permessi di amministratore |
+| `lib/movimento.mjs` | il registratore del movimento che usano `passo.mjs` e `misura-movimento.mjs`: annota dagli eventi del browser, da `Element.animate`, da GSAP e da ciò che cambia a ogni fotogramma |
 | `dispositivi.mjs`, `config.esempio.mjs` | l'elenco dei quindici dispositivi; il modello della configurazione del progetto |
 
 ## Le trappole note

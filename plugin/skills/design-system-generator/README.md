@@ -3,8 +3,9 @@
 Si chiamava `metodo-progetto-a` fino al 25/10/2026: il nome è cambiato perché la skill vale per ogni progetto.
 
 Il metodo per creare, rifare e curare il design system di qualunque progetto, fino a un catalogo con il livello di
-dettaglio del sistema progetto-a (direzione «Persone», ottobre 2026). Porta il metodo, il traguardo e i presidi nati dalle
-correzioni; non porta l'aspetto di progetto-a.
+dettaglio del sistema progetto-a (direzione «Persone», ottobre 2026). Porta il metodo, il traguardo, i presidi nati dalle
+correzioni e, dal 31/10/2026, il repertorio dei meccanismi approvati con il codice di riferimento; non porta i valori di
+progetto-a (colori, carattere, durate e curve esatte, forme). Il confine: i meccanismi si portano, i valori no.
 
 ## Cosa c'è
 
@@ -15,13 +16,15 @@ correzioni; non porta l'aspetto di progetto-a.
 | `references/presidi.md` | ogni presidio su tre livelli: il principio, come l'ha risolto progetto-a (con le parole e la data), la verifica |
 | `references/progetto.md` | la scheda del progetto: cosa fa, come, perché, prima di ogni scelta visiva |
 | `references/metodo.md` | le fasi per esteso, con gli errori che le hanno fatte nascere |
+| `references/repertorio.md` | il repertorio dei meccanismi: entrare e uscire, aprire e scegliere, rispondere al gesto, le icone vive, i passaggi, il racconto, i processi in corso, ciò che va sopra, «riduci il movimento»; ognuno con che cosa fa per la persona, se si interrompe, la prova, da dove viene; e ciò che il repertorio non ha ancora |
+| `repertorio/` | il codice di riferimento da copiare nel progetto: `movimento.mjs`, `movimento.css`, i ruoli segnaposto in `ruoli.css`, e `prova.html` con ogni meccanismo vivo e l'interruttore del movimento |
 | `references/riferimenti.md` | persone e livelli, la scelta dei vincitori Webby, come si visitano, come si contano le ricorrenze, le misure del movimento |
 | `storico/` | lo storico delle tendenze dei vincitori Webby, edizione per edizione: `LEGGIMI.md` (regole e procedura annuale), `dimensioni.json`, `edizioni/AAAA.json`, `MAPPA.md` (generata: evergreen, stabili, dell'anno, in uscita) |
 | `references/prove.md` | il banco di prova: tre motori (anche senza permessi), quindici dispositivi, ogni prova, la controprova |
 | `references/collaborazione.md` | come si chiede, si riferisce, si usa git con chi decide |
 | `references/scrittura.md` | i testi che si vedono |
 | `references/profilo-progetto-a.md` | il profilo progetto-a: marchio, carattere, colori, persone, superfici; vale solo nei progetti progetto-a |
-| `scripts/` | gli strumenti di prova (Playwright, nessuna dipendenza nuova), la misura dei vincitori e lo storico (`misura-vincitori.mjs`, `storico.mjs`), le controprove (`profili-test.mjs`, `storico-test.mjs`) |
+| `scripts/` | gli strumenti di prova (Playwright, nessuna dipendenza nuova), la visita un gesto alla volta (`passo.mjs`), la misura del movimento (`misura-movimento.mjs`), la misura dei vincitori e lo storico (`misura-vincitori.mjs`, `storico.mjs`), le controprove (`profili-test.mjs`, `repertorio-test.mjs`, `storico-test.mjs`) |
 | `evals/` | casi di prova della skill, su progetti che non sono progetto-a |
 
 ## Dove vive e come si usa
@@ -61,9 +64,11 @@ trovi i difetti: si rilancia dopo ogni modifica agli strumenti.
 La qualità di progetto-a è venuta dai dettagli corretti uno per uno e poi resi regola. Quando in un progetto una correzione
 approvata diventa regola, la soluzione resta nel catalogo di quel progetto; se ne nasce un **principio** valido anche
 altrove, si aggiunge a `references/presidi.md` con il progetto, la frase che l'ha fatta nascere, la data, il perché e la
-verifica (sezione 10). Uno strumento nuovo va in `scripts/` con la sua controprova in `profili-test.mjs`.
+verifica (sezione 10). Un meccanismo approvato che vale anche altrove va nel repertorio (`references/repertorio.md`,
+«Come cresce»): la scheda, il codice senza i valori del progetto, una sezione in `repertorio/prova.html`, una prova con
+la controprova in `repertorio-test.mjs`. Uno strumento nuovo va in `scripts/` con la sua controprova in `profili-test.mjs`.
 
 Una regola che nessuno potrebbe violare non si aggiunge: è quello che ha svuotato la skill il 24/10 (`references/metodo.md`,
 «Da dove viene»).
 
-La skill porta il metodo e i presidi; il giudizio finale resta di chi guarda il risultato.
+La skill porta il metodo, i presidi e il repertorio; il giudizio finale resta di chi guarda il risultato.

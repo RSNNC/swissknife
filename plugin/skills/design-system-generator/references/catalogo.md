@@ -39,7 +39,7 @@ sezione assente senza motivo è un buco, non una scelta.
 | 8 | **Pezzi di ogni sito** | Il salto al contenuto, il marchio con il nome del posto, la testata, il piede | `.marca`, `.testata-sito`, `.piede-sito` |
 | 9 | **Componenti del dominio** | Quelli nati per una superficie del prodotto e utili altrove | lo stato dei servizi: cartello, storia giorno per giorno, incidente, verifiche, righe da aprire |
 | 10 | **Testo grande e zoom** | Le regole e la prova: la stessa schermata al 100, 150, 200% | la webapp al telefono a tre ingrandimenti |
-| 11 | **Movimento** | Gli scopi, le regole, la tabella del ritmo per persona, le durate e le curve da vedere muoversi, l'interruttore del movimento ridotto | sette piste (tocco, strumento, passaggio, arrivo, racconto, preso, uscita) e quattro ritmi per persona |
+| 11 | **Movimento** | Gli scopi, le regole, la tabella del ritmo per persona, le durate e le curve da vedere muoversi (con da dove vengono: la misura dei riferimenti o «scelta nostra»), il repertorio meccanismo per meccanismo (adottato, adattato, «non serve» e per chi; `repertorio.md`), l'interruttore del movimento ridotto | sette piste (tocco, strumento, passaggio, arrivo, racconto, preso, uscita) e quattro ritmi per persona |
 | 12 | **Icone** | Il disegno (griglia, tratto, angoli); tutte le icone; quelle vive con il significato del gesto | 79 icone, 15 vive |
 | 13 | **Interazioni** | Premere, scegliere, i numeri che cambiano, da provare | «Premi», «Scegli», «Aggiungi uno» |
 | 14 | **Da dove viene** | I collegamenti alle prove: persone, analisi dei riferimenti, ricorrenze, misure, decisioni con le date, requisiti accantonati | otto documenti |
