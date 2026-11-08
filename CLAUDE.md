@@ -1,132 +1,145 @@
-# CLAUDE.md — VIBE NEXT project context
+# CLAUDE.md — Vibe Next
 
-**For Claude Code working in this repo: read this first.**
+Questo file comanda per tutto il repository, anche per Codex (`AGENTS.md` rimanda qui). Le decisioni
+datate sono dell'utente e prevalgono su note storiche, piani e memorie incompatibili.
 
-Release and installation workflow: [RELEASING](docs/RELEASING.md). Before an authorized publication of runtime changes, use `tools/release.py prepare` to advance both manifests and add notes, then verify Actions and the GitHub Release after pushing. The `stable` distribution branch is advanced by CI only; all authored commits stay on `main`.
+## Identità e direzione (decisione dell'8/11/2026)
 
-Latest shared decisions and verified installation state: [VIBE NEXT 0.42.3](docs/UPDATE-0.42.3.md). Read this first for design agnosticism, host-specific model routing, releases and automatic updates; it supersedes incompatible historical notes.
-
-Current decisions and install/update commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.38.0.md); the design system skill added in [0.39.0](docs/UPDATE-0.39.0.md).
-Shared Claude/Codex hook correction, Explain behavior and activation: [0.40.3](docs/UPDATE-0.40.3.md).
-This shared note supersedes historical plans and local memories for deployment.
-
-## Identità e direzione del progetto (decisione dell'utente, 8/11/2026)
-
-- **Oggi Reasonance non c'entra con vibe-next.** Il lavoro di Reasonance (aggiornamenti
-  propri, schermate, routing delle sue API) non va nelle issue, nei documenti o nei piani
-  di vibe-next, né le cose di vibe-next vanno spostate su Reasonance. Un progetto che usa il
-  plugin (per esempio il workspace REASONANCE) resta un utente come gli altri.
-- **In futuro** vibe-next diventerà uno degli add-on di Reasonance (il termine è da
-  confermare: addon, perk o plugin) e **resterà installabile da solo** come plugin delle CLI:
-  Claude Code, Codex e altre future.
+- **Oggi Reasonance non c'entra con vibe-next.** Il lavoro di Reasonance (aggiornamenti propri,
+  schermate, routing delle sue API) non va nelle issue, nei documenti o nei piani di vibe-next, né le
+  cose di vibe-next vanno spostate su Reasonance. Un progetto che usa il plugin (per esempio il
+  workspace REASONANCE) è un utente come gli altri.
+- **In futuro** vibe-next diventerà uno degli **add-on** di Reasonance e **resterà installabile da
+  solo** come plugin delle CLI: Claude Code, Codex e altre future.
 - **Nuovo nome**: `reasonance-sidekick` o `reasonance-wingman`, da decidere insieme
   ([#80](https://github.com/org-j/vibe-next/issues/80)).
-- **Organizzazione e licenza**: il repository va portato sotto l'organizzazione GitHub RSNNC,
-  legata a SANSEVIERIA OÜ (come legarla è da decidere), con la stessa licenza dei progetti
-  SANSEVIERIA, la SANSEVIERIA License 1.0, applicata con la procedura aziendale
+- **Organizzazione e licenza**: il repository passerà all'organizzazione GitHub RSNNC, legata a
+  SANSEVIERIA OÜ (come legarla è da decidere), con la licenza dei progetti SANSEVIERIA, la
+  SANSEVIERIA License 1.0, applicata con la procedura aziendale
   ([#81](https://github.com/org-j/vibe-next/issues/81)). Fino ad allora vale l'attuale `LICENSE`.
-- Nuovo nome, trasferimento e licenza si eseguono insieme all'utente, con una sola migrazione
-  delle installazioni: cambiano id del plugin e registrazioni del marketplace, e la licenza è un
-  atto legale. Questa decisione supera il piano storico «reasonance-framework» (luglio 2026).
+- Nuovo nome, trasferimento e licenza si fanno insieme all'utente, con una sola migrazione delle
+  installazioni: cambiano id del plugin e registrazioni del marketplace, e la licenza è un atto legale.
+  Questa decisione supera il piano storico «reasonance-framework» (luglio 2026).
 
-## What this repo is
+## Che cosa fa il plugin
 
-**Research-first plugin, v0.38.0 refoundation.** Information research requested
-anywhere in a user prompt must be delegated to the research role: latest Haiku
-on Claude Code, latest Luna on Codex. Independent parallel research uses the
-same role and model policy. The main agent retains judgment and the final answer.
+Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugin/`). Componenti attivi:
 
-User decision of 2026-10-12: this feature is required, without telemetry,
-benchmarks or an experiment to decide whether to keep it. This instruction
-supersedes the historical default-off/value-study gate for research. The
-methodology and historical findings remain useful for other components.
+- **Ricerca delegata** (decisione del 12/10/2026, obbligatoria, senza esperimenti per decidere se
+  tenerla). La raccolta di informazioni richiesta in qualunque punto di un prompt va al ruolo di
+  ricerca: latest Haiku in Claude Code (`vibe-next:research`), latest Luna in Codex
+  (`vibe_research`). Le ricerche ampie ricevono incarichi e query distinti sullo stesso ruolo. Ogni URL
+  trovato viene aperto, oppure registrato come lacuna di accesso; il ruolo restituisce l'inventario
+  completo per URL più una sintesi. Il giudizio e la risposta finale restano all'agente principale.
+- **Instradamento dei prompt.** `plugin/scripts/prompt_signals.py` riconosce in locale, in italiano e
+  in inglese, le richieste di ricerca, di chiarimento e di lavoro su interfacce e design, saltando nomi
+  di file, citazioni e negazioni. L'hook `UserPromptSubmit` inietta solo le istruzioni pertinenti; i
+  prompt normali restano silenziosi. `SessionStart` (Claude) e il blocco generato in `AGENTS.md`
+  (Codex) coprono le altre formulazioni. Riconoscere i segnali noti è deterministico; capire le
+  formulazioni nuove, pianificare query, delegare e spiegare restano lavoro del modello.
+- **Spiegazioni**: le richieste di chiarimento caricano `vibe-explain` e insegnano definizioni e
+  prerequisiti della risposta precedente.
+- **Design system** (`plugin/skills/design-system-generator`, decisione del 25/10/2026 sull'attivazione).
+  Agnostico rispetto a marchi, stili e soluzioni di altri progetti: nessuna estetica ereditata, neppure
+  come opzione ([dettaglio](docs/DESIGN-SYSTEM-AGNOSTICO.md)). Ogni sito di riferimento si analizza da
+  solo (21 dimensioni, peculiarità, motion in dettaglio); il catalogo copre tutti i dispositivi previsti.
+  Le visite usano prima Chrome MCP o un browser interattivo equivalente; `passo.mjs` dà posti con
+  segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione
+  proprietaria finisce. Le regole per worker in parallelo sono in `references/browser.md` ed
+  `esecuzione.md`; il coordinatore ha `sorveglia.mjs` e `modello-effettivo.mjs`.
+- **Ruoli e modelli per attività** (fonte unica `plugin/skills/design-system-generator/routing.json`):
 
-## Hard rules (do not violate)
+  | Attività | Codex | Claude Code |
+  |---|---|---|
+  | Raccolta delle fonti | Luna latest | Haiku latest |
+  | Visite, analisi visiva e motion, visual QA | GPT-6.1 Terra | Sonnet |
+  | Sintesi, progettazione, codice, verifiche | GPT-6.1 Sol | Sonnet |
+  | Problema irrisolto, con evidenze | GPT-6 Astra | Opus |
 
-These are carried over from v1 METHODOLOGY (`docs/METHODOLOGY.md`). They survived the v1 closure because they are methodological, not technical:
+  È una politica operativa per contenere il costo, non una parità dimostrata. Fable è escluso.
+  L'escalation non è automatica; il modello principale resta quello scelto dall'utente. Ruoli, modelli
+  o strumenti mancanti si dichiarano, senza sostituzioni silenziose. I worker non creano altri agenti,
+  non cancellano file, non usano comandi che chiedono conferma né lavori in background da aspettare.
+- **Permessi in modalità bypass** (decisione dell'8/11/2026: valutare, non negare a prescindere).
+  `plugin/scripts/permission_review.py` (hook `PermissionRequest`) fa giudicare ogni richiesta rimasta,
+  dell'agente principale o di un worker, a un revisore Sonnet senza strumenti, sul compito della
+  sessione: consentita se serve allo scopo e resta nel suo perimetro, negata con un'alternativa sicura
+  altrimenti; se la revisione fallisce, negata. Nelle altre modalità decide l'utente; Codex invariato.
+  `permissions.denyInsteadOfPrompting` non si usa: nega soltanto, e in tutte le modalità.
+- **Controllo di accettazione** facoltativo: `.vibe-next/check.cmd` (o `.claude/done-gate.cmd`).
+  Allo Stop principale gira il controllo dichiarato; un fallimento chiede una correzione, un secondo
+  fallimento chiude con un esito visibile; un esito positivo non riapre la conversazione.
+- **Launcher**: `python3 tools/vibe.py claude` o `python3 tools/vibe.py codex`, con la CLI pubblicata
+  corrente; per Codex legge il catalogo nativo dei modelli e prepara i ruoli.
+- **Git**: solo su richiesta, con `python3 tools/git-status.py [--fetch]`.
 
-- **Default-OFF for undecided components**. Research delegation is explicitly required by the user.
-- **Worth-Analysis 7-punti** before D4. Can kill by reasoning alone.
-- **RHETORIC-GUARD**: the user disagreeing is not proof they're right. Verify with evidence before conceding. Equally: do not concede to defend the project either.
-- **Verify-not-assume (Filter-6)**: never trust vendor source for a runtime claim; runtime is the arbiter.
-- **No speculative automation for undecided components**. The user explicitly
-  authorized hybrid prompt routing: local signals are deterministic; semantic
-  interpretation, query planning and explanations remain model work.
-- **Flag-don't-fix**: out of scope → flag and ASK, never silently fix.
-- **Single-maintainer**: linear semantic commits on `main`, no feature branches / PR. Push is a separate explicit step.
-- **No-risk-hedging**: the design eliminates risk, doesn't mention it as escape clause.
+Esclusi per decisione dell'utente (13/10/2026): telemetria ed esportazioni verso GitHub (non
+reintrodurre raccolta di eventi), memoria o passaggi di consegne automatici, auto-pull dei repository
+dei progetti. I componenti rimossi o archiviati (rilevatori, model-router, planner/executor, stale-edit,
+vecchio done-gate) stanno in `docs/archive/components-2026-10-13/`, fuori dal plugin.
 
-## Current implementation
+## Come si lavora
 
-- Hybrid prompt routing: `plugin/scripts/prompt_signals.py` recognizes common
-  Italian/English research and clarification requests locally. UserPromptSubmit
-  injects only the relevant turn instructions. Ordinary prompts are silent.
-- Broad/worldwide research receives distinct briefs and queries on the research
-  role, with requested geographic coverage and concurrency within runtime limits.
-- Every unique search-result URL is opened for data extraction or recorded as
-  an explicit access gap. Return a complete per-URL inventory plus a synthesis;
-  do not save context by omitting discovered URLs.
-- Clarification hooks load the shared `vibe-explain` body directly and target the
-  previous assistant reply. Teach unfamiliar definitions and prerequisites.
-  Native skill selection is a fallback, not required for recognized signals.
-  No always-loaded explanation body, extra explanation agent or format detector.
-- Design skill routing (user decision 2026-10-25): the same matcher recognizes
-  interface/design work in Italian and English (UI, UX, layout, popup, components,
-  motion, design system…), skipping file names, quotes and negations, and injects
-  the instruction to load `design-system-generator` (Claude: Skill tool; Codex:
-  `.agents/skills/design-system-generator/SKILL.md`). The model judges relevance.
-- Claude SessionStart and Codex AGENTS.md carry a short fallback for other wording.
-  Recognizing known signals is deterministic; understanding arbitrary wording,
-  planning queries, spawning agents and writing explanations remain model work.
+**Sviluppo, ricerca e qualità della soluzione**
+- Prima di scegliere o implementare, cerca lo stato dell'arte nelle fonti ufficiali, mai a memoria
+  (con il ruolo di ricerca, secondo la regola sopra).
+- Il risultato deve essere il migliore per tecnologia, modalità ed efficienza, non «funziona e basta».
+- La prima idea non è necessariamente la migliore: almeno due alternative, smonta la preferita, poi
+  conferma con una motivazione.
+- Tutto ciò che ha un'interfaccia è conforme al 100% a WCAG AAA, all'ultima versione, per quanto possibile.
 
-- Permission prompts in bypass mode (user decision 2026-11-08): not a blanket
-  deny. `plugin/scripts/permission_review.py` (PermissionRequest) has a tool-less
-  Sonnet reviewer judge each prompt against the task in the transcript and allow
-  it if it serves the task within scope, or deny with a safer alternative; a
-  failed review denies, so no prompt waits. Other modes stay with the user;
-  Codex is untouched. `denyInsteadOfPrompting` only denies, in every mode: unused.
-- Claude plugin hooks: `plugin/hooks/hooks.json`. Research policy:
-  `plugin/scripts/research_policy.py`; role: `plugin/agents/research.md`.
-- Launch through `python3 tools/vibe.py claude` or `python3 tools/vibe.py codex`.
-  The launcher uses the current published CLI. Codex reads its native model
-  catalog before launch and generates the researcher configuration for Luna.
-- Research is mandatory once requested, including inside mixed tasks. The local
-  matcher covers common signals; the coordinator rule covers other wording.
-- Explanation/read-honesty/claim/rhetoric detectors, old model-router, old
-  model-guard, research-sweep and heartbeat dashboard have been removed.
-- Planner/executor, stale-edit, old auto-pull and old done-gate are archived under
-  `docs/archive/components-2026-10-13/`, outside native plugin discovery.
-- Acceptance is opt-in through `.vibe-next/check.cmd`, with a legacy
-  `.claude/done-gate.cmd` fallback. Main Stop runs the declared check regardless
-  of editing tool. Failure requests one correction; unresolved retry stops with
-  a visible failure result. Passing never triggers another model continuation.
-- Git inspection is explicit: `python3 tools/git-status.py [--fetch]`. No startup
-  fetch or Git menu. Additional automatic project memory/handoff is excluded
-  by user decision (2026-10-13); use task-specific manual notes only when needed.
-- All plugin telemetry and GitHub exports were removed on user request
-  (2026-10-13). Do not reintroduce event collection or exports. Research does
-  not start reviewer processes.
+**Spiega prima di costruire**
+- Prima di sviluppare qualunque cosa spiega bene che cosa e perché proprio adesso, e aspetta il via.
+- Sfida lo scope: gli opzionali si rinviano, non si costruiscono di default.
+- Per un componente nuovo, l'analisi di valore a 7 punti di `docs/METHODOLOGY.md` può bocciarlo già con il
+  ragionamento, prima di costruirlo.
+- Fuori perimetro: segnala e chiedi, non correggere in silenzio.
 
-## Carry-over from v1 (DO read before building)
+**Verifica**
+- Verifica a runtime, non presumere: il comportamento reale decide, non le fonti del fornitore. Un
+  componente nuovo e non deciso resta spento finché l'utente non lo decide; niente automazioni
+  speculative.
+- Test iterativi end-to-end e «come utente»: far girare davvero, non solo unit test o typecheck, e
+  iterare fino al verde.
+- Ogni modifica di interfaccia: test end-to-end funzionali, simulazione dell'utente, test estetici e
+  visivi, test di UX e test WCAG AAA, e vanno visti (con la finestra: video e foto degli stati chiave;
+  dove non si può, foto di tutte le schermate, analizzate). I comandi di avvio dei server per le prove
+  li esegue l'AI.
+- Un bug si corregge alla causa, valutando gli impatti sull'intera codebase, non nell'ultimo miglio.
+- Il disaccordo dell'utente non è una prova: verifica prima di concedere. Né si concede per difendere
+  il progetto. Il progetto elimina i rischi, non li cita come clausola di salvezza.
 
-- `docs/METHODOLOGY.md` — full carry-over. §4 *dominio di validità* + §4b.bis *5 confound* are the load-bearing additions.
-- `docs/FINDINGS-v1.md` — what worked (§2 knowledge-novel-as-text) and what didn't (§5 trail including the v1 hook bilancio: 7 false-positive / 1 catch in session 6 dogfood).
-- `docs/GLOSSARY.md` — terms.
-- `docs/CC-BASELINE.md` — hook contract at v1 close. Verify at runtime if relying on it.
+**Commit e rilascio**
+- A verde (test, lint e formattazione, prove dal vivo viste) → commit → fase successiva.
+- Un solo manutentore: commit semantici e lineari su `main`, niente rami di funzionalità né PR. Il push
+  è un passo esplicito, solo su autorizzazione.
+- Le modifiche al runtime (`plugin/`, `codex/`, `tools/vibe.py`, `tools/update.py`, marketplace)
+  richiedono una nuova versione: `python3 tools/release.py prepare <versione> --notes <file>` aggiorna
+  i due manifest e aggiunge `docs/releases/v<versione>.md`; `python3 tools/release.py check` controlla.
+- Ogni push su `main` fa girare la CI; con i controlli verdi pubblica tag e GitHub Release, poi avanza
+  il ramo `stable`, che le installazioni seguono. `stable` lo muove solo la CI.
+- Dopo il push verifica Actions, Release, `stable` e l'installazione effettiva prima di dichiarare
+  completato il rilascio ([RELEASING](docs/RELEASING.md)).
 
-## NOT carry-over from v1 (deliberately abandoned)
+## Installazione e aggiornamenti
 
-- The always-on quality-layer hypothesis (5+ HEADROOM-NULL).
-- Skill-as-procedure-recipe (Pezzo 6 v1+v2 NOT-VALIDATED).
-- Any specific hook script that was D4-PASSED on synthetic corpus but had live-dogfood evidence of net-friction (see v1 FINDINGS §5).
-- The 1:1 mapping "design → D4 banco → ship" — replaced by "design → live dogfood instrument → wait for data → triage with user → maybe ship".
+```bash
+python3 tools/update.py claude --enable-auto
+python3 tools/update.py codex --enable-auto --prepare /percorso/del/progetto
+python3 tools/update.py <claude|codex> --status
+```
 
-## Historical evidence
+Claude Code usa l'aggiornamento automatico nativo del marketplace; Codex aggiorna all'avvio delle
+sessioni tramite il gestore nativo e rinnova l'approvazione dei soli hook di Vibe Next. Le nuove
+istruzioni valgono da una nuova sessione (in Claude anche con `/reload-plugins`). Stato verificato
+delle installazioni e comandi completi: [nota 0.42.3](docs/UPDATE-0.42.3.md) e [RELEASING](docs/RELEASING.md).
 
-Telemetry recorders, body composers and the auto-pull Stop recorder have been
-removed, including telemetry-only state writes. The rewritten done-gate uses
-the native stop_hook_active input and keeps no persistent sentinel or event log.
+## Dove leggere
 
-Historical audits, GitHub references and the private local analysis corpus are
-retained as evidence of earlier decisions. Their telemetry instructions are
-superseded by the removal decision above.
+- `docs/RELEASING.md`: rilascio e aggiornamenti; `docs/releases/`: che cosa contiene ogni versione.
+- `docs/DESIGN-SYSTEM-AGNOSTICO.md`: la decisione sul design system.
+- `docs/METHODOLOGY.md`, `docs/FINDINGS-v1.md`, `docs/GLOSSARY.md`: metodo e risultati della prima
+  versione, utili come storia e per i termini; `docs/CC-BASELINE.md`: contratti degli hook di allora,
+  da riverificare a runtime.
+- Le note `docs/UPDATE-0.38.0.md`, `0.39.0`, `0.40.3` e i piani in `docs/plans/` sono storici: dove
+  contraddicono questo file, vale questo file.
