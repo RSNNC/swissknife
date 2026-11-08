@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 REPOSITORY = "https://github.com/org-j/vibe-next.git"
+CHANNEL = "stable"
 SELECTOR = "vibe-next@vibe-next"
 SETTINGS = Path.home() / ".config" / "vibe-next" / "updates.json"
 
@@ -104,7 +105,7 @@ def update_codex(native, *, configure=False, cache_root=None):
     if configure:
         # Explicit setup migrates this named marketplace to Git; startup never
         # overwrites a source the user later changed to a fork or a local path.
-        native.run("plugin", "marketplace", "add", REPOSITORY, "--ref", "main", "--json", as_json=True)
+        native.run("plugin", "marketplace", "add", REPOSITORY, "--ref", CHANNEL, "--json", as_json=True)
     marketplace = codex_marketplace(native)
     source = marketplace.get("marketplaceSource", {})
     if source.get("sourceType") != "git" or not same_repository(source.get("source")):
@@ -146,7 +147,7 @@ def claude_auto_update(enabled, settings_path=None):
     marketplaces = data.setdefault("extraKnownMarketplaces", {})
     entry = marketplaces.get("vibe-next", {})
     if enabled:
-        entry = {**entry, "source": {"source": "github", "repo": "org-j/vibe-next"}, "autoUpdate": True}
+        entry = {**entry, "source": {"source": "github", "repo": "org-j/vibe-next", "ref": CHANNEL}, "autoUpdate": True}
         marketplaces["vibe-next"] = entry
     elif entry:
         entry["autoUpdate"] = False
@@ -155,7 +156,7 @@ def claude_auto_update(enabled, settings_path=None):
 
 def update_claude(native, *, configure=False):
     if configure:
-        native.run("plugin", "marketplace", "add", REPOSITORY)
+        native.run("plugin", "marketplace", "add", REPOSITORY + "#" + CHANNEL)
         native.run("plugin", "install", SELECTOR)
     native.run("plugin", "marketplace", "update", "vibe-next")
     native.run("plugin", "update", SELECTOR)

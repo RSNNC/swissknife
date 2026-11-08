@@ -6,6 +6,10 @@ dei manifest soltanto quando passano. Sono verificati anche i pull request; il j
 `contents: write` solo su `main`. I tag esistenti non vengono riscritti e una release già pubblicata viene
 riutilizzata soltanto se il contenuto distribuibile coincide.
 
+Dopo la pubblicazione riuscita, la CI avanza il ramo di distribuzione `stable` allo stesso commit del tag,
+senza force push. Non contiene commit autonomi: segue i commit di `main` che hanno superato il rilascio.
+Le installazioni seguono questo ramo, così un commit con CI fallita o versione dimenticata non viene distribuito.
+
 ## Preparare una versione
 
 Scrivi le note concrete in un file e usa:
@@ -26,7 +30,7 @@ Un errore di rete, autenticazione o pubblicazione resta un errore; non è tratta
 
 ## Aggiornare le installazioni
 
-Il plugin va registrato dal marketplace Git `org-j/vibe-next`, non da un checkout locale se si vogliono
+Il plugin va registrato dal marketplace Git `org-j/vibe-next` sul ramo `stable`, non da un checkout locale se si vogliono
 ricevere gli aggiornamenti distribuiti. La preparazione iniziale è esplicita:
 
 ```bash

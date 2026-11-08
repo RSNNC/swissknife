@@ -95,12 +95,16 @@ def publish(root=ROOT):
         data = json.loads(existing.stdout)
         if data["isDraft"] or data["isPrerelease"]:
             raise ValueError(f"{tag} exists as a draft/prerelease; refusing to change it silently")
+        run("git", "push", "origin", f"{commit}:refs/heads/stable", cwd=root)
         return data["url"]
     if "release not found" not in existing.stderr.lower() and "404" not in existing.stderr:
         raise RuntimeError(existing.stderr.strip() or "Cannot check existing GitHub release")
-    return run("gh", "release", "create", tag, "--repo", REPOSITORY, "--verify-tag",
-               "--target", commit, "--title", f"Vibe Next {version}",
-               "--notes-file", str(root / "docs" / "releases" / f"{tag}.md"), cwd=root).stdout.strip()
+    url = run("gh", "release", "create", tag, "--repo", REPOSITORY, "--verify-tag",
+              "--target", commit, "--title", f"Vibe Next {version}",
+              "--notes-file", str(root / "docs" / "releases" / f"{tag}.md"), cwd=root).stdout.strip()
+    # Advance distribution only after publication; never force or roll it back.
+    run("git", "push", "origin", f"{commit}:refs/heads/stable", cwd=root)
+    return url
 
 
 def main():

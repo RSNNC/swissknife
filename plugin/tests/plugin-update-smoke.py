@@ -85,6 +85,7 @@ class Updates(unittest.TestCase):
             self.assertEqual(data["permissions"], original["permissions"])
             self.assertEqual(data["extraKnownMarketplaces"]["foreign"], {"autoUpdate": False})
             self.assertTrue(data["extraKnownMarketplaces"]["vibe-next"]["autoUpdate"])
+            self.assertEqual(data["extraKnownMarketplaces"]["vibe-next"]["source"]["ref"], "stable")
             update.claude_auto_update(False, path)
             self.assertFalse(json.loads(path.read_text())["extraKnownMarketplaces"]["vibe-next"]["autoUpdate"])
 
@@ -94,6 +95,15 @@ class Updates(unittest.TestCase):
             update.update_claude(native)
             self.assertEqual(native.calls, [("plugin", "marketplace", "update", "vibe-next"),
                                             ("plugin", "update", update.SELECTOR)])
+
+    def test_installation_selects_the_released_channel_in_each_native_host(self):
+        with tempfile.TemporaryDirectory() as directory:
+            native = FakeNative(Path(directory))
+            update.update_codex(native, configure=True, cache_root=native.cache_root)
+            self.assertEqual(native.calls[0], ("plugin", "marketplace", "add", update.REPOSITORY, "--ref", "stable", "--json"))
+            native.calls.clear()
+            update.update_claude(native, configure=True)
+            self.assertEqual(native.calls[0], ("plugin", "marketplace", "add", update.REPOSITORY + "#stable"))
 
     def test_startup_is_opt_in_and_does_not_run_for_workers_or_claude(self):
         for runtime, payload, enabled in (("codex", {}, False),

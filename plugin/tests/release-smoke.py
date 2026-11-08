@@ -108,5 +108,35 @@ class Release(unittest.TestCase):
             self.assertFalse(any(args[:3] == ("gh", "release", "create") for args in commands))
 
 
+    def test_distribution_moves_to_the_released_commit_not_a_later_docs_commit(self):
+        calls = []
+        def run(*args, **kwargs):
+            calls.append(args)
+            stdout = ""
+            if args[:2] == ("git", "rev-parse"):
+                stdout = ("b" if "--verify" in args else "a") * 40
+            if args[:3] == ("gh", "release", "view"):
+                stdout = json.dumps({"url": "https://example.invalid/release", "isDraft": False, "isPrerelease": False})
+            return subprocess.CompletedProcess(args, 0, stdout, "")
+        with patch.object(release, "validate", return_value="0.42.0"), patch.object(release, "run", side_effect=run):
+            release.publish()
+        self.assertIn(("git", "push", "origin", "b" * 40 + ":refs/heads/stable"), calls)
+        self.assertNotIn(("git", "push", "origin", "a" * 40 + ":refs/heads/stable"), calls)
+
+    def test_distribution_does_not_advance_when_release_creation_fails(self):
+        calls = []
+        def run(*args, **kwargs):
+            calls.append(args)
+            if args[:3] == ("gh", "release", "view"):
+                return subprocess.CompletedProcess(args, 1, "", "release not found")
+            if args[:3] == ("gh", "release", "create"):
+                raise subprocess.CalledProcessError(1, args, stderr="publication failed")
+            return subprocess.CompletedProcess(args, 0, "a" * 40 if args[:2] == ("git", "rev-parse") else "", "")
+        with patch.object(release, "validate", return_value="0.42.0"), patch.object(release, "run", side_effect=run):
+            with self.assertRaises(subprocess.CalledProcessError):
+                release.publish()
+        self.assertFalse(any("refs/heads/stable" in " ".join(args) for args in calls))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
