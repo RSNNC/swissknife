@@ -1,6 +1,6 @@
 # Il banco di prova
 
-Le prove servono a trovare ciò che si rompe; gli occhi servono a trovare ciò che è brutto. Servono tutti e due.
+Le prove trovano difetti osservabili; la revisione visiva valuta il risultato rispetto a compiti e direzione del progetto.
 
 ## Indice
 
@@ -54,7 +54,7 @@ bash scripts/prepara-motori.sh webkit    # librerie in /tmp/metodo-motori/wk + c
 `/tmp` si svuota al riavvio: in quel caso si rifà.
 
 **Le differenze fra i motori da sapere.**
-- Firefox non ha CDP: per «niente si muove a riposo» si usano `document.getAnimations()` e il conto dei fotogrammi;
+- Firefox non ha CDP: per osservare il movimento a riposo si usano `document.getAnimations()` e il conto dei fotogrammi;
   per il carattere più grande si usano le preferenze (`font.size.variable.x-western`).
 - WebKit non ha un modo per cambiare il carattere predefinito: per lui conta lo zoom.
 - `isMobile` vale solo in Chromium; il tocco (`hasTouch`) in Chromium e WebKit.
@@ -67,6 +67,11 @@ bash scripts/prepara-motori.sh webkit    # librerie in /tmp/metodo-motori/wk + c
   Testing (`CFT=percorso`) e `Emulation.setEmulatedOSTextScale`; Chrome arrotonda il 125% a circa il 131%.
 
 ## 2. I dispositivi
+
+Tutte le voci di `scripts/dispositivi.mjs` (oggi 15) sono obbligatorie nelle simulazioni vive del catalogo e nella
+matrice delle prove, nei tre motori. Genera l'elenco da quel file. Un filtro di sviluppo non vale come verifica
+completa; un caso bloccato resta in elenco con il motivo, mai contato come passato. Le viewport non simulano
+integralmente hardware, sensori o cerniere. Le note sulle stime devono restare visibili.
 
 Pixel CSS del viewport, non dello schermo. Sono simulazioni: la verifica di un modello resta sul telefono vero.
 
@@ -114,44 +119,41 @@ ferma a metà anche se la sua animazione risulta finita).
 spostino, che la finestra resti accesa (leggendo un pixel del suo margine) e che chiusa la pagina torni com'era. Le cose
 di «sopra» nella configurazione si aprono e si chiudono, con «chiudi» o con Esc, e la pagina deve tornare com'era. Al
 telefono, o al computer con `telefono: false`. Le scelte del progetto si dichiarano nella configurazione:
-`dietro: 'filtro'` se il resto si spegne con un filtro, come in progetto-a (allora controlla anche che si spenga tutto
-tranne la cosa sopra, e che i fogli di lato non stiano dentro un pezzo che si spegne); `copertura: 0.9` per la quota
-massima di ciò che sale al telefono. Con `profilo: 'progetto-a'` valgono tutte e due.
+`dietro: 'filtro'` solo se il progetto ha scelto quel trattamento; `copertura` solo se ha deciso una quota
+massima. Non esistono profili o quote predefinite. Il selettore dei pezzi segue la struttura del progetto.
 
 **Le transizioni cancellate** (`transizioni-qa.mjs [motore]`): toglie le regole che danno una transizione sola (per
 esempio solo `filter`) e guarda se sotto ricompare una transizione dell'elemento che era stata cancellata.
 
 **I pulsanti finti** (`pulsanti-finti-qa.mjs`): ricava l'aspetto dai pulsanti veri della pagina (bordo, angoli, fondo)
 e cerca le scritte con lo stesso aspetto che non si toccano e non contengono niente da toccare. Se la pagina non ha
-pulsanti da cui imparare, usa l'aspetto di progetto-a (bordo tutto intorno e angoli tondi) e lo dice. I tondi (iniziali,
+pulsanti da cui imparare, dichiara la lacuna e richiede revisione visiva; non applica uno stile di riserva. I tondi (iniziali,
 numeri) non contano.
 
 **Le tendine** (`tendine-qa.mjs`): ogni tendina del sistema (role=combobox) si apre con la scelta segnata, sceglie con
-freccia e Invio, resta in pari con il select vero, si chiude con Esc. Con `tendine: 'sistema'` (o il profilo progetto-a)
+freccia e Invio, resta in pari con il select vero, si chiude con Esc. Con `tendine: 'sistema'`
 controlla anche che nessun select del sistema operativo si mostri, in tutto il documento.
 
 **I link dentro le frasi** (`link-spenti-qa.mjs`) e **gli alfabeti** (`alfabeti-qa.mjs`, solo Chromium): le lingue
-sono quelle di `lingue` nella configurazione; senza, quella della pagina e l'inglese; con il profilo progetto-a le 24
-dell'UE.
+sono quelle di `lingue` nella configurazione; senza, quella della pagina e l'inglese.
 
-**I gesti a metà** (`gesti-meta.mjs`, un modello da adattare): si fa il gesto, si misura subito (la cosa deve essere a
-metà strada), poi dopo la durata (deve essere arrivata). Così si provano: la domanda che si apre e si chiude scorrendo,
-il segno che scivola nelle schede, il passaggio fra pagine, il pannello che sale e scende, l'uscita delle finestre, il
-riaprire durante l'uscita, il movimento ridotto (tutto subito).
+**I gesti a metà** (`gesti-meta.mjs`): registra lo stato prima e ai tempi dichiarati dal progetto, anche con
+movimento ridotto. Ogni gesto specifica `verifica({prima, campioni, ridotto, errori})`: il contratto può prevedere
+interpolazione, fasi ferme, cambi istantanei o altri comportamenti. Senza questa funzione lo strumento raccoglie
+dati ma restituisce «non verificato», non successo. Nessun obbligo estetico di movimento continuo o uscita più corta.
 
 **La barra di scorrimento.** Le prove senza finestra non hanno la barra classica (15 px su Windows e Linux): ciò che si
 sposta per stare al centro, o che ne dipende, si prova fingendola (`document.documentElement.style.setProperty('--barra',
 '15px')` se il sistema la misura così) o con il browser con la finestra.
 
-**A riposo.** La pagina ferma non lavora: in Chromium il tempo di processore in 5 secondi (CDP `Performance.getMetrics`,
+**A riposo.** Misura il costo del movimento e degli effetti: in Chromium il tempo di processore in 5 secondi (CDP `Performance.getMetrics`,
 `TaskDuration`), in Firefox le animazioni attive (`document.getAnimations()`) e il conto dei fotogrammi. Le animazioni
-continue ammesse sono solo quelle dei processi in corso.
+continue si valutano rispetto a funzione, controllo, preferenze e budget del progetto.
 
 **I sorgenti** (`controlla-sorgenti.mjs`): valori solo nel file dei token, caratteri presi dai token, nessun
 `font-size` scritto a mano, ogni variabile usata definita, la riga `text-scale` in ogni pagina costruita. I vincoli
-estetici del progetto si dichiarano in `sorgenti.vincoli` (`effettiVietati`, `fontUnico`, `maxAnimazioniContinue`);
-con `profilo: 'progetto-a'` valgono quelli di progetto-a (niente sfocature, un carattere, al massimo tre animazioni continue).
-`profili-test.mjs` è la controprova: i vincoli di progetto-a non scattano fuori da progetto-a, la fonte unica sì.
+estetici del progetto si dichiarano in `sorgenti.vincoli` (`effettiVietati`: elenco esplicito di proprietà CSS, `fontUnico`, `maxAnimazioniContinue`).
+`profili-test.mjs` verifica che nessun vincolo estetico scatti se non dichiarato e che i controlli trovino i difetti.
 
 **Il resto, a mano o con un programma del progetto**: senza JavaScript la pagina si legge; da destra a sinistra
 (arabo); con «riduci il movimento»; solo con la tastiera (il primo Tab porta al «Vai al contenuto»); con la console
@@ -177,7 +179,7 @@ const s = document.createElement('style'); s.textContent = '…il difetto…'; d
 Quando si trova un difetto (o lo segnala chi guarda), non si corregge solo l'esempio. Si scrive un controllo che
 cerca tutti i casi uguali in tutte le pagine e a tutte le misure, si correggono tutti, e il controllo resta fra le
 prove. Esempi: «gli hyperlink devi correggerli tutti» (era stato corretto solo «Leggilo»); l'orario che si spezzava →
-144 casi uguali nella stessa pagina; il bordo di «progetto-a AI» → «Rispondi su WhatsApp» in un'altra pagina.
+144 casi uguali nella stessa pagina.
 
 ## 6. Le foto e la finestra vera
 

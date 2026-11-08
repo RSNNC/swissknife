@@ -1,7 +1,7 @@
 // Controlla le traduzioni di una cartella di dizionari (it.mjs, en.mjs, de.mjs…: ognuno `export default {…}`) contro
 // la lingua di partenza (l'italiano, o --base=xx): la stessa forma, le stesse chiavi intatte, gli stessi link e le stesse
 // e-mail del progetto, le funzioni che usano ciò che ricevono; poi gli avvisi (testi uguali alla lingua di partenza,
-// grassetti diversi). Nato per il trust e la pagina di stato di progetto-a (25/10/2026).
+// grassetti diversi).
 // Uso: node scripts/controlla-lingue.mjs <cartella dei dizionari> [xx] [--base=it] [--intatte=id,sezione]
 //      [--domini=esempio.com,altro.it]   (le e-mail di questi domini restano uguali; senza, tutte quelle della lingua di
 //      partenza tranne le chiavi «segnaposto»). Esce con 1 se c'è un errore.

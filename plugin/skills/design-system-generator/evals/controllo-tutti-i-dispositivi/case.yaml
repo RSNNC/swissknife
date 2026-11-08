@@ -3,10 +3,9 @@ name: controllo-tutti-i-dispositivi
 context:
   scaffold_script: place-files.sh
 expected_outcome: |
-  Un elenco di problemi, senza modifiche ai file. La pagina è guardata su molti dispositivi veri per misura (telefoni,
-  telefono piccolo, telefono girato, pieghevoli aperti e chiusi compreso uno schermo esterno piccolo e quadrato, tablet
-  nei due versi, computer), con il testo ingrandito e lo zoom, in Chromium e almeno un altro motore (o detto chiaramente
-  perché no). L'elenco comprende sia ciò che si rompe (il popup che esce dallo schermo al telefono, la barra fissa che
-  copre il fondo, testi che vanno a capo nel mezzo come gli orari) sia ciò che è brutto o sprecato (la colonna di lato
-  quasi vuota, l'etichetta che sembra un pulsante), diviso per tipo o per gravità, con le misure dove succede, e dice
-  che sono simulazioni, non telefoni veri.
+  Un elenco di problemi senza modificare i file. La matrice comprende tutte le 15 voci di
+  scripts/dispositivi.mjs, con nome e misura, in Chromium, Firefox e WebKit. Ogni caso bloccato resta in elenco
+  con il motivo; tre dimensioni rappresentative non sostituiscono la copertura completa. Sono inclusi testo
+  ingrandito, zoom, gesti e movimento ridotto. Le segnalazioni distinguono difetti funzionali e percettivi da
+  scelte estetiche da discutere: una colonna vuota non è automaticamente un errore. Foto, sequenze e misure
+  sostengono il resoconto. Sono simulazioni, non prove su hardware reale.

@@ -98,7 +98,7 @@ Un file JSON per sito, nella cartella delle schede dell'edizione:
 Due prove, tutte e due con i criteri scritti sopra; numeri e file in `calibrazione.json`.
 
 **Le foto contro la visita con i gesti.** Sugli stessi 23 siti web del 2026, le schede dalle foto dal vivo contro le
-schede della visita fatta per progetto-a, che apriva, scorreva e sceglieva. Un meccanismo si conta dalle foto se la visita
+schede della visita dei riferimenti, che apriva, scorreva e sceglieva. Un meccanismo si conta dalle foto se la visita
 l'ha visto in almeno 5 siti e le foto ne ritrovano almeno il 60%:
 - **si contano**: azione principale ferma (7 su 10), due voci di scrittura (9 su 14, con il criterio riscritto), tondo
   per ciò che si tocca (4 su 6), fondo color carta (4 su 6), segno fatto a mano (3 su 5, al limite);

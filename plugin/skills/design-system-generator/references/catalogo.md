@@ -1,132 +1,84 @@
-# Il catalogo: com'è fatto un design system finito
+# Il catalogo completo e vivo
 
-Il design system si consegna come **catalogo**: una pagina (o un piccolo sito) dentro il progetto, costruita con gli
-stessi token e gli stessi componenti che usa il prodotto, dove ogni elemento è vivo, si tocca e ha la sua scheda. Non
-è un documento che descrive il sistema da fuori: è il sistema che si mostra. Si scrive mentre si costruisce, non alla
-fine.
+Il catalogo mostra il design system del progetto usando i suoi token e componenti reali. Ogni elemento è
+ispezionabile e interattivo nei suoi stati. La completezza riguarda contenuti, regole, comportamento, varianti,
+ricerca e verifiche; non prescrive lo stile o l'impaginazione del catalogo.
 
-Questo file dice **il traguardo**: quali sezioni ci sono, come si descrive ogni elemento, quando si può dire finito.
-Il livello di dettaglio è quello del catalogo progetto-a; i valori, le forme e le scelte sono del progetto.
+## Contenuti da coprire
 
-## Il livello di riferimento
+Ogni ambito compare oppure ha un motivo specifico di non applicabilità. Non imporre componenti che il prodotto
+non usa soltanto per riempire una sezione. Non omettere quelli necessari al prodotto.
 
-Il catalogo progetto-a (direzione «Persone», 21–25 ottobre 2026), misurato il 25/10:
-- circa 4.600 parole di testo, in 14 sezioni;
-- 172 token nella tabella generata dei valori;
-- i componenti base in tutti i loro stati, ognuno da toccare;
-- 79 icone, di cui 15 vive con il significato del loro gesto;
-- 13 anteprime: schermate vere di ogni persona, su compiti veri del prodotto;
-- dietro: le persone con i livelli, i 30 vincitori analizzati uno per uno, i meccanismi ricorrenti contati, le misure del
-  movimento, i giudizi del proprietario con le date.
+| Ambito | Contenuto verificabile |
+|---|---|
+| Identità e stato | Scopo del sistema, direzione scelta, vincoli, stato di adozione e superfici |
+| Persone e percorsi | Compiti, livelli, registri e differenze pertinenti per ogni superficie |
+| Anteprime | Schermate principali dei compiti reali di ogni persona, con contenuti rappresentativi |
+| Colori e materiali | Valori, ruoli, combinazioni, stati, temi, effetti di superficie e motivazioni |
+| Tipografia e parole | Caratteri, gerarchie, scale, alfabeti, tono, glossario, microtesti e crescita del testo |
+| Spazi, forme e composizioni | Misure, proporzioni, griglie, densità, responsive, navigazione e strutture ricorrenti |
+| Componenti base e di dominio | Ogni elemento necessario, con varianti, stati, comportamento e confini d'uso |
+| Icone e immagini | Disegno e regole del progetto, inventario completo, immagini, illustrazioni e icone animate |
+| Movimento ed effetti | Inventario del progetto derivato dalla ricerca, scheda dettagliata per ogni effetto, controlli vivi per riprodurlo e interromperlo |
+| Interazioni | Mouse, tastiera, tocco, trascinamento e altri input pertinenti; esiti e recupero |
+| Dati e media | Grafici, scale, legende, video, 3D, audio, vibrazione, controlli e alternative pertinenti |
+| Accessibilità | Requisiti, focus, semantica, testo grande, movimento ridotto e verifiche |
+| Prestazioni e canali | Budget verificati, degradazione, dipendenze e differenze fra piattaforme |
+| Provenienza e decisioni | Schede dei riferimenti, motivazioni ufficiali disponibili, matrice completa, comuni e peculiarità con destinazione, alternative e decisioni |
+| Token | Tabella generata dalla fonte unica, non mantenuta a mano |
+| Prove | Simulazioni vive di tutti i dispositivi, risultati dai log, evidenze e limiti |
 
-Non è un numero da raggiungere: un prodotto piccolo ha meno componenti. È la misura della **cura per elemento**: se un
-componente ha una riga sola dove in progetto-a ne ha dieci, manca qualcosa.
+## Scheda di ogni elemento
 
-## Le sezioni
+Per ogni componente, composizione, effetto o regola documenta:
 
-Ogni sezione c'è, oppure il catalogo dice perché non serve a questo progetto («Suono: nessun suono, perché …»). Una
-sezione assente senza motivo è un buco, non una scelta.
+1. Nome comprensibile e identificatore nell'implementazione.
+2. Regola concreta del progetto, campo d'uso e casi in cui non si usa.
+3. Persona, compito, superficie e livello di esperienza.
+4. Provenienza: osservazione del riferimento, caratteristica comune o peculiarità, vincolo dell'utente,
+   oppure decisione progettuale dichiarata. Un premio non è la prova che ogni dettaglio del sito sia efficace.
+5. Prova viva negli stati applicabili: riposo, hover, focus, pressione, selezione, indisponibile, errore, attesa,
+   vuoto, successo, testo lungo, ingrandito e nelle lingue pertinenti.
+6. Varianti e composizione con gli altri elementi; valori ricavati dai token.
+7. Comportamento su ogni dispositivo dell'elenco, compresi orientamenti e pieghevoli aperti/chiusi.
+8. Movimento: trigger, bersagli, proprietà e valori, keyframe, tempi, curve, coreografia, ripetizione,
+   interruzione e variante ridotta, secondo `movimento.md`. Il comportamento statico è una scelta possibile.
+9. Verifica, risultato corrente e lacune; collegamento alle prove e ai log.
 
-| # | Sezione | Cosa contiene | In progetto-a |
-|---|---|---|---|
-| 1 | **Apertura** | Il sistema in una frase; la direzione e lo stato (bozza, in prova, adottato, dove); le regole comuni in un paragrafo | «Un sistema solo, che parla in modo diverso a chi lo usa» e le cinque regole comuni |
-| 2 | **Le anteprime** | Le schermate principali di ogni persona, con i dati e i testi del prodotto vero, ognuna con per chi è e a che punto è (giudizio, data) | 13 anteprime: candidato, recruiter, due vetrine, cinque schermate del backoffice, stato dei servizi, webapp su 15 dispositivi |
-| 3 | **Persone e registri** | La tabella «la stessa cosa per chi»: per ogni persona o superficie, quanto per schermata, il titolo, il colore, il movimento, l'azione, il marchio | Candidato, recruiter, cv.progetto-a.com, progetto-a.com su sette righe |
-| 4 | **Colori** | Ogni colore con il nome, il valore e il suo unico ruolo; gli stati; i colori di sezione; i temi (chiaro, scuro, contrasto) se ci sono | marchio, inchiostro, gesso, foglio, azione, quattro stati, sette tappe |
-| 5 | **Caratteri e scrittura** | Le voci, la scala, come crescono, gli alfabeti e i caratteri compagni, le regole dei testi | in «Due registri», «Il testo grande e lo zoom» e nei pezzi delle vetrine |
-| 6 | **Componenti base** | Ogni componente in tutti gli stati che ha (vedi «Gli stati»), con le varianti (fitto, con icona, su scuro) | pulsanti, campi, tendina, ricerca, copia, scelte, segmenti, schede, gettoni, stati, etichette, persone, banner, menu, finestra, avviso, foglio, passi, cronologia, cosa succede dopo, tabella, pagine, elenco vuoto, attesa |
-| 7 | **Composizioni a tutto schermo** | I pezzi grandi che tornano in più schermate, ognuno mostrato su ogni famiglia di dispositivi con le misure | il percorso a passi, il palco dell'assistente, i pannelli che si alternano, su telefono, tablet, computer, pieghevole, schermo basso |
-| 8 | **Pezzi di ogni sito** | Il salto al contenuto, il marchio con il nome del posto, la testata, il piede | `.marca`, `.testata-sito`, `.piede-sito` |
-| 9 | **Componenti del dominio** | Quelli nati per una superficie del prodotto e utili altrove | lo stato dei servizi: cartello, storia giorno per giorno, incidente, verifiche, righe da aprire |
-| 10 | **Testo grande e zoom** | Le regole e la prova: la stessa schermata al 100, 150, 200% | la webapp al telefono a tre ingrandimenti |
-| 11 | **Movimento** | Gli scopi, le regole, la tabella del ritmo per persona, le durate e le curve da vedere muoversi (con da dove vengono: la misura dei riferimenti o «scelta nostra»), il repertorio meccanismo per meccanismo (adottato, adattato, «non serve» e per chi; `repertorio.md`), l'interruttore del movimento ridotto | sette piste (tocco, strumento, passaggio, arrivo, racconto, preso, uscita) e quattro ritmi per persona |
-| 12 | **Icone** | Il disegno (griglia, tratto, angoli); tutte le icone; quelle vive con il significato del gesto | 79 icone, 15 vive |
-| 13 | **Interazioni** | Premere, scegliere, i numeri che cambiano, da provare | «Premi», «Scegli», «Aggiungi uno» |
-| 14 | **Da dove viene** | I collegamenti alle prove: persone, analisi dei riferimenti, ricorrenze, misure, decisioni con le date, requisiti accantonati | otto documenti |
-| 15 | **Tutti i valori** | La tabella dei token, generata dal file dei token, mai scritta a mano | 172 righe |
-| 16 | **Le prove** | Che cosa è stato provato, dentro il catalogo: le composizioni vive nelle cornici dei dispositivi, la parete di tutti i dispositivi, il testo grande in cornici vive; i numeri presi dagli ultimi log delle prove, mai scritti a mano; per ogni canale che cosa è provato e che cosa resta da provare su un dispositivo vero, e perché | le cornici vive nelle sezioni (`data-cornici`: telefono, tablet, computer, pieghevole, testo al 100, 150 e 200%) e la webapp su 15 dispositivi in un'anteprima a sé (`anteprime/webapp-dispositivi.html`), che dice che sono simulazioni; la sezione con i numeri dei log è nata su progetto-l |
+## Movimento da vedere e provare
 
-Sezioni che progetto-a non ha avuto bisogno di separare, da aggiungere quando il progetto le ha: **dati e grafici** (unità,
-scale, legenda, assenza di dati, alternativa in tabella), **suono e vibrazione** (evento, durata, intensità, come si
-spegne), **parole e tono** (glossario, modelli di messaggi), **accessibilità** (come regola del sistema o come
-impostazione dedicata, secondo la decisione del proprietario), **prestazioni** (budget e cosa si spegne quando il
-dispositivo non regge), **canali** (sito, webapp, app native, contenitori come una Mini App: cosa è uguale, cosa
-cambia per l'ospite, dove il sistema è davvero applicato).
+Mostra ogni effetto del sistema isolato e nel contesto reale. Permetti di riprodurre, fermare, invertire o
+interrompere dove previsto, confrontare normale/ridotto e osservare le fasi. Riporta la fonte e le differenze
+rispetto al riferimento. Il catalogo non deve limitarsi a una tabella delle durate, a curve disegnate o a
+un video: questi aiutano a documentare, ma non sostituiscono l'effetto funzionante.
 
-## Gli stati
+## Tutti i dispositivi, visibili nel catalogo
 
-Un componente si mostra con tutti gli stati che può avere, non con quello comodo:
+La fonte è `scripts/dispositivi.mjs`: oggi **15 voci**, ciascuna con nome, larghezza, altezza e note. Genera
+l'inventario delle simulazioni da quell'elenco, senza ricopiarne una selezione manuale. Ogni composizione
+principale deve essere raggiungibile in ogni viewport: cornici vive, non solo screenshot o sagome vuote.
+Un selettore può evitare di caricare tutte le scene insieme, ma deve esporre l'intero elenco e il contenuto reale.
 
-fermo · passaggio del mouse · fuoco da tastiera · premuto · scelto · spento (non disponibile) · errore · attesa ·
-vuoto · fitto · con icona · su fondo scuro · con il testo lungo (e in un'altra lingua) · con il testo grande.
+Mostra nomi, dimensioni, orientamento/piega quando definiti, stato verificato/non verificato e motivo delle
+lacune. La matrice degli esiti incrocia tutte le voci con Chromium, Firefox e WebKit; i dati vengono dagli
+ultimi log, non da numeri scritti a mano. I filtri usati in sviluppo non riducono la matrice di consegna.
+Testo grande, zoom e movimento ridotto sono provabili nelle anteprime. Le misure stimate restano etichettate.
+Dichiara cosa è simulato e cosa è stato provato su hardware reale, per ciascun canale.
 
-Uno stato che il componente non può avere si omette; uno che può avere e non si mostra è un buco.
+## Quando è completo
 
-## La scheda di un elemento
+- Tutti gli ambiti e gli elementi necessari hanno schede, stati e prove vive.
+- Ogni caratteristica comune e ogni peculiarità ha una destinazione, oppure un'esclusione motivata nella matrice.
+- L'inventario di effetti e animazioni include entrate, uscite, interruzioni, scene e varianti osservate; le lacune
+  della ricerca e della misura sono esplicite. Le mediane non hanno sostituito i dettagli.
+- Le anteprime coprono persone, compiti e superfici; tutte le 15 voci dell'elenco sono presenti nelle simulazioni.
+- Token, componenti e catalogo usano la stessa fonte; i vincoli autorizzati sono rispettati.
+- Ogni esito ha evidenza e data; un caso bloccato non è segnato come passato.
+- Il catalogo è stato aperto e provato nei formati di consegna, incluse le sue simulazioni e i controlli motion.
 
-Ogni elemento del catalogo (componente, composizione, regola, token di rilievo) ha queste parti. Non tutte servono a
-ogni elemento: servono tutte quelle che hanno una risposta.
+## Formato
 
-1. **Il nome**, come lo dice chi usa il prodotto, e il **nome tecnico** (classe, funzione, attributo) per chi lo usa nel
-   codice.
-2. **La regola**, in una frase che si potrebbe violare. Prova: se nessuno potrebbe mai violarla («ogni movimento ha
-   uno scopo, una durata e una variante ridotta»), non è una regola ma un tema; si scrive la regola vera («ciò che
-   entra esce più corto, in 160 ms, accelerando»).
-3. **Per chi e dove**: la persona e il livello, il registro, le superfici in cui vale.
-4. **Da dove viene**: il meccanismo dei riferimenti (con i nomi dei siti), la decisione del proprietario (con la frase
-   e la data), oppure «scelta nostra», dichiarata.
-5. **La prova viva**: l'elemento vero, in tutti i suoi stati, che si tocca nella pagina.
-6. **Su ogni dispositivo**: come cambia, con le misure di cui si è tenuto conto.
-7. **Il movimento**: come entra, come esce, durata e curva; cosa succede con il movimento ridotto.
-8. **Con il testo grande**: cosa va a capo, cosa scorre, cosa resta.
-9. **Come si verifica**: lo strumento che lo controlla, o la domanda da fare guardando la foto.
-10. **I confini**, se servono: quando non si usa, con che cosa non va confuso.
-
-### Esempio compilato (progetto-a)
-
-**Quando una cosa va sopra, quello che sta dietro si spegne** · `--spento`, `--velo`, pezzi di `body`
-- *Regola.* Il resto perde il colore e si scurisce appena (`grayscale(1) brightness(.9)`) sotto un velo del 12%
-  dell'inchiostro, e si riaccende allo stesso modo quando ci torni. La finestra che sta accanto al lavoro non lo spegne.
-- *Per chi e dove.* Tutti, in tutte le superfici: finestre, foglio di lato che copre il lavoro, palco aperto al
-  telefono, foglio che sale.
-- *Da dove viene.* Davide, 24/10: «come se si spegnesse, per poi riaccendersi quando vi si riaccede». Fra i vincitori
-  Webby 2026, «messa a fuoco: uno fra tanti resta acceso, il resto si spegne» in 7 su 30 (`storico/`).
-- *Prova viva.* «Apri la finestra» nei componenti base.
-- *Su ogni dispositivo.* Al telefono ciò che sale copre al massimo il 90%; in cima resta la pagina spenta, e toccarla
-  riporta lì.
-- *Movimento.* Si spegne e si riaccende in 450 ms (`--d-lungo`); si riaccende appena la finestra comincia a uscire
-  (`data-uscita`), non dopo. Con il movimento ridotto, subito.
-- *Verifica.* `sopra-qa.mjs`: pezzi spenti, cose fisse ferme, finestra accesa, chiusa la pagina torna com'era.
-- *Confini.* Si spengono i pezzi al livello delle cose fisse, mai il loro contenitore (le sposterebbe). Niente
-  `backdrop-filter`.
-
-In un altro progetto la stessa scheda può avere un'altra regola (un velo scuro, una sfocatura misurata sui suoi
-dispositivi): la scheda resta completa uguale.
-
-## Quando è finito
-
-Prima di dire che il design system è fatto, un controllo completo, scritto nel resoconto con i numeri:
-1. ogni sezione c'è o ha il suo motivo per mancare;
-2. ogni componente ha tutti i suoi stati, e la sua scheda;
-3. ogni regola ha da dove viene e come si verifica;
-4. le anteprime coprono le schermate principali di ogni persona, con il prodotto vero, e sono state guardate su ogni
-   famiglia di dispositivi;
-5. la tabella dei valori è generata e il controllo della fonte unica passa (`controlla-sorgenti.mjs`);
-6. le decisioni del proprietario già prese (carattere, logo, accessibilità, canali) sono rispettate e citate;
-7. il catalogo dice cosa è provato davvero e cosa è solo simulato, canale per canale;
-8. le prove si vedono nel catalogo (sezione 16), con i numeri letti dai log dell'ultima corsa, e le cornici vive ci
-   sono anche aprendo il catalogo dal disco.
-
-Un catalogo con molti riferimenti e poche schede è una ricerca, non un design system. Una pagina con tre stili
-affiancati è un confronto, non un design system.
-
-## Il formato
-
-- HTML nel progetto, servito in locale, escluso dai motori di ricerca (`noindex`), un solo `h1`.
-- Si apre anche dal disco, con un doppio clic: chi giudica il sistema spesso apre il file, non il server. Da `file://`
-  i moduli JavaScript non partono e le cornici restano vuote senza un errore visibile: ogni pagina ha un solo script
-  classico (un pacchetto, per esempio con esbuild). Si prova servito e dal disco.
-- Usa i token e i componenti del sistema: niente stile parallelo per il catalogo.
-- Si rigenera dopo ogni modifica, con le prove (`prove.md`), e si guarda come ogni altra pagina.
-- Le anteprime sono pagine a sé, collegate dal catalogo, ognuna con il suo interruttore del movimento.
-- Se il proprietario chiede un altro formato, vale il suo: le sezioni e le schede restano.
+Usa il formato richiesto dal progetto. Per un catalogo web, servilo in locale e verifica anche l'apertura dal
+disco se prevista: i moduli e le richieste di rete da `file://` possono lasciare vuote le anteprime. Prepara
+asset e bundle adatti al formato scelto e prova l'artefatto finale, non soltanto il server di sviluppo.
+Il catalogo usa il design system del prodotto, senza un modello visivo imposto dalla skill.

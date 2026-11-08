@@ -1,5 +1,5 @@
 // Controprove del confine fra metodo e scelte del progetto: pagine e fogli di stile temporanei, nessun progetto toccato.
-// Gli strumenti devono trovare il difetto messo apposta, e le scelte di progetto-a non devono scattare fuori da progetto-a.
+// Gli strumenti devono trovare il difetto messo apposta, e nessun vincolo estetico deve attivarsi senza una dichiarazione del progetto.
 // Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/profili-test.mjs
 // (senza PLAYWRIGHT si fanno solo le prove dei sorgenti, che non aprono un browser)
 import {mkdtempSync, writeFileSync, rmSync, readFileSync, readdirSync, existsSync} from 'node:fs';
@@ -20,12 +20,13 @@ try {
   writeFileSync(join(root, 'tokens.css'), ':root{--font:serif;--font-titoli:sans-serif;--sfoca:8px;--ink:#123456}');
   writeFileSync(join(root, 'index.html'), '<meta name="text-scale" content="scale"><main>Catalogo</main>');
   const buono = '.a{font-family:var(--font-titoli);backdrop-filter:blur(var(--sfoca));color:var(--ink)}.b{font-family:var(--font)}';
-  const sorgenti = (profilo, css, vincoli) => { writeFileSync(join(root, 'stile.css'), css); return lancia('controlla-sorgenti.mjs', {profilo, sorgenti: {token: join(root, 'tokens.css'), css: [join(root, 'stile.css')], html: [join(root, 'index.html')], pagine: [], script: [], ...(vincoli ? {vincoli} : {})}}); };
+  const sorgenti = (_scenario, css, vincoli) => { writeFileSync(join(root, 'stile.css'), css); return lancia('controlla-sorgenti.mjs', {sorgenti: {token: join(root, 'tokens.css'), css: [join(root, 'stile.css')], html: [join(root, 'index.html')], pagine: [], script: [], ...(vincoli ? {vincoli} : {})}}); };
+  prova('configurazione: i profili obsoleti richiedono migrazione esplicita', () => { const r = lancia('controlla-sorgenti.mjs', {profilo: 'obsoleto'}); assert.notEqual(r.status, 0); assert.match(r.stderr, /non è più supportata/); });
   prova('sorgenti: due caratteri e una sfocatura dai token passano in un progetto qualsiasi', () => { const r = sorgenti('progetto', buono); assert.equal(r.status, 0, r.stdout); });
-  prova('sorgenti: con il profilo progetto-a gli stessi fogli no (sfocatura, secondo carattere)', () => { const r = sorgenti('progetto-a', buono); assert.equal(r.status, 1); assert.match(r.stdout, /sfocatura/); assert.match(r.stdout, /un carattere solo/); });
+  prova('sorgenti: i vincoli espliciti vengono controllati', () => { const r = sorgenti('progetto', buono, {effettiVietati: ['backdrop-filter'], fontUnico: true}); assert.equal(r.status, 1); assert.match(r.stdout, /backdrop-filter/); assert.match(r.stdout, /un carattere solo/); });
   prova('sorgenti: un colore scritto a mano è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{color:#abcdef}'); assert.equal(r.status, 1); assert.match(r.stdout, /colore scritto a mano/); });
   prova('sorgenti: un carattere scritto a mano è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{font-family:Georgia,serif}'); assert.equal(r.status, 1); assert.match(r.stdout, /carattere scritto a mano/); });
-  prova('sorgenti: un vincolo dichiarato dal progetto scatta da solo, senza gli altri di progetto-a', () => { const r = sorgenti('progetto', buono, {effettiVietati: true}); assert.equal(r.status, 1); assert.match(r.stdout, /sfocatura/); assert.doesNotMatch(r.stdout, /un carattere/); });
+  prova('sorgenti: un vincolo dichiarato dal progetto scatta da solo, senza attivare altri vincoli', () => { const r = sorgenti('progetto', buono, {effettiVietati: ['backdrop-filter']}); assert.equal(r.status, 1); assert.match(r.stdout, /backdrop-filter/); assert.doesNotMatch(r.stdout, /un carattere/); });
   prova('sorgenti: una variabile che non esiste nei token è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{color:var(--inesistente)}'); assert.equal(r.status, 1); assert.match(r.stdout, /non definita/); });
 
   // ---------- controlla-lingue: forma, chiavi, link ed e-mail uguali alla lingua di partenza ----------
@@ -40,25 +41,26 @@ try {
     const pagina = (nome, html) => writeFileSync(join(root, nome), `<!doctype html><html lang="it"><meta charset="utf-8"><body>${html}</body></html>`);
     // ---------- pulsanti-finti: l'aspetto si impara dai pulsanti veri ----------
     const pieno = 'background:#224466;color:#fff;border:0;border-radius:4px;padding:8px 16px;font:16px sans-serif';
-    const progetto-a = 'border:1px solid #333;border-radius:999px;padding:6px 14px;font:16px sans-serif';
+    const capsula = 'border:1px solid #333;border-radius:999px;padding:6px 14px;font:16px sans-serif';
     pagina('finti-si.html', `<button style="${pieno}">Salva</button><p><span style="${pieno};display:inline-block">Continua</span></p>`);
     pagina('finti-no.html', `<button style="${pieno}">Salva</button><p><span style="display:inline-block;padding:8px">Continua</span></p>`);
-    pagina('finti-capsula.html', `<button style="${pieno}">Salva</button><p><span style="${progetto-a};display:inline-block">Stato</span></p>`);
-    const finti = (file, profilo) => lancia('pulsanti-finti-qa.mjs', {base, profilo, pagine: [{nome: file, url: file}], attesa: 50});
+    pagina('finti-capsula.html', `<button style="${pieno}">Salva</button><p><span style="${capsula};display:inline-block">Stato</span></p>`);
+    const finti = (file, _scenario) => lancia('pulsanti-finti-qa.mjs', {base, pagine: [{nome: file, url: file}], attesa: 50});
     prova('pulsanti finti: trova la scritta con l\'aspetto dei pulsanti veri del progetto (pieni, senza bordo)', () => { const r = finti('finti-si.html', 'progetto'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Continua/); });
     prova('pulsanti finti: niente da dire se la scritta non ha quell\'aspetto', () => { const r = finti('finti-no.html', 'progetto'); assert.equal(r.status, 0, r.stdout + r.stderr); });
     prova('pulsanti finti: la capsula con il bordo non è un pulsante in un progetto che fa i pulsanti pieni', () => { const r = finti('finti-capsula.html', 'progetto'); assert.equal(r.status, 0, r.stdout + r.stderr); });
-    prova('pulsanti finti: con il profilo progetto-a la stessa capsula sì', () => { const r = finti('finti-capsula.html', 'progetto-a'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Stato/); });
+    pagina('senza-pulsanti.html', `<span style="${capsula}">Stato</span>`);
+    prova('pulsanti finti: senza esempi dichiara la lacuna e non inventa uno stile', () => { const r = finti('senza-pulsanti.html'); assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /copertura incompleta/); assert.doesNotMatch(r.stdout, /1 scritte/); });
     // ---------- sopra-qa: il generale sempre, lo spegnersi solo se dichiarato ----------
     const corpo = '<main><section><h1>Pagina</h1><p>Testo</p></section><nav style="position:fixed;bottom:0;left:0;right:0;background:#eee">Barra</nav></main>';
     pagina('sopra-semplice.html', corpo);
     pagina('sopra-spegne.html', `<style>:root:has(dialog:modal) body > :not(dialog) > :not(dialog){filter:grayscale(1)}</style>${corpo}`);
     pagina('sopra-resta.html', `${corpo}<script>new MutationObserver(m=>{if(document.querySelector('dialog'))document.querySelector('section').style.opacity='.5'}).observe(document.body,{childList:true})</script>`);
     const sopra = (file, extra) => lancia('sopra-qa.mjs', {base, pagine: [{nome: file, url: file}], attesa: 50, ...extra}, ['chromium']);
-    prova('sopra: una pagina senza spegnersi passa in un progetto che non l\'ha scelto', () => { const r = sopra('sopra-semplice.html', {profilo: 'progetto'}); assert.equal(r.status, 0, r.stdout + r.stderr); });
+    prova('sopra: una pagina senza spegnersi passa in un progetto che non l\'ha scelto', () => { const r = sopra('sopra-semplice.html', {}); assert.equal(r.status, 0, r.stdout + r.stderr); });
     prova('sopra: la stessa pagina non passa se il progetto ha scelto di spegnere il resto', () => { const r = sopra('sopra-semplice.html', {dietro: 'filtro'}); assert.equal(r.status, 1, r.stdout); assert.match(r.stdout, /pezzi spenti 0/); });
-    prova('sopra: con lo spegnersi fatto bene passa anche con il profilo progetto-a', () => { const r = sopra('sopra-spegne.html', {profilo: 'progetto-a'}); assert.equal(r.status, 0, r.stdout + r.stderr); });
-    prova('sopra: una pagina che non torna com\'era dopo la chiusura è un difetto ovunque', () => { const r = sopra('sopra-resta.html', {profilo: 'progetto'}); assert.equal(r.status, 1, r.stdout); assert.match(r.stdout, /torna com'era/); });
+    prova('sopra: il filtro scelto esplicitamente passa quando è implementato', () => { const r = sopra('sopra-spegne.html', {dietro: 'filtro', pezzi: 'body > main > *'}); assert.equal(r.status, 0, r.stdout + r.stderr); });
+    prova('sopra: una pagina che non torna com\'era dopo la chiusura è un difetto ovunque', () => { const r = sopra('sopra-resta.html', {}); assert.equal(r.status, 1, r.stdout); assert.match(r.stdout, /torna com'era/); });
     // ---------- misura-vincitori e aggrega: valori noti su una pagina di prova ----------
     pagina('vincitore.html', `<style>body{margin:0;background:#f5efe3;font:18px/1.5 sans-serif}header{position:sticky;top:0;height:60px;background:#fff}h1{font-size:48px}p{width:600px}
       .pill{background:#3355ee;color:#fff;border:0;border-radius:999px;height:48px;padding:0 24px;transition:background .2s,transform .4s}.sq{background:#3355ee;color:#fff;border:0;border-radius:6px;height:48px;padding:0 24px}
@@ -120,7 +122,7 @@ try {
       assert.equal(r.stdout.trim(), '0', r.stderr); });
     prova('misura-movimento --riepilogo: mediane per gesto, curve, GSAP, «riduci il movimento»', () => { const r = spawnSync(process.execPath, [resolve(qui, 'misura-movimento.mjs'), '--riepilogo', join(root, 'movimento')], {encoding: 'utf8'}); assert.equal(r.status, 0, r.stderr);
       const s = JSON.parse(readFileSync(join(root, 'movimento', 'riepilogo.json'), 'utf8')); assert.equal(s.gesti.arrivo.perSito.mosso, 400); assert.equal(s.gesti.passaggio.perSito.mosso, 90); assert.equal(s.curve['cubic-bezier(0, 0, 0.2, 1)'], 1);
-      assert.equal(s.gsap.siti, 1); assert.deepEqual(s.ridotto.rispetta, ['mosso']); assert.equal(s.continue, 1); });
+      assert.equal(s.gsap.siti, 1); assert.deepEqual(s.ridotto.conteggio_minore, ['mosso']); assert.equal(s.continue, 1); });
     // ---------- passo: un gesto alla volta, con che cosa si è mosso; il posto si libera ----------
     pagina('passo.html', `<style>button{padding:12px 20px;font:16px sans-serif;transition:transform 90ms cubic-bezier(.34,1.56,.64,1)}button:hover{transform:scale(1.04)}
       .scheda[data-apre]{animation:apre 420ms cubic-bezier(0,0,.2,1) both}@keyframes apre{from{opacity:0}}</style><h1>Prova</h1><button id="b">Apri la scheda</button><div class="scheda" hidden>Contenuto</div>
@@ -142,5 +144,5 @@ try {
     pagina('finti-prima.html', `<style>.p{position:relative;display:inline-block;height:40px;padding:0 20px;line-height:40px}.p::before{content:"";position:absolute;inset:0;z-index:-1;background:#072929;border-radius:999px}</style><a class="p" href="#">Vero</a><p><span class="p">Finto</span></p>`);
     prova('pulsanti finti: riconosce l\'aspetto anche quando il fondo lo disegna ::before', () => { const r = finti('finti-prima.html', 'progetto'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Finto/); assert.doesNotMatch(r.stdout, /Vero/); });
   }
-  console.log(`${n} controprove passate: le scelte di progetto-a valgono solo dove sono dichiarate, la fonte unica e il ritorno com'era sempre.`);
+  console.log(`${n} controprove passate: i vincoli del progetto valgono solo dove sono dichiarati, la fonte unica e il ritorno com'era sempre.`);
 } finally { rmSync(root, {recursive: true, force: true}); }

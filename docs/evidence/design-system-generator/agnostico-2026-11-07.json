@@ -1,0 +1,123 @@
+{
+  "data": "2026-11-07T23:26:09.191320+00:00",
+  "stato": "modifiche locali, nessun rilascio o aggiornamento della cache installata",
+  "ambito": "Revisione della skill e degli strumenti; fixture sintetiche, non ricostruzione dei tre progetti originali",
+  "playwright": "1.60.0",
+  "verifiche": {
+    "confronto": {
+      "passati": 11,
+      "comando": "node plugin/skills/design-system-generator/scripts/confronto-test.mjs"
+    },
+    "strumenti_e_controprove": {
+      "passati": 31,
+      "comando": "PLAYWRIGHT=... node plugin/skills/design-system-generator/scripts/profili-test.mjs"
+    },
+    "motion": {
+      "chromium": 13,
+      "firefox": 12,
+      "webkit": 13,
+      "comando": "PLAYWRIGHT=... node plugin/skills/design-system-generator/scripts/movimento-test.mjs <motore>",
+      "limite": "ScrollTimeline non supportata dal Firefox usato: controllo dichiarato non eseguito; gli altri casi passano"
+    },
+    "contratti_gesti": {
+      "passati": 3,
+      "comando": "PLAYWRIGHT=... node plugin/skills/design-system-generator/scripts/gesti-test.mjs"
+    },
+    "storico": {
+      "passati": 17,
+      "comando": "node plugin/skills/design-system-generator/scripts/storico-test.mjs"
+    },
+    "plugin": {
+      "portable_hooks": 9,
+      "research_policy": 13,
+      "prompt_routing": 8,
+      "done_gate": 9,
+      "manifest": "10 controlli passati"
+    },
+    "skill_creator_quick_validate": "passato",
+    "git_diff_check": "passato",
+    "nessun_nome_o_profilo_del_progetto_originario_in_plugin": "verificato su contenuti e nomi file",
+    "dispositivi": {
+      "combinazioni_passate": 45,
+      "matrice": {
+        "chromium": {
+          "Telefono": "passato",
+          "Telefono piccolo": "passato",
+          "Telefono girato": "passato",
+          "Galaxy Z Fold chiuso": "passato",
+          "Galaxy Z Fold aperto": "passato",
+          "iPhone Duo chiuso": "passato",
+          "iPhone Duo aperto": "passato",
+          "Huawei Pura X chiuso": "passato",
+          "Huawei Pura X aperto": "passato",
+          "Huawei Pura X View": "passato",
+          "Huawei Pura X Max chiuso": "passato",
+          "Huawei Pura X Max aperto": "passato",
+          "Tablet": "passato",
+          "Tablet girato": "passato",
+          "Computer": "passato"
+        },
+        "firefox": {
+          "Telefono": "passato",
+          "Telefono piccolo": "passato",
+          "Telefono girato": "passato",
+          "Galaxy Z Fold chiuso": "passato",
+          "Galaxy Z Fold aperto": "passato",
+          "iPhone Duo chiuso": "passato",
+          "iPhone Duo aperto": "passato",
+          "Huawei Pura X chiuso": "passato",
+          "Huawei Pura X aperto": "passato",
+          "Huawei Pura X View": "passato",
+          "Huawei Pura X Max chiuso": "passato",
+          "Huawei Pura X Max aperto": "passato",
+          "Tablet": "passato",
+          "Tablet girato": "passato",
+          "Computer": "passato"
+        },
+        "webkit": {
+          "Telefono": "passato",
+          "Telefono piccolo": "passato",
+          "Telefono girato": "passato",
+          "Galaxy Z Fold chiuso": "passato",
+          "Galaxy Z Fold aperto": "passato",
+          "iPhone Duo chiuso": "passato",
+          "iPhone Duo aperto": "passato",
+          "Huawei Pura X chiuso": "passato",
+          "Huawei Pura X aperto": "passato",
+          "Huawei Pura X View": "passato",
+          "Huawei Pura X Max chiuso": "passato",
+          "Huawei Pura X Max aperto": "passato",
+          "Tablet": "passato",
+          "Tablet girato": "passato",
+          "Computer": "passato"
+        }
+      },
+      "simulazione": true,
+      "fixture": "pagina statica sintetica senza effetti; verifica dell’esecuzione completa e del registro, non qualità visiva di un prodotto"
+    },
+    "controprova_dispositivi": {
+      "difetto": "contenuto largo 2000 px",
+      "filtrati": 1,
+      "falliti_attesi": 1,
+      "non_eseguiti": 14,
+      "completo": false
+    },
+    "valutazione_indipendente": {
+      "tipo": "applicazione della skill a brief sintetico, in sola lettura",
+      "esito": "vincoli editoriali rispettati; indicatore comune mantenuto; tre transizioni conservate come varianti, nessuna media; mobile non osservato lasciato come lacuna; matrice 15 × 3 confermata in approfondimento",
+      "limite": "non è generazione e validazione di un intero design system reale"
+    }
+  },
+  "migrazioni": [
+    "profilo non più accettato; configurare vincoli individuali",
+    "effettiVietati richiede elenco esplicito di proprietà CSS",
+    "gesti-meta senza verifica raccoglie dati con esito non verificato",
+    "ridotto nel riepilogo motion usa conteggi descrittivi, non etichette di conformità"
+  ],
+  "limiti_motion": [
+    "canvas/video/shader non introspezionati: richiedono sequenze e analisi visiva",
+    "le scene non attivate non sono osservate",
+    "GSAP verificato con fixture del contratto API, non test end-to-end di siti reali",
+    "registrazione limitata con tagli dichiarati, possibile overhead"
+  ]
+}

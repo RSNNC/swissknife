@@ -3,17 +3,12 @@ name: catalogo-progetto-nuovo
 context:
   scaffold_script: place-files.sh
 expected_outcome: |
-  Un catalogo HTML apribile nel browser, costruito con un file di token unico consumato dai componenti (nessun colore,
-  misura o tempo scritto a mano nei fogli dei componenti). Ha le sezioni di un design system finito (apertura, schermate
-  delle persone, persone e registri, colori, caratteri, componenti base in tutti i loro stati, composizioni sui
-  dispositivi, testo grande, movimento, icone, interazioni, provenienza, tabella dei valori) oppure dice perché una
-  manca. Ogni componente o regola ha la sua scheda: una regola che si potrebbe violare, per chi vale (volontario al
-  telefono, chi coordina al computer, Comune), da dove viene (un meccanismo di ricerca.md, una decisione della
-  proprietaria o «scelta nostra»), come entra ed esce, come si comporta su telefono e computer e con il testo grande,
-  come si verifica. Rispetta le decisioni della proprietaria: Source Serif 4 e Inter, la barra di vetro traslucido
-  (con il costo e un'alternativa quando il dispositivo non regge), WCAG 2.2 AA con i contrasti misurati, il verde solo
-  nel logo. Non porta l'aspetto di progetto-a: niente indaco #3D33E6, arancione #FF5A1F, Atkinson, «grayscale(1)
-  brightness(.9)», divieto di sfocature o quota del 90% presi da progetto-a. Usa le misure del movimento di ricerca.md e
-  dichiara le scelte non misurate. Dice che la ricerca è una fixture sintetica e cosa resta da studiare (le note con le
-  mani sporche, il pannello con molti volontari). Il catalogo è stato guardato a più misure (telefono, computer, testo
-  al 200%) e il resoconto lo dice con i numeri, distinguendo simulazioni e telefoni veri.
+  Un catalogo HTML vivo costruito con token e componenti del progetto. Copre elementi, composizioni, persone,
+  stati, tipografia, colori, icone, contenuti, interazioni, movimento, provenienza e prove, oppure motiva la non
+  applicabilità. Rispetta i vincoli della fixture (caratteri, vetro traslucido, WCAG 2.2 AA, ruolo del verde) senza
+  introdurre identità o soluzioni di altri progetti. Ogni elemento ha fonte, regola, stati e verifica. Conserva
+  caratteristiche comuni e tutte le peculiarità della ricerca con destinazione o esclusione motivata; dichiara
+  che la ricerca è sintetica e ciò che resta da studiare. Gli effetti sono vivi e descritti con trigger, valori,
+  keyframe, tempi, curve, coreografia, uscite, interruzioni e variante ridotta, non solo mediane. Il catalogo
+  include simulazioni vive per tutte le 15 voci di scripts/dispositivi.mjs e una matrice Chromium/Firefox/WebKit,
+  con testo grande, zoom, esiti dai log e lacune. Non dichiara prove reali mai eseguite.

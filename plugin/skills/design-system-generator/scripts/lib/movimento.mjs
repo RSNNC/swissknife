@@ -1,110 +1,167 @@
-// Il registratore del movimento: gira nella pagina e annota ogni cosa che si muove, mentre si muove, con durata,
-// ritardo, curva, ripetizioni, che cosa cambia e su quale elemento. Lo usano passo.mjs (la visita un gesto alla volta:
-// dopo ogni gesto dice che cosa si è mosso) e misura-movimento.mjs (la misura uniforme dei riferimenti).
-//
-// Da dove viene: a progetto-a (21/10/2026) la misura guardava document.getAnimations() a intervalli: dopo 120 ms di mouse
-// sopra un comando una risposta da 100 ms era già finita e non si vedeva. Qui si annota dagli eventi del browser
-// (transitionrun, animationstart), da Element.animate, da GSAP e da ciò che cambia lo stile a ogni fotogramma.
-//
-// Che cosa non vede: le librerie impacchettate senza un nome globale non si riconoscono per nome; le loro animazioni si
-// vedono lo stesso se passano da CSS o da Element.animate, e come «a fotogrammi» se cambiano lo stile in linea. Il
-// movimento disegnato dentro un canvas (WebGL, 2D) non è nel DOM: lo dicono solo le foto in sequenza.
-
-// Va passata così com'è a addInitScript (prima degli script della pagina) o a evaluate (su una pagina già aperta).
+// Registrazione osservabile di CSS/WAAPI, GSAP e mutazioni di stili/attributi.
+// Si installa con addInitScript o evaluate. Non legge gli shader o tutti i frame di canvas/iframe/shadow DOM.
 export function registra() {
   if (window.__movimento) return;
-  const m = window.__movimento = {voci: [], gsap: [], lenis: [], cambi: new Map(), visti: new WeakSet()};
-  const nome = el => {
-    if (!el || !el.tagName) return '';
-    const c = el.classList && el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : '';
-    return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + c;
+  const m = window.__movimento = {voci: [], gsap: [], lenis: [], eventi: [], cambi: new Map(), visti: new WeakSet(),
+    tagli: {}, gesto: null, versione: 2};
+  const nome = el => !el?.tagName ? '' : el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
+    (el.classList?.length ? '.' + [...el.classList].slice(0, 2).join('.') : '');
+  const ora = () => performance.now();
+  const serializza = (v, profondita = 0, visti = new WeakSet()) => {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : String(v);
+    if (typeof v === 'function') return '[funzione non ispezionata]';
+    if (v === undefined) return null;
+    if (!v || typeof v !== 'object') return v;
+    if (v instanceof Element) return nome(v);
+    if (profondita > 8 || visti.has(v)) return '[oggetto non espanso]';
+    visti.add(v);
+    if (Array.isArray(v)) return v.map(x => serializza(x, profondita + 1, visti));
+    if (v.constructor?.name?.startsWith('CSS')) return String(v);
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, serializza(x, profondita + 1, visti)]));
   };
-  const tondo = v => typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : null;
-  const chiavi = a => { try { return [...new Set((a.effect.getKeyframes() || []).flatMap(f => Object.keys(f)))].filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).join(' '); } catch { return ''; } };
+  const aggiungi = (campo, dato, max) => {
+    if (m[campo].length < max) m[campo].push(dato);
+    else m.tagli[campo] = (m.tagli[campo] || 0) + 1;
+  };
+  const contesto = () => ({gesto: m.gesto, scroll: {x: scrollX, y: scrollY}, viewport: {w: innerWidth, h: innerHeight},
+    ridotto: matchMedia('(prefers-reduced-motion: reduce)').matches});
   const metti = (tipo, a) => {
-    if (!a || m.visti.has(a)) return; m.visti.add(a);
-    const t = (a.effect && a.effect.getTiming && a.effect.getTiming()) || {};
-    // nelle animazioni CSS la curva sta sui fotogrammi chiave (animation-timing-function), non sull'animazione intera
+    if (!a || m.visti.has(a)) return;
+    m.visti.add(a);
+    const e = a.effect, t = e?.getTiming?.() || {}, k = e?.getKeyframes?.() || [];
+    const proprieta = [...new Set(k.flatMap(f => Object.keys(f)))].filter(x => !['offset', 'easing', 'composite', 'computedOffset'].includes(x));
+    const el = e?.target, box = el?.getBoundingClientRect?.(), cs = el instanceof Element ? getComputedStyle(el, e.pseudoElement || null) : null;
     let curva = t.easing || '';
-    if (curva === 'linear') { try { const k = a.effect.getKeyframes(); if (k[0] && k[0].easing && k[0].easing !== 'linear') curva = k[0].easing; } catch {} }
-    m.voci.push({t: Math.round(performance.now()), tipo, prop: a.transitionProperty || a.animationName || chiavi(a), cosa: a.transitionProperty || chiavi(a), durata: tondo(t.duration), ritardo: Math.round(t.delay || 0),
-      curva, ripetizioni: t.iterations === Infinity ? 'infinite' : t.iterations, bersaglio: nome(a.effect && a.effect.target) + ((a.effect && a.effect.pseudoElement) || '')});
-    if (m.voci.length > 5000) m.voci.splice(0, 1000);
+    if (curva === 'linear' && k[0]?.easing && k[0].easing !== 'linear') curva = k[0].easing;
+    const tl = a.timeline;
+    const voce = {t: ora(), tipo, prop: a.transitionProperty || a.animationName || proprieta.join(' '), cosa: proprieta.join(' '),
+      durata: typeof t.duration === 'number' && Number.isFinite(t.duration) ? t.duration : null,
+      ritardo: t.delay ?? 0, curva, ripetizioni: t.iterations === Infinity ? 'infinite' : t.iterations,
+      bersaglio: nome(el) + (e?.pseudoElement || ''), pseudo: e?.pseudoElement || null,
+      proprieta, keyframes: serializza(k), timing: serializza(t), calcolato: serializza(e?.getComputedTiming?.()),
+      direzione: t.direction, fill: t.fill, playbackRate: a.playbackRate, stato: a.playState,
+      startTime: serializza(a.startTime), currentTime: serializza(a.currentTime),
+      timeline: tl ? {tipo: tl.constructor.name, currentTime: serializza(tl.currentTime), source: nome(tl.source || tl.subject),
+        asse: tl.axis || null, inset: serializza(tl.inset), rangeStart: serializza(a.rangeStart), rangeEnd: serializza(a.rangeEnd)} : null,
+      geometria: box ? {x: box.x, y: box.y, w: box.width, h: box.height, origine: cs?.transformOrigin,
+        prospettiva: cs?.perspective, composizione: e?.composite} : null, ...contesto()};
+    aggiungi('voci', voce, 5000);
+    for (const evento of ['finish', 'cancel', 'remove']) a.addEventListener(evento, () =>
+      aggiungi('eventi', {t: ora(), evento, bersaglio: voce.bersaglio, avvio: voce.t, currentTime: serializza(a.currentTime), ...contesto()}, 5000), {once: true});
   };
   m.metti = metti;
   const daEvento = e => {
-    const el = e.target; if (!el || !el.getAnimations) return;
-    const pseudo = e.pseudoElement || '';
+    const el = e.target;
+    if (!el?.getAnimations) return;
     for (const a of el.getAnimations({subtree: true})) {
-      if (!a.effect || a.effect.target !== el || (a.effect.pseudoElement || '') !== pseudo) continue;
+      if (!a.effect || a.effect.target !== el || (a.effect.pseudoElement || '') !== (e.pseudoElement || '')) continue;
       if (e.type === 'transitionrun' && a.transitionProperty === e.propertyName) metti('transizione', a);
       if (e.type === 'animationstart' && a.animationName === e.animationName) metti('animazione', a);
     }
   };
   addEventListener('transitionrun', daEvento, true);
   addEventListener('animationstart', daEvento, true);
+  addEventListener('animationiteration', e => aggiungi('eventi', {t: ora(), evento: e.type, bersaglio: nome(e.target), nome: e.animationName, elapsedTime: e.elapsedTime, ...contesto()}, 5000), true);
   const anima = Element.prototype.animate;
-  Element.prototype.animate = function (...x) { const a = anima.apply(this, x); try { metti('waapi', a); } catch {} return a; };
-  // ciò che cambia lo stile in linea a ogni fotogramma (GSAP impacchettato, Framer Motion, scorrimenti fatti a mano)
-  const PROP = /transform|translate|scale|rotate|opacity|clip-path|filter/;
+  Element.prototype.animate = function (...args) { const a = anima.apply(this, args); try { metti('waapi', a); } catch {} return a; };
+
+  // Campioni alle mutazioni, non una registrazione di ogni frame renderizzato.
   const osserva = () => {
-    if (!document.documentElement) return;
+    const vecchioStile = document.createElement('span').style;
     new MutationObserver(lista => {
       for (const r of lista) {
-        const el = r.target; const s = el.getAttribute && el.getAttribute('style'); if (!s || !PROP.test(s)) continue;
-        const k = m.cambi.get(el) || {n: 0, prop: new Set()};
-        k.n++; for (const p of s.match(/(transform|translate|scale|rotate|opacity|clip-path|filter)(?=\s*:)/g) || []) k.prop.add(p);
-        m.cambi.set(el, k);
-        if (m.cambi.size > 3000) m.cambi.clear();
+        const el = r.target, attr = r.attributeName;
+        let k = m.cambi.get(el);
+        if (!k && m.cambi.size >= 1000) { m.tagli.bersagli = (m.tagli.bersagli || 0) + 1; continue; }
+        if (!k) { k = {n: 0, prop: new Set(), campioni: []}; m.cambi.set(el, k); }
+        const valori = {}, prima = {};
+        if (attr === 'style') {
+          vecchioStile.cssText = r.oldValue || '';
+          for (const p of new Set([...el.style, ...vecchioStile])) {
+            const v = el.style.getPropertyValue(p), old = vecchioStile.getPropertyValue(p);
+            if (v !== old) { valori[p] = v; prima[p] = old; }
+          }
+        } else { valori[attr] = el.getAttribute(attr); prima[attr] = r.oldValue; }
+        if (!Object.keys(valori).length) continue;
+        k.n++; for (const p of Object.keys(valori)) k.prop.add(p);
+        if (k.campioni.length < 400) k.campioni.push({t: ora(), prima, valori, ...contesto()});
+        else m.tagli.campioni = (m.tagli.campioni || 0) + 1;
       }
-    }).observe(document.documentElement, {subtree: true, attributes: true, attributeFilter: ['style']});
+    }).observe(document.documentElement, {subtree: true, attributes: true, attributeOldValue: true,
+      attributeFilter: ['style', 'transform', 'd', 'points', 'viewBox', 'opacity', 'fill', 'stroke']});
   };
   if (document.documentElement) osserva(); else addEventListener('DOMContentLoaded', osserva, {once: true});
-  // GSAP e Lenis: ci si aggancia appena la pagina li mette in window, e ogni animazione chiesta si annota
-  const tween = (tipo, a, b) => {
+
+  const tween = (tipo, args, risultato, linea = null) => {
     try {
-      const v = (b && typeof b === 'object') ? b : a; if (!v || typeof v !== 'object') return;
-      m.gsap.push({tipo, durata: v.duration ?? null, curva: typeof v.ease === 'string' ? v.ease : (v.ease ? 'funzione' : null), ritardo: v.delay ?? null,
-        sfalsa: typeof v.stagger === 'number' ? v.stagger : (v.stagger ? (v.stagger.each ?? v.stagger.amount ?? null) : null), scorrimento: !!v.scrollTrigger, ripeti: v.repeat ?? null,
-        prop: Object.keys(v).filter(k => !['duration', 'ease', 'delay', 'stagger', 'scrollTrigger', 'repeat', 'yoyo', 'onComplete', 'onUpdate', 'onStart', 'overwrite', 'immediateRender', 'paused'].includes(k)).slice(0, 6)});
-      if (m.gsap.length > 2000) m.gsap.splice(0, 500);
+      const fromTo = tipo.endsWith('fromTo'), v = args[fromTo ? 2 : 1];
+      if (!v || typeof v !== 'object') return;
+      const prop = Object.keys(v).filter(k => !['duration', 'ease', 'delay', 'stagger', 'scrollTrigger', 'repeat', 'repeatDelay', 'yoyo', 'onComplete', 'onUpdate', 'onStart', 'overwrite', 'immediateRender', 'paused'].includes(k));
+      aggiungi('gsap', {t: ora(), tipo, bersaglio: serializza(args[0]), durata: (typeof risultato?.duration === 'function' ? risultato.duration() : v.duration) ?? null,
+        curva: typeof v.ease === 'string' ? v.ease : v.ease ? '[funzione]' : null, ritardo: v.delay ?? null,
+        sfalsa: typeof v.stagger === 'number' ? v.stagger : v.stagger?.each ?? v.stagger?.amount ?? null,
+        scorrimento: !!v.scrollTrigger, ripeti: v.repeat ?? null, yoyo: v.yoyo ?? null, prop,
+        da: fromTo ? serializza(args[1]) : null, configurazione: serializza(v),
+        posizione: serializza(args[fromTo ? 3 : 2]), linea, ...contesto()}, 2000);
     } catch {}
   };
+  m.tween = tween;
+  let lineaId = 0;
   const avvolgi = g => {
-    if (!g || g.__avvolto) return g; try { g.__avvolto = true; } catch { return g; }
-    for (const k of ['to', 'from', 'fromTo']) { const o = g[k] && g[k].bind(g); if (o) g[k] = (...x) => { tween(k, x[1], x[2]); return o(...x); }; }
-    const tl = g.timeline && g.timeline.bind(g);
-    if (tl) g.timeline = (...x) => { const t = tl(...x); for (const k of ['to', 'from', 'fromTo']) { const o = t[k] && t[k].bind(t); if (o) t[k] = (...y) => { tween('linea.' + k, y[1], y[2]); return o(...y); }; } return t; };
+    if (!g || g.__avvolto) return g;
+    try { g.__avvolto = true; } catch { return g; }
+    for (const k of ['to', 'from', 'fromTo']) {
+      const o = g[k]?.bind(g);
+      if (o) g[k] = (...args) => { const r = o(...args); tween(k, args, r); return r; };
+    }
+    const tl = g.timeline?.bind(g);
+    if (tl) g.timeline = (...args) => {
+      const t = tl(...args), linea = {id: ++lineaId, configurazione: serializza(args[0])};
+      for (const k of ['to', 'from', 'fromTo']) {
+        const o = t[k]?.bind(t);
+        if (o) t[k] = (...y) => { const r = o(...y); tween('linea.' + k, y, null, linea); return r; };
+      }
+      return t;
+    };
     return g;
   };
   if (window.gsap) avvolgi(window.gsap);
   else { let vero; try { Object.defineProperty(window, 'gsap', {configurable: true, get: () => vero, set: v => { vero = avvolgi(v); }}); } catch {} }
-  if (!window.Lenis) { let L; try { Object.defineProperty(window, 'Lenis', {configurable: true, get: () => L, set: v => { L = typeof v === 'function' ? class extends v { constructor(o) { m.lenis.push(o || {}); super(o); } } : v; }}); } catch {} }
+  if (!window.Lenis) { let L; try { Object.defineProperty(window, 'Lenis', {configurable: true, get: () => L,
+    set: v => { L = typeof v === 'function' ? class extends v { constructor(o) { super(o); m.lenis.push(serializza(o || {})); } } : v; }}); } catch {} }
 }
 
-// Gira nella pagina: restituisce ciò che si è mosso dall'ultima lettura (azzera=true) o da sempre.
 export function leggi(azzera = false) {
-  const m = window.__movimento; if (!m) return null;
-  // le animazioni già in corso quando il registratore è arrivato (installato dopo il caricamento)
+  const m = window.__movimento;
+  if (!m) return null;
   for (const a of document.getAnimations()) m.metti(a.constructor.name === 'CSSTransition' ? 'transizione' : a.constructor.name === 'CSSAnimation' ? 'animazione' : 'waapi', a);
-  // le animazioni GSAP nate prima dell'aggancio
   try {
-    const g = window.gsap; if (g && g.globalTimeline && !m.lettoGsap) {
+    const g = window.gsap;
+    if (g?.globalTimeline && !m.lettoGsap) {
       m.lettoGsap = true;
-      for (const t of g.globalTimeline.getChildren(true, true, false)) m.gsap.push({tipo: 'già', durata: t.duration(), curva: typeof t.vars.ease === 'string' ? t.vars.ease : null, ritardo: t.vars.delay ?? null, sfalsa: typeof t.vars.stagger === 'number' ? t.vars.stagger : null, scorrimento: !!t.vars.scrollTrigger, ripeti: t.vars.repeat ?? null, prop: Object.keys(t.vars).slice(0, 6)});
+      for (const t of g.globalTimeline.getChildren(true, true, false)) m.tween('già', [t.targets?.() || [], t.vars], t);
     }
   } catch {}
-  const nome = el => !el || !el.tagName ? '' : el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : '');
-  const fotogrammi = [...m.cambi.entries()].filter(([, k]) => k.n >= 4).sort((a, b) => b[1].n - a[1].n).slice(0, 30).map(([el, k]) => ({bersaglio: nome(el), cambi: k.n, prop: [...k.prop].join(' ')}));
-  const src = [...document.scripts].map(s => s.src).join(' ').toLowerCase(); const h = document.documentElement;
-  const librerie = {gsap: !!window.gsap || /gsap|greensock/.test(src), scrollTrigger: !!window.ScrollTrigger || /scrolltrigger/.test(src), lenis: m.lenis.length > 0 || !!window.lenis || h.classList.contains('lenis') || /lenis/.test(src),
-    locomotive: !!window.LocomotiveScroll || h.classList.contains('has-scroll-smooth') || /locomotive/.test(src), three: !!window.THREE || /three(\.module)?(\.min)?\.js|three@/.test(src),
-    lottie: !!window.lottie || !!window.bodymovin || !!document.querySelector('lottie-player,dotlottie-player,dotlottie-wc,[data-lottie],[data-animation-type="lottie"]') || /lottie|bodymovin/.test(src),
-    rive: !!window.rive || /\brive\b|@rive-app/.test(src), framer: !!document.querySelector('[data-framer-component-type],[data-framer-name]') || /framer/.test(src), webflow: !!window.Webflow || h.hasAttribute('data-wf-site'),
-    barba: !!window.barba || /barba/.test(src), swiper: !!window.Swiper || !!document.querySelector('.swiper'), motion: /motion\.dev|@motionone|\/motion@|framer-motion/.test(src),
+  const nome = el => !el?.tagName ? '' : el.tagName.toLowerCase() + (el.id ? '#' + el.id : '');
+  const fotogrammi = [...m.cambi.entries()].filter(([, k]) => k.n).map(([el, k]) =>
+    ({bersaglio: nome(el), cambi: k.n, prop: [...k.prop].join(' '), campioni: k.campioni}));
+  const src = [...document.scripts].map(s => s.src).join(' ').toLowerCase(), h = document.documentElement;
+  const librerie = {gsap: !!window.gsap || /gsap|greensock/.test(src), scrollTrigger: !!window.ScrollTrigger || /scrolltrigger/.test(src),
+    lenis: m.lenis.length > 0 || !!window.lenis || h.classList.contains('lenis') || /lenis/.test(src),
+    locomotive: !!window.LocomotiveScroll || h.classList.contains('has-scroll-smooth') || /locomotive/.test(src),
+    three: !!window.THREE || /three/.test(src), lottie: !!window.lottie || !!window.bodymovin || !!document.querySelector('lottie-player,dotlottie-player,dotlottie-wc,[data-lottie]') || /lottie|bodymovin/.test(src),
+    rive: !!window.rive || /rive/.test(src), framer: !!document.querySelector('[data-framer-component-type],[data-framer-name]') || /framer/.test(src),
+    webflow: !!window.Webflow || h.hasAttribute('data-wf-site'), barba: !!window.barba || /barba/.test(src),
+    swiper: !!window.Swiper || !!document.querySelector('.swiper'), motion: /motion.dev|@motionone|framer-motion/.test(src),
     canvas: document.querySelectorAll('canvas').length, video: document.querySelectorAll('video').length};
-  const r = {voci: m.voci.slice(), gsap: m.gsap.slice(), lenis: m.lenis.slice(), fotogrammi, librerie};
-  if (azzera) { m.voci.length = 0; m.gsap.length = 0; m.cambi.clear(); }
+  const limiti = ['La visita deve attivare ogni scena: nessuna garanzia di copertura automatica',
+    'Mutazioni campionate: non tutti i frame renderizzati; classi e fogli CSS richiedono confronto visivo',
+    'Iframe, shadow DOM e librerie non esposte possono non essere ispezionati',
+    'La registrazione e le foto possono alterare prestazioni e tempi'];
+  if (librerie.canvas || librerie.video) limiti.push('Canvas/video: contenuto interno non misurato, serve una sequenza visiva');
+  const r = {versione: m.versione, voci: m.voci.slice(), gsap: m.gsap.slice(), lenis: m.lenis.slice(), eventi: m.eventi.slice(),
+    fotogrammi, librerie, tagli: {...m.tagli}, limiti};
+  if (azzera) { m.voci.length = 0; m.gsap.length = 0; m.eventi.length = 0; m.cambi.clear(); m.tagli = {}; }
   return r;
 }
 

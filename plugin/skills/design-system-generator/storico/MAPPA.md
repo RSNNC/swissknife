@@ -1,6 +1,6 @@
 # Mappa delle tendenze dei vincitori Webby
 
-Generata da `scripts/storico.mjs mappa` il 2026-10-25: non si modifica a mano. Le regole sono in `LEGGIMI.md`.
+Generata da `scripts/storico.mjs mappa` il 2026-11-07: non si modifica a mano. Le regole sono in `LEGGIMI.md`.
 
 Edizioni: **2024** (55 progetti, 36 categorie), **2025** (49 progetti, 33 categorie), **2026** (55 progetti, 33 categorie).
 
@@ -274,7 +274,7 @@ Avvertenze:
 
 ## Lacune dell'edizione 2026
 
-- I 29 meccanismi che dalle foto non si contano si vedono solo con le visite con i gesti: ci sono solo nel 2026 (ricerca per progetto-a) e diventano confrontabili dal 2027.
+- I 29 meccanismi che dalle foto non si contano si vedono solo con le visite con i gesti: ci sono solo nel 2026 (ricerca dei riferimenti) e diventano confrontabili dal 2027.
 - Misure e foto vengono dalla copia d'archivio: su 36 siti, 15 copie sono rotte e 2 si aprivano solo dal vivo, fuori dalla finestra delle date; restano 19. Sulle copie sane archivio e vivo concordano sull'84–100% dei siti per ogni tendenza; la scelta delle copie sane sposta alcune quote fino a 12 punti (taratura in calibrazione/archivio-contro-vivo-2026.json nelle prove, regola del margine in LEGGIMI.md).
 - Le app restano fuori dal confronto: i loro link portano quasi sempre a pagine di marketing, di agenzie, a video o allo store.
 - I Webby non pubblicano la motivazione dei singoli premi.

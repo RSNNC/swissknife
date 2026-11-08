@@ -1,5 +1,5 @@
 // «Le tendine» (presidi, sezione 4), su ogni pagina, al computer e al telefono:
-// - con tendine: 'sistema' (o profilo: 'progetto-a'), cioè quando il progetto disegna le sue tendine, nessun <select> si
+// - con tendine: 'sistema', cioè quando il progetto disegna le sue tendine, nessun <select> si
 //   mostra da sé: ogni tendina è il pulsante del sistema (role=combobox) con il select vero nascosto. Si guarda tutto il
 //   documento, non solo lo schermo: conta anche il select di una finestra chiusa o di un modulo più in basso (il 24/10
 //   è sfuggito proprio così, in una finestra);
@@ -11,7 +11,7 @@
 import {config, url, filtra, avvia, tocco, pagina, assesta} from './lib/comune.mjs';
 const c = await config();
 const [motore = 'chromium', filtro = ''] = process.argv.slice(2);
-const sistema = (c.tendine ?? (c.profilo === 'progetto-a' ? 'sistema' : null)) === 'sistema';
+const sistema = c.tendine === 'sistema';
 const b = await avvia(motore);
 const esiti = []; let no = 0;
 const ok = (v, t) => { esiti.push(`${v ? 'ok ' : 'NO '} ${t}`); if (!v) no++; };

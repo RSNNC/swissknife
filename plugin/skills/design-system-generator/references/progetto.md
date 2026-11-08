@@ -36,7 +36,7 @@ amministrativo. Non cercare soltanto progetti che gli assomigliano visivamente.
 Esempio di ragionamento, non categorie prescritte: un servizio che guida un compito in pochi passi richiede di
 studiare guida e ripresa; un pannello usato per ore richiede confronto, densità, filtri e azioni ripetute; una
 vetrina deve far comprendere lo stesso servizio a chi non lo conosce. Cerca le categorie ufficiali che coprono
-questi bisogni, senza inventarne i nomi o riusare quelle scelte per progetto-a.
+questi bisogni, senza inventarne i nomi o riusare quelle scelte per altri progetti.
 
 La scheda è pronta quando un'altra persona può spiegare cosa succede nel prodotto e perché, senza citare colori,
 font o forme. I vincoli visivi già decisi dal proprietario (carattere, logo, accessibilità, canali) si registrano con

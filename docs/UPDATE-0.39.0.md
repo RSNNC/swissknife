@@ -1,5 +1,8 @@
 # Vibe next 0.39.0: la skill design-system-generator
 
+> Per la skill design-system-generator, le indicazioni su esempi, profili e repertori sono superate dalla
+> [decisione di agnosticità del 7 novembre 2026](DESIGN-SYSTEM-AGNOSTICO.md). Il testo seguente resta storico.
+
 Promemoria del 2026-10-25. Le decisioni e i comandi di [0.38.0](UPDATE-0.38.0.md) restano validi; questa versione
 aggiunge una skill e non cambia ricerca, spiegazioni, acceptance o hook.
 

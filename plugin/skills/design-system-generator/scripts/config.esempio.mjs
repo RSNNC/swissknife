@@ -6,10 +6,9 @@ export default {
   base: 'http://localhost:3000',
 
   // Le scelte del progetto che gli strumenti controllano. Si scrivono quando il progetto le ha decise (sono nel suo
-  // catalogo); quelle non scritte non si controllano. Con profilo: 'progetto-a' valgono tutte quelle di progetto-a.
-  // profilo: 'progetto-a',
+  // catalogo); quelle non scritte non si controllano.
   // dietro: 'filtro',       // quando una cosa va sopra, il resto si spegne con un filtro sui pezzi (sopra-qa.mjs)
-  // copertura: 0.9,         // al telefono ciò che va sopra copre al massimo questa quota dello schermo (sopra-qa.mjs)
+  // copertura: quota massima decisa dal progetto, se prevista (numero fra 0 e 1)
   // tendine: 'sistema',     // il progetto disegna le sue tendine: nessun select del sistema operativo (tendine-qa.mjs)
   // lingue: ['it', 'en'],   // le lingue servite (alfabeti-qa.mjs); senza, quella della pagina e l'inglese
 
@@ -30,7 +29,7 @@ export default {
   zone: '',
 
   // I pezzi della pagina (sopra-qa.mjs guarda se tornano com'erano; con dietro: 'filtro', se si spengono): il livello dove stanno le cose fisse, mai il loro
-  // contenitore. Nel sistema progetto-a sono i nipoti di body.
+  // contenitore. Adatta il selettore alla struttura effettiva del progetto.
   pezzi: 'body > :not(dialog, script, style, .avvisi) > :not(dialog, script, style)',
 
   // I fogli di lato che si aprono senza stare sopra a tutto (dialog.show()): non devono stare dentro un pezzo
@@ -46,7 +45,9 @@ export default {
 
   // I gesti da misurare a metà (gesti-meta.mjs): cosa si fa, cosa si misura, quanto dura il movimento.
   gesti: [
-    // {nome: 'domanda che si apre', url: '/faq', fai: async p => p.click('details summary'), misura: 'details', proprieta: 'height', durata: 250},
+    // Ogni gesto dichiara nome, url, fai, misura, proprieta e tempi o durata misurata.
+    // verifica({prima, campioni, ridotto, errori}) controlla il contratto deciso dal progetto.
+    // Senza questa funzione si raccolgono dati, ma l'esito resta non verificato.
   ],
 
   // I sorgenti (controlla-sorgenti.mjs): dove stanno i valori, i fogli di stile, le pagine costruite
@@ -58,8 +59,8 @@ export default {
     script: ['src/**/*.{js,mjs,ts,tsx,jsx}'],
     // le variabili che si danno elemento per elemento (style="--i: 3") e non stanno nei token
     perElemento: ['--i'],
-    // i vincoli estetici del progetto, se li ha decisi (con profilo: 'progetto-a' tutti e tre, con 3 animazioni):
-    // vincoli: {effettiVietati: true, fontUnico: true, maxAnimazioniContinue: 3},
+    // i vincoli estetici del progetto, se li ha decisi senza valori impliciti:
+    vincoli: {}, // effettiVietati: elenco di proprietà CSS; fontUnico: booleano; maxAnimazioniContinue: numero
     // le soglie delle media query uguali a quelle del sistema, se nel progetto le @custom-media sono espanse
     // (Tailwind non le legge): '34rem', '72rem'…
     soglie: [],

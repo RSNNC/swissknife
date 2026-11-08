@@ -5,8 +5,8 @@ reale e si rileggono nella pagina, non solo nel codice.
 
 ## Voce
 
-- Lingua naturale, competente e diretta. Il «tu» con misura, senza ripetere «tuo» e «tua» in ogni frase. Per progetto-a:
-  «tu», frasi corte, cosa vedi, cosa puoi fare intanto.
+- Voce, forma di cortesia, ritmo e registro derivano dalle persone, dal contesto e dall’identità del progetto.
+  Documenta le scelte e confrontale sugli stessi contenuti, senza un tono predefinito per tutti i prodotti.
 - Situazioni riconoscibili e risultati concreti. Superlativi, enfasi sul futuro e formule astratte non sostituiscono
   una spiegazione. Niente promesse su risultati che il prodotto non controlla.
 - Il registro cambia con la persona e la superficie (vedi `references/riferimenti.md`): asciutto per chi lavora tutto
@@ -29,8 +29,7 @@ reale e si rileggono nella pagina, non solo nel codice.
 - Le parole della persona, non quelle interne («Candidati», non «Lead»; «Iscrizione libera», non «Free Onboarding»).
 - **Il pulsante nomina l'azione effettiva, il link la destinazione** («Scarica il PDF» scarica; «Come scaricare il PDF»
   spiega). **Un pulsante che riporta a una cosa si chiama come la cosa** («Il tuo CV»).
-- Il nome di un assistente o di un prodotto dice cos'è (per progetto-a «progetto-a AI», che dice anche che risponde
-  un'intelligenza artificiale).
+- I nomi e le descrizioni non devono trarre in inganno su chi risponde o su cosa faccia il prodotto.
 
 ## Promesse
 
@@ -51,7 +50,7 @@ reale e si rileggono nella pagina, non solo nel codice.
 ## Nella pagina
 
 - **Ciò che si legge come una cosa sola non va a capo nel mezzo** (orari, numero e unità, giorno e mese, «mini-app»).
-- Niente parole sole a fine paragrafo; titoli bilanciati.
+- Verifica leggibilità e interruzioni delle righe; il trattamento tipografico è quello deciso nel progetto.
 - I testi nei componenti (JSX, template) si rileggono nella pagina: i compilatori possono togliere spazi o cambiare la
   punteggiatura.
 - Nelle lingue da destra a sinistra e negli alfabeti diversi: le traduzioni di prova si dichiarano da rivedere a

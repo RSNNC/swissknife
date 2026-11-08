@@ -23,16 +23,18 @@ per guardare le copie una per una).
 ## Come si usa in un progetto
 
 Prima di scegliere i riferimenti di un progetto si legge `MAPPA.md`:
-- **evergreen**: presente in tre edizioni di fila e ancora diffusa. È il punto di partenza più solido;
+- **evergreen**: presente in tre edizioni di fila e ancora diffusa. Descrive persistenza nel campione, non una priorità progettuale;
 - **stabile**: presente in due edizioni di fila. È una buona ipotesi;
 - **dell'anno**: compare solo nell'ultima edizione. È una novità da valutare per le persone del progetto, non da
   seguire per moda;
 - **in uscita**: c'era nelle due edizioni prima e nell'ultima no. Va guardata con attenzione prima di adottarla;
-- **sotto soglia**: troppo rara per contare.
+- **sotto soglia**: rara nel campione; resta una peculiarità da conservare, non un elemento da escludere.
 
-Una tendenza non prova che qualcosa funzioni: dice che giurie e pubblico la premiano su molti siti diversi. La ricerca
+Una tendenza non prova che qualcosa funzioni: dice che compare in più progetti premiati; non che sia la ragione del premio. La ricerca
 del progetto resta (`references/riferimenti.md`): le categorie si scelgono dai suoi compiti e i vincitori si visitano.
-Lo storico dice da dove partire e che cosa è cambiato; il progetto decide.
+Lo storico si consulta dopo le schede indipendenti: confronta il cambiamento negli anni, senza imporre una direzione.
+La matrice del progetto (`references/confronto.md`) conserva anche tutti i tratti singolari e le varianti, fuori
+dalle soglie di frequenza dello storico. Una soglia non equivale a identità in tutti i siti.
 
 ## Il campione di un'edizione
 
@@ -174,7 +176,7 @@ ricalcola tutto. Finché non ci sono almeno tre edizioni, nessuna tendenza può 
 Tre edizioni, **2024, 2025 e 2026**, ricostruite il 25/10/2026 con lo stesso metodo: catalogo dalla galleria, siti dei
 gruppi di mestiere misurati e fotografati dalla copia d'archivio del giorno dell'annuncio dei vincitori, copie guardate
 una per una, schede dalle foto per i 5 meccanismi affidabili con i criteri scritti e agenti con gli anni mescolati. Nel
-confronto restano 28, 20 e 19 siti. Nel 2026 ci sono anche i 29 meccanismi delle visite con i gesti per progetto-a, che
+confronto restano 28, 20 e 19 siti. Nel 2026 ci sono anche i 29 meccanismi delle visite con i gesti dei riferimenti, che
 diventano confrontabili quando ci sarà una seconda edizione con le visite. La parola gigante, che dalle foto non si
 contava, si confronta fra gli anni come testo gigante misurato (`scheda-da-foto.md`, «Il testo gigante, misurato»).
 

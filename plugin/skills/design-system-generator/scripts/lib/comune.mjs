@@ -31,6 +31,7 @@ export async function config() {
     process.exit(2);
   }
   const c = (await import(pathToFileURL(f).href)).default;
+  if (c.profilo !== undefined) throw new Error('La configurazione profilo non è più supportata: dichiara separatamente lingue, dietro, copertura, tendine e sorgenti.vincoli del progetto');
   return {
     lingua: 'it-IT', attesa: 600, cartella: '/tmp/metodo-qa', pezzi: 'body > :not(dialog, script, style, .avvisi) > :not(dialog, script, style)',
     escludi: '', zone: '', ...c,

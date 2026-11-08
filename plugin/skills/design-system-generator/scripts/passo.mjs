@@ -21,8 +21,6 @@
 // «finestra» = Chromium con la finestra e il WebGL in software (siti 3D che senza finestra restano vuoti; al massimo
 // due insieme). «leggero» = senza finestra (fino a otto insieme; il WebGL c'è lo stesso, in software). I posti sono
 // cartelle in METODO_POSTI (di solito /tmp/metodo-posti). Playwright si prende dal progetto o da PLAYWRIGHT=…
-// Nato a progetto-a (docs/analisi-interazione/strumenti/passo.mjs, 21/10/2026), dove la ricerca rifatta con questo
-// strumento ha sostituito quella bocciata «perché copiava componenti a caso senza capire l'interazione».
 import {spawn, execSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -159,9 +157,21 @@ const {ctx, pages, page, s} = await pagina(posto);
 await ctx.addInitScript(registra).catch(() => {});
 await page.evaluate(registra).catch(() => {});
 await page.evaluate(leggi, true).catch(() => {}); // si azzera: conta solo ciò che si muove da questo gesto
+await page.evaluate(gesto => { window.__movimento.gesto = gesto; }, {comando: cmd, argomenti: resto}).catch(() => {});
 const num = (v, d) => (v === undefined || v === '' ? d : Number(v));
 let attesa = 2500, etichetta = cmd;
 const tocca = async (x, y) => { const cdp = await page.context().newCDPSession(page); await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]}); await sleep(60); await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []}); };
+const sequenza = [], tempiSequenza = [], nome = nomeFoto(s, cmd), inizioGesto = Date.now();
+// La raccolta parte insieme al gesto: include anche trascinamenti e pressioni lunghe.
+const campionamento = (async () => {
+  if (!(quantiF > 0) || cmd === 'foto') return;
+  for (let i = 0; i < quantiF; i++) {
+    const f = path.join(s.cartella, `${nome}-seq-${String(i + 1).padStart(2, '0')}.jpg`);
+    const inizio = Date.now() - inizioGesto;
+    if (await scatta(page, f)) { sequenza.push(f); tempiSequenza.push({file: f, inizio, fine: Date.now() - inizioGesto}); }
+    await sleep(ogniF || 80);
+  }
+})();
 try {
   switch (cmd) {
     case 'vai': await page.goto(resto[0], {waitUntil: 'domcontentloaded', timeout: 90000}).catch(e => console.log(`(caricamento: ${String(e).slice(0, 100)})`)); attesa = num(resto[1], 6000); etichetta = 'vai'; break;
@@ -193,13 +203,8 @@ try {
     default: fuori(`comando sconosciuto: ${cmd}`);
   }
 } catch (e) { console.log(`(azione non riuscita: ${String(e).slice(0, 160)})`); }
-// la coreografia mentre succede: N foto a distanza fissa, subito dopo il gesto
-const sequenza = [];
-const nome = nomeFoto(s, etichetta);
-if (quantiF > 0 && cmd !== 'foto') {
-  for (let i = 0; i < quantiF; i++) { const f = path.join(s.cartella, `${nome}-seq-${String(i + 1).padStart(2, '0')}.jpg`); if (await scatta(page, f)) sequenza.push(f); await sleep(ogniF || 80); }
-  attesa = Math.max(0, attesa - quantiF * (ogniF || 80));
-}
+await campionamento;
+attesa = Math.max(0, attesa - (Date.now() - inizioGesto));
 await sleep(attesa);
 // se l'azione ha aperto una scheda nuova, la si segue
 const ora = page.context().pages().filter(p => !p.url().startsWith('devtools://'));
@@ -211,9 +216,11 @@ const mosso = await attiva.evaluate(leggi, true).catch(() => null);
 let movimento = null;
 if (mosso && (mosso.voci.length || mosso.gsap.length || mosso.fotogrammi.length)) {
   movimento = {animazioni: mosso.voci.length, gruppi: raggruppa(mosso.voci), gsap: mosso.gsap.slice(0, 12), lenis: mosso.lenis, aFotogrammi: mosso.fotogrammi.slice(0, 8)};
-  fs.writeFileSync(path.join(s.cartella, `${nome}.movimento.json`), JSON.stringify({gesto: cmd, argomenti: resto, ...mosso}, null, 1));
 }
 const d = await descrivi(attiva);
+fs.writeFileSync(path.join(s.cartella, `${nome}.movimento.json`), JSON.stringify({gesto: cmd, argomenti: resto,
+  pagina: d.url, viewport: d.finestra, misurato: new Date().toISOString(), sequenza: tempiSequenza,
+  intervalloRichiesto: ogniF || null, ...mosso}, null, 1));
 if (sequenza.length) console.log(`SEQUENZA ${sequenza.length} foto: ${sequenza[0]} … ${sequenza.at(-1)}`);
 console.log(`FOTO ${file}  (le coordinate della foto sono quelle da usare nei clic)`);
 console.log(JSON.stringify({...d, movimento}, null, 1));

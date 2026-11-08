@@ -4,9 +4,18 @@
 //   node scripts/dispositivi-qa.mjs [chromium|firefox|webkit] [parte del nome della pagina] [parte del nome del dispositivo]
 import {config, url, filtra, avvia, tocco, pagina, cartella, esame, fermi, ETICHETTE, assesta} from './lib/comune.mjs';
 import {DISPOSITIVI} from './dispositivi.mjs';
+import {writeFileSync} from 'node:fs';
 const c = await config();
+if (!c.pagine.length) throw new Error('Nessuna pagina configurata: non è una verifica dei dispositivi');
 const [motore = 'chromium', filtro = '', filtroDisp = ''] = process.argv.slice(2);
 const out = cartella(c, `dispositivi/${motore}`);
+// La matrice include anche i casi esclusi dai filtri: mai confondere un campione con la copertura completa.
+const risultati = DISPOSITIVI.flatMap(d => c.pagine.map(p => ({dispositivo: d, pagina: p.nome, url: url(c, p),
+  stato: 'non_eseguito', motivo: 'Caso non ancora eseguito o escluso dal filtro'})));
+const salva = () => writeFileSync(`${out}/risultati.json`, JSON.stringify({motore, simulazione: true,
+  generato: new Date().toISOString(), completo: risultati.every(r => r.stato !== 'non_eseguito'),
+  dispositivi: DISPOSITIVI, risultati}, null, 2));
+salva();
 const b = await avvia(motore);
 let difetti = 0, casi = 0;
 for (const d of DISPOSITIVI.filter(x => !filtroDisp || x.nome.toLowerCase().includes(filtroDisp.toLowerCase()))) {
@@ -21,6 +30,9 @@ for (const d of DISPOSITIVI.filter(x => !filtroDisp || x.nome.toLowerCase().incl
     const righe = [...err.map(x => 'ERRORE ' + x), ...(r.errore ? ['ERRORE ESAME ' + r.errore] : []), ...(r.lato ? ['SCORRE DI LATO ' + r.lato] : []),
       ...Object.entries(ETICHETTE).flatMap(([k, e]) => (r[k] || []).slice(0, 5).map(x => `${e} ${x}`)), ...f.map(x => 'FERMO A METÀ ' + x)];
     difetti += righe.length;
+    Object.assign(risultati.find(r => r.dispositivo.nome === d.nome && r.pagina === pg.nome),
+      {stato: righe.length ? 'fallito' : 'passato', motivo: null, problemi: righe});
+    salva();
     console.log(`${righe.length ? 'NO ' : 'ok '} ${pg.nome} · ${d.nome} ${d.w}×${d.h}${righe.length ? '\n  ' + righe.join('\n  ') : ''}`);
     await p.close();
   }

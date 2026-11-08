@@ -10,8 +10,8 @@
    "App Excellence"
   ],
   "progetti_unici": 55,
-  "nelle_schede": "30 progetti di 17 categorie visitati con i gesti con le schede degli elementi (622 righe); gli altri 25 visitati in una seconda passata, senza schede (progetto-a/design-system docs/ricerca-webby-2026/categorie-complete.md)",
-  "chi_ha_raccolto": "ricerca per il design system progetto-a, 20-21 ottobre 2026; ricalcoli e storico il 25 ottobre 2026",
+  "nelle_schede": "30 progetti di 17 categorie visitati con i gesti con le schede degli elementi (622 righe); gli altri 25 visitati in una seconda passata, senza schede (archivio ricerca 2026: ricerca-webby-2026/categorie-complete.md)",
+  "chi_ha_raccolto": "ricerca dei riferimenti, 20-21 ottobre 2026; ricalcoli e storico il 25 ottobre 2026",
   "misura": "19 siti dei gruppi di mestiere dei siti (Features & Design, Mobile Features & Design) su 36: quelli con una copia d'archivio non rotta e presa fra un anno prima e 90 giorni dopo l'annuncio dei vincitori (storico/LEGGIMI.md)"
  },
  "metodi": [
@@ -20,7 +20,7 @@
   "misura-vincitori-archivio"
  ],
  "metodi_descritti": {
-  "schede": "visita con i gesti e scheda degli elementi (ricerca per progetto-a, 30 vincitori di 17 categorie): qui solo i meccanismi che non si vedono dalle foto",
+  "schede": "visita con i gesti e scheda degli elementi (ricerca dei riferimenti, 30 vincitori di 17 categorie): qui solo i meccanismi che non si vedono dalle foto",
   "schede-da-foto": "scheda compilata dalle foto della copia d'archivio più vicina al 2026-04-21, solo per i meccanismi affidabili di calibrazione.json, con i criteri scritti di storico/scheda-da-foto.md; letta da agenti (Haiku) che hanno ricevuto siti di tutte e tre le edizioni mescolati, così il modo di giudicare di ognuno pesa uguale su ogni anno. Accordo con una prima lettura indipendente: calibrazione/accordo-letture.json nelle prove",
   "misura-vincitori-archivio": "misura uniforme (misura-vincitori.mjs 3; il testo breve più grande con la versione 4, sulla stessa copia) dalla copia d'archivio più vicina al 2026-04-21, giorno del comunicato ufficiale dei vincitori della 30ª edizione («30th Annual Webby Awards Announce 2026 Winners», New York, 21 aprile 2026); siti del gruppo «sito» con copie non rotte"
  },
@@ -326,7 +326,7 @@
     "thespark"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 1"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 1"
   },
   {
    "id": "corto-subito-lungo-a-richiesta",
@@ -359,7 +359,7 @@
     "igloo-inc"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 2"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 2"
   },
   {
    "id": "colore-pieno-per-sezione",
@@ -392,7 +392,7 @@
     "thespark"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 3"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 3"
   },
   {
    "id": "una-cosa-per-schermata",
@@ -422,7 +422,7 @@
     "thespark"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 6"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 6"
   },
   {
    "id": "un-colore-per-cio-che-si-tocca",
@@ -450,7 +450,7 @@
     "chase"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 7"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 7"
   },
   {
    "id": "porte-per-pubblici-diversi",
@@ -476,7 +476,7 @@
     "lisa"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 8"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 8"
   },
   {
    "id": "movimento-che-spiega",
@@ -501,7 +501,7 @@
     "thespark"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 9"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 9"
   },
   {
    "id": "indietro-senza-perdere-il-posto",
@@ -525,7 +525,7 @@
     "igloo-inc"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 10"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 10"
   },
   {
    "id": "prodotto-vero-che-funziona",
@@ -549,7 +549,7 @@
     "netflix-ads"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 11"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 11"
   },
   {
    "id": "cerchio-e-forma-radiale",
@@ -574,7 +574,7 @@
     "metropolis"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 12"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 12"
   },
   {
    "id": "dopo-ogni-azione-cosa-succede",
@@ -598,7 +598,7 @@
     "followart"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 13"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 13"
   },
   {
    "id": "persona-vera-che-guida",
@@ -623,7 +623,7 @@
     "followart"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 14"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 14"
   },
   {
    "id": "prove-con-misura-e-fonte",
@@ -648,7 +648,7 @@
     "affinity"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 15"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 15"
   },
   {
    "id": "prezzo-e-consenso-onesti",
@@ -671,7 +671,7 @@
     "thecut"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 17"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 17"
   },
   {
    "id": "stati-con-colore-e-parola",
@@ -695,7 +695,7 @@
     "thespark"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 18"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 18"
   },
   {
    "id": "filtri-visibili",
@@ -717,7 +717,7 @@
     "cosmos"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 19"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 19"
   },
   {
    "id": "numeri-tradotti-in-frasi",
@@ -740,7 +740,7 @@
     "chrome-enterprise"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 20"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 20"
   },
   {
    "id": "esempi-al-posto-delle-istruzioni",
@@ -762,7 +762,7 @@
     "chase"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 21"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 21"
   },
   {
    "id": "scuro-per-raccontare-chiaro-per-fare",
@@ -783,7 +783,7 @@
     "metropolis"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 22"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 22"
   },
   {
    "id": "scheda-sempre-uguale",
@@ -804,7 +804,7 @@
     "dich-fashion"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 24"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 24"
   },
   {
    "id": "messa-a-fuoco",
@@ -826,7 +826,7 @@
     "metropolis"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 25"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 25"
   },
   {
    "id": "navigazione-per-compito",
@@ -846,7 +846,7 @@
     "shopify-renaissance"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 26"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 26"
   },
   {
    "id": "il-tempo-come-asse",
@@ -866,7 +866,7 @@
     "chase"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 28"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 28"
   },
   {
    "id": "parola-gigante-come-cartello",
@@ -887,7 +887,7 @@
     "jesko-jets"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 29"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 29"
   },
   {
    "id": "confronto-in-colonne-allineate",
@@ -906,7 +906,7 @@
     "the-wildlife-society"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 30"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 30"
   },
   {
    "id": "dire-prima-quanto-impegno-serve",
@@ -926,7 +926,7 @@
     "thecut"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 31"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 31"
   },
   {
    "id": "la-persona-entra-nella-scena",
@@ -946,7 +946,7 @@
     "lisa"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 32"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 32"
   },
   {
    "id": "account-chiesto-tardi",
@@ -964,7 +964,7 @@
     "metropolis"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 33"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 33"
   },
   {
    "id": "assistente-a-domande-suggerite",
@@ -981,7 +981,7 @@
     "aether1"
    ],
    "rilevato": "schede",
-   "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 34"
+   "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 34"
   },
   {
    "id": "azione-principale-ferma",
@@ -1007,7 +1007,7 @@
    "visita": {
     "siti": 16,
     "campione": 30,
-    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 4"
+    "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 4"
    }
   },
   {
@@ -1032,7 +1032,7 @@
    "visita": {
     "siti": 9,
     "campione": 30,
-    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 16"
+    "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 16"
    }
   },
   {
@@ -1056,7 +1056,7 @@
    "visita": {
     "siti": 7,
     "campione": 30,
-    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 23"
+    "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 23"
    }
   },
   {
@@ -1078,7 +1078,7 @@
    "visita": {
     "siti": 6,
     "campione": 30,
-    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 27"
+    "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 27"
    }
   },
   {
@@ -1106,7 +1106,7 @@
    "visita": {
     "siti": 16,
     "campione": 30,
-    "fonte": "progetto-a/design-system docs/analisi-interazione/RICORRENZE.md, riga 5"
+    "fonte": "archivio ricerca 2026: analisi-interazione/RICORRENZE.md, riga 5"
    }
   },
   {
@@ -1526,7 +1526,7 @@
   }
  ],
  "lacune": [
-  "I 29 meccanismi che dalle foto non si contano si vedono solo con le visite con i gesti: ci sono solo nel 2026 (ricerca per progetto-a) e diventano confrontabili dal 2027.",
+  "I 29 meccanismi che dalle foto non si contano si vedono solo con le visite con i gesti: ci sono solo nel 2026 (ricerca dei riferimenti) e diventano confrontabili dal 2027.",
   "Misure e foto vengono dalla copia d'archivio: su 36 siti, 15 copie sono rotte e 2 si aprivano solo dal vivo, fuori dalla finestra delle date; restano 19. Sulle copie sane archivio e vivo concordano sull'84–100% dei siti per ogni tendenza; la scelta delle copie sane sposta alcune quote fino a 12 punti (taratura in calibrazione/archivio-contro-vivo-2026.json nelle prove, regola del margine in LEGGIMI.md).",
   "Le app restano fuori dal confronto: i loro link portano quasi sempre a pagine di marketing, di agenzie, a video o allo store.",
   "I Webby non pubblicano la motivazione dei singoli premi."
@@ -1541,5 +1541,6 @@
   "in crescita: ombre morbide, da 0% a 42%",
   "in crescita: animazioni con GSAP, da 5% a 21%",
   "in crescita: almeno un'animazione che non finisce, da 35% a 53%"
- ]
+ ],
+ "provenienza_archiviata": "Nel repository Vibe Next: docs/evidence/design-system-generator/provenienza-storico-2026.json; dati storici conservati, non rimisurati con gli strumenti correnti"
 }

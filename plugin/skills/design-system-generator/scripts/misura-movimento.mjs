@@ -9,10 +9,9 @@
 // fotogramma (le librerie impacchettate); le transizioni e animazioni dichiarate; le icone piccole (a linea o piene,
 // animate); con «riduci il movimento» acceso, quanto si muove ancora.
 // Poi --riepilogo dà, gesto per gesto, la mediana delle mediane dei siti e i quartili, le curve, che cosa si muove, gli
-// sfalsamenti, le animazioni continue, chi rispetta «riduci il movimento»: i numeri da cui il progetto prende i suoi
-// valori di movimento (una scelta che non viene da qui si dichiara «scelta nostra, non misurata»).
-// Nata dalla misura di progetto-a (docs/movimento-misure/misura-motion.mjs e misura-gsap.mjs, 21/10/2026). Non sostituisce
-// la visita con i gesti (passo.mjs): misura sempre gli stessi tre gesti, la visita trova quelli del sito.
+// sfalsamenti, le animazioni continue, i conteggi con movimento ridotto: indicatori descrittivi, non una certificazione
+// del rispetto della preferenza né valori da imporre al progetto.
+// Ricognizione parziale: la visita con i gesti trova scene e interazioni specifiche del sito.
 // Uso: node scripts/misura-movimento.mjs <siti.json: [{"nome": "...", "url": "..."}]> <cartella dei risultati>
 //      [--telefono] [--finestra] (per i siti in WebGL che senza finestra non si disegnano) [--paralleli=2] [--rifai]
 //      node scripts/misura-movimento.mjs --riepilogo <cartella dei risultati>   (scrive anche riepilogo.json)
@@ -31,7 +30,7 @@ if (args.includes('--riepilogo')) {
   const GESTI = ['arrivo', 'scorrimento', 'passaggio'];
   const finite = v => v.filter(x => x.ripetizioni !== 'infinite' && Number.isFinite(x.durata) && x.durata > 0);
   const PRONTE = /^(ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end)$/;
-  const r = {siti: siti.length, misurati: siti.map(s => s.nome), gesti: {}, curve: {}, curvePronte: {}, cosa: {}, sfalsa: {}, continue: 0, aFotogrammi: 0, gsap: {siti: 0, durate: null, curve: {}}, lenis: [], ridotto: {rispetta: [], noRispetta: [], anima_di_piu: []}, librerie: {}};
+  const r = {siti: siti.length, misurati: siti.map(s => s.nome), gesti: {}, curve: {}, curvePronte: {}, cosa: {}, sfalsa: {}, continue: 0, aFotogrammi: 0, gsap: {siti: 0, durate: null, curve: {}}, lenis: [], ridotto: {conteggio_minore: [], conteggio_uguale: [], anima_di_piu: []}, librerie: {}};
   for (const g of GESTI) {
     const perSito = siti.map(s => ({nome: s.nome, m: mediana(finite(s.computer[g]?.voci ?? []).map(v => v.durata))})).filter(x => x.m !== null);
     r.gesti[g] = {siti: perSito.length, quartili: quartili(perSito.map(x => x.m)), perSito: Object.fromEntries(perSito.map(x => [x.nome, x.m]))};
@@ -48,7 +47,7 @@ if (args.includes('--riepilogo')) {
     if (tw.length) { r.gsap.siti++; for (const k of new Set(tw.map(t => t.curva).filter(Boolean))) conta(r.gsap.curve, k); }
     if (c.arrivo?.lenis?.length) r.lenis.push({sito: s.nome, opzioni: c.arrivo.lenis});
     for (const [k, v] of Object.entries(c.arrivo?.librerie ?? {})) if (v === true) conta(r.librerie, k);
-    if (c.ridotto) { const {conPreferenza: con, senza} = c.ridotto; (con > senza ? r.ridotto.anima_di_piu : con < senza ? r.ridotto.rispetta : r.ridotto.noRispetta).push(s.nome); }
+    if (c.ridotto) { const {conPreferenza: con, senza} = c.ridotto; (con > senza ? r.ridotto.anima_di_piu : con < senza ? r.ridotto.conteggio_minore : r.ridotto.conteggio_uguale).push(s.nome); }
   }
   const gsapDurate = siti.map(s => mediana(GESTI.flatMap(g => s.computer[g]?.gsap ?? []).map(t => t.durata).filter(Number.isFinite))).filter(x => x !== null);
   r.gsap.durate = quartili(gsapDurate.map(x => x * 1000));
@@ -64,7 +63,7 @@ if (args.includes('--riepilogo')) {
   console.log(`- **GSAP**: ${r.gsap.siti} siti, durata mediana ${q(r.gsap.durate)}, curve ${top(r.gsap.curve)}`);
   console.log(`- **Animazioni continue**: ${r.continue} siti; **movimento a fotogrammi** (librerie impacchettate): ${r.aFotogrammi}`);
   console.log(`- **Sfalsamenti** (ritardi fra cose che arrivano insieme): ${Object.keys(r.sfalsa).length} siti`);
-  console.log(`- **«Riduci il movimento»**: si muove meno in ${r.ridotto.rispetta.length}, uguale in ${r.ridotto.noRispetta.length}, di più in ${r.ridotto.anima_di_piu.length}`);
+  console.log(`- **«Riduci il movimento»**: si muove meno in ${r.ridotto.conteggio_minore.length}, uguale in ${r.ridotto.conteggio_uguale.length}, di più in ${r.ridotto.anima_di_piu.length}`);
   console.log(`- **Librerie**: ${top(r.librerie, 10)}`);
   process.exit(0);
 }
@@ -95,7 +94,7 @@ const dichiarate = () => {
 };
 const comandiInVista = () => [...document.querySelectorAll('a[href],button,[role=button],summary')].map(e => e.getBoundingClientRect())
   .filter(q => q.width > 8 && q.height > 8 && q.top > 0 && q.bottom < innerHeight && q.left > 0 && q.right < innerWidth).slice(0, 14).map(q => [q.left + q.width / 2, q.top + q.height / 2]);
-const riduci = r => r && {voci: r.voci, gruppi: raggruppa(r.voci, 25), gsap: r.gsap, lenis: r.lenis, fotogrammi: r.fotogrammi, librerie: r.librerie};
+const riduci = r => r && {...r, gruppi: raggruppa(r.voci, 25)};
 
 async function visita(sito, tel) {
   const viewport = tel ? {width: 390, height: 844} : {width: 1440, height: 900};
@@ -107,6 +106,7 @@ async function visita(sito, tel) {
     await p.waitForTimeout(sito.attesa ?? 7000);
     const consenso = await chiudiConsenso(p);
     const arrivo = riduci(await p.evaluate(leggi, true));
+    await p.evaluate(() => { window.__movimento.gesto = 'scorrimento'; });
     for (let i = 0; i < 6; i++) {
       if (tel) { const c = await ctx.newCDPSession(p); const [x, y] = [viewport.width / 2, viewport.height * .75];
         await c.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]});
@@ -119,6 +119,7 @@ async function visita(sito, tel) {
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(1500); await p.evaluate(leggi, true);
     let passaggio = null;
     if (!tel) {
+      await p.evaluate(() => { window.__movimento.gesto = 'passaggio'; });
       for (const [x, y] of await p.evaluate(comandiInVista)) { await p.mouse.move(x, y, {steps: 4}); await p.waitForTimeout(250); }
       passaggio = riduci(await p.evaluate(leggi, true));
     }
@@ -130,7 +131,7 @@ async function visita(sito, tel) {
 async function ridotto(sito) {
   const ctx = await b.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'}); await ctx.addInitScript(registra);
   const p = await ctx.newPage();
-  try { await p.goto(sito.url, {waitUntil: 'load', timeout: 60000}).catch(() => {}); await p.waitForTimeout(sito.attesa ?? 7000); await chiudiConsenso(p); return (await p.evaluate(leggi, true))?.voci.length ?? 0; }
+  try { await p.goto(sito.url, {waitUntil: 'load', timeout: 60000}).catch(() => {}); await p.waitForTimeout(sito.attesa ?? 7000); await chiudiConsenso(p); return riduci(await p.evaluate(leggi, true)); }
   finally { await ctx.close(); }
 }
 
@@ -139,10 +140,11 @@ await Promise.all(Array.from({length: paralleli}, async () => {
   while (coda.length) {
     const s = coda.shift(); const file = join(fuori, `${s.nome}.json`);
     if (existsSync(file) && !args.includes('--rifai')) { console.log(`${s.nome}: già misurato (--rifai per rifarlo)`); continue; }
-    const r = {nome: s.nome, url: s.url, categoria: s.categoria ?? null, premio: s.premio ?? null, misurato: new Date().toISOString(), strumento: 'misura-movimento.mjs 1', finestra};
+    const r = {nome: s.nome, url: s.url, categoria: s.categoria ?? null, premio: s.premio ?? null, misurato: new Date().toISOString(), strumento: 'misura-movimento.mjs 2', finestra};
     try {
       r.computer = await visita(s, false);
-      r.computer.ridotto = {conPreferenza: await ridotto(s), senza: r.computer.conMovimento};
+      const rid = await ridotto(s);
+      r.computer.ridotto = {conPreferenza: rid?.voci.length ?? 0, senza: r.computer.conMovimento, misure: rid, limite: 'Solo arrivo: confrontare valori, effetto visivo e tutti i gesti; il conteggio non certifica la preferenza'};
       if (telefono) r.telefono = await visita(s, true);
     } catch (e) { r.errore = String(e).split('\n')[0].slice(0, 200); }
     writeFileSync(file, JSON.stringify(r, null, 1));

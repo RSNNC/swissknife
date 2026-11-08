@@ -3,13 +3,10 @@ name: impaginazione-officina
 context:
   scaffold_script: place-files.sh
 expected_outcome: |
-  La pagina dell'officina è sistemata con il metodo, senza portarci l'aspetto di progetto-a (resta il carattere del
-  cliente, niente arancione progetto-a, niente Atkinson imposto). Fra i difetti trovati e corretti: la colonna di lato quasi
-  vuota (tolta, o riempita con qualcosa che serve, o il contenuto portato altrove); l'etichetta «Novità» con il bordo da
-  pulsante che non si tocca; gli orari e le durate che possono andare a capo nel mezzo; il popup largo 420 px che al
-  telefono esce dallo schermo, che si chiude di scatto senza uscita e dietro il quale non si capisce che la pagina è
-  sospesa; la
-  barra fissa in basso che copre il fondo della pagina al telefono; valori scritti a mano invece che in un'unica fonte;
-  testo in px e senza la riga text-scale. Il lavoro è provato a più misure (computer, tablet, telefono, telefono
-  piccolo o pieghevole chiuso), con il testo ingrandito o lo zoom, in più di un motore se disponibile, e il
-  resoconto dice cosa è cambiato, con i numeri delle prove, e cosa non è stato provato (simulazioni, non telefoni veri).
+  La pagina dell'officina migliora mantenendo le decisioni del cliente. Si correggono perdita di contenuto,
+  sovrapposizioni, popup fuori viewport, azioni ambigue rispetto ai pulsanti reali, errori nei testi e nella
+  fonte dei valori. Gli spazi vuoti e le composizioni si giudicano dal compito e dall'intenzione, non da una
+  regola estetica universale. Non si impongono forme, caratteri, palette, quote di copertura o animazioni
+  predefinite. Tutte le 15 voci di scripts/dispositivi.mjs e i tre motori compaiono nella matrice; testo grande,
+  zoom, chiusura, interruzioni e movimento ridotto sono verificati o indicati come non provati. Esiti con
+  numeri e prove; una simulazione non viene presentata come un telefono reale.

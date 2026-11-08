@@ -1,5 +1,8 @@
 # Vibe next 0.41.0: il repertorio dei meccanismi, la visita con i gesti e la misura del movimento
 
+> Per la skill design-system-generator, le indicazioni su esempi, profili e repertori sono superate dalla
+> [decisione di agnosticità del 7 novembre 2026](DESIGN-SYSTEM-AGNOSTICO.md). Il testo seguente resta storico.
+
 Promemoria del 2026-10-31. Segue [0.40.4](UPDATE-0.40.4.md); niente cambia fuori dalla skill `design-system-generator`,
 salvo la versione.
 

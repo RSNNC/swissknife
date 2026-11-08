@@ -5,17 +5,17 @@
 // - chiusa la finestra, la pagina torna com'era (filtro e trasparenza dei pezzi uguali a prima);
 // - le cose della configurazione che vanno sopra («sopra»): aperte e chiuse (con «chiudi» o con Esc), la pagina torna
 //   com'era.
-// Le scelte del progetto, da metodo.config.mjs (con profilo: 'progetto-a' valgono quelle di progetto-a):
+// Le scelte del progetto, da metodo.config.mjs (solo se dichiarate):
 // - dietro: 'filtro' — il resto si spegne con un filtro sui pezzi: con la finestra aperta i pezzi sono tutti spenti,
 //   la cosa sopra no, e i fogli di lato (dialog aperti con show(), e quelli di «fogli») non stanno dentro un pezzo
 //   che si spegne;
-// - copertura: 0.9 — al telefono ciò che va sopra copre al massimo quella quota dello schermo.
+// - copertura: quota decisa dal progetto — al telefono ciò che va sopra copre al massimo quella quota dello schermo.
 // I pezzi sono quelli di «pezzi» in metodo.config.mjs. Uso: node scripts/sopra-qa.mjs [chromium|firefox|webkit] [filtro]
 import {config, url, filtra, avvia, tocco, pagina, assesta, inFoto} from './lib/comune.mjs';
 const c = await config();
 const [motore = 'chromium', filtro = ''] = process.argv.slice(2);
-const dietro = c.dietro ?? (c.profilo === 'progetto-a' ? 'filtro' : null);
-const copertura = c.copertura ?? (c.profilo === 'progetto-a' ? 0.9 : null);
+const dietro = c.dietro ?? null;
+const copertura = c.copertura ?? null;
 const b = await avvia(motore);
 const esiti = []; let no = 0;
 const ok = (v, t) => { esiti.push(`${v ? 'ok ' : 'NO '} ${t}`); if (!v) no++; };

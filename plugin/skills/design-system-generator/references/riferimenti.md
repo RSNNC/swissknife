@@ -1,7 +1,7 @@
 # Per chi si progetta, e da chi si impara
 
 Prima di questo file, la scheda del progetto ([progetto.md](progetto.md)): cosa fa, come, perché. Le persone e i
-riferimenti si scelgono a partire da lì, non dall'aspetto attuale del prodotto né da progetto-a.
+riferimenti si scelgono a partire da lì, non dall'aspetto attuale del prodotto né da altri progetti.
 
 ## 1. Le persone, con i livelli
 
@@ -25,17 +25,9 @@ persone che la guardano e lo scopo.
 succede ai dati, quanto costa), una colonna per persona, con il modo di dirla (corto o lungo, tecnico o semplice,
 subito o a richiesta, con quale prova).
 
-**I registri.** Le superfici di un prodotto non parlano tutte allo stesso modo. In progetto-a ne sono bastati due, con le
-stesse regole comuni; un altro progetto può averne di più (pratica personale, consultazione, amministrazione, racconto)
-e ricava i suoi valori dalla ricerca. La tabella di progetto-a, come esempio:
-
-| | Strumento di lavoro | Vetrina |
-|---|---|---|
-| Conta | il prossimo gesto | farsi capire da chi non conosce il prodotto |
-| Per schermata | poche cose, una in primo piano | un capitolo alla volta, con la prova dal vivo |
-| Titolo | piccolo e asciutto (o la domanda, se è una procedura) | grande, in due voci |
-| Movimento | rapido (100-250 ms) o espressivo per chi è alla prima volta | racconto (450-1000 ms), poi fermo |
-| Azione | il pulsante principale nel pannello, sotto il pollice | una, ferma in basso |
+**I registri.** Ricava dalla ricerca come cambiano linguaggio, densità, gerarchia e movimento fra le superfici.
+Non prefissare il numero di registri, di voci tipografiche o di azioni. Collega ogni differenza a persone,
+compiti ed evidenze. Un registro condiviso non richiede composizioni identiche.
 
 **Ogni scelta di design dice per chi vale**: «vale per il candidato al primo CV, al telefono, per non avere paura di
 sbagliare». Una scelta senza questa riga è un gusto.
@@ -50,7 +42,7 @@ sbagliare». Una scelta senza questa riga è un gusto.
    meccanismo affine (guidare un compito in pochi passi, confrontare dati, raccontare a chi non conosce il prodotto),
    la competenza da studiare (navigazione, interazione, movimento, visualizzazione dei dati). Uno strumento di lavoro
    impara da chi risolve un compito simile (le app), non dai siti vetrina. Scrivi per ogni categoria perché c'è e quale
-   parte del sistema deve informare. Le categorie e i vincitori di progetto-a non si riusano.
+   parte del sistema deve informare. Categorie e vincitori non si ereditano da altri progetti.
 4. **Verifica ogni vincitore**: categoria, edizione, riconoscimento (Webby o scelta del pubblico; una nomination non è
    una vittoria) e il collegamento al prodotto premiato.
 5. **Apri il prodotto**, non la scheda del premio o il sito dell'agenzia. Quanti riferimenti servono lo dice la
@@ -71,8 +63,7 @@ comprare, iscriversi o lasciare dati veri). Poi le strade laterali: menu, indiet
 sbagli, cosa c'è al passaggio del mouse, la versione da telefono.
 
 **Lo strumento è `scripts/passo.mjs`**: un browser che resta aperto fra un comando e l'altro, così il gesto dopo si
-decide guardando la foto di quello prima (a progetto-a la prima ricerca, fatta con clic scritti prima e foto guardate dopo,
-è stata bocciata: «hai copiato dei componenti un po' a caso… senza riflettere al tema UX e UI»). Si prende un posto
+decide guardando la foto di quello prima. Si prende un posto
 (`prendi leggero|finestra <chi>`), si avvia (`avvia desktop|mobile <cartella>`), poi `vai`, `clic`, `clic-testo`,
 `muovi` (il passaggio del mouse), `tieni`, `scorri`, `trascina` (al telefono con il dito), `scrivi`, `tasto`,
 `indietro`; alla fine `libera`, sempre. Ogni comando salva la foto e stampa i comandi in vista con le coordinate della
@@ -103,7 +94,8 @@ chi coordina controlla le schede e porta un riepilogo solo.
 ### Cosa si scrive per ogni riferimento
 
 1. **Scheda**: nome, categoria, indirizzo, modo (finestra o no, computer o telefono), cosa non si è visto e perché.
-2. **Per cosa ha vinto**, in pratica.
+2. **Premio**: anno, categoria e riconoscimento; motivazione ufficiale con fonte se pubblicata, altrimenti
+   «motivazione individuale non disponibile». Criteri della categoria e interpretazione nostra restano distinti.
 3. **Chi lo usa e per fare cosa.**
 4. **Il percorso, passo per passo**: cosa vede, cosa fa, cosa succede dopo, con il rimando alla foto.
 5. **Come guida la persona**: quante cose chiede per schermata, dov'è la scelta principale, come sa dove si trova e
@@ -116,7 +108,7 @@ chi coordina controlla le schede e porta un riepilogo solo.
 9. **Esperienza e sensazioni**: i primi cinque secondi, il ritmo, chi ha il controllo, con che sensazione si esce, tre
    aggettivi, il tono dei testi; perché quella sensazione serve a quel pubblico; che effetto farebbe a chi non è il
    suo pubblico.
-10. **La scheda degli elementi**, confrontabile: una riga per elemento (da 8 a 20), con le colonne Famiglia ·
+10. **La scheda degli elementi**, confrontabile: una riga per elemento osservato, senza un tetto che ne nasconda altri, con le colonne Famiglia ·
     Elemento (con parole semplici: cosa si vede e come si comporta, non il nome di un componente) · Dove e quando ·
     Cosa fa per la persona · Che sensazione dà · Foto.
 
@@ -129,42 +121,36 @@ Le **famiglie** sono sempre queste parole, perché poi si contano su tutti i rif
 `forma`, `colore`, `tipografia`, `immagine`, `movimento`, `suono`, `testo`, `gesto`, `risposta`, `avanzamento`,
 `dati`, `fiducia`, `aiuto`.
 
-Domanda di controllo prima di chiudere un file: *se lo leggesse chi ha già bocciato quattro volte per superficialità,
-cosa direbbe?*
+13. **Inventario del motion design e degli effetti**, secondo `movimento.md`: ogni effetto, trigger, scena,
+    proprietà e valori, keyframe, tempi, curve, coreografia, interruzioni, varianti e prove visive.
+14. **Copertura delle 21 dimensioni** di `storico/dimensioni.json`: per ciascuna osservazioni ed evidenze,
+    assenza verificata o lacuna. Una voce della tassonomia non prova che sia stata analizzata.
+15. **Peculiarità**: che cosa rende questo riferimento specifico, anche se nessun altro lo fa. Registra l'idea,
+    la sua realizzazione e il contributo al compito o all'esperienza; non ridurre tutto al nome di un componente.
 
-### Le ricorrenze
+Prima di chiudere, controlla che ogni affermazione rimandi a un'evidenza e ogni parte non osservata sia dichiarata.
 
-Alla fine un programma (o chi coordina) mette insieme le schede degli elementi e raggruppa le righe che descrivono **lo
-stesso meccanismo**, anche con stili diversi (l'anello che si consuma e l'arco da 0 a 100 sono la stessa idea). Un
-elemento che compare in molti riferimenti di categorie diverse è un segnale che funziona su pubblici diversi; uno
-solo è un gusto.
+### Il confronto e il trasferimento
 
-### Lo storico: che cosa ricorre, anno per anno
+Segui `confronto.md`: matrice completa, caratteristiche identiche in tutti i riferimenti, meccanismi comuni
+con varianti e peculiarità di ciascun sito. Conserva ogni osservazione; la rarità non è un motivo per scartare.
+Un tratto frequente non dimostra efficacia né spiega la vittoria. Le caratteristiche comuni e tutte le peculiarità
+hanno una destinazione nel sistema, o un conflitto/esclusione esplicitamente motivati.
 
-Le ricorrenze cambiano da un'edizione all'altra, quindi non si fissano qui: stanno nello storico (`storico/`), che tiene
-ogni edizione e la confronta con quelle prima, per 21 dimensioni (dall'impaginazione ai materiali, dai raggi alle
-parole). Prima di scegliere i riferimenti di un progetto si legge `storico/MAPPA.md`: le tendenze **evergreen** sono il
-punto di partenza più solido, quelle **dell'anno** si valutano per le persone del progetto, quelle **in uscita** si
-guardano con attenzione. Sono meccanismi, non stili: valgono con qualunque colore e carattere, e una ricorrenza non
-prova che un meccanismo funzioni, dice che lo usano in molti, su pubblici diversi.
+### Lo storico
 
-Nella ricerca del progetto le ricorrenze trovate si confrontano con la mappa (confermate, adattate, scartate con il
-motivo, nuove). Se la ricerca riguarda un'edizione che lo storico non ha ancora, o la completa, si aggiorna lo storico
-seguendo `storico/LEGGIMI.md`: gli id dello storico per i meccanismi già noti, id nuovi per quelli nuovi.
+Dopo le schede indipendenti confronta i risultati con `storico/MAPPA.md`. Lo storico descrive ricorrenze negli
+anni, con copertura e limiti; non costituisce uno stile predefinito. Confronta categoria, compito e tipo di premio,
+non soltanto percentuali aggregate. Non chiamare «comune a tutti» ciò che è soltanto sopra una soglia statistica.
+Per aggiornare un'edizione segui `storico/LEGGIMI.md`; mantieni osservazioni e peculiarità fuori dalla sola
+classifica di frequenza, senza riscrivere vecchi dati come se fossero stati raccolti con strumenti nuovi.
 
-## 4. Le misure del movimento
+## 4. Motion design: misure e analisi
 
-Quando si definisce il movimento di un sistema nuovo, le durate e le curve si misurano sui riferimenti invece di
-sceglierle a sentimento: si aprono i siti, si scorre e si passa il mouse sui comandi, si registrano animazioni e
-transizioni in corso (durata, curva, ritardo, ripetizioni), ci si aggancia alle librerie che animano fotogramma per
-fotogramma (GSAP, Lenis), si riapre con «riduci il movimento» acceso, si calcolano le mediane sito per sito.
-Lo fa `scripts/misura-movimento.mjs <siti.json> <cartella>` (con `--telefono` anche al telefono, con il dito); poi
-`--riepilogo <cartella>` dà, per l'arrivo, lo scorrimento e il passaggio, la mediana delle mediane e i quartili, le
-curve, che cosa si muove, gli sfalsamenti, GSAP, le animazioni continue e chi rispetta «riduci il movimento»: i numeri da
-cui i ruoli del repertorio (`repertorio.md`) prendono i valori del progetto. Annota dagli eventi del browser, quindi
-le risposte da 100 ms non si perdono (la misura di progetto-a guardava a intervalli e le perdeva). Non vede il movimento
-dentro un canvas, né per nome le librerie impacchettate (le loro animazioni sì: «a fotogrammi»). Le scelte
-che non vengono da una misura si dichiarano come «scelta nostra, non misurata». Le mediane si confrontano fra gesti
-dello stesso tipo (un pulsante premuto, una pagina che cambia, un racconto): una mediana fra gesti diversi non dice
-niente. Le misure di progetto-a (25 siti, mediana 300 ms) sono in `presidi.md`, sezione 3: un esempio di risultato, non
-valori da riusare. Le misure di ogni edizione, con l'andamento negli anni, sono in `storico/MAPPA.md`, «Le misure».
+Leggi `movimento.md`. `misura-movimento.mjs` raccoglie una ricognizione uniforme (arrivo, scorrimento, hover),
+mentre `passo.mjs` serve a percorrere tutti i gesti rilevanti e fotografare le sequenze. Nessuno dei due certifica
+da solo che tutti gli effetti siano stati attivati o che il movimento interno a canvas/3D sia stato misurato.
+
+Salva dati grezzi, keyframe e valori, configurazioni e sequenze visive; descrivi la funzione dell'effetto e la
+coreografia. Separa misura esatta, stima dai fotogrammi e interpretazione. Le mediane aiutano a confrontare
+solo gesti omogenei e non sostituiscono le singole animazioni, le varianti o i valori del sistema da progettare.

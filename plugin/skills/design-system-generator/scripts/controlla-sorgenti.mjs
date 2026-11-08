@@ -1,16 +1,16 @@
 // I sorgenti seguono il sistema (presidi, sezione 9). Sempre: i valori stanno solo nel file dei token (colori, misure,
 // tempi, caratteri); nessun font-size scritto a mano; ogni pagina costruita ha <meta name="text-scale" content="scale">;
 // ogni variabile usata è definita nei token (o è una variabile per elemento dichiarata in «perElemento»).
-// I vincoli estetici sono scelte del progetto, dichiarate in «sorgenti.vincoli»: effettiVietati (niente sfocature,
-// backdrop-filter, ombre morbide), fontUnico (solo var(--font)), maxAnimazioniContinue. Con profilo: 'progetto-a' valgono
-// quelli di progetto-a: tutti e tre, con al massimo tre animazioni continue.
+// I vincoli sono dichiarati dal progetto in «sorgenti.vincoli»: effettiVietati (elenco di proprietà CSS),
+// fontUnico (solo var(--font)), maxAnimazioniContinue. Nessun valore estetico implicito.
 // Legge «sorgenti» di metodo.config.mjs. Uso: node scripts/controlla-sorgenti.mjs
 import {readFileSync, globSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {config} from './lib/comune.mjs';
 const c = await config();
 const s = {token: 'src/styles/tokens.css', css: ['src/**/*.css'], html: ['dist/**/*.html'], perElemento: [], ...(c.sorgenti || {})};
-const vincoli = {...(c.profilo === 'progetto-a' ? {effettiVietati: true, fontUnico: true, maxAnimazioniContinue: 3} : {}), ...(s.vincoli || {})};
+const vincoli = (s.vincoli || {});
+if (vincoli.effettiVietati !== undefined && (!Array.isArray(vincoli.effettiVietati) || vincoli.effettiVietati.some(x => typeof x !== 'string' || !/^[a-z-]+$/.test(x)))) throw new Error('effettiVietati richiede un elenco esplicito di proprietà CSS');
 const no = [];
 const tokens = readFileSync(s.token, 'utf8');
 const definite = new Set([...tokens.matchAll(/(--[\w-]+)\s*:/g)].map(m => m[1]));
@@ -38,12 +38,12 @@ for (const [f, css] of blocchi) {
   const senzaSoglie = senzaCommenti.replace(/@(?:media|container)[^{]*/g, q => q.replace(/\d*\.?\d+(?:px|rem|em)/g, v => soglie.has(v) ? '' : v));
   const misura = senzaSoglie.match(/(?<![\w.-])(?!0+(?:\.0+)?(?:px|rem|ms|dvh|vh|vw|ch|s)\b)(?:\d*\.)?\d+(?:px|rem|ms|dvh|vh|vw|ch|s)\b/);
   if (misura) no.push(`${f}: una misura o un tempo scritto a mano («${misura[0]}»: stanno solo nei token)`);
-  if (vincoli.effettiVietati && /backdrop-filter|filter:\s*[^;]*blur|box-shadow:\s*[^;]*\d+(?:px|rem)\s+\d+(?:px|rem)\s+[1-9]/.test(senzaCommenti)) no.push(`${f}: sfocatura, backdrop-filter o ombra morbida (vincolo del progetto)`);
+  for (const prop of vincoli.effettiVietati || []) if (new RegExp(`(?:^|[;{])\\s*${prop}\\s*:`, 'i').test(senzaCommenti)) no.push(`${f}: ${prop} (vincolo del progetto)`);
   if (vincoli.fontUnico ? /font-family\s*:(?!\s*var\(--font\s*\))/i.test(senzaCommenti) : /font-family\s*:(?!\s*(?:var\(--|inherit|initial|unset))/i.test(senzaCommenti)) no.push(vincoli.fontUnico ? `${f}: un carattere fuori dalla variabile --font (vincolo del progetto: un carattere solo)` : `${f}: un carattere scritto a mano (i caratteri stanno solo nei token)`);
   if (/font-size\s*:\s*(?:calc\()?(?!100%)[\d.]+(?:px|rem|em|%)/.test(senzaCommenti)) no.push(`${f}: un font-size scritto a mano (il testo passa dai token, con la regola del testo grande)`);
   infinite += [...senzaCommenti.matchAll(/animation:[^;]*infinite/g)].length;
 }
-if (Number.isFinite(vincoli.maxAnimazioniContinue) && infinite > vincoli.maxAnimazioniContinue) no.push(`${infinite} animazioni continue: il progetto ne ammette ${vincoli.maxAnimazioniContinue}, solo per i processi in corso`);
+if (Number.isFinite(vincoli.maxAnimazioniContinue) && infinite > vincoli.maxAnimazioniContinue) no.push(`${infinite} animazioni continue: il progetto ne ammette ${vincoli.maxAnimazioniContinue}`);
 for (const f of s.html.flatMap(g => globSync(g))) if (!readFileSync(f, 'utf8').includes('<meta name="text-scale" content="scale">')) no.push(`${f}: manca <meta name="text-scale" content="scale">`);
 const unici = [...new Set(no)];
 console.log(no.length ? unici.join('\n') + `\n${unici.length} cose da sistemare${no.length > unici.length ? ` (${no.length} volte in tutto)` : ''}` : `Sorgenti in ordine: ${blocchi.length} fogli di stile, valori solo nei token`);

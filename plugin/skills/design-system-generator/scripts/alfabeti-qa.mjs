@@ -1,7 +1,7 @@
 // Ogni lettera delle lingue del sito la disegna un carattere del sistema (presidi, sezione 2): in ogni pagina della
 // configurazione si scrivono le lettere delle lingue servite e si chiede a Chromium con quale carattere le disegna
 // (CSS.getPlatformFontsForNode). Le lingue: «lingue» della configurazione (codici, per esempio ['it', 'en', 'ru']);
-// senza, quella della pagina (<html lang>) e l'inglese; con profilo: 'progetto-a', le 24 dell'UE. Più quelle di «alfabeti». Un carattere che non è scaricato dalla pagina è quello del telefono
+// senza, quella della pagina (<html lang>) e l'inglese. Più quelle di «alfabeti». Un carattere che non è scaricato dalla pagina è quello del telefono
 // o del computer: la lettera esce in un altro disegno.
 // Uso: node scripts/alfabeti-qa.mjs [filtro]   (solo Chromium: la domanda sui caratteri è del suo protocollo)
 import {config, url, filtra, avvia, pagina} from './lib/comune.mjs';
@@ -17,7 +17,7 @@ const SEGNI = '«» „“ ”‚‘’ – — … € 0123456789';
 
 const c = await config();
 const [filtro = ''] = process.argv.slice(2);
-const scelte = c.lingue ?? (c.profilo === 'progetto-a' ? Object.keys(LETTERE) : null);
+const scelte = c.lingue ?? null;
 const lettereDi = codici => ({...Object.fromEntries(codici.filter(l => LETTERE[l]).map(l => [l, LETTERE[l]])), ...(c.alfabeti ?? {})});
 const mancanti = (scelte || []).filter(l => !LETTERE[l] && !(c.alfabeti ?? {})[l]);
 if (mancanti.length) console.log(`Lingue senza lettere di prova: ${mancanti.join(', ')} — aggiungile in «alfabeti» nella configurazione`);
