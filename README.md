@@ -1,5 +1,20 @@
 # VIBE NEXT
 
+See the [latest release](https://github.com/org-j/vibe-next/releases/latest) and
+[release/update instructions](docs/RELEASING.md). CI validates each push on `main`
+and publishes an immutable version tag and GitHub Release after the checks pass.
+
+To install the Git marketplace and enable updates for your host:
+
+```bash
+python3 tools/update.py codex --enable-auto --prepare /path/to/project
+python3 tools/update.py claude --enable-auto
+```
+
+Run the command for the host you use, then start a new session. Codex checks for
+plugin updates at session startup; Claude uses its native auto-update setting.
+These commands update the plugin installation, not the working Git repository.
+
 Research delegation for Claude Code and Codex. Whenever a user requests
 information research anywhere in a prompt, the main agent delegates collection
 to the research role and keeps judgment and the final answer. When the user asks for
