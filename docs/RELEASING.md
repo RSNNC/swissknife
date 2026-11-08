@@ -48,6 +48,11 @@ nelle impostazioni prima del refresh nativo. Non occorre rimuovere e reinstallar
   del plugin controlla il marketplace Git e aggiorna la cache tramite i comandi nativi, con tempo limitato
   e mutua esclusione. Nessun polling durante i turni. I worker non eseguono l'aggiornamento. Una sorgente
   cambiata dall'utente, un plugin rimosso/disabilitato o un errore non vengono corretti silenziosamente.
+  Codex lega la fiducia negli hook all'impronta dell'intero plugin: ogni release li segnerebbe come
+  modificati e li salterebbe, compreso l'aggiornamento. Dopo aver confrontato la cache con `stable`,
+  il gestore rinnova quindi la fiducia, tramite l'API di configurazione nativa, solo per gli hook di
+  Vibe Next caricati da quella cache. Non tocca altri plugin, gli hook di progetto né le scelte di
+  abilitazione; se la fiducia non risulta applicata, l'aggiornamento è riportato come incompleto.
   Per applicare nuove istruzioni e nuovi ruoli occorre una nuova sessione e, quando cambiano i ruoli,
   la preparazione tramite il launcher aggiornato. `--prepare` prepara esplicitamente il progetto indicato.
 - **Claude Code:** `extraKnownMarketplaces.vibe-next.autoUpdate` abilita il meccanismo nativo. Il comando

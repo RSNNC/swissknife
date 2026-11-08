@@ -22,12 +22,26 @@ class FakeNative:
         self.repository = update.REPOSITORY
         self.origin = {"name": {"type": "user", "file": str(root / "config.toml")}, "version": "snapshot"}
         self.write_failure = False
+        self.trust_ignored = False
         self.calls = []
         self.version = "0.41.0"
         self.cache_root = root / "native-cache"
         source_file = root / "plugin/.claude-plugin/plugin.json"
         source_file.parent.mkdir(parents=True)
         source_file.write_text(json.dumps({"version": "0.42.0"}))
+        cached = str(self.cache_root / "plugins/cache/vibe-next/vibe-next/0.42.0/hooks/hooks.json")
+        # A release changes the plugin fingerprint: owned hooks become modified
+        # or, when new, untrusted. Foreign and project hooks must stay untouched.
+        self.hooks = [
+            {"key": f"{update.SELECTOR}:hooks/hooks.json:session_start:1:0", "pluginId": update.SELECTOR,
+             "sourcePath": cached, "currentHash": "sha256:updater/sha256:release", "trustStatus": "untrusted"},
+            {"key": f"{update.SELECTOR}:hooks/hooks.json:stop:0:0", "pluginId": update.SELECTOR,
+             "sourcePath": cached, "currentHash": "sha256:stop/sha256:release", "trustStatus": "modified"},
+            {"key": "other@market:hooks/hooks.json:stop:0:0", "pluginId": "other@market",
+             "sourcePath": "/other/hooks.json", "currentHash": "sha256:a/sha256:b", "trustStatus": "modified"},
+            {"key": "/project/.codex/hooks.json:stop:0:0", "pluginId": None,
+             "sourcePath": "/project/.codex/hooks.json", "currentHash": "sha256:c", "trustStatus": "modified"},
+        ]
 
     @contextmanager
     def codex_metadata(self):
@@ -36,10 +50,22 @@ class FakeNative:
             if method == "config/read":
                 return {"config": {"marketplaces": {"vibe-next": {"source_type": self.source,
                         "source": self.repository, "ref": self.ref}}},
-                        "origins": {"marketplaces.vibe-next.ref": self.origin}}
+                        "origins": {"marketplaces.vibe-next.ref": self.origin},
+                        "layers": [{"name": {"type": "user", "file": str(self.root / "config.toml"), "profile": None},
+                                    "version": "snapshot"}]}
+            if method == "hooks/list":
+                return {"data": [{"cwd": params["cwds"][0], "hooks": [dict(hook) for hook in self.hooks]}]}
             if method == "config/value/write":
                 if self.write_failure:
                     raise RuntimeError("Native configuration changed concurrently")
+                if params["keyPath"].startswith('hooks.state."'):
+                    key = params["keyPath"][len('hooks.state."'):-1]
+                    hook = next(hook for hook in self.hooks if hook["key"] == key)
+                    value = params["value"]
+                    if not self.trust_ignored and hook["currentHash"] == (
+                            value["trusted_hash"] + "/" + value["trusted_content_hash"]):
+                        hook["trustStatus"] = "trusted"
+                    return {}
                 self.ref = params["value"]
                 return {}
             raise AssertionError(method)
@@ -78,11 +104,46 @@ class Updates(unittest.TestCase):
             self.assertIn(("plugin", "marketplace", "upgrade", "vibe-next", "--json"), native.calls)
             self.assertIn(("plugin", "add", update.SELECTOR, "--json"), native.calls)
 
+    def test_codex_update_renews_trust_only_for_verified_plugin_hooks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            native = FakeNative(Path(directory))
+            update.update_codex(native, cache_root=native.cache_root)
+            writes = [call[1] for call in native.calls if call[0] == "config/value/write"]
+            self.assertEqual(writes, [
+                {"keyPath": f'hooks.state."{update.SELECTOR}:hooks/hooks.json:session_start:1:0"',
+                 "value": {"trusted_hash": "sha256:updater", "trusted_content_hash": "sha256:release"},
+                 "mergeStrategy": "upsert", "filePath": str(native.root / "config.toml"), "expectedVersion": "snapshot"},
+                {"keyPath": f'hooks.state."{update.SELECTOR}:hooks/hooks.json:stop:0:0"',
+                 "value": {"trusted_hash": "sha256:stop", "trusted_content_hash": "sha256:release"},
+                 "mergeStrategy": "upsert", "filePath": str(native.root / "config.toml"), "expectedVersion": "snapshot"}])
+            status = {hook["key"]: hook["trustStatus"] for hook in native.hooks}
+            self.assertEqual(status["other@market:hooks/hooks.json:stop:0:0"], "modified")
+            self.assertEqual(status["/project/.codex/hooks.json:stop:0:0"], "modified")
+            native.calls.clear()
+            self.assertEqual(update.update_codex(native, cache_root=native.cache_root)["status"], "current")
+            self.assertFalse(any(call[0] == "config/value/write" for call in native.calls))
+
+    def test_codex_trust_refuses_hooks_outside_the_verified_cache(self):
+        with tempfile.TemporaryDirectory() as directory:
+            native = FakeNative(Path(directory))
+            native.hooks[1]["sourcePath"] = "/elsewhere/hooks.json"
+            with self.assertRaisesRegex(RuntimeError, "verified cache"):
+                update.update_codex(native, cache_root=native.cache_root)
+            self.assertFalse(any(call[0] == "config/value/write" for call in native.calls))
+
+    def test_codex_trust_that_does_not_take_effect_is_reported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            native = FakeNative(Path(directory))
+            native.trust_ignored = True
+            with self.assertRaisesRegex(RuntimeError, "did not trust"):
+                update.update_codex(native, cache_root=native.cache_root)
+
     def test_corrupt_native_cache_is_not_reported_as_updated(self):
         with tempfile.TemporaryDirectory() as directory:
             native = FakeNative(Path(directory), corrupt=True)
             with self.assertRaisesRegex(RuntimeError, "cache differs"):
                 update.update_codex(native, cache_root=native.cache_root)
+            self.assertFalse(any(call[0] == "hooks/list" for call in native.calls))
 
     def test_disabled_removed_or_reconfigured_plugins_are_not_reenabled(self):
         for mode in ("disabled", "removed", "local"):
@@ -158,7 +219,8 @@ class Updates(unittest.TestCase):
             native = FakeNative(Path(directory), ref="main")
             update.update_codex(native, configure=True, cache_root=native.cache_root)
             self.assertEqual(native.ref, "stable")
-            writes = [call[1] for call in native.calls if call[0] == "config/value/write"]
+            writes = [call[1] for call in native.calls if call[0] == "config/value/write"
+                      and call[1]["keyPath"].startswith("marketplaces.")]
             self.assertEqual(writes, [{"keyPath": "marketplaces.vibe-next.ref", "value": "stable",
                 "mergeStrategy": "replace", "filePath": str(native.root / "config.toml"), "expectedVersion": "snapshot"}])
             self.assertFalse(any(args[:3] in (("plugin", "marketplace", "add"), ("plugin", "marketplace", "remove"))

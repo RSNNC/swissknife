@@ -141,6 +141,47 @@ def codex_channel(native, *, configure=False):
     native.run("plugin", "marketplace", "add", REPOSITORY, "--ref", CHANNEL, "--json", as_json=True)
 
 
+def trust_codex_hooks(native, cached):
+    """Renew Codex hook trust for the verified Vibe Next cache only.
+
+    Codex fingerprints the whole plugin, so every release marks all its hooks
+    as modified and skips them, including this updater, until reviewed. Updates
+    are opt-in; trust is renewed only for hooks loaded from the cache that was
+    just compared with the stable marketplace. Other plugins, project hooks and
+    enabled/disabled choices are never written.
+    """
+    source = str(cached / "hooks" / "hooks.json")
+    cwd = str(Path.cwd())
+    with native.codex_metadata() as request:
+        ids = iter(range(2, 1000))
+
+        def owned():
+            listing = request(next(ids), "hooks/list", {"cwds": [cwd]})
+            return [hook for entry in listing.get("data", []) for hook in entry.get("hooks", [])
+                    if hook.get("pluginId") == SELECTOR]
+
+        hooks = owned()
+        if not hooks or any(hook.get("sourcePath") != source for hook in hooks):
+            raise RuntimeError("Vibe Next hooks do not come from the verified cache; hook trust left unchanged")
+        for hook in hooks:
+            if hook.get("trustStatus") == "trusted":
+                continue
+            fingerprint = str(hook.get("currentHash", "")).split("/")
+            if len(fingerprint) != 2 or not all(part.startswith("sha256:") for part in fingerprint):
+                raise RuntimeError("Unexpected Codex hook fingerprint; hook trust left unchanged")
+            snapshot = request(next(ids), "config/read", {"cwd": cwd, "includeLayers": True})
+            layer = next((item for item in snapshot.get("layers") or []
+                          if item.get("name", {}).get("type") == "user" and not item["name"].get("profile")), None)
+            if layer is None:
+                raise RuntimeError("Codex user configuration is unavailable; hook trust left unchanged")
+            request(next(ids), "config/value/write", {
+                "keyPath": f'hooks.state."{hook["key"]}"',
+                "value": {"trusted_hash": fingerprint[0], "trusted_content_hash": fingerprint[1]},
+                "mergeStrategy": "upsert", "filePath": layer["name"]["file"], "expectedVersion": layer["version"]})
+        if any(hook.get("trustStatus") != "trusted" for hook in owned()):
+            raise RuntimeError("Native configuration did not trust the updated Vibe Next hooks")
+
+
 def update_codex(native, *, configure=False, cache_root=None):
     codex_channel(native, configure=configure)
     marketplace = codex_marketplace(native)
@@ -174,6 +215,7 @@ def update_codex(native, *, configure=False, cache_root=None):
             continue
         if not (cached / relative).is_file() or (cached / relative).read_bytes() != source_file.read_bytes():
             raise RuntimeError(f"Native cache differs from the marketplace: {relative}")
+    trust_codex_hooks(native, cached)
     return {"status": "updated" if not before or before.get("version") != expected else "current",
             "version": expected, "channel": CHANNEL, "root": str(root), "cache": str(cached)}
 
