@@ -1,0 +1,10 @@
+# Managed by VIBE NEXT. Generated from the shared design routing table.
+name = "__NAME__"
+description = __DESCRIPTION__
+model = "__MODEL__"
+model_reasoning_effort = "__REASONING_EFFORT__"
+web_search = "disabled"
+developer_instructions = __INSTRUCTIONS__
+
+[agents]
+enabled = false

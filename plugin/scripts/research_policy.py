@@ -4,10 +4,29 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 from prompt_signals import classify_prompt, design_context, explanation_context, DESIGN_SKILL
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / DESIGN_SKILL / "scripts"))
+from instradamento import profile
 
 CLAUDE_ROLE = "vibe-next:research"
 CODEX_ROLE = "vibe_research"
+
+
+def design_routing_context(runtime):
+    roles = profile(runtime)["roles"]
+    assignments = "; ".join(f"{key}: '{roles[key]['agent_type']}' ({roles[key]['model']})"
+                            for key in ("visual", "build", "review"))
+    return (
+        "[vibe-next design execution] When design-system-generator applies, source gathering stays "
+        "with the research role; delegate visual visits/analysis, synthesis/build and scoped escalation "
+        f"through the native host roles: {assignments}. Read the skill's references/esecuzione.md "
+        "and only this host's table before assigning activities. Review is only for an evidenced "
+        "unresolved problem, not a routine stage. Use Chrome MCP or an equivalent interactive browser "
+        "first for site visits; a blocked fetch is not a visit. Report unavailable roles/models/tools "
+        "without silent substitution. Workers perform their brief directly and never spawn agents."
+    )
 
 
 def resolve_runtime(requested):
@@ -31,7 +50,7 @@ def routing_context(runtime):
     role = CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE
     family = "Haiku" if runtime == "claude" else "Luna"
     return (
-        "[vibe-next routing] Main conversation: requested information research, "
+        "[vibe-next routing] Main conversation: source gathering for requested information research, "
         f"including research inside a larger task, MUST delegate to '{role}' on latest "
         f"{family}. Broad/worldwide research needs distinct queries across multiple "
         "workers of that same role. Wait for evidence; keep judgment here. If unavailable, "
@@ -40,7 +59,8 @@ def routing_context(runtime):
         "teach the previous reply's concepts. Quotes, negations and notifications are "
         f"not requests. Inside '{role}', collect evidence directly; do not spawn agents. "
         "For work on anything people see or touch (UI, UX, layout, components, motion, visual QA, "
-        f"design systems) that the local signals miss, use the '{DESIGN_SKILL}' skill."
+        f"design systems) that the local signals miss, use the '{DESIGN_SKILL}' skill. "
+        + design_routing_context(runtime)
     )
 
 
@@ -55,7 +75,7 @@ def prompt_context(data, runtime):
         parts.append(
             "[vibe-next research: matched] This turn requests information research. "
             f"You MUST delegate source gathering to '{role}' on latest {family}, "
-            "including any research step inside a larger task. Every research worker "
+            "including source gathering inside a larger task. Every source-gathering worker "
             "uses that role/model. Wait for evidence before answering. If the role or "
             "model is unavailable, report it instead of doing the research inline. "
             "Require page extraction and an accounted-for inventory for every unique "
@@ -79,6 +99,7 @@ def prompt_context(data, runtime):
         parts.append(explanation_context())
     if signals["design"]:
         parts.append(design_context(runtime))
+        parts.append(design_routing_context(runtime))
     return "\n\n".join(parts) or None
 
 
@@ -124,24 +145,27 @@ def handle(data, runtime, event):
         return None
     if tool not in {"Agent", "Task", "spawn_agent"} or not isinstance(args, dict):
         return None
-    role = args.get("subagent_type") if runtime == "claude" else args.get("agent_type")
-    if role != (CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE):
+    role = args.get("subagent_type")
+    assignment = next((entry for entry in profile("claude")["roles"].values()
+                       if entry["agent_type"] == role), None)
+    if assignment is None:
         return None
-    # Family overrides can turn an apparent Haiku alias into another model.
+    model = assignment["model"]
+    # Family overrides can turn an approved alias into another model.
     # Latest is maintained by launching the current CLI, not a historical ID.
     if any(os.environ.get(key) for key in (
-        "ANTHROPIC_DEFAULT_HAIKU_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL",
+        f"ANTHROPIC_DEFAULT_{model.upper()}_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL",
         "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
         "ANTHROPIC_BASE_URL",
     )):
-        return deny("Research requires the current native Haiku alias on Anthropic. "
-                    "Remove model/provider overrides or configure an explicit latest integration.")
-    model = "haiku"
+        return deny(f"{role} requires the native {model} alias on Anthropic from the routing table. "
+                    "Remove model/provider overrides or configure an explicit integration.")
     if args.get("model") == model:
         return None
     updated = dict(args)
     updated["model"] = model
-    return output("PreToolUse", permissionDecision="allow", updatedInput=updated)
+    # Change only dispatch arguments. Leave normal permission checks to the host.
+    return output("PreToolUse", updatedInput=updated)
 
 
 def main():

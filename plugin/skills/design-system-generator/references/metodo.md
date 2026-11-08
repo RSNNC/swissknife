@@ -1,5 +1,8 @@
 # Dal progetto al sistema
 
+Applica `esecuzione.md` per delegare le attività al ruolo nativo del tuo host. La raccolta delle fonti e la
+visita/analisi visiva hanno ruoli distinti. Per i riferimenti usa il browser interattivo di `browser.md`.
+
 ## 1. Ricostruire il progetto
 
 Leggi regole e decisioni correnti; apri il prodotto e il codice dei percorsi. Compila `progetto.md` secondo

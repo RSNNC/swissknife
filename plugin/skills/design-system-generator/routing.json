@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "profiles": {
+    "codex": {
+      "tool": "spawn_agent",
+      "roles": {
+        "collect": {"agent_type": "vibe_research", "model": "latest-luna", "source": "research", "effort": "catalog-default"},
+        "visual": {"agent_type": "vibe_design_visual", "model": "gpt-6.1-terra", "source": "design-visual", "effort": "medium"},
+        "build": {"agent_type": "vibe_design_build", "model": "gpt-6.1-sol", "source": "design-build", "effort": "medium"},
+        "review": {"agent_type": "vibe_design_review", "model": "gpt-6-astra", "source": "design-review", "effort": "medium"}
+      }
+    },
+    "claude": {
+      "tool": "Agent",
+      "roles": {
+        "collect": {"agent_type": "vibe-next:research", "model": "haiku", "source": "research"},
+        "visual": {"agent_type": "vibe-next:design-visual", "model": "sonnet", "source": "design-visual"},
+        "build": {"agent_type": "vibe-next:design-build", "model": "sonnet", "source": "design-build"},
+        "review": {"agent_type": "vibe-next:design-review", "model": "opus", "source": "design-review"}
+      }
+    }
+  },
+  "activities": [
+    {"id": "project", "label": "Progetto, persone, compiti, superfici e vincoli", "roles": ["build"]},
+    {"id": "research-plan", "label": "Campione, categorie Webby e competenze da studiare", "roles": ["build"]},
+    {"id": "sources", "label": "Fonti, vincitori, anni, categorie e motivazioni ufficiali", "roles": ["collect"]},
+    {"id": "visit", "label": "Visita interattiva, percorsi, gesti e stati", "roles": ["visual"]},
+    {"id": "site-analysis", "label": "Analisi individuale delle 21 dimensioni e peculiarità", "roles": ["visual"]},
+    {"id": "motion", "label": "Inventario e analisi dettagliata di effetti e animazioni", "roles": ["visual"], "scripts": true},
+    {"id": "comparison", "label": "Intersezione, varianti, peculiarità e confronto contestuale", "roles": ["build"], "scripts": true},
+    {"id": "history", "label": "Confronto storico dopo le schede indipendenti", "roles": ["collect", "build"]},
+    {"id": "direction", "label": "Trasferimento delle caratteristiche e decisioni progettuali", "roles": ["build"]},
+    {"id": "tokens", "label": "Token semantici, tipografia, colore, forme e composizione", "roles": ["build"]},
+    {"id": "components", "label": "Componenti, varianti, stati, interazioni e movimento", "roles": ["build"]},
+    {"id": "assets", "label": "Icone, immagini, illustrazioni, audio, video e 3D pertinenti", "roles": ["build", "visual"]},
+    {"id": "language", "label": "Testi, microcopy, localizzazione, alfabeti e RTL", "roles": ["build"], "scripts": true},
+    {"id": "catalog", "label": "Catalogo vivo e simulazioni di tutti i dispositivi", "roles": ["build"]},
+    {"id": "technical-qa", "label": "Verifiche tecniche, stati, tutti i dispositivi e tre motori", "roles": ["build"], "scripts": true},
+    {"id": "accessibility-performance", "label": "Accessibilità, testo grande, movimento ridotto e prestazioni", "roles": ["build", "visual"], "scripts": true},
+    {"id": "visual-qa", "label": "Revisione visiva di schermate, sequenze e comportamenti", "roles": ["visual"]},
+    {"id": "integration", "label": "Integrazione nel prodotto, consegna e manutenzione", "roles": ["build"]},
+    {"id": "history-update", "label": "Aggiornamento annuale dello storico e riclassificazione", "roles": ["collect", "build"], "scripts": true},
+    {"id": "escalation", "label": "Problema complesso irrisolto, con motivazione ed evidenze", "roles": ["review"], "escalation": true}
+  ]
+}

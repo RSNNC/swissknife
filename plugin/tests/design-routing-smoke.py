@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Activity dispatch, native role installation and scoped model protection."""
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+SKILL = ROOT / "plugin" / "skills" / "design-system-generator"
+sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
+from research_policy import handle, routing_context
+from instradamento import load_routing, markdown, route
+
+spec = importlib.util.spec_from_file_location("design_launcher", ROOT / "tools" / "vibe.py")
+launcher = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(launcher)
+
+
+def catalog():
+    return [{"model": model, "defaultReasoningEffort": "medium",
+             "supportedReasoningEfforts": [{"reasoningEffort": "medium"}]}
+            for model in ("gpt-6-luna", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra")]
+
+
+class DesignRouting(unittest.TestCase):
+    def test_activity_contract_has_complete_coverage_without_routine_escalation(self):
+        groups = {
+            "collect": {"sources"},
+            "visual": {"visit", "site-analysis", "motion", "visual-qa"},
+            "build": {"project", "research-plan", "comparison", "direction", "tokens",
+                      "components", "language", "catalog", "technical-qa", "integration"},
+            "collect,build": {"history", "history-update"},
+            "build,visual": {"assets", "accessibility-performance"},
+        }
+        expected = {activity for activities in groups.values() for activity in activities} | {"escalation"}
+        self.assertEqual({item["id"] for item in load_routing()["activities"]}, expected)
+        for runtime in ("codex", "claude"):
+            for roles, activities in groups.items():
+                for activity in activities:
+                    with self.subTest(runtime=runtime, activity=activity):
+                        plan = route(runtime, activity)
+                        self.assertEqual([d["role"] for d in plan["delegations"]], roles.split(","))
+                        self.assertNotIn("review", roles)
+
+    def test_native_dispatch_uses_the_agreed_models_and_tools(self):
+        for runtime, tool, expected in (
+            ("codex", "spawn_agent", {"sources": ("vibe_research", "latest-luna"),
+              "motion": ("vibe_design_visual", "gpt-6.1-terra"),
+              "direction": ("vibe_design_build", "gpt-6.1-sol")}),
+            ("claude", "Agent", {"sources": ("vibe-next:research", "haiku"),
+              "motion": ("vibe-next:design-visual", "sonnet"),
+              "direction": ("vibe-next:design-build", "sonnet")}),
+        ):
+            for activity, (role, model) in expected.items():
+                plan = route(runtime, activity)
+                self.assertEqual(plan["tool"], tool)
+                self.assertEqual(plan["delegations"][0]["agent_type"], role)
+                self.assertEqual(plan["delegations"][0]["model"], model)
+
+    def test_escalation_requires_a_reason_and_uses_only_astra_or_opus(self):
+        for runtime, model in (("codex", "gpt-6-astra"), ("claude", "opus")):
+            for reason in (None, "", "  "):
+                with self.assertRaises(ValueError):
+                    route(runtime, "escalation", escalation_reason=reason)
+            plan = route(runtime, "escalation", escalation_reason="Interrupted transition remains inconsistent; evidence trace.json")
+            self.assertEqual(plan["delegations"][0]["model"], model)
+
+    def test_cli_rejects_implicit_host_or_unknown_activity(self):
+        script = str(SKILL / "scripts" / "instradamento.py")
+        for args in ([], ["--runtime", "other"], ["--runtime", "codex", "--activity", "guess"]):
+            result = subprocess.run([sys.executable, script, *args], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+        result = subprocess.run([sys.executable, script, "--runtime", "codex", "--activity", "motion"],
+                                capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(result.stdout)["delegations"][0]["model"], "gpt-6.1-terra")
+
+    def test_published_tables_and_native_claude_definitions_match_dispatch(self):
+        for runtime in ("codex", "claude"):
+            document = (SKILL / "references" / f"esecuzione-{runtime}.md").read_text()
+            self.assertEqual(document[document.index("| Attività"):].strip(), markdown(runtime))
+        for assignment in load_routing()["profiles"]["claude"]["roles"].values():
+            source = (ROOT / "plugin" / "agents" / f"{assignment['source']}.md").read_text()
+            frontmatter = source.split("---", 2)[1]
+            self.assertEqual(re.search(r"(?m)^model: (.+)$", frontmatter)[1], assignment["model"])
+            self.assertIsNone(re.search(r"(?m)^tools:", frontmatter), "Browser MCP must be inherited from the host")
+            self.assertIn("Agent", re.search(r"(?m)^disallowedTools: (.+)$", frontmatter)[1])
+
+    def test_owned_claude_roles_bind_models_preserving_arguments_and_permissions(self):
+        with patch.dict(os.environ, {}, clear=True):
+            for role, model in (("design-visual", "sonnet"), ("design-build", "sonnet"), ("design-review", "opus")):
+                for tool in ("Agent", "Task"):
+                    args = {"subagent_type": f"vibe-next:{role}", "model": "haiku", "prompt": "Assigned work",
+                            "description": "Scoped activity", "run_in_background": False}
+                    output = handle({"tool_name": tool, "tool_input": args}, "claude", "tool")["hookSpecificOutput"]
+                    self.assertEqual(output["updatedInput"], {**args, "model": model})
+                    self.assertNotIn("permissionDecision", output)
+                    self.assertIsNone(handle({"tool_name": tool, "tool_input": {**args, "model": model}}, "claude", "tool"))
+            self.assertIsNone(handle({"tool_name": "Agent", "tool_input": {
+                "subagent_type": "foreign:design-visual", "model": "opus"}}, "claude", "tool"))
+
+    def test_alias_override_cannot_silently_change_a_design_model(self):
+        with patch.dict(os.environ, {"ANTHROPIC_DEFAULT_SONNET_MODEL": "different-model"}, clear=True):
+            result = handle({"tool_name": "Agent", "tool_input": {"subagent_type": "vibe-next:design-visual"}}, "claude", "tool")
+            self.assertEqual(result["hookSpecificOutput"]["permissionDecision"], "deny")
+            self.assertIsNone(handle({"tool_name": "Agent", "tool_input": {
+                "subagent_type": "vibe-next:research", "model": "haiku"}}, "claude", "tool"))
+
+    def test_source_search_stays_with_collection_and_workers_do_not_get_coordinator_rules(self):
+        for role in ("vibe-next:design-visual", "vibe-next:design-build", "vibe-next:design-review"):
+            result = handle({"agent_type": role, "tool_name": "WebSearch", "tool_input": {}}, "claude", "tool")
+            self.assertEqual(result["hookSpecificOutput"]["permissionDecision"], "deny")
+            self.assertIsNone(handle({"agent_type": role}, "claude", "session"))
+            self.assertIsNone(handle({"agent_type": role, "prompt": "analizza il design system"}, "claude", "prompt"))
+        self.assertIn("vibe_design_visual", routing_context("codex"))
+        self.assertNotIn("vibe-next:design-visual", routing_context("codex"))
+
+    def test_codex_prepares_exact_models_without_changing_main_or_permissions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            (target / ".codex").mkdir()
+            (target / ".codex/config.toml").write_text('model = "my-main-model"\nsandbox_mode = "read-only"\n[agents]\nmax_concurrent_threads_per_session = 2\n')
+            with patch.object(launcher, "model_catalog", return_value=catalog()):
+                launcher.prepare_codex(target, ["codex"])
+                first = {p.name: p.read_text() for p in (target / ".codex/agents").glob("*.toml")}
+                launcher.prepare_codex(target, ["codex"])
+            self.assertEqual(first, {p.name: p.read_text() for p in (target / ".codex/agents").glob("*.toml")})
+            for role, model in (("visual", "gpt-6.1-terra"), ("build", "gpt-6.1-sol"), ("review", "gpt-6-astra")):
+                agent = tomllib.loads(first[f"vibe_design_{role}.toml"])
+                self.assertEqual(agent["model"], model)
+                self.assertEqual(agent["model_reasoning_effort"], "medium")
+                self.assertEqual(agent["web_search"], "disabled")
+                self.assertNotIn("sandbox_mode", agent)
+                self.assertFalse(agent["agents"]["enabled"])
+            config = tomllib.loads((target / ".codex/config.toml").read_text())
+            self.assertEqual(config["model"], "my-main-model")
+            self.assertEqual(config["sandbox_mode"], "read-only")
+            self.assertEqual(config["agents"]["max_concurrent_threads_per_session"], 2)
+
+    def test_missing_model_removes_stale_managed_role_without_substitution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            with patch.object(launcher, "model_catalog", return_value=catalog()):
+                launcher.prepare_codex(target, ["codex"])
+            available = [m for m in catalog() if m["model"] != "gpt-6.1-terra"]
+            available.append({"model": "gpt-7-terra", "defaultReasoningEffort": "medium",
+                              "supportedReasoningEfforts": [{"reasoningEffort": "medium"}]})
+            with patch.object(launcher, "model_catalog", return_value=available):
+                launcher.prepare_codex(target, ["codex"])
+            self.assertFalse((target / ".codex/agents/vibe_design_visual.toml").exists())
+            status = json.loads((target / ".codex/vibe-design-routing.json").read_text())["roles"]
+            self.assertEqual(status["visual"]["status"], "unavailable")
+            self.assertEqual(status["visual"]["model"], "gpt-6.1-terra")
+            self.assertEqual(status["build"]["status"], "prepared")
+            self.assertEqual(status["collect"]["status"], "prepared")
+
+    def test_hidden_model_or_unsupported_effort_is_not_installed(self):
+        for variant in ("hidden", "unsupported-effort"):
+            models = catalog()
+            if variant == "hidden":
+                models[1]["hidden"] = True
+            else:
+                models[1]["supportedReasoningEfforts"] = [{"reasoningEffort": "low"}]
+            with tempfile.TemporaryDirectory() as directory:
+                files, report = launcher.codex_agents(Path(directory), models)
+                self.assertIsNone(files[Path(directory) / ".codex/agents/vibe_design_visual.toml"])
+                self.assertEqual(report["roles"]["visual"]["status"], "unavailable")
+
+    def test_foreign_design_role_and_explicit_project_role_are_preserved(self):
+        for variant in ("file", "config"):
+            with tempfile.TemporaryDirectory() as directory:
+                target = Path(directory)
+                if variant == "file":
+                    path = target / ".codex/agents/vibe_design_visual.toml"
+                    contents = 'name = "vibe_design_visual"\nmodel = "custom"\n'
+                else:
+                    path = target / ".codex/config.toml"
+                    contents = '[agents.vibe_design_visual]\nconfig_file = "my-agent.toml"\n'
+                path.parent.mkdir(parents=True)
+                path.write_text(contents)
+                with patch.object(launcher, "model_catalog", return_value=catalog()):
+                    with self.assertRaises(RuntimeError):
+                        launcher.prepare_codex(target, ["codex"])
+                self.assertEqual(path.read_text(), contents)
+                self.assertFalse((target / "AGENTS.md").exists())
+                self.assertFalse((target / ".codex/vibe-design-routing.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

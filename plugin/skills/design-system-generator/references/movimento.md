@@ -44,7 +44,12 @@ shader, curve fisiche o stato interno di una libreria quando hai soltanto un vid
 
 ## Raccogliere le evidenze
 
-1. `passo.mjs`: browser persistente, un gesto alla volta. Usa `--fotogrammi=N,ms` durante il gesto, salva anche
+La visita parte da Chrome MCP o un equivalente interattivo, secondo `browser.md`, con il ruolo visivo del
+profilo in `esecuzione.md`. Usa sequenze, registrazioni e ispezione del runtime realmente offerte dal tool.
+Gli strumenti seguenti integrano le acquisizioni; se non operano sulla stessa sessione, registra la nuova
+sessione e verifica che mostri gli stessi contenuti e stati. Un blocco dell'automazione non misura il sito.
+
+1. `passo.mjs`: browser persistente per acquisizioni e misure, un gesto alla volta. Usa `--fotogrammi=N,ms` durante il gesto, salva anche
    prima/dopo e conserva il JSON del movimento. Scegli intervallo e durata adeguati: effetti rapidi richiedono
    fotogrammi ravvicinati; scene lunghe richiedono tutta la sequenza. La registrazione può alterare il ritmo.
 2. `lib/movimento.mjs`: eventi CSS e WAAPI conservano proprietà, keyframe e timing esposti dal browser.

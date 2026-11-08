@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch the current native CLI with mandatory research delegation."""
+"""Launch the native CLI with research and design activity routing."""
 import argparse
 import json
 import os
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
 from research_models import latest_luna, model_catalog, metadata_session
 from research_policy import routing_context
+from instradamento import profile
 
 MARKER = "# Managed by VIBE NEXT."
 # Whole skill folders copied into each Codex project, refreshed at every launch.
@@ -94,23 +95,65 @@ def atomic_write(path, content):
     os.replace(temporary, path)
 
 
+def codex_agents(target, catalog):
+    """Prepare available roles without substituting a different model or effort."""
+    files, statuses = {}, {}
+    for key, assignment in profile("codex")["roles"].items():
+        name = assignment["agent_type"]
+        path = target / ".codex" / "agents" / f"{name}.toml"
+        if path.exists() and not path.read_text().startswith(MARKER):
+            raise RuntimeError(f"{name} already exists and is not managed by VIBE NEXT")
+        model = latest_luna(catalog) if key == "collect" else assignment["model"]
+        info = next((item for item in catalog if item.get("model") == model and not item.get("hidden")), None)
+        effort = (info or {}).get("defaultReasoningEffort") if key == "collect" else assignment["effort"]
+        supported = {item.get("reasoningEffort") for item in (info or {}).get("supportedReasoningEfforts", [])}
+        status = {"agent_type": name, "model": model, "model_reasoning_effort": effort}
+        if info is None or not effort or effort not in supported:
+            reason = "model not exposed by the native catalog" if info is None else "reasoning effort not supported by the native catalog"
+            if key == "collect":
+                raise RuntimeError("The Luna catalog has no supported default reasoning effort")
+            statuses[key] = {**status, "status": "unavailable", "reason": reason}
+            # Remove a stale *managed* definition at commit time; it must not
+            # advertise an unavailable model after the next launch.
+            files[path] = None
+            continue
+        source = (ROOT / "plugin" / "agents" / f"{assignment['source']}.md").read_text()
+        instructions = source.split("---", 2)[2].strip()
+        if key == "collect":
+            template = (ROOT / "codex" / "agents" / "vibe_research.toml.in").read_text()
+            rendered = template.replace("__LATEST_LUNA__", model).replace(
+                "__REASONING_EFFORT__", effort).replace(
+                "__RESEARCH_INSTRUCTIONS__", json.dumps(instructions, ensure_ascii=False))
+        else:
+            description = re.search(r"(?m)^description: (.+)$", source).group(1)
+            template = (ROOT / "codex" / "agents" / "vibe_design.toml.in").read_text()
+            rendered = template.replace("__NAME__", name).replace("__MODEL__", model).replace(
+                "__REASONING_EFFORT__", effort).replace(
+                "__DESCRIPTION__", json.dumps(description, ensure_ascii=False)).replace(
+                "__INSTRUCTIONS__", json.dumps(instructions, ensure_ascii=False))
+        import tomllib
+        tomllib.loads(rendered)
+        files[path] = rendered
+        statuses[key] = {**status, "status": "prepared"}
+    return files, {"managed_by": "vibe-next", "runtime": "codex", "roles": statuses}
+
+
 def prepare_codex(target, command):
     catalog = model_catalog(command, cwd=target)
-    model = latest_luna(catalog)
-    model_info = next(item for item in catalog if item.get("model") == model)
-    effort = model_info.get("defaultReasoningEffort")
-    supported = {item.get("reasoningEffort") for item in model_info.get("supportedReasoningEfforts", [])}
-    if effort not in supported:
-        raise RuntimeError("The Luna catalog has no supported default reasoning effort")
-    agent = target / ".codex" / "agents" / "vibe_research.toml"
-    if agent.exists() and not agent.read_text().startswith(MARKER):
-        raise RuntimeError("vibe_research already exists and is not managed by VIBE NEXT")
+    agents, availability = codex_agents(target, catalog)
+    model = availability["roles"]["collect"]["model"]
+    availability_path = target / ".codex" / "vibe-design-routing.json"
+    if availability_path.exists() and json.loads(availability_path.read_text()).get("managed_by") != "vibe-next":
+        raise RuntimeError("vibe-design-routing.json already exists and is not managed by VIBE NEXT")
     # Project defaults are inherited; the research role explicitly enables web
     # search in its own configuration. A CLI-wide override would affect children.
     config_path = target / ".codex" / "config.toml"
     config_text = config_path.read_text() if config_path.exists() else ""
     import tomllib
     config = tomllib.loads(config_text)
+    for assignment in profile("codex")["roles"].values():
+        if assignment["agent_type"] in config.get("agents", {}):
+            raise RuntimeError(f"{assignment['agent_type']} has an explicit project agent configuration; refusing to shadow it")
     first_table = re.search(r"(?m)^[ \t]*\[", config_text)
     boundary = first_table.start() if first_table else len(config_text)
     root_config, tables = config_text[:boundary], config_text[boundary:]
@@ -158,18 +201,17 @@ def prepare_codex(target, command):
     hooks["hooks"].setdefault("Stop", []).append({"hooks": [{
         "type": "command", "command": codex_stop_command(), "timeout": 135,
     }]})
-    template = (ROOT / "codex" / "agents" / "vibe_research.toml.in").read_text()
-    instructions = (ROOT / "plugin" / "agents" / "research.md").read_text().split("---", 2)[2].strip()
-    agent_text = template.replace("__LATEST_LUNA__", model).replace(
-        "__REASONING_EFFORT__", effort).replace(
-        "__RESEARCH_INSTRUCTIONS__", json.dumps(instructions, ensure_ascii=False))
-    tomllib.loads(agent_text)
-    atomic_write(agent, agent_text)
+    for path, agent_text in agents.items():
+        if agent_text is None:
+            path.unlink(missing_ok=True)
+        else:
+            atomic_write(path, agent_text)
+    atomic_write(availability_path, json.dumps(availability, indent=2) + "\n")
     atomic_write(config_path, config_text)
     atomic_write(skill, skill_text)
     for name in SHARED_SKILLS:
         copy_skill(ROOT / "plugin" / "skills" / name, target / ".agents" / "skills" / name)
-    # Native roles protect Luna; hooks route prompts and run opt-in acceptance.
+    # Native roles bind models; hooks route prompts and run opt-in acceptance.
     atomic_write(hooks_path, json.dumps(hooks, indent=2) + "\n")
     atomic_write(guidance_path, guidance)
     return model
@@ -192,7 +234,7 @@ def main():
     parser.add_argument("runtime", choices=["claude", "codex"])
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
     parser.add_argument("--prepare-only", action="store_true",
-                        help="Configure research without starting a model session")
+                        help="Configure native roles and skills without starting a model session")
     parser.add_argument("--cli", help="Use an explicit CLI executable for local integration checks")
     options, extra = parser.parse_known_args()
     if extra[:1] == ["--"]:
@@ -209,6 +251,11 @@ def main():
             command += ["-c", 'projects={' + json.dumps(str(target)) + '={trust_level="trusted"}}']
             model = prepare_codex(target, command)
             print(f"vibe-next researcher: {model}", file=sys.stderr)
+            availability = json.loads((target / ".codex" / "vibe-design-routing.json").read_text())
+            for key, entry in availability["roles"].items():
+                if key != "collect":
+                    detail = entry.get("reason", entry["model"])
+                    print(f"vibe-next {entry['agent_type']}: {entry['status']} ({detail})", file=sys.stderr)
         else:
             if any(os.environ.get(key) for key in (
                 "ANTHROPIC_DEFAULT_HAIKU_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL",
@@ -218,7 +265,7 @@ def main():
                 raise RuntimeError("Remove Claude model/provider overrides before using native Haiku latest")
             extra = ["--plugin-dir", str(ROOT / "plugin"), *extra]
         if options.prepare_only:
-            print("Research configured; no model session started.")
+            print("Native routing configured; no model session started.")
             return 0
         if options.runtime == "codex":
             command += codex_hook_trust(command, target)

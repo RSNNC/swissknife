@@ -10,6 +10,10 @@ e simulazioni di ogni voce di `scripts/dispositivi.mjs` (15), con esiti nei tre 
 
 ## Strumenti e verifiche
 
+I profili nativi sono in `references/esecuzione-codex.md` e `references/esecuzione-claude.md`, generati da
+`routing.json`. `references/esecuzione.md` spiega deleghe e preparazione; `references/browser.md` richiede
+Chrome MCP o un equivalente interattivo come prima scelta per visitare i siti, con blocchi e limiti dichiarati.
+
 Dalla cartella del progetto, copia `scripts/config.esempio.mjs` in `metodo.config.mjs` e compila pagine e
 vincoli effettivi. Playwright viene dal progetto o da `PLAYWRIGHT=/percorso/playwright/index.mjs`.
 

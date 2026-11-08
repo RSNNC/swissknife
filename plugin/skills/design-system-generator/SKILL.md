@@ -19,6 +19,18 @@ Le istruzioni e le decisioni del progetto vengono prima. Le correzioni di un pro
 non diventano preferenze universali nella skill o nel plugin. La completezza si misura dalla copertura di
 elementi, stati, percorsi, effetti e dispositivi, non dalla somiglianza con un altro catalogo.
 
+## Modelli e browser
+
+Prima di assegnare il lavoro leggi `references/esecuzione.md` e la sola tabella del tuo host: Codex oppure
+Claude Code. Applica i ruoli nativi previsti da `routing.json`: raccolta Luna/Haiku, visita e analisi visiva
+Terra/Sonnet, sintesi e costruzione Sol/Sonnet, escalation motivata Astra/Opus. Delega soltanto le attività
+necessarie, attendi le evidenze e registra eventuali ruoli/modelli indisponibili senza sostituzioni silenziose.
+Se sei già un worker incaricato di una fase, eseguila direttamente senza applicare di nuovo la delega del coordinatore.
+
+Per visitare i riferimenti usa prima **Chrome MCP o un browser interattivo equivalente**, secondo
+`references/browser.md`. Un fetch testuale o una pagina bloccata nell'automazione non sono una visita.
+Gli script affiancano la visita con misure e prove; i blocchi persistenti e le parti non osservabili si dichiarano.
+
 ## Due modi d'uso
 
 - **Creare o rifare un sistema:** scheda del progetto, ricerca, confronto, decisioni, costruzione e catalogo vivo,
@@ -31,6 +43,8 @@ elementi, stati, percorsi, effetti e dispositivi, non dalla somiglianza con un a
 
 | Lavoro | Riferimento |
 |---|---|
+| Delega per attività e profilo dell'host | `references/esecuzione.md`, `routing.json` |
+| Chrome MCP, browser equivalente e blocchi di visualizzazione | `references/browser.md` |
 | Requisiti tecnici e completezza, prima di costruire | `references/presidi.md` |
 | Progetto, persone, percorsi e vincoli | `references/progetto.md` |
 | Fasi del lavoro e passaggio dalle evidenze alle scelte | `references/metodo.md` |

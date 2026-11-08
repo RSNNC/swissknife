@@ -17,6 +17,13 @@ returned by its searches, recording supporting passages, contradictions and
 coverage gaps. The research feature is an explicit user
 requirement; it has no telemetry or comparative benchmark gate.
 
+Design-system work has its own activity profiles: collection remains Luna/Haiku,
+visual visits and analysis use Terra/Sonnet, synthesis and implementation use
+Sol/Sonnet, and a justified unresolved problem may use Astra/Opus. The profiles,
+native roles and browser protocol are described in
+[Design execution](docs/DESIGN-SYSTEM-ESECUZIONE.md). Site visits start with
+Chrome MCP or an equivalent interactive browser; textual fetches are not visual evidence.
+
 ## Start
 
 Requires Python 3.11+, Node/npm and authentication for the chosen native CLI.
@@ -28,8 +35,9 @@ python3 tools/vibe.py codex
 ```
 
 The launcher runs the current published CLI using `npx ...@latest`. Model
-selection is refreshed at launch, so adopting a new family version does not
-require editing a model ID manually. Restart through the launcher when a new
+selection for the research role is refreshed at launch; design roles use the
+explicit models in the shared routing table, checked against the native catalog.
+Restart through the launcher when a new
 release becomes available during an existing session.
 
 Use another working directory without changing your global model settings:
@@ -66,8 +74,8 @@ complete understanding.
 
 Claude loads that short fallback at SessionStart. Its scoped tool hook protects
 `vibe-next:research` from model overrides and redirects native WebSearch/WebFetch
-outside that role to the researcher. Other agents keep their intentional model
-choices. The native Haiku route requires direct Anthropic configuration;
+outside that role to the researcher. The three owned design roles use their
+table's Sonnet/Opus aliases; foreign agents keep their model choices. The native route requires direct Anthropic configuration;
 family/provider overrides are rejected rather than assumed to mean latest.
 
 The same plugin hook commands support both hosts. They detect Codex through
@@ -82,8 +90,8 @@ the launcher path continues to use the prepared project skill.
 
 Codex preparation queries `model/list` through app-server without starting a
 model turn, chooses the highest supported Luna version and writes the native
-custom-agent configuration. The role's model takes precedence over an explicit
-spawn override. The main conversation receives the coordinator rule through a
+custom-agent configurations, including available design roles. The coordinator
+uses the configured role without model overrides. The main conversation receives its rule through a
 managed block in `AGENTS.md`; the research worker performs collection directly.
 The launcher installs prompt routing and project acceptance in `.codex/hooks.json`. It resolves
 the hooks’ native hashes and trusts only those generated definitions for the current
@@ -98,17 +106,22 @@ shell commands and unrelated MCP tools are outside that hosted-search setting.
 Codex preparation maintains only:
 
 - `.codex/agents/vibe_research.toml`, regenerated from the native catalog;
+- `.codex/agents/vibe_design_{visual,build,review}.toml`, for the available configured models;
+- `.codex/vibe-design-routing.json`, a preparation report, not a runtime or usage log;
 - the project `web_search` default in `.codex/config.toml`;
 - the marked coordinator block in `AGENTS.md`;
 - generated prompt and Stop handlers in `.codex/hooks.json`, preserving foreign hooks;
 - `.agents/skills/vibe-explain/SKILL.md`, copied from the shared skill source.
+- `.agents/skills/design-system-generator/`, refreshed only when marked as managed.
 
 Other project settings and existing guidance are preserved. An existing
 unmanaged agent with the same name is not overwritten. Discovery failure or no
 Luna in the catalog stops preparation without selecting the main model instead.
+An unavailable design model is reported and its managed role is not installed;
+other roles remain usable. Existing foreign role definitions are not shadowed.
 
 Installing the shared plugin's hooks and skills alone does not perform this
-Codex preparation. Use the launcher to generate the native Luna role; a second
+Codex preparation. Use the launcher to generate the native research and design roles; a second
 plugin is not needed. Changes to an installed plugin require updating that
 installation and starting a new session; editing this checkout does not update
 the installed cache or remove instructions already loaded into a conversation.

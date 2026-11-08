@@ -62,7 +62,12 @@ decide il gesto dopo. Il percorso principale fino in fondo (fino al passo prima 
 comprare, iscriversi o lasciare dati veri). Poi le strade laterali: menu, indietro, ricominciare, cosa succede se
 sbagli, cosa c'è al passaggio del mouse, la versione da telefono.
 
-**Lo strumento è `scripts/passo.mjs`**: un browser che resta aperto fra un comando e l'altro, così il gesto dopo si
+**Lo strumento principale è Chrome MCP o un browser interattivo equivalente**, secondo `browser.md`.
+Scopri i tool disponibili e osserva il sito renderizzato a ogni gesto. Il worker visivo del profilo in
+`esecuzione.md` conduce la visita; Luna/Haiku raccolgono fonti e metadati dei premi.
+
+**`scripts/passo.mjs` affianca le misure e le acquisizioni**, oppure offre un browser con finestra quando non
+c'è un MCP equivalente disponibile. Resta aperto fra un comando e l'altro, così il gesto dopo si
 decide guardando la foto di quello prima. Si prende un posto
 (`prendi leggero|finestra <chi>`), si avvia (`avvia desktop|mobile <cartella>`), poi `vai`, `clic`, `clic-testo`,
 `muovi` (il passaggio del mouse), `tieni`, `scorri`, `trascina` (al telefono con il dito), `scrivi`, `tasto`,
@@ -72,10 +77,10 @@ che cambia a ogni fotogramma (salvato anche accanto alla foto). Con `--fotogramm
 succede: si guarda fotogramma per fotogramma che cosa esce, che cosa entra, che cosa resta fermo. Il movimento
 disegnato dentro un canvas (il 3D) non è nel DOM: lo dicono solo i fotogrammi.
 
-**Se il sito ferma lo strumento** (una verifica anti-bot, «Just a moment…», «Verify you are human»), si riapre con il
-browser con la finestra prima di dichiararlo non visitabile: spesso passa subito. Lo stesso vale per chi raccoglie le
-fonti senza browser (una ricerca che legge le pagine come testo): una pagina bloccata o disegnata da JavaScript non è
-una pagina senza contenuto.
+**Se il sito ferma lo strumento** (una verifica anti-bot, «Just a moment…», «Verify you are human»), applica
+`browser.md`: prova il browser interattivo normale e registra l'esito. Un blocco persistente resta una lacuna;
+non dichiarare una visita riuscita o assenza di caratteristiche. Lo stesso vale per chi raccoglie le fonti
+come testo: una pagina bloccata o disegnata da JavaScript non è una pagina senza contenuto.
 
 **I siti in 3D** (WebGL) si guardano con il browser con la finestra e la grafica in software
 (`--enable-unsafe-swiftshader`), lentamente; al massimo due insieme sulla stessa macchina.
@@ -88,8 +93,9 @@ percorso schermata per schermata, dicendo che viene dalle schermate e non è una
 si è visto, ciò che si è misurato, ciò che si è letto e ciò che si deduce. Ciò che non si è visto va in un elenco a
 parte, con il motivo.
 
-**Gli elenchi lunghi si dividono fra agenti in parallelo**, ognuno con il suo gruppo di riferimenti e queste istruzioni;
-chi coordina controlla le schede e porta un riepilogo solo.
+**Gli elenchi lunghi si dividono fra agenti del ruolo appropriato**, secondo `esecuzione.md`, ognuno con il suo
+gruppo di riferimenti e queste istruzioni. Parallelizza le visite solo con sessioni browser isolate; altrimenti
+procedi a turni. Chi coordina controlla schede e copertura.
 
 ### Cosa si scrive per ogni riferimento
 
