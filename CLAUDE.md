@@ -4,7 +4,10 @@
 
 Release and installation workflow: [RELEASING](docs/RELEASING.md). Before an authorized publication of runtime changes, use `tools/release.py prepare` to advance both manifests and add notes, then verify Actions and the GitHub Release after pushing. The `stable` distribution branch is advanced by CI only; all authored commits stay on `main`.
 
+Latest shared decisions and verified installation state: [VIBE NEXT 0.42.3](docs/UPDATE-0.42.3.md). Read this first for design agnosticism, host-specific model routing, releases and automatic updates; it supersedes incompatible historical notes.
+
 Current decisions and install/update commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.38.0.md); the design system skill added in [0.39.0](docs/UPDATE-0.39.0.md).
+Shared Claude/Codex hook correction, Explain behavior and activation: [0.40.3](docs/UPDATE-0.40.3.md).
 This shared note supersedes historical plans and local memories for deployment.
 
 ## What this repo is
