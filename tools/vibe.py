@@ -95,6 +95,39 @@ def atomic_write(path, content):
     os.replace(temporary, path)
 
 
+def generated_hook_script(command):
+    """Recognize only the exact command forms emitted by this launcher."""
+    try:
+        args = shlex.split(command)
+    except ValueError:
+        return None
+    if len(args) < 2:
+        return None
+    script = Path(args[1])
+    expected = {"research_policy.py": ["--runtime", "codex", "--event", "prompt"],
+                "done_gate.py": ["--runtime", "codex"]}
+    if (not script.is_absolute() or script.parent.name != "scripts"
+            or script.parent.parent.name != "plugin" or args[2:] != expected.get(script.name)):
+        return None
+    return script
+
+
+def owned_hook(command, recorded):
+    script = generated_hook_script(command)
+    if script is None:
+        return False
+    if command in recorded:
+        return True
+    # Migrate older launchers that did not record ownership. A matching filename
+    # alone is insufficient: the previous checkout must identify this plugin.
+    manifest = script.parent.parent / ".claude-plugin/plugin.json"
+    try:
+        data = json.loads(manifest.read_text())
+        return data.get("name") == "vibe-next" and data.get("repository", "").removesuffix(".git") == "https://github.com/org-j/vibe-next"
+    except (OSError, ValueError):
+        return False
+
+
 def codex_agents(target, catalog):
     """Prepare available roles without substituting a different model or effort."""
     files, statuses = {}, {}
@@ -143,8 +176,12 @@ def prepare_codex(target, command):
     agents, availability = codex_agents(target, catalog)
     model = availability["roles"]["collect"]["model"]
     availability_path = target / ".codex" / "vibe-design-routing.json"
-    if availability_path.exists() and json.loads(availability_path.read_text()).get("managed_by") != "vibe-next":
+    previous = json.loads(availability_path.read_text()) if availability_path.exists() else {}
+    if availability_path.exists() and (not isinstance(previous, dict) or previous.get("managed_by") != "vibe-next"):
         raise RuntimeError("vibe-design-routing.json already exists and is not managed by VIBE NEXT")
+    recorded = previous.get("hook_commands", [])
+    if not isinstance(recorded, list) or not all(isinstance(command, str) for command in recorded):
+        raise RuntimeError("Invalid managed hook command inventory")
     # Project defaults are inherited; the research role explicitly enables web
     # search in its own configuration. A CLI-wide override would affect children.
     config_path = target / ".codex" / "config.toml"
@@ -182,13 +219,11 @@ def prepare_codex(target, command):
             raise RuntimeError(f"{name} already exists and is not managed by VIBE NEXT")
     hooks_path = target / ".codex" / "hooks.json"
     hooks = json.loads(hooks_path.read_text()) if hooks_path.exists() else {"hooks": {}}
-    scripts = [str(ROOT / "plugin" / "scripts" / name)
-               for name in ("research_policy.py", "done_gate.py")]
     for event, groups in list(hooks.get("hooks", {}).items()):
         kept = []
         for group in groups:
             handlers = [handler for handler in group.get("hooks", []) if
-                        not any(script in handler.get("command", "") for script in scripts)]
+                        not owned_hook(handler.get("command", ""), recorded)]
             if handlers:
                 kept.append({**group, "hooks": handlers})
         if kept:
@@ -201,6 +236,7 @@ def prepare_codex(target, command):
     hooks["hooks"].setdefault("Stop", []).append({"hooks": [{
         "type": "command", "command": codex_stop_command(), "timeout": 135,
     }]})
+    availability["hook_commands"] = [codex_prompt_command(), codex_stop_command()]
     for path, agent_text in agents.items():
         if agent_text is None:
             path.unlink(missing_ok=True)

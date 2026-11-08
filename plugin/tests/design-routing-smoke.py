@@ -192,6 +192,39 @@ class DesignRouting(unittest.TestCase):
                 self.assertFalse((target / "AGENTS.md").exists())
                 self.assertFalse((target / ".codex/vibe-design-routing.json").exists())
 
+    def test_launcher_migration_removes_old_owned_hooks_and_preserves_foreign_commands(self):
+        import shlex
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "project"
+            old = Path(directory) / "old-checkout"
+            manifest = old / "plugin/.claude-plugin/plugin.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(json.dumps({"name": "vibe-next", "repository": "https://github.com/org-j/vibe-next"}))
+            old_prompt = shlex.join([sys.executable, str(old / "plugin/scripts/research_policy.py"),
+                                     "--runtime", "codex", "--event", "prompt"])
+            foreign = shlex.join([sys.executable, str(Path(directory) / "foreign/plugin/scripts/research_policy.py"),
+                                 "--runtime", "codex", "--event", "prompt"])
+            (target / ".codex").mkdir(parents=True)
+            (target / ".codex/hooks.json").write_text(json.dumps({"hooks": {"UserPromptSubmit": [
+                {"hooks": [{"type": "command", "command": old_prompt}, {"type": "command", "command": foreign}]}]}}))
+            with patch.object(launcher, "model_catalog", return_value=catalog()):
+                launcher.prepare_codex(target, ["codex"])
+            hooks = json.loads((target / ".codex/hooks.json").read_text())["hooks"]
+            commands = [handler["command"] for group in hooks["UserPromptSubmit"] for handler in group["hooks"]]
+            self.assertNotIn(old_prompt, commands)
+            self.assertIn(foreign, commands)
+            self.assertEqual(commands.count(launcher.codex_prompt_command()), 1)
+            state = json.loads((target / ".codex/vibe-design-routing.json").read_text())
+            self.assertEqual(state["hook_commands"], [launcher.codex_prompt_command(), launcher.codex_stop_command()])
+
+    def test_recorded_hook_survives_source_removal_but_not_extra_shell_commands(self):
+        import shlex
+        old = shlex.join([sys.executable, "/deleted-checkout/plugin/scripts/done_gate.py", "--runtime", "codex"])
+        self.assertTrue(launcher.owned_hook(old, [old]))
+        self.assertFalse(launcher.owned_hook(old, []))
+        altered = old + " && echo user-command"
+        self.assertFalse(launcher.owned_hook(altered, [altered]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
