@@ -4,6 +4,16 @@ See the [latest release](https://github.com/org-j/vibe-next/releases/latest) and
 [release/update instructions](docs/RELEASING.md). CI validates each push on `main`
 and publishes an immutable version tag and GitHub Release after the checks pass.
 
+## Project direction
+
+Vibe Next is independent of Reasonance today. It will become one of Reasonance's
+add-ons while remaining installable on its own as a plugin for the CLIs (Claude
+Code, Codex and others). It will be renamed `reasonance-sidekick` or
+`reasonance-wingman` ([#80](https://github.com/org-j/vibe-next/issues/80)) and
+move to the RSNNC GitHub organization under the SANSEVIERIA License 1.0
+([#81](https://github.com/org-j/vibe-next/issues/81)); until then the current
+`LICENSE` applies.
+
 To install the Git marketplace and enable updates for your host:
 
 ```bash

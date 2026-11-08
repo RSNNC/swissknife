@@ -10,6 +10,25 @@ Current decisions and install/update commands: [VIBE NEXT 0.38.0](docs/UPDATE-0.
 Shared Claude/Codex hook correction, Explain behavior and activation: [0.40.3](docs/UPDATE-0.40.3.md).
 This shared note supersedes historical plans and local memories for deployment.
 
+## Identità e direzione del progetto (decisione dell'utente, 8/11/2026)
+
+- **Oggi Reasonance non c'entra con vibe-next.** Il lavoro di Reasonance (aggiornamenti
+  propri, schermate, routing delle sue API) non va nelle issue, nei documenti o nei piani
+  di vibe-next, né le cose di vibe-next vanno spostate su Reasonance. Un progetto che usa il
+  plugin (per esempio il workspace REASONANCE) resta un utente come gli altri.
+- **In futuro** vibe-next diventerà uno degli add-on di Reasonance (il termine è da
+  confermare: addon, perk o plugin) e **resterà installabile da solo** come plugin delle CLI:
+  Claude Code, Codex e altre future.
+- **Nuovo nome**: `reasonance-sidekick` o `reasonance-wingman`, da decidere insieme
+  ([#80](https://github.com/org-j/vibe-next/issues/80)).
+- **Organizzazione e licenza**: il repository va portato sotto l'organizzazione GitHub RSNNC,
+  legata a SANSEVIERIA OÜ (come legarla è da decidere), con la stessa licenza dei progetti
+  SANSEVIERIA, la SANSEVIERIA License 1.0, applicata con la procedura aziendale
+  ([#81](https://github.com/org-j/vibe-next/issues/81)). Fino ad allora vale l'attuale `LICENSE`.
+- Nuovo nome, trasferimento e licenza si eseguono insieme all'utente, con una sola migrazione
+  delle installazioni: cambiano id del plugin e registrazioni del marketplace, e la licenza è un
+  atto legale. Questa decisione supera il piano storico «reasonance-framework» (luglio 2026).
+
 ## What this repo is
 
 **Research-first plugin, v0.38.0 refoundation.** Information research requested
