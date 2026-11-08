@@ -60,6 +60,12 @@ These are carried over from v1 METHODOLOGY (`docs/METHODOLOGY.md`). They survive
   Recognizing known signals is deterministic; understanding arbitrary wording,
   planning queries, spawning agents and writing explanations remain model work.
 
+- Permission prompts in bypass mode (user decision 2026-11-08): not a blanket
+  deny. `plugin/scripts/permission_review.py` (PermissionRequest) has a tool-less
+  Sonnet reviewer judge each prompt against the task in the transcript and allow
+  it if it serves the task within scope, or deny with a safer alternative; a
+  failed review denies, so no prompt waits. Other modes stay with the user;
+  Codex is untouched. `denyInsteadOfPrompting` only denies, in every mode: unused.
 - Claude plugin hooks: `plugin/hooks/hooks.json`. Research policy:
   `plugin/scripts/research_policy.py`; role: `plugin/agents/research.md`.
 - Launch through `python3 tools/vibe.py claude` or `python3 tools/vibe.py codex`.

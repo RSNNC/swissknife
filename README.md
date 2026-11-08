@@ -196,6 +196,33 @@ build does not establish untested user flows or visual behavior.
 Native contracts: [Codex Stop hooks](https://learn.chatgpt.com/docs/hooks),
 [Claude Code Stop hooks](https://code.claude.com/docs/en/hooks).
 
+## Permission prompts in bypass mode
+
+In `bypassPermissions` mode Claude Code still asks before some actions, such as
+the dangerous `rm` check on paths built from variables. You chose not to be
+asked, and a prompt raised by a subagent reaches only your terminal: the
+coordinating agent receives no event and the worker waits indefinitely.
+
+The `PermissionRequest` hook reviews each of these prompts on your behalf. A
+Sonnet reviewer, without tools and without your plugins, receives the request,
+the task (a worker's brief, or your latest requests to the main agent) and the
+latest steps. It allows the action when it serves the task, stays within the
+task's scope, and the flagged risk cannot cause damage outside that scope.
+Otherwise it denies with the reason and a safer way to reach the goal; a
+denied worker is told to report the action to the coordinator. If the review
+cannot be completed, the prompt is denied: nothing waits on a prompt nobody
+answers. The review takes a few seconds and only runs on these prompts.
+
+In the other permission modes every prompt stays with you, and Codex is
+untouched. The hook keeps no state and records nothing; an allowed action is
+not announced (Claude Code shows no hook message for this event).
+
+Claude Code documents that any `PermissionRequest` hook keeps the dangerous
+`rm` prompt on even when `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS`
+is set, so with this plugin that variable no longer waives it: the reviewer
+decides instead. The native `permissions.denyInsteadOfPrompting` setting
+(Claude Code 2.1.319) only denies, in every mode, so it is not used here.
+
 ## Optional Git status
 
 Git checks are outside session startup. Inspect the local state explicitly:

@@ -1,5 +1,5 @@
 {
-  "description": "Local prompt signals route research, clarification and design work; semantic fallback covers other wording. No telemetry.",
+  "description": "Local prompt signals route research, clarification and design work; semantic fallback covers other wording. In bypass mode, permission prompts are reviewed against the task and allowed or denied. No telemetry.",
   "hooks": {
     "SessionStart": [
       {
@@ -51,6 +51,17 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/done-gate.sh\"",
             "timeout": 180
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/permission-review.sh\"",
+            "timeout": 60
           }
         ]
       }
