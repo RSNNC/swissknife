@@ -86,7 +86,8 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 
 | Strumenti | Scopo e limite |
 |---|---|
-| `passo.mjs` | Browser persistente, un gesto alla volta, foto e registrazione del movimento; `--fotogrammi` per sequenze durante il gesto |
+| `passo.mjs` | Browser persistente, un gesto alla volta, foto e registrazione del movimento; `--fotogrammi` per sequenze; posti con segno e ammessi secondo le risorse della macchina (`browser.md`) |
+| `sorveglia.mjs`, `modello-effettivo.mjs` | Per il coordinatore: risorse, posti abbandonati e worker fermi durante il lavoro in parallelo; modello effettivo dei worker dai metadati dell'host |
 | `misura-movimento.mjs`, `lib/movimento.mjs` | Misure CSS, WAAPI, GSAP e mutazioni osservabili; arrivo, scroll e hover sono ricognizione, non visita completa |
 | `confronta-riferimenti.mjs` | Intersezione esatta, varianti e peculiarità con denominatori e provenienza, senza cancellare i dettagli |
 | `misura-vincitori.mjs`, `fogli-foto.mjs`, `strisce-copie.mjs` | Misure e foto comparabili; non sostituiscono l'analisi del percorso né quella del motion design |

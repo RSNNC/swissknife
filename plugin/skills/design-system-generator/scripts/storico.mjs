@@ -201,6 +201,10 @@ export function aggrega(cartella, anno, elenco = null, gruppo = null, dettaglio 
     .filter(s => !ammessi || ammessi.has(s.nome))
     .map(s => ({...s, computer: s.computer.bloccato || !latoNellaFinestra(s, 'computer') ? null : s.computer, telefono: s.telefono?.bloccato || !latoNellaFinestra(s, 'telefono') ? null : s.telefono})).filter(s => s.computer || s.telefono);
   const n = siti.length; const fonte = `misura-vincitori.mjs, ${n} siti${gruppo ? ` del gruppo «${gruppo}»` : ''}, ${cartella}`;
+  // misure di versioni diverse dello strumento non sono uguali (dalla 5: finestre del consenso fuori dalla misura, riquadri,
+  // gradienti, venti punti per il fondo): si dice, e si rimisura prima di confrontare
+  const strumenti = [...new Set(siti.map(s => s.strumento || 'misura-vincitori.mjs ?'))].sort();
+  if (strumenti.length > 1) console.error(`ATTENZIONE: in ${cartella} ci sono misure di versioni diverse (${strumenti.join(', ')}): rimisura con --rifai prima di confrontarle`);
   // dall'archivio o dal vivo sono due metodi: la mappa lo dice quando cambia
   const metodo = siti.some(s => s.archivio) ? 'misura-vincitori-archivio' : 'misura-vincitori';
   const tendenze = []; const misure = [];

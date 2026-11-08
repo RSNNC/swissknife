@@ -9,7 +9,7 @@
 // La foto «pagina intera» di Playwright rimette il carattere a 16 px: le foto sono schermata per schermata.
 // Uso (dalla cartella del progetto, con metodo.config.mjs):
 //   node scripts/esame-impaginazione.mjs [chromium|firefox|webkit] [normale|carattere|zoom|sistema|tutti] [parte del nome della pagina] [misure 360x760,...]
-import {config, url, filtra, avvia, tocco, pagina, cartella, esame, ETICHETTE, assesta} from './lib/comune.mjs';
+import {config, url, filtra, avvia, tocco, pagina, cartella, esame, ETICHETTE, assesta, PERCENTUALI_TESTO, fontiCarattere, vistaZoom} from './lib/comune.mjs';
 const c = await config();
 const [motore = 'chromium', modo = 'tutti', filtro = '', misureArg = ''] = process.argv.slice(2);
 const ff = motore === 'firefox', wk = motore === 'webkit';
@@ -17,9 +17,9 @@ const out = cartella(c, `esame/${motore}`);
 const MISURE = (misureArg || '360x760,820x1180,1440x900').split(',').map(x => x.split('x').map(Number));
 const PAGINE = filtra(c.pagine, filtro);
 const CASI = [
-  ...(modo === 'normale' ? [{tipo: 'carattere', px: 16, nome: 'testo 100%'}] : []),
-  ...(modo === 'carattere' || modo === 'tutti' ? (wk ? [16] : [16, 20, 24, 32]).map(px => ({tipo: 'carattere', px, nome: `testo ${px / 16 * 100}%`})) : []),
-  ...(modo === 'zoom' || modo === 'tutti' ? [1.25, 1.5, 2].map(z => ({tipo: 'zoom', z, px: 16, nome: `zoom ${z * 100}%`})) : []),
+  ...(modo === 'normale' ? [{tipo: 'carattere', percento: 100, px: 16, nome: 'testo 100%'}] : []),
+  ...(modo === 'carattere' || modo === 'tutti' ? (wk ? [100] : [100, ...PERCENTUALI_TESTO]).map(percento => ({tipo: 'carattere', percento, px: fontiCarattere(percento).standard, nome: `testo ${percento}%`})) : []),
+  ...(modo === 'zoom' || modo === 'tutti' ? PERCENTUALI_TESTO.map(percento => ({tipo: 'zoom', percento, z: percento / 100, px: 16, nome: `zoom ${percento}%`})) : []),
   ...(modo === 'sistema' ? [1.25, 1.5, 2].map(k => ({tipo: 'sistema', k, px: 16, nome: `sistema ${k * 100}%`})) : []),
 ];
 if (modo === 'sistema' && (ff || wk || !process.env.CFT)) { console.log('Il modo «sistema» vuole Chromium 146+: CFT=percorso di chrome-headless-shell'); process.exit(2); }
@@ -30,12 +30,12 @@ for (const caso of CASI) {
   const chiave = ff ? caso.px : 0;
   browser[chiave] ??= await avvia(motore, {px: caso.px});
   for (const [w0, h0] of MISURE) {
-    const w = caso.tipo === 'zoom' ? Math.round(w0 / caso.z) : w0, h = caso.tipo === 'zoom' ? Math.round(h0 / caso.z) : h0;
+    const [w, h] = caso.tipo === 'zoom' ? vistaZoom(w0, h0, caso.percento) : [w0, h0];
     const ctx = await browser[chiave].newContext({viewport: {width: w, height: h}, locale: c.lingua, reducedMotion: 'reduce', ...(ff ? {} : {hasTouch: w0 < 900})});
     const coda = [...PAGINE];
     const lavora = async () => { for (let pg; (pg = coda.shift());) {
       const err = []; const p = pagina(await ctx.newPage(), err);
-      if (!ff && !wk && caso.tipo === 'carattere') { const s = await ctx.newCDPSession(p); await s.send('Page.setFontSizes', {fontSizes: {standard: caso.px, fixed: Math.round(13 * caso.px / 16)}}); }
+      if (!ff && !wk && caso.tipo === 'carattere') { const s = await ctx.newCDPSession(p); await s.send('Page.setFontSizes', {fontSizes: fontiCarattere(caso.percento)}); }
       if (caso.tipo === 'sistema') { const s = await ctx.newCDPSession(p); await s.send('Emulation.setEmulatedOSTextScale', {scale: caso.k}); }
       try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await assesta(p); }
       catch (e) { err.push(e.message.split('\n')[0]); }

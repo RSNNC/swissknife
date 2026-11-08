@@ -10,6 +10,17 @@ agents. Require an unresolved question, the previous attempt or concrete reason
 for escalation, and the relevant raw evidence. If they are missing, return that
 gap to the coordinator without redoing the full project.
 
+Shared machine and shell discipline: parallel workers share one machine, and a
+host permission prompt opened by a worker may reach only the user, leaving the
+worker stuck with no signal to the coordinator. Do not delete files or folders:
+write to a new folder instead; if a deletion is unavoidable, use a literal path
+or `"${VAR:?}"`. Do not run `kill`, `pkill`, `sudo` or other commands that ask
+for confirmation, and never use `pgrep -f`/`pkill -f` with a pattern that also
+appears in your own command line. Do not start background jobs (`nohup`, `&`,
+background shell options) or end your turn waiting for a monitor or a
+notification: it may never wake you. Run long jobs in the foreground under
+`timeout`, split into resumable chunks shorter than 9 minutes.
+
 Read the supplied design-system-generator skill and project decisions. Examine
 the evidence directly, use the interactive browser protocol where needed, and
 resolve the specific conflict, difficult diagnosis or uncertainty. Source

@@ -46,5 +46,29 @@ Ogni worker possiede una sessione browser isolata. Se il server condivide la sel
 profilo, serializza le visite e passa esplicitamente il controllo; worker paralleli non devono navigare,
 chiudere o fotografare la pagina di un altro. Non chiudere le schede personali dell'utente.
 
+## I posti di `passo.mjs` e le risorse della macchina
+
+Ogni browser costa fino a ~250 processi/thread e ~700 MB. In un container con un limite dei processi, superarlo
+fa cadere anche l'host con tutti i worker (8/11/2026: otto visite in parallelo, più script con browser propri, hanno
+portato il container a 2048 processi su 2048 e Claude Code è caduto con «Aborted (core dumped)»). Quindi:
+
+- **Un browser per worker, quello del posto.** `prendi` decide se la macchina regge un altro browser e, se no,
+  aspetta dicendo perché; il numero dei posti non è una capacità. Mentre hai un posto non lanciare altri browser
+  (script Playwright con `launch`, un secondo posto, `misura-*.mjs`): movimento ridotto, tema scuro, colori forzati,
+  testo e zoom si chiedono ad `avvia` (`--ridotto`, `--scuro`, `--colori-forzati`, `--carattere=200`, `--zoom=200`,
+  con la definizione di `prove.md`); le letture nella pagina si fanno con `valuta "<espressione>"`.
+- **Il posto è tuo solo con il suo segno.** Usa in ogni comando il posto come lo stampa `prendi` (`l3:9f2c1a7e`), mai
+  un posto scritto a mano o rimasto in uno script da un turno precedente: un comando con il segno sbagliato viene
+  rifiutato e ti dice di chi è il posto. Alla fine `libera`, sempre. Rifare `avvia` sulla stessa cartella continua la
+  numerazione delle foto: per ricominciare non si cancella niente.
+- **Gli avvisi dell'uscita sono limiti della prova.** `⚠ LENTO` (WebGL in software sotto i 10 fotogrammi al secondo:
+  le scene si muovono appena; servono una GPU o la macchina dell'utente, come per un sito bloccato), `⚠ OROLOGIO`
+  (tempi del video o della pagina non attendibili), `⚠ MACCHINA SOVRACCARICA` (durate e ritardi sono anche della
+  macchina), `⚠ PROCESSI`/`⚠ MEMORIA` (non aprire altro; libera ciò che hai finito). Riportali nella scheda.
+- **Verifica anti-bot su un posto leggero**: prima di dichiarare il blocco prova un posto `finestra` (con la finestra),
+  senza aggirare la verifica.
+- **Dopo un crash** (o per vedere chi tiene che cosa): `node passo.mjs stato`, poi `node passo.mjs pulisci` libera i
+  posti abbandonati. Ogni posto si chiude da solo quando finisce la sessione che lo ha preso o resta fermo 25 minuti.
+
 La copertura dei riferimenti è dichiarata per sito. La verifica del sistema consegnato mantiene tutti i
 dispositivi e i tre motori previsti da `prove.md`: usare Chrome per la ricerca non riduce quella matrice.

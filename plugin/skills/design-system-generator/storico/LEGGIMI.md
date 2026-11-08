@@ -73,10 +73,19 @@ Tre metodi, dichiarati in `metodi` dell'edizione; ogni tendenza dice con quale �
 
 Come si comporta la misura, uguale per ogni edizione:
 - **le finestre dei cookie** si accettano con il pulsante «accetta» (in più lingue), come farebbe una persona, prima
-  delle foto e delle misure; il risultato dice che cosa è stato premuto;
+  delle foto e delle misure; dove «accetta» non c'è si chiudono con il rifiuto; il risultato dice che cosa è stato
+  premuto. Ciò che resta sopra la pagina (finestre del consenso, dialoghi fissi) sta fuori dalla misura e il risultato
+  lo dice (`copertura`);
+- **la pagina dentro un riquadro**: se un iframe riempie lo schermo, si misura lì dentro (`riquadro`);
+- **il fondo** è il colore più frequente in venti punti della prima schermata, saltando quelli coperti da immagini,
+  video e canvas (`puntiSuMedia`); un gradiente conta come superficie (`fondoGradiente`);
 - **le pagine che non sono il sito** (verifica anti-bot, controllo dell'età) si segnano come `bloccato` e restano
   fuori dal campione di quel lato (computer o telefono);
-- **le intro**: se dopo l'attesa la pagina è ancora quasi vuota, si aspetta ancora;
+- **le intro**: se dopo l'attesa la pagina è ancora quasi vuota, si aspetta ancora; poi si aspetta che smetta di
+  cambiare, fino a 12 s (`assestamento`);
+- **le versioni dello strumento**: `strumento` dice con quale versione è stata misurata ogni pagina. La versione 5
+  (8/11/2026) ha cambiato consenso, riquadri, fondo e attesa: un'edizione misurata con la 4 si rimisura con `--rifai`
+  prima di confrontarla con una misurata con la 5 (`storico.mjs aggrega` avverte se in una cartella si mescolano);
 - **le verifiche anti-bot**: se la pagina ferma il browser senza finestra, la visita si rifà da sola con il browser con
   la finestra (serve uno schermo) e il risultato lo dice (`riprova`); solo se resta bloccata esce dal campione;
 - **le edizioni passate** si misurano dalla copia dell'archivio del web più vicina alla data del premio

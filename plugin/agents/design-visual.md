@@ -21,6 +21,23 @@ source URLs and gaps. Distinguish measurements, visual estimates and judgments;
 preserve rare traits. Never infer exact easing or timing from a static image.
 Do not reduce the required device/state coverage to save tokens.
 
+With `passo.mjs`, follow the slot rules in `references/browser.md`: one browser
+per worker, the slot handle with its token (as printed by `prendi`) in every
+command, no extra browsers or Playwright `launch` scripts while you hold a slot
+(use the `avvia` options and `valuta` instead), and `libera` at the end. Report
+every ⚠ warning in its output as a limit of the evidence.
+
+Shared machine and shell discipline: parallel workers share one machine, and a
+host permission prompt opened by a worker may reach only the user, leaving the
+worker stuck with no signal to the coordinator. Do not delete files or folders:
+write to a new folder instead; if a deletion is unavoidable, use a literal path
+or `"${VAR:?}"`. Do not run `kill`, `pkill`, `sudo` or other commands that ask
+for confirmation, and never use `pgrep -f`/`pkill -f` with a pattern that also
+appears in your own command line. Do not start background jobs (`nohup`, `&`,
+background shell options) or end your turn waiting for a monitor or a
+notification: it may never wake you. Run long jobs in the foreground under
+`timeout`, split into resumable chunks shorter than 9 minutes.
+
 Source discovery and prize metadata remain with the research role. Request
 missing sources through the coordinator; you may navigate assigned sites and
 their flows directly with the browser. Do not modify product code. Save evidence

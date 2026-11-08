@@ -68,6 +68,14 @@ export async function avvia(motore = 'chromium', {px = 16, finestra = false, arg
   }
   return pw.chromium.launch({headless: !finestra, ...(process.env.CFT ? {executablePath: process.env.CFT} : {}), args: [...(finestra ? ['--ozone-platform=wayland'] : []), ...args]});
 }
+// ---------- Testo grande e zoom: una definizione sola ----------
+// La usano esame-impaginazione.mjs e passo.mjs, così «200%» vuol dire la stessa cosa nelle prove del progetto e nelle
+// visite dei riferimenti. Carattere: il carattere predefinito del browser (16 px al 100%; il monospazio 13 px al 100%).
+// Zoom: la pagina ingrandita, cioè lo schermo con meno px CSS (1440×900 al 200% = 720×450).
+export const PERCENTUALI_TESTO = [125, 150, 200];
+export const fontiCarattere = percento => ({standard: Math.round(16 * percento / 100), fixed: Math.round(13 * percento / 100)});
+export const vistaZoom = (w, h, percento) => [Math.round(w * 100 / percento), Math.round(h * 100 / percento)];
+
 // Le opzioni del contesto per un dispositivo: il tocco dove il motore lo sa fare, isMobile solo in Chromium
 export const tocco = (motore, telefono) => !telefono ? {} : motore === 'chromium' ? {hasTouch: true, isMobile: true, deviceScaleFactor: 2} : motore === 'webkit' ? {hasTouch: true} : {};
 export function pagina(p, errori) {
@@ -215,15 +223,35 @@ export async function scorriTutta(p) {
 
 // ---------- Le finestre dei cookie ----------
 // Si accettano con il pulsante «accetta» (in più lingue), come farebbe una persona, perché altrimenti coprono la pagina
-// in ogni foto e in ogni misura. Si prova nella pagina e nei suoi riquadri (molte finestre stanno in un iframe); si
-// restituisce la scritta premuta, così il risultato dice che cosa è stato fatto. Lo usano misura-vincitori.mjs e
-// misura-movimento.mjs.
-export const ACCETTA = /^\s*(accept|accept all|accept all cookies|accept cookies|allow all|allow all cookies|allow cookies|agree|i agree|i accept|agree and close|ok|okay|got it|accetta|accetta tutto|accetta tutti|accetto|alle akzeptieren|akzeptieren|tout accepter|accepter|j'accepte|aceptar|aceptar todo|aceitar|aceitar todos)\s*$/i;
+// in ogni foto e in ogni misura. Dove «accetta» non c'è (Ketch su tailscale.com, 8/11/2026: solo «Reject All» e
+// «Confirm») si chiudono con il rifiuto: lasciate aperte, la misura misurava la finestra al posto della pagina. Si prova
+// nella pagina e nei suoi riquadri (molte finestre stanno in un iframe), prima con i pulsanti noti delle piattaforme del
+// consenso, poi dal testo; un pulsante trovato dal testo vale solo dentro un contenitore che parla di cookie o privacy
+// (un «OK» qualunque non si preme). Si restituisce la scritta premuta, così il risultato dice che cosa è stato fatto.
+// Lo usano misura-vincitori.mjs e misura-movimento.mjs.
+export const ACCETTA = /^\s*(accept|accept all|accept all cookies|accept cookies|accept (and|&) (close|continue)|allow all|allow all cookies|allow cookies|agree|i agree|i accept|agree (and|&) (close|continue)|yes,? i agree|ok|okay|ok,? got it|got it|i understand|understood|accetta|accetta tutto|accetta tutti|accetta e chiudi|accetto|ho capito|alle akzeptieren|akzeptieren|tout accepter|accepter|j'accepte|aceptar|aceptar todo|aceitar|aceitar todos)\s*[.!]?\s*$/i;
+export const RIFIUTA = /^\s*(reject|reject all|reject all cookies|decline|decline all|deny|deny all|refuse|refuse all|necessary only|only necessary|necessary cookies only|only necessary cookies|use necessary cookies only|essential only|only essential|rifiuta|rifiuta tutto|rifiuta tutti|solo necessari|solo i necessari|continua senza accettare|alle ablehnen|ablehnen|tout refuser|refuser|rechazar|rechazar todo|rejeitar|rejeitar todos)\s*[.!]?\s*$/i;
+export const CONSENSO = /cookie|consent|privacy|gdpr|tracking technolog|dati personali|riservatezza|datenschutz|confidentialit|privacidad|privacidade/i;
+const PIATTAFORME = ['#onetrust-accept-btn-handler', '#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll', '#CybotCookiebotDialogBodyButtonAccept',
+  '#didomi-notice-agree-button', '.fc-cta-consent', '[data-testid="uc-accept-all-button"]', '#truste-consent-button', '.cky-btn-accept'];
 export async function chiudiConsenso(p) {
-  for (const f of p.frames()) {
-    const l = f.locator('button, [role=button], a, input[type=button], input[type=submit]').filter({hasText: ACCETTA});
-    const n = await l.count().catch(() => 0);
-    for (let k = 0; k < n; k++) { const e = l.nth(k); if (await e.isVisible().catch(() => false)) { const testo = (await e.innerText().catch(() => '')).trim(); await e.click({timeout: 3000}).catch(() => {}); await p.waitForTimeout(900); return testo; } }
-  }
-  return null;
+  const nelConsenso = e => e.evaluate((el, fonte) => { const re = new RegExp(fonte, 'i');
+    for (let x = el.parentElement, k = 0; x && x !== document.body && k < 10; x = x.parentElement, k++) { const t = x.innerText || ''; if (t.length < 4000 && re.test(t)) return true; }
+    return false; }, CONSENSO.source).catch(() => false);
+  const prova = async (cerca, controlla) => {
+    for (const f of p.frames()) {
+      const l = typeof cerca === 'string' ? f.locator(cerca) : f.locator('button, [role=button], a, input[type=button], input[type=submit]').filter({hasText: cerca});
+      const n = Math.min(await l.count().catch(() => 0), 20);
+      for (let k = 0; k < n; k++) {
+        const e = l.nth(k);
+        if (!await e.isVisible().catch(() => false) || (controlla && !await nelConsenso(e))) continue;
+        const testo = ((await e.innerText().catch(() => '')) || (await e.getAttribute('aria-label').catch(() => '')) || cerca).toString().trim();
+        await e.click({timeout: 3000}).catch(() => {}); await p.waitForTimeout(900); return testo;
+      }
+    }
+    return null;
+  };
+  for (const s of PIATTAFORME) { const t = await prova(s, false); if (t) return t; }
+  const a = await prova(ACCETTA, true); if (a) return a;
+  const r = await prova(RIFIUTA, true); return r ? `rifiutato (nessun «accetta»): ${r}` : null;
 }

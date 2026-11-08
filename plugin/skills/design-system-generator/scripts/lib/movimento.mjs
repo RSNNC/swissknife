@@ -1,9 +1,14 @@
 // Registrazione osservabile di CSS/WAAPI, GSAP e mutazioni di stili/attributi.
 // Si installa con addInitScript o evaluate. Non legge gli shader o tutti i frame di canvas/iframe/shadow DOM.
+// Registra da subito; spegni() la ferma fra un gesto e l'altro e accendi() la riprende (passo.mjs: sulle pagine pesanti
+// la registrazione continua cresceva di ~60 MB al minuto). Gli elementi si ricordano per nome, non per riferimento: un
+// elemento tolto dalla pagina non resta in memoria con tutto il suo sottoalbero.
 export function registra() {
   if (window.__movimento) return;
   const m = window.__movimento = {voci: [], gsap: [], lenis: [], eventi: [], cambi: new Map(), visti: new WeakSet(),
-    tagli: {}, gesto: null, versione: 2};
+    tagli: {}, gesto: null, versione: 3, attivo: true, campioni: 0};
+  const ids = new WeakMap(); let prossimo = 0;
+  const idDi = el => { let i = ids.get(el); if (i === undefined) { i = ++prossimo; ids.set(el, i); } return i; };
   const nome = el => !el?.tagName ? '' : el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') +
     (el.classList?.length ? '.' + [...el.classList].slice(0, 2).join('.') : '');
   const ora = () => performance.now();
@@ -20,13 +25,14 @@ export function registra() {
     return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, serializza(x, profondita + 1, visti)]));
   };
   const aggiungi = (campo, dato, max) => {
+    if (!m.attivo) return;
     if (m[campo].length < max) m[campo].push(dato);
     else m.tagli[campo] = (m.tagli[campo] || 0) + 1;
   };
   const contesto = () => ({gesto: m.gesto, scroll: {x: scrollX, y: scrollY}, viewport: {w: innerWidth, h: innerHeight},
     ridotto: matchMedia('(prefers-reduced-motion: reduce)').matches});
   const metti = (tipo, a) => {
-    if (!a || m.visti.has(a)) return;
+    if (!m.attivo || !a || m.visti.has(a)) return;
     m.visti.add(a);
     const e = a.effect, t = e?.getTiming?.() || {}, k = e?.getKeyframes?.() || [];
     const proprieta = [...new Set(k.flatMap(f => Object.keys(f)))].filter(x => !['offset', 'easing', 'composite', 'computedOffset'].includes(x));
@@ -52,7 +58,7 @@ export function registra() {
   m.metti = metti;
   const daEvento = e => {
     const el = e.target;
-    if (!el?.getAnimations) return;
+    if (!m.attivo || !el?.getAnimations) return;
     for (const a of el.getAnimations({subtree: true})) {
       if (!a.effect || a.effect.target !== el || (a.effect.pseudoElement || '') !== (e.pseudoElement || '')) continue;
       if (e.type === 'transitionrun' && a.transitionProperty === e.propertyName) metti('transizione', a);
@@ -65,15 +71,20 @@ export function registra() {
   const anima = Element.prototype.animate;
   Element.prototype.animate = function (...args) { const a = anima.apply(this, args); try { metti('waapi', a); } catch {} return a; };
 
-  // Campioni alle mutazioni, non una registrazione di ogni frame renderizzato.
+  // Campioni alle mutazioni, non una registrazione di ogni frame renderizzato. Al massimo 1000 elementi, 400 campioni per
+  // elemento e 20000 in tutto.
+  let osservatore = null;
+  const OSSERVA = {subtree: true, attributes: true, attributeOldValue: true,
+    attributeFilter: ['style', 'transform', 'd', 'points', 'viewBox', 'opacity', 'fill', 'stroke']};
   const osserva = () => {
     const vecchioStile = document.createElement('span').style;
-    new MutationObserver(lista => {
+    osservatore = new MutationObserver(lista => {
+      if (!m.attivo) return;
       for (const r of lista) {
-        const el = r.target, attr = r.attributeName;
-        let k = m.cambi.get(el);
+        const el = r.target, attr = r.attributeName, id = idDi(el);
+        let k = m.cambi.get(id);
         if (!k && m.cambi.size >= 1000) { m.tagli.bersagli = (m.tagli.bersagli || 0) + 1; continue; }
-        if (!k) { k = {n: 0, prop: new Set(), campioni: []}; m.cambi.set(el, k); }
+        if (!k) { k = {n: 0, prop: new Set(), campioni: [], bersaglio: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')}; m.cambi.set(id, k); }
         const valori = {}, prima = {};
         if (attr === 'style') {
           vecchioStile.cssText = r.oldValue || '';
@@ -84,15 +95,18 @@ export function registra() {
         } else { valori[attr] = el.getAttribute(attr); prima[attr] = r.oldValue; }
         if (!Object.keys(valori).length) continue;
         k.n++; for (const p of Object.keys(valori)) k.prop.add(p);
-        if (k.campioni.length < 400) k.campioni.push({t: ora(), prima, valori, ...contesto()});
+        if (k.campioni.length < 400 && m.campioni < 20000) { k.campioni.push({t: ora(), prima, valori, ...contesto()}); m.campioni++; }
         else m.tagli.campioni = (m.tagli.campioni || 0) + 1;
       }
-    }).observe(document.documentElement, {subtree: true, attributes: true, attributeOldValue: true,
-      attributeFilter: ['style', 'transform', 'd', 'points', 'viewBox', 'opacity', 'fill', 'stroke']});
+    });
+    if (m.attivo) osservatore.observe(document.documentElement, OSSERVA);
   };
   if (document.documentElement) osserva(); else addEventListener('DOMContentLoaded', osserva, {once: true});
+  m.spegni = () => { m.attivo = false; osservatore?.disconnect(); };
+  m.accendi = () => { if (m.attivo) return; m.attivo = true; if (osservatore && document.documentElement) osservatore.observe(document.documentElement, OSSERVA); };
 
   const tween = (tipo, args, risultato, linea = null) => {
+    if (!m.attivo) return;
     try {
       const fromTo = tipo.endsWith('fromTo'), v = args[fromTo ? 2 : 1];
       if (!v || typeof v !== 'object') return;
@@ -137,14 +151,13 @@ export function leggi(azzera = false) {
   for (const a of document.getAnimations()) m.metti(a.constructor.name === 'CSSTransition' ? 'transizione' : a.constructor.name === 'CSSAnimation' ? 'animazione' : 'waapi', a);
   try {
     const g = window.gsap;
-    if (g?.globalTimeline && !m.lettoGsap) {
+    if (g?.globalTimeline && !m.lettoGsap && m.attivo) {
       m.lettoGsap = true;
       for (const t of g.globalTimeline.getChildren(true, true, false)) m.tween('già', [t.targets?.() || [], t.vars], t);
     }
   } catch {}
-  const nome = el => !el?.tagName ? '' : el.tagName.toLowerCase() + (el.id ? '#' + el.id : '');
-  const fotogrammi = [...m.cambi.entries()].filter(([, k]) => k.n).map(([el, k]) =>
-    ({bersaglio: nome(el), cambi: k.n, prop: [...k.prop].join(' '), campioni: k.campioni}));
+  const fotogrammi = [...m.cambi.values()].filter(k => k.n).map(k =>
+    ({bersaglio: k.bersaglio, cambi: k.n, prop: [...k.prop].join(' '), campioni: k.campioni}));
   const src = [...document.scripts].map(s => s.src).join(' ').toLowerCase(), h = document.documentElement;
   const librerie = {gsap: !!window.gsap || /gsap|greensock/.test(src), scrollTrigger: !!window.ScrollTrigger || /scrolltrigger/.test(src),
     lenis: m.lenis.length > 0 || !!window.lenis || h.classList.contains('lenis') || /lenis/.test(src),
@@ -161,7 +174,7 @@ export function leggi(azzera = false) {
   if (librerie.canvas || librerie.video) limiti.push('Canvas/video: contenuto interno non misurato, serve una sequenza visiva');
   const r = {versione: m.versione, voci: m.voci.slice(), gsap: m.gsap.slice(), lenis: m.lenis.slice(), eventi: m.eventi.slice(),
     fotogrammi, librerie, tagli: {...m.tagli}, limiti};
-  if (azzera) { m.voci.length = 0; m.gsap.length = 0; m.eventi.length = 0; m.cambi.clear(); m.tagli = {}; }
+  if (azzera) { m.voci.length = 0; m.gsap.length = 0; m.eventi.length = 0; m.cambi.clear(); m.tagli = {}; m.campioni = 0; }
   return r;
 }
 

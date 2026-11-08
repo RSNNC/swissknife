@@ -53,6 +53,27 @@ completezza. Gli altri worker possono essere attivi: non devono annullarne le mo
 lavori indipendenti, con sessioni browser separate o turni espliciti; due schede non bastano se il tool
 mantiene una sola scheda selezionata globale.
 
+### Worker in parallelo: risorse, permessi e attese
+
+Il numero di worker con un browser lo decide la capacità misurata, non il numero dei riferimenti: prima di lanciare
+le visite guarda `node <skill>/scripts/passo.mjs stato` (posti che la macchina regge adesso). Mentre le visite
+girano non avviare `misura-vincitori.mjs` o `misura-movimento.mjs` (aprono browser propri): falli prima o dopo.
+Le regole per chi visita sono in `browser.md`.
+
+Una richiesta di permesso dell'host aperta da un worker (per esempio prima di cancellare file) può arrivare solo
+all'utente: il worker resta fermo e al coordinatore non arriva niente. Nell'incarico vale quindi la disciplina dei
+ruoli: niente cancellazioni né comandi che chiedono conferma, niente lavori in background che il worker poi aspetta.
+Durante il lavoro in parallelo fai girare la sorveglianza con lo strumento di monitoraggio dell'host (in Claude Code:
+Monitor), una riga per evento:
+
+```bash
+node <skill>/scripts/sorveglia.mjs --claude      # oppure --codex, oppure --cartella=<transcript dei worker>
+```
+
+Segnala risorse oltre i limiti, posti abbandonati e worker che non scrivono da 10 minuti senza aver finito. Per un
+worker fermo chiedi all'utente di guardare il terminale (può esserci una richiesta di permesso) oppure scrivigli.
+Dopo un crash dell'host: `node <skill>/scripts/passo.mjs pulisci`, poi rilancia solo il lavoro non finito.
+
 Misure, intersezioni e controlli ripetibili restano agli script. I modelli interpretano i dati, guidano le
 visite e prendono decisioni. Non ridurre le 21 dimensioni, le peculiarità, gli effetti, gli stati o tutti i
 15 dispositivi e tre motori per risparmiare token. Riusa le acquisizioni e passa riferimenti alle prove
@@ -66,7 +87,9 @@ python3 <skill>/scripts/instradamento.py --runtime claude --activity escalation 
 ```
 
 Conserva nei risultati del progetto attività, ruolo, modello configurato/richiesto, ID del worker se disponibile,
-strumenti usati, prove, esito e lacune. Riporta il modello effettivo solo se esposto dai metadati dell'host;
-altrimenti scrivi «non verificabile», senza usare l'autodichiarazione del modello come prova. Nessuna telemetria
+strumenti usati, prove, esito e lacune. Il modello effettivo viene dai metadati dell'host:
+`node <skill>/scripts/modello-effettivo.mjs <transcript o cartella dei worker>` legge il modello che ha risposto
+(Claude Code: le risposte dell'API nei transcript dei subagenti; Codex: i turni dei rollout). Se i metadati non ci
+sono scrivi «non verificabile», senza usare l'autodichiarazione del modello come prova. Nessuna telemetria
 o registrazione globale. Questi profili sono una scelta iniziale: i test di routing non dimostrano parità
 qualitativa o risparmio sul progetto; quelli richiedono confronti sui risultati e consumi reali.

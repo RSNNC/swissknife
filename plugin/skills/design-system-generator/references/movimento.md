@@ -52,6 +52,9 @@ sessione e verifica che mostri gli stessi contenuti e stati. Un blocco dell'auto
 1. `passo.mjs`: browser persistente per acquisizioni e misure, un gesto alla volta. Usa `--fotogrammi=N,ms` durante il gesto, salva anche
    prima/dopo e conserva il JSON del movimento. Scegli intervallo e durata adeguati: effetti rapidi richiedono
    fotogrammi ravvicinati; scene lunghe richiedono tutta la sequenza. La registrazione può alterare il ritmo.
+   La variante ridotta si guarda sullo stesso browser con `avvia … --ridotto`. Il JSON del gesto dice anche se i
+   tempi valgono: `orologio` (video o pagina che corrono più del tempo reale), `fps` (WebGL in software) e
+   `macchina` (carico della macchina); con un avviso, quei tempi non sono misure del sito.
 2. `lib/movimento.mjs`: eventi CSS e WAAPI conservano proprietà, keyframe e timing esposti dal browser.
    Il tracciamento GSAP conserva configurazioni e posizioni delle timeline quando accessibili; le mutazioni
    conservano campioni di attributi/stili. I limiti e i tagli dichiarati richiedono una nuova osservazione mirata.

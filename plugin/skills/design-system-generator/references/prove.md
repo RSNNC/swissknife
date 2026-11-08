@@ -100,6 +100,8 @@ misure (360×760, 820×1180, 1440×900) moltiplicate per i modi; per i dispositi
 
 **L'esame dell'impaginazione** (`esame-impaginazione.mjs [motore] [modo] [filtro] [misure]`). Modi: `normale` (testo
 al 100%), `carattere` (125, 150, 200%), `zoom` (125, 150, 200%), `sistema` (testo del telefono, Chrome 146+), `tutti`.
+Carattere e zoom hanno una definizione sola, in `lib/comune.mjs`, usata anche da `passo.mjs avvia --carattere/--zoom`
+nelle visite dei riferimenti.
 Cerca in tutta la pagina, non solo nella parte in vista:
 - SCORRE DI LATO: la pagina è più larga dello schermo;
 - FUORI: un testo o un tasto esce dallo schermo;

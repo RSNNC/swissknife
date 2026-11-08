@@ -117,6 +117,25 @@ try {
   await p.evaluate(() => { for (let i = 0; i < 5010; i++) document.querySelector('#x').animate([{opacity: 0}, {opacity: 1}], {duration: 0}); });
   const limite = await p.evaluate(leggi, true);
   prova('tagli alla raccolta dichiarati esplicitamente', () => { assert.equal(limite.voci.length, 5000); assert.ok(limite.tagli.voci >= 10); });
+  // Fra un gesto e l'altro (passo.mjs) la registrazione si spegne: niente cresce finché non si riaccende.
+  await p.evaluate(() => { window.__movimento.spegni(); const el = document.querySelector('#x');
+    el.animate([{opacity: 0}, {opacity: 1}], {duration: 300}); el.style.transform = 'translateX(7px)'; });
+  await p.waitForTimeout(40);
+  const spento = await p.evaluate(leggi, true);
+  await p.evaluate(() => { window.__movimento.accendi(); const el = document.querySelector('#x');
+    el.animate([{opacity: 0}, {opacity: 1}], {duration: 300}); el.style.transform = 'translateX(9px)'; });
+  await p.waitForTimeout(40);
+  const acceso = await p.evaluate(leggi, true);
+  prova('spenta non registra nulla, riaccesa riprende', () => {
+    assert.equal(spento.voci.length, 0); assert.equal(spento.fotogrammi.length, 0);
+    assert.ok(acceso.voci.some(v => v.tipo === 'waapi')); assert.ok(acceso.fotogrammi.some(f => f.bersaglio === 'div#x'));
+  });
+  // Un elemento tolto dalla pagina resta nel resoconto con il suo nome, senza che la registrazione lo tenga in memoria.
+  await p.evaluate(() => { const el = Object.assign(document.createElement('i'), {id: 'via'}); document.body.append(el); el.style.opacity = '.5'; });
+  await p.waitForTimeout(20);
+  await p.evaluate(() => document.querySelector('#via').remove());
+  const tolto = await p.evaluate(leggi, true);
+  prova('elementi tolti riconoscibili per nome', () => { assert.ok(tolto.fotogrammi.some(f => f.bersaglio === 'i#via')); });
   await ctx.close();
   console.log(`${n} prove motion passate in ${motore}`);
 } finally { await b.close(); }

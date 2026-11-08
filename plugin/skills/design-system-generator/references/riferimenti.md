@@ -69,9 +69,11 @@ Scopri i tool disponibili e osserva il sito renderizzato a ogni gesto. Il worker
 **`scripts/passo.mjs` affianca le misure e le acquisizioni**, oppure offre un browser con finestra quando non
 c'è un MCP equivalente disponibile. Resta aperto fra un comando e l'altro, così il gesto dopo si
 decide guardando la foto di quello prima. Si prende un posto
-(`prendi leggero|finestra <chi>`), si avvia (`avvia desktop|mobile <cartella>`), poi `vai`, `clic`, `clic-testo`,
-`muovi` (il passaggio del mouse), `tieni`, `scorri`, `trascina` (al telefono con il dito), `scrivi`, `tasto`,
-`indietro`; alla fine `libera`, sempre. Ogni comando salva la foto e stampa i comandi in vista con le coordinate della
+(`prendi leggero|finestra <chi>`, che stampa il posto con il suo segno, es. `l3:9f2c1a7e`, da usare in ogni comando),
+si avvia (`avvia desktop|mobile <cartella>`, con `--ridotto`, `--scuro`, `--colori-forzati`, `--carattere=200`,
+`--zoom=200` per le varianti), poi `vai`, `clic`, `clic-testo`, `muovi` (il passaggio del mouse), `tieni`, `scorri`,
+`trascina` (al telefono con il dito), `scrivi`, `tasto`, `indietro`, `valuta` (letture nella pagina); alla fine
+`libera`, sempre. Le regole sulle risorse e sui posti sono in `browser.md`. Ogni comando salva la foto e stampa i comandi in vista con le coordinate della
 foto, e **che cosa si è mosso** con quel gesto: durata, ritardo, curva, che cosa cambia e dove, le animazioni GSAP, ciò
 che cambia a ogni fotogramma (salvato anche accanto alla foto). Con `--fotogrammi=8,80` fotografa la coreografia mentre
 succede: si guarda fotogramma per fotogramma che cosa esce, che cosa entra, che cosa resta fermo. Il movimento
