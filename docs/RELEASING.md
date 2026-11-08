@@ -40,6 +40,9 @@ python3 tools/update.py claude --enable-auto
 
 Entrambi i comandi usano i gestori nativi e l'autenticazione già configurata. La repo è privata: occorre
 accesso Git autorizzato. Il comando non copia o modifica direttamente la cache del plugin.
+L'abilitazione migra anche le registrazioni precedenti da `main` a `stable`, conservando l'installazione:
+Codex modifica il solo ref tramite la propria API di configurazione; Claude allinea la sorgente dichiarata
+nelle impostazioni prima del refresh nativo. Non occorre rimuovere e reinstallare il marketplace.
 
 - **Codex:** l'abilitazione è conservata in `~/.config/vibe-next/updates.json`. Il solo hook `SessionStart`
   del plugin controlla il marketplace Git e aggiorna la cache tramite i comandi nativi, con tempo limitato

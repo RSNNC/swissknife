@@ -81,6 +81,15 @@ class Native:
             raise RuntimeError(result.stderr.strip() or result.stdout.strip() or "Native plugin command failed")
         return json.loads(result.stdout) if as_json else result.stdout.strip()
 
+    @contextlib.contextmanager
+    def codex_metadata(self):
+        from research_models import metadata_session
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError("Plugin update time budget exceeded")
+        with metadata_session(self.command, timeout=remaining) as request:
+            yield request
+
 
 def same_repository(source):
     return str(source).removesuffix(".git").rstrip("/") in {
@@ -101,11 +110,39 @@ def codex_installed(native):
     return matches[0] if len(matches) == 1 else None
 
 
+def codex_channel(native, *, configure=False):
+    with native.codex_metadata() as request:
+        snapshot = request(2, "config/read", {"includeLayers": True})
+        entry = snapshot["config"].get("marketplaces", {}).get("vibe-next", {})
+        if entry.get("source_type") == "git":
+            if not same_repository(entry.get("source")):
+                raise RuntimeError("Vibe Next marketplace source was changed; leaving it intact")
+            if entry.get("ref") == CHANNEL:
+                return
+            if not configure:
+                raise RuntimeError("Vibe Next marketplace does not follow stable; run tools/update.py codex --enable-auto")
+            # Adding the same Git repository with another ref is rejected by
+            # Codex. Change only the owned ref via its native config writer;
+            # never remove the marketplace or uninstall plugins to migrate it.
+            origins = snapshot.get("origins", {})
+            origin = origins.get("marketplaces.vibe-next.ref") or origins.get("marketplaces.vibe-next.source", {})
+            layer = origin.get("name", {})
+            if layer.get("type") != "user" or layer.get("profile"):
+                raise RuntimeError("Vibe Next marketplace ref is managed outside user configuration; leaving it intact")
+            request(3, "config/value/write", {"keyPath": "marketplaces.vibe-next.ref", "value": CHANNEL,
+                    "mergeStrategy": "replace", "filePath": layer["file"], "expectedVersion": origin["version"]})
+            refreshed = request(4, "config/read", {"includeLayers": False})
+            if refreshed["config"].get("marketplaces", {}).get("vibe-next", {}).get("ref") != CHANNEL:
+                raise RuntimeError("Native configuration did not select the stable marketplace")
+            return
+        if not configure:
+            raise RuntimeError("Vibe Next Git marketplace is not configured; run tools/update.py codex --enable-auto")
+    # Explicit setup also supports a fresh installation or a local checkout.
+    native.run("plugin", "marketplace", "add", REPOSITORY, "--ref", CHANNEL, "--json", as_json=True)
+
+
 def update_codex(native, *, configure=False, cache_root=None):
-    if configure:
-        # Explicit setup migrates this named marketplace to Git; startup never
-        # overwrites a source the user later changed to a fork or a local path.
-        native.run("plugin", "marketplace", "add", REPOSITORY, "--ref", CHANNEL, "--json", as_json=True)
+    codex_channel(native, configure=configure)
     marketplace = codex_marketplace(native)
     source = marketplace.get("marketplaceSource", {})
     if source.get("sourceType") != "git" or not same_repository(source.get("source")):
@@ -138,7 +175,7 @@ def update_codex(native, *, configure=False, cache_root=None):
         if not (cached / relative).is_file() or (cached / relative).read_bytes() != source_file.read_bytes():
             raise RuntimeError(f"Native cache differs from the marketplace: {relative}")
     return {"status": "updated" if not before or before.get("version") != expected else "current",
-            "version": expected, "root": str(root), "cache": str(cached)}
+            "version": expected, "channel": CHANNEL, "root": str(root), "cache": str(cached)}
 
 
 def claude_auto_update(enabled, settings_path=None):
@@ -147,15 +184,27 @@ def claude_auto_update(enabled, settings_path=None):
     marketplaces = data.setdefault("extraKnownMarketplaces", {})
     entry = marketplaces.get("vibe-next", {})
     if enabled:
-        entry = {**entry, "source": {"source": "github", "repo": "org-j/vibe-next", "ref": CHANNEL}, "autoUpdate": True}
+        entry = {**entry, "source": {"source": "git", "url": REPOSITORY, "ref": CHANNEL}, "autoUpdate": True}
         marketplaces["vibe-next"] = entry
     elif entry:
         entry["autoUpdate"] = False
     write_settings(data, path)
 
 
-def update_claude(native, *, configure=False):
+def update_claude(native, *, configure=False, settings_path=None):
     if configure:
+        # Claude also rejects add when the declared source has another ref.
+        # Keep its settings declaration identical to the native Git source,
+        # then let the manager reconcile its own marketplace and plugin cache.
+        path = settings_path or Path(os.environ.get("CLAUDE_CONFIG_DIR", str(Path.home() / ".claude"))) / "settings.json"
+        data = read_settings(path)
+        marketplaces = data.setdefault("extraKnownMarketplaces", {})
+        entry = marketplaces.get("vibe-next", {})
+        source = entry.get("source", {})
+        if source.get("source") in ("git", "github") and not same_repository(source.get("url", source.get("repo"))):
+            raise RuntimeError("Vibe Next marketplace source was changed; leaving it intact")
+        marketplaces["vibe-next"] = {**entry, "source": {"source": "git", "url": REPOSITORY, "ref": CHANNEL}}
+        write_settings(data, path)
         native.run("plugin", "marketplace", "add", REPOSITORY + "#" + CHANNEL)
         native.run("plugin", "install", SELECTOR)
     native.run("plugin", "marketplace", "update", "vibe-next")
