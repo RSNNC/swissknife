@@ -44,24 +44,30 @@ L'abilitazione migra anche le registrazioni precedenti da `main` a `stable`, con
 Codex modifica il solo ref tramite la propria API di configurazione; Claude allinea la sorgente dichiarata
 nelle impostazioni prima del refresh nativo. Non occorre rimuovere e reinstallare il marketplace.
 
-- **Codex:** l'abilitazione è conservata in `~/.config/vibe-next/updates.json`. Il solo hook `SessionStart`
-  del plugin controlla il marketplace Git e aggiorna la cache tramite i comandi nativi, con tempo limitato
-  e mutua esclusione. Nessun polling durante i turni. I worker non eseguono l'aggiornamento. Una sorgente
-  cambiata dall'utente, un plugin rimosso/disabilitato o un errore non vengono corretti silenziosamente.
-  Codex lega la fiducia negli hook all'impronta dell'intero plugin: ogni release li segnerebbe come
-  modificati e li salterebbe, compreso l'aggiornamento. Dopo aver confrontato la cache con `stable`,
-  il gestore rinnova quindi la fiducia, tramite l'API di configurazione nativa, solo per gli hook di
-  Vibe Next caricati da quella cache. Non tocca altri plugin, gli hook di progetto né le scelte di
-  abilitazione; se la fiducia non risulta applicata, l'aggiornamento è riportato come incompleto.
-  Per applicare nuove istruzioni e nuovi ruoli occorre una nuova sessione e, quando cambiano i ruoli,
-  la preparazione tramite il launcher aggiornato. `--prepare` prepara esplicitamente il progetto indicato.
+- **Codex:** dalla versione 0.167 Codex aggiorna da solo tutti i marketplace Git configurati a ogni avvio,
+  prima che giri qualunque hook del plugin, e non offre un'impostazione per disattivarlo (sorgente
+  `core-plugins/src/manager.rs`, verificato il 9/11/2026). Codex lega l'approvazione degli hook
+  all'impronta dell'intero plugin: dopo ogni release gli hook di Vibe Next risultano modificati e, finché
+  non vengono riapprovati, ogni loro esecuzione mostra «Hook failed — plugin contents changed; hook approval
+  required». Un hook del plugin non può rinnovare l'approvazione, perché fa già parte del contenuto
+  cambiato; per questo dalla 0.43.1 il plugin non ha più un hook di aggiornamento all'avvio. Si riapprova
+  una volta per release: in `/hooks` con `t` (approva tutti; gli hook di Vibe Next hanno nomi che iniziano
+  con «Vibe Next»), con «Trust all and continue» all'avvio successivo, oppure con
+  `python3 tools/update.py codex`. Il comando confronta la cache con `stable` e rinnova, tramite l'API di
+  configurazione nativa, solo gli hook di Vibe Next caricati da quella cache; non tocca altri plugin, gli
+  hook di progetto né le scelte di abilitazione, e se l'approvazione non risulta applicata riporta
+  l'aggiornamento come incompleto. Una sorgente cambiata dall'utente, un plugin rimosso o disabilitato non
+  vengono corretti silenziosamente. Per applicare nuove istruzioni e nuovi ruoli occorre una nuova sessione
+  e, quando cambiano i ruoli, la preparazione tramite il launcher aggiornato. `--prepare` prepara
+  esplicitamente il progetto indicato.
 - **Claude Code:** `extraKnownMarketplaces.vibe-next.autoUpdate` abilita il meccanismo nativo. Il comando
   aggiorna sia marketplace sia plugin, perché il refresh del solo catalogo non basta. Le altre impostazioni
   vengono conservate. L'aggiornamento automatico avviene secondo i tempi di Claude Code; applicalo con
   `/reload-plugins` o nella sessione successiva.
 
 Per controllare l'impostazione: `python3 tools/update.py <host> --status`. Per un refresh manuale:
-`python3 tools/update.py <host>`. Per disattivare l'automatismo: `--disable-auto`. `--cli /percorso/cli`
+`python3 tools/update.py <host>`. Per disattivare l'automatismo su Claude Code: `--disable-auto`; su Codex
+il comando rifiuta e lo spiega, perché l'aggiornamento è di Codex stesso. `--cli /percorso/cli`
 consente di usare un eseguibile nativo esplicito; normalmente viene usata la CLI corrente tramite `npx`.
 
 Questo aggiornamento riguarda soltanto l'installazione di Vibe Next. Non ripristina il vecchio auto-pull

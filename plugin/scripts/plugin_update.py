@@ -14,6 +14,9 @@ REPOSITORY = "https://github.com/org-j/vibe-next.git"
 CHANNEL = "stable"
 SELECTOR = "vibe-next@vibe-next"
 SETTINGS = Path.home() / ".config" / "vibe-next" / "updates.json"
+CODEX_UPDATES = ("Codex upgrades the Vibe Next Git marketplace by itself at every session start; "
+                 "after a release, approve the changed hooks once in /hooks (t trusts all) or run "
+                 "python3 tools/update.py codex")
 
 
 def read_settings(path=None):
@@ -145,8 +148,10 @@ def trust_codex_hooks(native, cached):
     """Renew Codex hook trust for the verified Vibe Next cache only.
 
     Codex fingerprints the whole plugin, so every release marks all its hooks
-    as modified and skips them, including this updater, until reviewed. Updates
-    are opt-in; trust is renewed only for hooks loaded from the cache that was
+    as modified until reviewed. Codex also upgrades Git marketplaces by itself
+    at startup, before any plugin hook runs, so trust can only be renewed from
+    outside the plugin: in the user's /hooks review or by an explicit run of
+    this command. Trust is renewed only for hooks loaded from the cache that was
     just compared with the stable marketplace. Other plugins, project hooks and
     enabled/disabled choices are never written.
     """
@@ -268,34 +273,29 @@ def prepare_project(result, project, command):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("runtime", choices=("auto", "codex", "claude"))
+    parser.add_argument("runtime", choices=("codex", "claude"))
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--enable-auto", action="store_true")
     action.add_argument("--disable-auto", action="store_true")
     action.add_argument("--status", action="store_true")
-    action.add_argument("--startup", action="store_true")
     parser.add_argument("--prepare", type=Path, help="Prepare Codex roles in this project after refresh")
     parser.add_argument("--cli", help="Native CLI executable; defaults to npx latest")
     options = parser.parse_args()
-    startup = options.startup
     try:
         runtime = options.runtime
-        if runtime == "auto":
-            from research_policy import resolve_runtime
-            runtime = resolve_runtime("auto")
-        payload = json.load(sys.stdin) if startup else {}
-        if startup and (runtime != "codex" or payload.get("agent_type")):
-            return 0
         settings = read_settings()
         configured = settings.get(runtime, {})
-        if startup and not configured.get("enabled"):
-            return 0
         if options.status:
-            print(json.dumps({"runtime": runtime, **configured}, indent=2))
+            print(json.dumps({"runtime": runtime, **configured,
+                              **({"updates": CODEX_UPDATES} if runtime == "codex" else {})}, indent=2))
             return 0
         if options.disable_auto:
-            if runtime == "claude":
-                claude_auto_update(False)
+            if runtime == "codex":
+                # Codex upgrades configured Git marketplaces natively at every startup and has no
+                # setting to stop it; recording a preference here would not change anything.
+                print(f"Not changed: {CODEX_UPDATES}", file=sys.stderr)
+                return 1
+            claude_auto_update(False)
             settings[runtime] = {**configured, "enabled": False}
             write_settings(settings)
             print(f"Automatic updates disabled for {runtime}; plugin remains installed.")
@@ -303,7 +303,7 @@ def main():
         package = "@openai/codex@latest" if runtime == "codex" else "@anthropic-ai/claude-code@latest"
         command = [options.cli] if options.cli else configured.get("command", ["npx", "--yes", package])
         with update_lock(SETTINGS.with_name("update.lock")):
-            native = Native(command, timeout=40 if startup else 120)
+            native = Native(command, timeout=120)
             result = (update_codex(native, configure=options.enable_auto) if runtime == "codex"
                       else update_claude(native, configure=options.enable_auto))
             if options.enable_auto:
@@ -313,20 +313,11 @@ def main():
                 write_settings(settings)
             if runtime == "codex" and options.prepare:
                 prepare_project(result, options.prepare.resolve(), command)
-            if startup and result["status"] == "updated":
-                print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
-                    "additionalContext": f"Vibe Next updated to {result['version']}. Start a new session to load the updated plugin. Prepare project roles through the updated launcher before using new roles."}}))
-            elif not startup:
-                print(json.dumps(result, indent=2))
+            print(json.dumps(result, indent=2))
         return 0
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
-        message = f"Vibe Next update incomplete: {error}"
-        if startup:
-            print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": message}}))
-            return 0
-        print(message, file=sys.stderr)
+        print(f"Vibe Next update incomplete: {error}", file=sys.stderr)
         return 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -80,9 +80,10 @@ tabelle per host in `references/esecuzione*.md` della skill.
   Sono stati approvati e la loro esecuzione è stata verificata in una sessione
   Codex reale (`codex exec`).
 - Codex lega l'approvazione all'impronta dell'intero plugin, quindi ogni release
-  la invalida. Da 0.42.4 il gestore la rinnova dopo ogni aggiornamento verificato,
-  solo per gli hook di Vibe Next caricati dalla cache confrontata con `stable`
-  ([RELEASING](RELEASING.md)).
+  la invalida. Da 0.42.4 il gestore la rinnovava dopo ogni aggiornamento verificato.
+  Correzione del 9/11/2026: Codex aggiorna da solo il marketplace prima che giri
+  l'hook del plugin, quindi il rinnovo automatico non avviene; dalla 0.43.1 si
+  riapprova una volta per release ([RELEASING](RELEASING.md)).
 - Nel progetto `/workspace/vibe-next` sono preparati i quattro ruoli Codex. I due
   hook del launcher in `.codex/hooks.json` replicano quelli del plugin: restano
   non approvati, così prompt e controllo finale non girano due volte.

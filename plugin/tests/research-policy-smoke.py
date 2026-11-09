@@ -130,6 +130,11 @@ class ResearchPolicy(unittest.TestCase):
             self.assertEqual(hooks["Stop"][0]["hooks"][0]["command"], "echo foreign-stop")
             stop_commands = [h["command"] for group in hooks["Stop"] for h in group["hooks"]]
             self.assertEqual(stop_commands.count(launcher.codex_stop_command()), 1)
+            # Codex lists hooks by statusMessage ("Unnamed hook" without it): owned hooks are named.
+            owned = {h["command"]: h.get("statusMessage") for event in ("UserPromptSubmit", "Stop")
+                     for group in hooks[event] for h in group["hooks"]}
+            self.assertEqual(owned[launcher.codex_prompt_command()], "Vibe Next (launcher): prompt routing")
+            self.assertEqual(owned[launcher.codex_stop_command()], "Vibe Next (launcher): acceptance check")
 
     def test_unmanaged_research_role_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as directory:

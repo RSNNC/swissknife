@@ -21,8 +21,12 @@ python3 tools/update.py codex --enable-auto --prepare /path/to/project
 python3 tools/update.py claude --enable-auto
 ```
 
-Run the command for the host you use, then start a new session. Codex checks for
-plugin updates at session startup; Claude uses its native auto-update setting.
+Run the command for the host you use, then start a new session. Claude uses its
+native auto-update setting. Codex upgrades Git marketplaces by itself at every
+session start and ties hook approval to the plugin's contents, so after each
+release it asks once to approve the changed hooks: open `/hooks` and press `t`,
+or run `python3 tools/update.py codex`. Every hook is named `Vibe Next: …`
+(`Vibe Next (launcher): …` for the hooks the launcher writes in a project).
 These commands update the plugin installation, not the working Git repository.
 
 Research delegation for Claude Code and Codex. Whenever a user requests

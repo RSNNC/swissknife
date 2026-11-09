@@ -1,5 +1,5 @@
 {
-  "description": "Local prompt signals route research, clarification and design work; semantic fallback covers other wording. In bypass mode, permission prompts are reviewed against the task and allowed or denied. No telemetry.",
+  "description": "Vibe Next. Local prompt signals route research, clarification and design work; semantic fallback covers other wording. In bypass mode, permission prompts are reviewed against the task and allowed or denied. No telemetry.",
   "hooks": {
     "SessionStart": [
       {
@@ -7,16 +7,8 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" session",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/plugin-update.sh\"",
-            "timeout": 50
+            "timeout": 10,
+            "statusMessage": "Vibe Next: routing rules"
           }
         ]
       }
@@ -27,7 +19,8 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" prompt",
-            "timeout": 15
+            "timeout": 15,
+            "statusMessage": "Vibe Next: prompt routing"
           }
         ]
       }
@@ -39,7 +32,8 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" tool",
-            "timeout": 15
+            "timeout": 15,
+            "statusMessage": "Vibe Next: research delegation check"
           }
         ]
       }
@@ -50,7 +44,8 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/done-gate.sh\"",
-            "timeout": 180
+            "timeout": 180,
+            "statusMessage": "Vibe Next: acceptance check"
           }
         ]
       }
@@ -61,7 +56,8 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/permission-review.sh\"",
-            "timeout": 60
+            "timeout": 60,
+            "statusMessage": "Vibe Next: permission review (bypass mode)"
           }
         ]
       }

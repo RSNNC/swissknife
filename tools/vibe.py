@@ -232,9 +232,11 @@ def prepare_codex(target, command):
             hooks["hooks"].pop(event)
     hooks.setdefault("hooks", {}).setdefault("UserPromptSubmit", []).append({"hooks": [{
         "type": "command", "command": codex_prompt_command(), "timeout": 10,
+        "statusMessage": "Vibe Next (launcher): prompt routing",
     }]})
     hooks["hooks"].setdefault("Stop", []).append({"hooks": [{
         "type": "command", "command": codex_stop_command(), "timeout": 135,
+        "statusMessage": "Vibe Next (launcher): acceptance check",
     }]})
     availability["hook_commands"] = [codex_prompt_command(), codex_stop_command()]
     for path, agent_text in agents.items():

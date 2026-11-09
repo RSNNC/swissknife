@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Native update behavior without touching a real installation or network."""
+import contextlib
 import io
 import json
 import shutil
@@ -229,7 +230,7 @@ class Updates(unittest.TestCase):
             update.update_codex(native, configure=True, cache_root=native.cache_root)
             self.assertFalse(any(args[0] == "config/value/write" for args in native.calls))
 
-    def test_startup_does_not_follow_an_unreleased_channel(self):
+    def test_refresh_does_not_follow_an_unreleased_channel(self):
         with tempfile.TemporaryDirectory() as directory:
             native = FakeNative(Path(directory), ref="main")
             with self.assertRaisesRegex(RuntimeError, "does not follow stable"):
@@ -253,32 +254,47 @@ class Updates(unittest.TestCase):
                 self.assertTrue(native.installed)
                 self.assertFalse(any(args[0] == "plugin" for args in native.calls))
 
-    def test_startup_is_opt_in_and_does_not_run_for_workers_or_claude(self):
-        for runtime, payload, enabled in (("codex", {}, False),
-                                          ("codex", {"agent_type": "vibe_design_visual"}, True),
-                                          ("claude", {}, True)):
-            with tempfile.TemporaryDirectory() as directory:
-                settings = Path(directory) / "updates.json"
-                settings.write_text(json.dumps({runtime: {"enabled": enabled}}))
-                with patch.object(update, "SETTINGS", settings), patch.object(sys, "argv", ["update", runtime, "--startup"]), \
-                     patch.object(sys, "stdin", io.StringIO(json.dumps(payload))), patch.object(update, "Native") as native, \
-                     redirect_stdout(io.StringIO()) as output:
-                    self.assertEqual(update.main(), 0)
-                    native.assert_not_called()
-                    self.assertEqual(output.getvalue(), "")
+    def test_no_startup_updater_and_every_hook_is_named(self):
+        # Codex upgrades Git marketplaces itself before plugin hooks run, so a plugin updater
+        # hook could never renew trust; names identify Vibe Next in /hooks and while running.
+        hooks = json.loads((ROOT / "plugin/hooks/hooks.json").read_text())["hooks"]
+        handlers = [h for groups in hooks.values() for group in groups for h in group["hooks"]]
+        self.assertFalse(any("plugin-update" in h["command"] for h in handlers))
+        self.assertFalse((ROOT / "plugin/scripts/plugin-update.sh").exists())
+        names = [h.get("statusMessage", "") for h in handlers]
+        self.assertTrue(all(name.startswith("Vibe Next: ") for name in names), names)
+        self.assertEqual(len(set(names)), len(names))
 
-    def test_startup_failure_is_visible_and_does_not_abort_session(self):
+    def run_main(self, *argv, settings_data=None):
         with tempfile.TemporaryDirectory() as directory:
             settings = Path(directory) / "updates.json"
-            settings.write_text(json.dumps({"codex": {"enabled": True}}))
-            with patch.object(update, "SETTINGS", settings), patch.object(sys, "argv", ["update", "codex", "--startup"]), \
-                 patch.object(sys, "stdin", io.StringIO("{}")), patch.object(update, "update_codex", side_effect=RuntimeError("offline")), \
-                 redirect_stdout(io.StringIO()) as output:
-                self.assertEqual(update.main(), 0)
-                context = json.loads(output.getvalue())["hookSpecificOutput"]["additionalContext"]
-                self.assertIn("incomplete", context)
-                self.assertIn("offline", context)
+            if settings_data is not None:
+                settings.write_text(json.dumps(settings_data))
+            before = settings.read_text() if settings.exists() else None
+            with patch.object(update, "SETTINGS", settings), patch.object(sys, "argv", ["update", *argv]), \
+                 redirect_stdout(io.StringIO()) as output, patch.object(sys, "stderr", io.StringIO()) as error:
+                code = update.main()
+            after = settings.read_text() if settings.exists() else None
+            return code, output.getvalue(), error.getvalue(), before == after
 
+    def test_codex_disable_is_refused_because_codex_updates_natively(self):
+        code, _, error, unchanged = self.run_main("codex", "--disable-auto", settings_data={"codex": {"enabled": True}})
+        self.assertEqual(code, 1)
+        self.assertIn("/hooks", error)
+        self.assertTrue(unchanged)
+
+    def test_codex_status_explains_native_updates(self):
+        code, output, _, _ = self.run_main("codex", "--status", settings_data={"codex": {"enabled": True}})
+        self.assertEqual(code, 0)
+        self.assertIn("every session start", json.loads(output)["updates"])
+
+    def test_failed_refresh_is_reported_as_incomplete(self):
+        with patch.object(update, "update_codex", side_effect=RuntimeError("offline")), \
+             patch.object(update, "update_lock", lambda path: contextlib.nullcontext()):
+            code, _, error, _ = self.run_main("codex", settings_data={"codex": {"enabled": True}})
+        self.assertEqual(code, 1)
+        self.assertIn("incomplete", error)
+        self.assertIn("offline", error)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

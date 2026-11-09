@@ -129,10 +129,13 @@ python3 tools/update.py codex --enable-auto --prepare /percorso/del/progetto
 python3 tools/update.py <claude|codex> --status
 ```
 
-Claude Code usa l'aggiornamento automatico nativo del marketplace; Codex aggiorna all'avvio delle
-sessioni tramite il gestore nativo e rinnova l'approvazione dei soli hook di Vibe Next. Le nuove
-istruzioni valgono da una nuova sessione (in Claude anche con `/reload-plugins`). Stato verificato
-delle installazioni e comandi completi: [nota 0.42.3](docs/UPDATE-0.42.3.md) e [RELEASING](docs/RELEASING.md).
+Claude Code usa l'aggiornamento automatico nativo del marketplace. Codex aggiorna da solo i marketplace
+Git a ogni avvio (non si disattiva) e lega l'approvazione degli hook al contenuto del plugin: dopo ogni
+versione gli hook di Vibe Next vanno riapprovati una volta, con `/hooks` e `t` oppure con
+`python3 tools/update.py codex`. Un hook del plugin non può farlo da sé, perché arriva già cambiato
+(verificato il 9/11/2026). Gli hook hanno un nome che inizia con «Vibe Next», per riconoscerli. Le nuove
+istruzioni valgono da una nuova sessione (in Claude anche con `/reload-plugins`). Comandi completi:
+[RELEASING](docs/RELEASING.md).
 
 ## Dove leggere
 

@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-exec python3 "$(dirname "$0")/plugin_update.py" auto --startup
