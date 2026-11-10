@@ -47,6 +47,11 @@ In Codex usa `spawn_agent` con `agent_type` della tabella; in Claude usa `Agent`
 Passa un incarico autosufficiente e, quando il tool lo permette, evita di ereditare l'intera conversazione.
 I subagenti lavorano direttamente senza creare altri agenti.
 
+Dimensiona l’incarico per un artefatto verificabile e le sue dipendenze, non per un timer: per esempio una scheda
+completa o un gruppo coerente di scene. Passa solo regole, fonti e prove pertinenti, con accesso agli originali.
+Il brief e l’avanzamento locale esplicito indicano artefatto disponibile, lacune e prossimo passo, così un’attività
+può riprendere senza ricostruire tutto dai transcript. Non introdurre memoria o passaggi automatici globali.
+
 Ogni incarico contiene: ID dell'attività, scopo, regole del progetto, percorso della skill, fonti già raccolte,
 prove originali pertinenti, percorsi dei risultati, file di cui il worker è responsabile e condizioni di
 completezza. Gli altri worker possono essere attivi: non devono annullarne le modifiche. Parallelizza solo
@@ -78,6 +83,9 @@ Misure, intersezioni e controlli ripetibili restano agli script. I modelli inter
 visite e prendono decisioni. Non ridurre le 21 dimensioni, le peculiarità, gli effetti, gli stati o tutti i
 15 dispositivi e tre motori per risparmiare token. Riusa le acquisizioni e passa riferimenti alle prove
 originali; una sintesi non deve nascondere al modello successivo una peculiarità omessa.
+Per coordinare riuso e correzioni fra incarichi usa `lavoro-incrementale.md`. Tempi e token, quando disponibili
+localmente, aiutano a diagnosticare le ripetizioni: non sono tetti, scadenze dei worker o ragioni per ridurre
+copertura. Non dichiarare risparmi senza un confronto misurato su risultati e copertura equivalenti.
 
 L'escalation è una decisione motivata del coordinatore su un problema concreto, con evidenze e tentativo
 precedente o ragione specifica. Non è una fase finale obbligatoria. Per materializzarne il piano:

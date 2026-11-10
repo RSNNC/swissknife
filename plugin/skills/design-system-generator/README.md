@@ -23,8 +23,15 @@ node <skill>/scripts/dispositivi-qa.mjs firefox
 node <skill>/scripts/confronta-riferimenti.mjs ricerca.json confronto.json
 ```
 
+Se il lavoro usa un piano di casi, `node <skill>/scripts/controlla-piano.mjs piano.json` ne controlla la coerenza;
+aggiungi `--risultati risultati.json` per verificare anche attualità e prove dei risultati. È un controllo su
+richiesta, non un generatore di matrici o un sostituto dei runner.
+
 Dettagli in `references/prove.md`, `references/confronto.md` e `references/movimento.md`.
-Gli script `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `movimento-test.mjs` e `gesti-test.mjs` verificano gli
+Per coordinare più incarichi o correzioni, `references/lavoro-incrementale.md` descrive piano dei casi, riuso
+delle prove e invalidazione. La copertura resta completa: dispositivi al 100%, testo grande sulle misure
+previste, revisione visiva anticipata e integrazione finale; nessun tetto di tempo, token o riferimenti.
+Gli script `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs` e `piano-test.mjs` verificano gli
 strumenti e i casi di errore. Le valutazioni del comportamento della skill sono in `evals/`.
 
 La sorgente è `plugin/skills/design-system-generator` in Vibe Next. Claude usa la skill del plugin;

@@ -53,6 +53,7 @@ Gli script affiancano la visita con misure e prove; i blocchi persistenti e le p
 | Inventario e analisi dettagliata di ogni effetto e animazione | `references/movimento.md` |
 | Elementi, stati, simulazioni e prove visibili nel catalogo | `references/catalogo.md` |
 | Tutti i dispositivi, tre motori e controprove | `references/prove.md`, `scripts/dispositivi.mjs` |
+| Coordinare più incarichi o correzioni senza ripetere lavoro valido | `references/lavoro-incrementale.md` |
 | Testi visibili e comunicazione | `references/scrittura.md`, `references/collaborazione.md` |
 | Confronto storico dopo la raccolta indipendente del progetto | `storico/LEGGIMI.md`, `storico/MAPPA.md` |
 
@@ -69,11 +70,14 @@ Gli script affiancano la visita con misure e prove; i blocchi persistenti e le p
 5. Per ogni caratteristica comune e ogni peculiarità indica la destinazione nel sistema, l'adattamento e la
    prova; un conflitto o un'esclusione richiede una motivazione specifica. Confronta direzioni diverse quando
    le evidenze ammettono alternative sostanziali. Le scelte non dimostrate si dichiarano come progettuali.
-6. Costruisci token, componenti, composizioni, contenuti, icone, effetti e animazioni del progetto. Il catalogo
-   cresce insieme e mostra ogni elemento vivo, con stati, varianti e regole, senza uno stile parallelo.
-7. Verifica tutte le voci di `scripts/dispositivi.mjs`, nei tre motori, con testo grande, zoom, tastiera,
-   tocco dove supportato e movimento ridotto. Mostra nel catalogo le simulazioni vive di **tutti** i dispositivi,
-   gli esiti dai log e le lacune. Un filtro durante lo sviluppo non è una verifica completa.
+6. Dopo la direzione, costruisci un percorso completo con contenuti e stati reali e fallo rivedere dal ruolo visivo
+   prima di estendere le regole alle altre superfici. Poi amplia token, componenti, composizioni, contenuti, icone,
+   effetti e animazioni. Il catalogo cresce insieme e mostra ogni elemento vivo, con stati, varianti e regole,
+   senza uno stile parallelo.
+7. Deriva le combinazioni delle prove da `references/prove.md`: tutti i dispositivi al 100% nei tre motori;
+   testo grande e zoom sulle misure lì previste, con le capacità effettive dei motori. Gli altri controlli seguono
+   stati e input pertinenti, senza un prodotto cartesiano implicito. Mostra le simulazioni vive di **tutti** i
+   dispositivi, gli esiti dai log e le lacune. Un filtro durante lo sviluppo non è una verifica completa.
 8. Guarda tutte le schermate e le sequenze a grandezza utile, prova i gesti e correggi ogni caso dello stesso
    difetto. Le nuove verifiche devono riconoscere anche una copia guastata apposta.
 9. Riferisci risultati, limiti e decisioni ancora aperte. Una simulazione non è una prova su hardware reale.
@@ -90,6 +94,7 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `sorveglia.mjs`, `modello-effettivo.mjs` | Per il coordinatore: risorse, posti abbandonati e worker fermi durante il lavoro in parallelo; modello effettivo dei worker dai metadati dell'host |
 | `misura-movimento.mjs`, `lib/movimento.mjs` | Misure CSS, WAAPI, GSAP e mutazioni osservabili; arrivo, scroll e hover sono ricognizione, non visita completa |
 | `confronta-riferimenti.mjs` | Intersezione esatta, varianti e peculiarità con denominatori e provenienza, senza cancellare i dettagli |
+| `controlla-piano.mjs` | Controllo su richiesta di requisiti scoperti, casi duplicati e risultati superati; non genera matrici né esegue prove (`references/lavoro-incrementale.md`) |
 | `misura-vincitori.mjs`, `fogli-foto.mjs`, `strisce-copie.mjs` | Misure e foto comparabili; non sostituiscono l'analisi del percorso né quella del motion design |
 | `storico.mjs` | Tendenze per edizione; descrittive, non prescrizioni per i progetti |
 | `esame-impaginazione.mjs`, `dispositivi-qa.mjs` | Layout, testo e zoom; l'elenco completo dei dispositivi è in `dispositivi.mjs` |

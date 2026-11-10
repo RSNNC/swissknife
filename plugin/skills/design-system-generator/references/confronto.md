@@ -48,6 +48,8 @@ il suo nome generico. Due effetti diversi non diventano uno solo perché entramb
 Le incompatibilità si esplicitano e si confrontano sul progetto; le esclusioni richiedono un motivo legato a
 compito o vincolo, mai alla scarsa frequenza. Una caratteristica senza destinazione o motivo è una lacuna da
 risolvere, non un dettaglio che può sparire. Tutta la matrice e i collegamenti sono accessibili dal catalogo.
+Schede, confronto e catalogo leggono le stesse osservazioni e decisioni tramite identificatori e collegamenti:
+non mantenere copie manuali concorrenti. Le viste conservano contesto, dettagli, peculiarità e prove originali.
 
 La frequenza descrive il campione. Non dimostra efficacia, qualità o ragione della vittoria. Le motivazioni
 ufficiali disponibili, le osservazioni e il giudizio progettuale restano campi distinti.

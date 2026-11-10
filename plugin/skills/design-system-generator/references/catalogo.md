@@ -2,7 +2,9 @@
 
 Il catalogo mostra il design system del progetto usando i suoi token e componenti reali. Ogni elemento è
 ispezionabile e interattivo nei suoi stati. La completezza riguarda contenuti, regole, comportamento, varianti,
-ricerca e verifiche; non prescrive lo stile o l'impaginazione del catalogo.
+ricerca e verifiche; non prescrive lo stile o l’impaginazione del catalogo. Le schede dei riferimenti, la matrice
+e le decisioni si espongono dalla fonte condivisa, anche tramite collegamenti alle viste complete: non si
+ricopiano a mano nel catalogo. Nessuna vista può nascondere osservazioni, peculiarità o lacune richieste.
 
 ## Contenuti da coprire
 

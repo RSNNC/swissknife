@@ -96,6 +96,19 @@ Pixel CSS del viewport, non dello schermo. Sono simulazioni: la verifica di un m
 L'elenco è in `scripts/dispositivi.mjs`: un elenco solo per tutte le prove. Per l'esame del testo grande bastano tre
 misure (360×760, 820×1180, 1440×900) moltiplicate per i modi; per i dispositivi tutte e quindici al 100%.
 
+Le combinazioni richieste sono distinte, non un unico prodotto cartesiano:
+
+| Famiglia | Combinazioni |
+|---|---|
+| Dispositivi | Tutte le pagine/scenari configurati × tutte le voci di `dispositivi.mjs` × tre motori, al 100% |
+| Impaginazione e testo grande | Pagine/scenari × le tre misure sopra × modi e percentuali supportati dal motore (§1 e §3) |
+| Gesti, preferenze e altri controlli | Stati, input, lingue e direzioni pertinenti secondo il contratto del controllo e del progetto |
+
+Non estendere automaticamente tutti i modi del testo grande ai quindici dispositivi, né tutti gli stati a ogni
+combinazione di lingua, input e preferenza. Questo non esonera da una combinazione richiesta dal progetto o
+necessaria per riprodurre un difetto. La revisione visiva copre tutte le schermate e sequenze richieste, senza
+confondere due contesti diversi. Per un piano con più incarichi o correzioni usa `lavoro-incrementale.md`.
+
 ## 3. Le prove, una per una
 
 **L'esame dell'impaginazione** (`esame-impaginazione.mjs [motore] [modo] [filtro] [misure]`). Modi: `normale` (testo
@@ -182,6 +195,12 @@ Quando si trova un difetto (o lo segnala chi guarda), non si corregge solo l'ese
 cerca tutti i casi uguali in tutte le pagine e a tutte le misure, si correggono tutti, e il controllo resta fra le
 prove. Esempi: «gli hyperlink devi correggerli tutti» (era stato corretto solo «Leggilo»); l'orario che si spezzava →
 144 casi uguali nella stessa pagina.
+
+Durante le correzioni riesegui le prove su tutti gli usi toccati e sulle dipendenze condivise; se l'impatto non
+è noto, allarga la regressione. Non rilanciare indistintamente prove ancora valide dopo ogni modifica. Prima
+della consegna verifica l'integrazione finale completa secondo la matrice richiesta, sulla stessa build stabile;
+i risultati superati non dimostrano il comportamento corrente. Il riuso e i suoi limiti sono in
+`lavoro-incrementale.md`.
 
 ## 6. Le foto e la finestra vera
 

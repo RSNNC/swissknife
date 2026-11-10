@@ -136,7 +136,11 @@ Le **famiglie** sono sempre queste parole, perché poi si contano su tutti i rif
 15. **Peculiarità**: che cosa rende questo riferimento specifico, anche se nessun altro lo fa. Registra l'idea,
     la sua realizzazione e il contributo al compito o all'esperienza; non ridurre tutto al nome di un componente.
 
-Prima di chiudere, controlla che ogni affermazione rimandi a un'evidenza e ogni parte non osservata sia dichiarata.
+Prima di chiudere, controlla che ogni affermazione rimandi a un’evidenza e ogni parte non osservata sia dichiarata.
+Una stessa prova può documentare più dimensioni o elementi: collegala senza riacquisirla. Prima di tornare sul
+sito identifica la lacuna precisa e controlla foto, sequenze e misure originali. Riapri quando non bastano;
+uno stato, un gesto o un dispositivo diverso non diventano equivalenti perché mostrano lo stesso elemento.
+Scheda, inventari e copertura sono viste collegate delle osservazioni originali, non trascrizioni indipendenti.
 
 ### Il confronto e il trasferimento
 

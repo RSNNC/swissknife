@@ -21,6 +21,7 @@ linguaggio visivo insieme al funzionamento. Per ogni effetto e animazione applic
 non è soltanto durata e curva, e non si ricostruisce da una schermata ferma.
 
 Prodotti: schede individuali, percorso fotografato, inventari del movimento, evidenze grezze e lacune.
+Le viste delle stesse osservazioni condividono una fonte: non ricopiare la ricerca per ogni consegna.
 Le liste lunghe di riferimenti si dividono fra ricercatori secondo le regole del progetto; il coordinatore
 controlla copertura e qualità, non sostituisce le schede con il solo riepilogo.
 
@@ -60,14 +61,19 @@ e componenti riusabili; la forma concreta dei token e dell'implementazione dipen
 Componenti, composizioni, contenuti, media, icone e movimento si sviluppano insieme, in tutti gli stati pertinenti.
 Il codice di un altro progetto non è il punto di partenza implicito.
 
+Dopo la direzione realizza un percorso completo con contenuti, stati e recupero reali. Il ruolo visivo lo prova
+e ne registra i difetti prima dell’estensione alle altre superfici: correggere prima una regola condivisa evita
+di propagarne il difetto. Questa revisione anticipa, senza sostituirla, la copertura visiva dell’intero risultato.
+
 Segui `catalogo.md`: ogni elemento ha regola, fonte, prova viva, stati, varianti, movimento, comportamento sui
 dispositivi e verifica. Le anteprime rappresentano compiti veri di ogni persona. Il catalogo usa il sistema
 stesso e mostra anche la ricerca, il confronto completo e le decisioni.
 
 ## 6. Verificare e giudicare
 
-Segui `prove.md` su **tutte** le voci di `scripts/dispositivi.mjs`, nei tre motori. Includi testo grande e zoom,
-gesti interrotti, riaperture, movimento ridotto, tastiera, tocco dove disponibile, lingue e direzioni pertinenti.
+Segui le combinazioni di `prove.md`: **tutte** le voci di `scripts/dispositivi.mjs` al 100% nei tre motori;
+testo grande e zoom sulle tre misure previste. Includi gesti interrotti, riaperture, movimento ridotto,
+tastiera, tocco dove disponibile, lingue e direzioni pertinenti, senza moltiplicare automaticamente ogni fattore.
 Il catalogo mostra le simulazioni vive di tutti i dispositivi, i numeri dai log e i limiti: nessuna sostituzione
 con tre dimensioni rappresentative. Un caso non eseguibile resta visibile come non verificato, con motivo.
 
@@ -75,6 +81,8 @@ Guarda schermate e sequenze a grandezza utile. Due passate: composizione e conte
 le animazioni continue o una forma insolita non sono difetti di per sé: valuta compito, intenzione ed effetto
 osservato. Cerca invece perdita di contenuto, ambiguità, ostacoli al compito e incoerenze rispetto alle scelte.
 Prova i gesti, cerca ogni occorrenza dei difetti e verifica che le nuove prove falliscano sulle controprove.
+Per più incarichi o cicli di correzione, `lavoro-incrementale.md` descrive piano dei casi, riuso e invalidazione:
+si ripete il lavoro reso non valido dalle modifiche, conservando la verifica finale completa.
 
 ## 7. Consegnare e aggiornare
 

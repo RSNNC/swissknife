@@ -47,6 +47,11 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione
   proprietaria finisce. Le regole per worker in parallelo sono in `references/browser.md` ed
   `esecuzione.md`; il coordinatore ha `sorveglia.mjs` e `modello-effettivo.mjs`.
+  **Ottimizzazione del processo (decisione del 10/11/2026):** preservare qualità e copertura eliminando
+  acquisizioni, riletture e verifiche duplicate; niente tetti di tempo o token. Incarichi per risultati
+  coerenti, revisione visiva anticipata e regressioni per dipendenze, con ampliamento se l'impatto è ignoto.
+  Procedura in `references/lavoro-incrementale.md`; `controlla-piano.mjs` verifica il piano dichiarato e
+  l'attualità delle prove, senza eseguire test né decidere quali requisiti omettere.
 - **Ruoli e modelli per attività** (fonte unica `plugin/skills/design-system-generator/routing.json`):
 
   | Attività | Codex | Claude Code |

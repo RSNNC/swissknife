@@ -40,6 +40,7 @@ jobs:
           set -euo pipefail
           for test in plugin/tests/*-smoke.py; do python3 "$test"; done
           node plugin/skills/design-system-generator/scripts/confronto-test.mjs
+          node plugin/skills/design-system-generator/scripts/piano-test.mjs
           node plugin/skills/design-system-generator/scripts/storico-test.mjs
           node plugin/skills/design-system-generator/scripts/posti-test.mjs
           git diff --exit-code
