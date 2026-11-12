@@ -2,6 +2,9 @@
 
 Applica `esecuzione.md` per delegare le attività al ruolo nativo del tuo host. La raccolta delle fonti e la
 visita/analisi visiva hanno ruoli distinti. Per i riferimenti usa il browser interattivo di `browser.md`.
+Dalla prima attività tieni `STATO.md` nel progetto (`esecuzione.md`): fasi fatte, in corso e da fare, tempi e
+consumi misurati, tempo perso e perché, stima di ciò che resta. L'utente deve poter vedere a che punto è il lavoro
+senza chiederlo.
 
 ## 1. Ricostruire il progetto
 
@@ -41,6 +44,12 @@ aggiunge un confronto temporale, non sceglie lo stile e non sostituisce la matri
 
 ## 4. Derivare le scelte
 
+Prima delle decisioni scrivi il criterio di ambizione di `direzione.md`: che cosa questo prodotto fa o mostra che
+nessun riferimento o concorrente mostra, per chi e dove compare. La sola distanza dai concorrenti non lo sostituisce.
+I requisiti funzionali (movimento ridotto, senza JavaScript, tastiera, testo grande…) sono obblighi di ripiego,
+mai ragioni per escludere una peculiarità. Dove le evidenze non bastano all'ambizione, una scelta progettuale
+dichiarata è legittima: la variante osservata più prudente non è la scelta di riserva.
+
 Ogni caratteristica comune e ogni peculiarità deve avere una destinazione tracciabile: regola, token,
 componente, composizione, effetto, variante o superficie. Per ognuna registra persona e compito, fonte e
 osservazione, trasferimento, eventuale adattamento, verifica. Non copiare automaticamente l'intero sito.
@@ -53,6 +62,13 @@ Quando restano scelte sostanziali aperte, confronta direzioni diverse sugli stes
 struttura, densità, gerarchia, tipografia, immagini, colore, forme, movimento e tono. Cambiare la sola palette
 non dimostra una direzione diversa. Valuta adeguatezza e riconoscibilità usando le evidenze del progetto.
 Non introdurre alternative artificiali quando i vincoli e le decisioni autorizzate hanno già risolto la scelta.
+Se l'utente chiede di decidere senza alternative, la scelta resta ricostruibile: insieme dei candidati ed
+eliminazione che lascia un solo valore (`direzione.md` §4).
+
+Registra criteri, regole e decisioni in `direzione.json` e controllali con
+`node <skill>/scripts/controlla-direzione.mjs direzione.json --confronto confronto.json`: ambizione con destinazioni,
+esclusioni motivate da compito, vincolo o conflitto, ripieghi dei requisiti funzionali, copertura completa del
+confronto, regole citate esistenti. Un controllo superato riguarda il metodo, non la qualità del risultato.
 
 ## 5. Costruire e documentare
 
@@ -61,9 +77,12 @@ e componenti riusabili; la forma concreta dei token e dell'implementazione dipen
 Componenti, composizioni, contenuti, media, icone e movimento si sviluppano insieme, in tutti gli stati pertinenti.
 Il codice di un altro progetto non è il punto di partenza implicito.
 
-Dopo la direzione realizza un percorso completo con contenuti, stati e recupero reali. Il ruolo visivo lo prova
-e ne registra i difetti prima dell’estensione alle altre superfici: correggere prima una regola condivisa evita
-di propagarne il difetto. Questa revisione anticipa, senza sostituirla, la copertura visiva dell’intero risultato.
+Dopo la direzione realizza un percorso completo con contenuti, stati, movimento e recupero reali: è il cancello
+di `direzione.md` §5. Il ruolo visivo lo rivede per qualità e riconoscibilità, non solo per i difetti misurabili;
+poi lo mostri all'utente e attendi l'approvazione della direzione. Prima di quell'approvazione non estendere le
+regole alle altre superfici, non congelare i token e non lanciare la matrice completa delle prove: correggere
+una direzione su un percorso costa poco, su un catalogo intero costa il lavoro di giorni. Questa revisione
+anticipa, senza sostituirla, la copertura visiva dell'intero risultato.
 
 Segui `catalogo.md`: ogni elemento ha regola, fonte, prova viva, stati, varianti, movimento, comportamento sui
 dispositivi e verifica. Le anteprime rappresentano compiti veri di ogni persona. Il catalogo usa il sistema
@@ -77,7 +96,12 @@ tastiera, tocco dove disponibile, lingue e direzioni pertinenti, senza moltiplic
 Il catalogo mostra le simulazioni vive di tutti i dispositivi, i numeri dai log e i limiti: nessuna sostituzione
 con tre dimensioni rappresentative. Un caso non eseguibile resta visibile come non verificato, con motivo.
 
-Guarda schermate e sequenze a grandezza utile. Due passate: composizione e contenuti. Lo spazio libero,
+Guarda schermate e sequenze a grandezza utile. Tre passate: qualità e riconoscibilità con le domande di
+`direzione.md` §5, composizione, contenuti. La revisione visiva è una fase obbligatoria con copertura dichiarata:
+ogni stato richiesto almeno una volta nei motori su cui il prodotto gira davvero, a gruppi abbastanza piccoli da
+restare sotto i limiti di lettura delle immagini dell'host, con i risultati scritti su file mentre si procede.
+Una matrice automatica senza fallimenti non dimostra composizione, gerarchia né il contrasto del testo reso:
+per questo servono anche `contrasto-qa.mjs` e l'esame dei contenitori stretti (`prove.md`). Lo spazio libero,
 le animazioni continue o una forma insolita non sono difetti di per sé: valuta compito, intenzione ed effetto
 osservato. Cerca invece perdita di contenuto, ambiguità, ostacoli al compito e incoerenze rispetto alle scelte.
 Prova i gesti, cerca ogni occorrenza dei difetti e verifica che le nuove prove falliscano sulle controprove.

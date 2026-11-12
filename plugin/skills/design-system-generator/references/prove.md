@@ -9,7 +9,7 @@ Le prove trovano difetti osservabili; la revisione visiva valuta il risultato ri
 3. [Le prove, una per una](#3-le-prove-una-per-una)
 4. [La controprova](#4-la-controprova)
 5. [Cercare tutti i casi uguali](#5-cercare-tutti-i-casi-uguali)
-6. [Le foto e la finestra vera](#6-le-foto-e-la-finestra-vera)
+6. [Le foto, la revisione visiva e la finestra vera](#6-le-foto-la-revisione-visiva-e-la-finestra-vera)
 7. [Come si riferiscono i risultati](#7-come-si-riferiscono-i-risultati)
 
 ---
@@ -27,6 +27,11 @@ per lo spegnersi.
 
 **Il server.** Le prove guardano il sito servito in locale (`npm run dev`, un server statico sulla cartella costruita).
 Non ricostruire il sito mentre le prove girano: i risultati non valgono più.
+
+**La capacità della macchina.** Prima delle matrici: `node scripts/capacita.mjs --misura <una pagina del progetto>`
+misura thread, memoria e processori di un browser per motore e scrive `metodo-capacita.json`. Quanti lavori
+girano insieme lo decidono quella misura e le risorse del momento, non un numero fisso: uno solo lascia ferma la
+macchina, troppi la fanno cadere (il limite dei processi di un container conta anche i thread).
 
 **Chromium** parte sempre. Con la finestra sullo schermo di Wayland: `headless: false` e
 `args: ['--ozone-platform=wayland']` (senza il flag: «The platform failed to initialize»). Per il 3D senza scheda
@@ -104,6 +109,13 @@ Le combinazioni richieste sono distinte, non un unico prodotto cartesiano:
 | Impaginazione e testo grande | Pagine/scenari × le tre misure sopra × modi e percentuali supportati dal motore (§1 e §3) |
 | Gesti, preferenze e altri controlli | Stati, input, lingue e direzioni pertinenti secondo il contratto del controllo e del progetto |
 
+**L'ordine segue i motori veri del prodotto.** La scheda del progetto dice su quali motori gira ogni superficie
+(`progetto.md`): le prove e la revisione visiva partono da quelli, così i difetti che contano emergono per primi.
+Gli altri motori restano nella matrice di consegna; cambia l'ordine, non la copertura. Dichiara l'ordine nel piano.
+
+**Prima della direzione approvata, niente matrice completa.** Durante il cancello di `direzione.md` §5 bastano le
+prove del percorso in esame; la matrice completa parte quando la direzione è approvata e le regole sono estese.
+
 Non estendere automaticamente tutti i modi del testo grande ai quindici dispositivi, né tutti gli stati a ogni
 combinazione di lingua, input e preferenza. Questo non esonera da una combinazione richiesta dal progetto o
 necessaria per riprodurre un difetto. La revisione visiva copre tutte le schermate e sequenze richieste, senza
@@ -124,6 +136,12 @@ Cerca in tutta la pagina, non solo nella parte in vista:
 - ESCE: un testo esce dalla sua scheda (la cosa più vicina con un fondo o un bordo);
 - SOPRA / TASTI SOPRA: testi o tasti uno sopra l'altro nella stessa zona;
 - UNA PAROLA PER RIGA: una frase di almeno sei parole ridotta a una parola per riga;
+- STRETTO: un testo che va a capo in un contenitore più stretto di circa 12 caratteri del suo carattere (un menu
+  troppo stretto non trabocca e non taglia, ma spezza le parole: nessun altro controllo lo vede). La soglia si
+  cambia con `strettoCaratteri` nella configurazione;
+- COMPOSIZIONE: solo se il progetto l'ha decisa in `composizione` (nessuna soglia di serie): da una larghezza della
+  finestra, un contenitore più stretto del minimo deciso o la prima azione più in basso del limite deciso. Serve a
+  vedere il telefono allargato sul computer quando la direzione ha deciso altro;
 - NON SEGUE IL TESTO DEL SISTEMA (modo `sistema`): la radice non cresce.
 
 **I dispositivi** (`dispositivi-qa.mjs [motore] [filtro]`): le pagine sui quindici dispositivi, con le stesse prove e
@@ -165,6 +183,15 @@ sposta per stare al centro, o che ne dipende, si prova fingendola (`document.doc
 `TaskDuration`), in Firefox le animazioni attive (`document.getAnimations()`) e il conto dei fotogrammi. Le animazioni
 continue si valutano rispetto a funzione, controllo, preferenze e budget del progetto.
 
+**Il contrasto reso** (`contrasto-qa.mjs [motore] [filtro] [misure]`): per ogni testo visibile, schermata per
+schermata, in ogni tema (`temi`, di serie chiaro e scuro), il colore del testo contro i pixel che ha davvero dietro:
+fondi, gradienti, immagini, veli e strati compresi. Si fanno due foto, una con il testo e una con il testo reso
+trasparente; conta la parte peggiore del fondo dietro le lettere (fondo vario dichiarato). I minimi sono quelli del
+progetto (`contrasto: {normale, grande}`), altrimenti WCAG 2.2 AAA (1.4.6): 7:1 e 4,5:1 per il testo grande (18 pt
+= 24 px, o 14 pt ≈ 18,66 px con peso almeno 700). La soglia non si arrotonda: 6,99:1 non raggiunge 7:1. Il colore di un testo con filtri, fusioni o riempimento a gradiente si stima dai pixel e lo
+dice; quando non si legge resta «da guardare». Controllare le coppie di token dichiarate non basta: una coppia
+non dichiarata, un inserto o uno stato possono scendere a 1:1 senza che nessun controllo dei token lo veda.
+
 **I sorgenti** (`controlla-sorgenti.mjs`): valori solo nel file dei token, caratteri presi dai token, nessun
 `font-size` scritto a mano, ogni variabile usata definita, la riga `text-scale` in ogni pagina costruita. I vincoli
 estetici del progetto si dichiarano in `sorgenti.vincoli` (`effettiVietati`: elenco esplicito di proprietà CSS, `fontUnico`, `maxAnimazioniContinue`).
@@ -173,6 +200,20 @@ estetici del progetto si dichiarano in `sorgenti.vincoli` (`effettiVietati`: ele
 **Il resto, a mano o con un programma del progetto**: senza JavaScript la pagina si legge; da destra a sinistra
 (arabo); con «riduci il movimento»; solo con la tastiera (il primo Tab porta al «Vai al contenuto»); con la console
 pulita (nessun errore); i caratteri degli altri alfabeti scaricati solo quando servono.
+
+**Le matrici lunghe** (`coda.mjs lavori.json`): una coda sola per tutte le corse di una matrice, invece di worker che
+lanciano ciascuno le sue. Ogni lavoro è un comando (programma e argomenti) con il suo motore e una priorità: i motori
+veri del prodotto prima. La coda ammette un lavoro alla volta finché processi, memoria e processori lo permettono,
+impara quanti processori usa un lavoro di ogni motore e scrive tutto in una cartella nuova per corsa: un `.log` e un
+`.esito.json` per lavoro, `riepilogo.json` e, a corsa completa, `FATTO`. Prima di partire stampa il piano (lavori,
+parallelo, stima dai tempi delle corse precedenti); alla fine il tempo misurato. `--riprendi --corsa=<nome>` rifà
+soltanto i lavori interrotti; `--entro=<minuti>` smette di ammettere lavori e permette a un worker di portarla avanti
+a pezzi brevi; se la sessione che l'ha lanciata finisce, ferma i lavori e li lascia da riprendere. Così nessuno deve
+cancellare l'uscita di una corsa per rifarla, né aspettare con `pgrep` un processo che forse è suo.
+
+Gli strumenti del metodo rinnovano il browser ogni `riciclo` pagine (50 se non è scritto): Firefox senza finestra
+che tiene lo stesso browser per una matrice lunga cresce fino a gigabyte. I runner del progetto fanno lo stesso:
+un browser nuovo ogni gruppo di pagine e mai due lavori pesanti dello stesso motore oltre ciò che la misura regge.
 
 ## 4. La controprova
 
@@ -202,7 +243,14 @@ della consegna verifica l'integrazione finale completa secondo la matrice richie
 i risultati superati non dimostrano il comportamento corrente. Il riuso e i suoi limiti sono in
 `lavoro-incrementale.md`.
 
-## 6. Le foto e la finestra vera
+## 6. Le foto, la revisione visiva e la finestra vera
+
+Una matrice senza fallimenti non dimostra che il risultato funzioni a vista: non vede composizione, gerarchia, menu
+stretti che non traboccano o il contrasto del testo davvero reso. La revisione visiva è quindi una fase obbligatoria,
+con copertura dichiarata: ogni stato richiesto almeno una volta nei motori su cui il prodotto gira, prima i
+difetti bloccanti. Si fa a gruppi abbastanza piccoli da restare sotto i limiti di lettura delle immagini dell'host
+(una lettura vuota o rifiutata è una lacuna da rifare, non un'immagine guardata) e i risultati si scrivono su file
+mentre si procede, con gravità e prova. La parte di qualità usa le domande di `direzione.md` §5.
 
 - **Le foto si guardano a grandezza vera.** Per una pagina lunga si taglia in pezzi da guardare uno per uno; per
   confrontare si mettono affiancate (prima e dopo, tre motori, telefono e computer). Le miniature servono solo da

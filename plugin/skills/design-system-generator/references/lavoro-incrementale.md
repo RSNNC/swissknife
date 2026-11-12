@@ -55,7 +55,9 @@ export async function registraCaso(caso, baseDir, esegui) {
 
 La cattura prima dell'esecuzione impedisce di attribuire a una prova vecchia le impronte di sorgenti appena
 cambiati; il controllo successivo confronta quelle impronte con i file correnti. L'adattatore registra il
-contratto del runner, non certifica che `esegui` sia corretto.
+contratto del runner, non certifica che `esegui` sia corretto. Per far girare insieme molti runner secondo le
+risorse della macchina, con una cartella nuova per corsa e la ripresa dei lavori interrotti, usa `coda.mjs`
+(`prove.md`); dopo una correzione la coda contiene solo i lavori dei casi invalidati.
 
 ## Una fonte, più viste
 

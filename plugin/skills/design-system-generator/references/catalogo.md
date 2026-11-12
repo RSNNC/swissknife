@@ -78,6 +78,13 @@ Dichiara cosa è simulato e cosa è stato provato su hardware reale, per ciascun
 - Ogni esito ha evidenza e data; un caso bloccato non è segnato come passato.
 - Il catalogo è stato aperto e provato nei formati di consegna, incluse le sue simulazioni e i controlli motion.
 
+## Più worker sullo stesso catalogo
+
+Quando più incarichi costruiscono in parallelo, il catalogo scopre per convenzione le parti di ogni area (per esempio
+tutti i file di scene e tutti i fogli di stile di una cartella): un'attività registra le sue pagine aggiungendo i
+propri file, senza toccare il nucleo né i file di un'altra area. Ogni worker scrive solo nella sua area. Il server
+locale lo avvia una volta chi coordina, su una porta fissa, e lo indica negli incarichi.
+
 ## Formato
 
 Usa il formato richiesto dal progetto. Per un catalogo web, servilo in locale e verifica anche l'apertura dal

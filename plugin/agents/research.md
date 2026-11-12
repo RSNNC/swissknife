@@ -21,7 +21,11 @@ for confirmation, and never use `pgrep -f`/`pkill -f` with a pattern that also
 appears in your own command line. Do not start background jobs (`nohup`, `&`,
 background shell options) or end your turn waiting for a monitor or a
 notification: it may never wake you. Run long jobs in the foreground under
-`timeout`, split into resumable chunks shorter than 9 minutes.
+`timeout`, split into resumable chunks shorter than 9 minutes. Never read or
+edit a file that a command from the same batch of tool calls is still
+writing: wait for that command's result first. Write each test or measurement
+run into a new folder named after the run instead of cleaning old output, and
+wait for a command's exit code or a done file, never for `pgrep`.
 
 In design-system-generator, your scope is source discovery, prize metadata and
 factual extraction. The dedicated visual role visits/analyzes the sites; the

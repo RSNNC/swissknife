@@ -19,7 +19,18 @@ for confirmation, and never use `pgrep -f`/`pkill -f` with a pattern that also
 appears in your own command line. Do not start background jobs (`nohup`, `&`,
 background shell options) or end your turn waiting for a monitor or a
 notification: it may never wake you. Run long jobs in the foreground under
-`timeout`, split into resumable chunks shorter than 9 minutes.
+`timeout`, split into resumable chunks shorter than 9 minutes. Never read or
+edit a file that a command from the same batch of tool calls is still
+writing: wait for that command's result first. Write each test or measurement
+run into a new folder named after the run instead of cleaning old output, and
+wait for a command's exit code or a done file, never for `pgrep`.
+
+Keep `progresso.md` in your assigned area up to date after each finished unit
+(done, in progress, next step, last command, open problems), so a replacement
+can resume from it. A new derivation rule goes into `regole_proposte` with its
+source (`references/direzione.md`), never renumbering existing rules; the
+coordinator accepts it. Run `controlla-direzione.mjs` on direction work and
+`confronta-riferimenti.mjs --controlla` on observations before delivering.
 
 Use the collected evidence and reopen raw screenshots, sequences and sources
 when a summary is insufficient. Compare equivalent contexts; retain the exact

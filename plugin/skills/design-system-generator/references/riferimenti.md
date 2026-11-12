@@ -137,6 +137,11 @@ Le **famiglie** sono sempre queste parole, perché poi si contano su tutti i rif
     la sua realizzazione e il contributo al compito o all'esperienza; non ridurre tutto al nome di un componente.
 
 Prima di chiudere, controlla che ogni affermazione rimandi a un’evidenza e ogni parte non osservata sia dichiarata.
+Le osservazioni confrontabili seguono il formato di `confronto.md` (parametri misurati in `valore`, non misurati in
+`non_misurati`, prosa in `descrizione`, assenze come `assente`) e si controllano con
+`node <skill>/scripts/confronta-riferimenti.mjs --controlla osservazioni.json` prima di consegnare.
+File di misure, foto e osservazioni portano l'ID del riferimento nel campione: se un riferimento viene sostituito,
+anche i suoi file prendono il nuovo ID.
 Una stessa prova può documentare più dimensioni o elementi: collegala senza riacquisirla. Prima di tornare sul
 sito identifica la lacuna precisa e controlla foto, sequenze e misure originali. Riapri quando non bastano;
 uno stato, un gesto o un dispositivo diverso non diventano equivalenti perché mostrano lo stesso elemento.

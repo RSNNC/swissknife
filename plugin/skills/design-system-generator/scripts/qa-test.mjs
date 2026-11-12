@@ -1,0 +1,92 @@
+// Controprove dei controlli visivi nel browser: STRETTO (esame-impaginazione.mjs) e il contrasto reso (contrasto-qa.mjs),
+// nei tre motori che si avviano. Ogni controllo deve trovare il difetto messo apposta e tacere sulla pagina pulita.
+// Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/qa-test.mjs [chromium,firefox,webkit]
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+
+if (!process.env.PLAYWRIGHT) { console.log('PLAYWRIGHT non indicato: prove nel browser saltate'); process.exit(0); }
+const qui = dirname(fileURLToPath(import.meta.url)), root = mkdtempSync(join(tmpdir(), 'metodo-qa-'));
+const motori = (process.argv[2] || 'chromium,firefox,webkit').split(',');
+let n = 0;
+const prova = (nome, fatto) => { fatto(); n++; console.log(`ok  ${nome}`); };
+const pagina = (nome, testa, corpo) => writeFileSync(join(root, nome), `<!doctype html><html lang="it"><meta charset="utf-8">${testa}<body style="font:16px/1.5 sans-serif;margin:24px">${corpo}</body></html>`);
+const lancia = (strumento, pagine, args, extra = {}) => {
+  writeFileSync(join(root, 'config.mjs'), `export default ${JSON.stringify({base: pathToFileURL(root + '/').href, pagine, attesa: 50, cartella: join(root, 'qa'), ...extra})}`);
+  return spawnSync(process.execPath, [resolve(qui, strumento), ...args], {encoding: 'utf8', cwd: root, timeout: 240000, env: {...process.env, METODO_CONFIG: join(root, 'config.mjs')}});
+};
+try {
+  // ---------- STRETTO ----------
+  const menu = w => `<main><p>Un paragrafo di larghezza normale che va a capo come deve, senza problemi di nessun genere.</p><div role="menu" style="width:${w}px;border:1px solid #333;padding:4px;overflow-wrap:anywhere"><a href="#">Elimina conversazione</a><br><a href="#">Rinomina</a></div></main>`;
+  pagina('stretto-si.html', '', menu(60)); pagina('stretto-no.html', '', menu(240));
+  pagina('stretto-parola.html', '', '<main><ul style="width:60px;padding:0;list-style:none"><li>Lun</li><li>Mar</li><li>Mer</li></ul></main>');
+  // ---------- contrasto ----------
+  const css = `body{background:#fff;color:#000}.medio{color:#767676}.grande{color:#767676;font-size:26px;margin:0}
+.inserto{background:#f4f4f4;padding:8px}.ritorno{color:#0a5c2a}.foto{background:linear-gradient(90deg,#123 0px,#ddd 120px);padding:16px}.sopra-foto{color:#fff;margin:0}
+.segnaposto::placeholder{color:#bbb}.spento{color:#ccc;background:#eee;border:0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.riempito{background:linear-gradient(90deg,#eee,#ddd);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:20px}
+.velo{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center}.velo p{color:#fff}
+@media (prefers-color-scheme: dark){body{background:#111;color:#eee}.inserto{background:#13261a}.ritorno{color:#1a3322}.medio,.grande{color:#9a9a9a}}`;
+  writeFileSync(join(root, 'stile.css'), css);
+  const testa = `<meta http-equiv="Content-Security-Policy" content="style-src 'self'"><link rel="stylesheet" href="stile.css">`;
+  pagina('contrasto.html', testa, `<main><h1>Titolo leggibile</h1><p>Un paragrafo nero su bianco.</p><p class="medio">Testo grigio a quattro e mezzo a uno.</p>
+<p class="grande">Testo grande a quattro e mezzo</p><div class="inserto"><p class="ritorno">Ritorno riuscito</p></div>
+<div class="foto"><p class="sopra-foto">Bianco sopra un gradiente che diventa chiaro subito</p></div>
+<label>Nome <input placeholder="Scrivi il tuo nome qui" class="segnaposto"></label><button disabled class="spento">Non disponibile</button>
+<span class="sr-only">Testo solo per i lettori</span><p class="riempito">Riempito con un gradiente chiaro</p></main>`);
+  pagina('coperto.html', testa, '<main><p class="medio">Testo grigio coperto dal velo</p></main><div class="velo"><p>Finestra aperta</p></div>');
+  pagina('soglia.html', '', '<main style="background:#fff"><p style="color:rgb(158,12,158)">Quasi sette a uno ma non abbastanza</p></main>'); // 6,9997:1
+  pagina('pulito.html', testa, '<main><h1>Titolo</h1><p>Testo nero su bianco.</p><p class="grande">Grande grigio a quattro e mezzo</p></main>');
+
+  for (const m of motori) {
+    const avvio = spawnSync(process.execPath, ['--input-type=module', '-e', `import {avvia} from '${pathToFileURL(resolve(qui, 'lib/comune.mjs')).href}'; const b = await avvia('${m}'); await b.close();`], {encoding: 'utf8', timeout: 60000, env: process.env});
+    if (avvio.status !== 0) { console.log(`${m}: non si avvia, saltato (${(avvio.stderr || '').split('\n')[0]})`); continue; }
+    const e = lancia('esame-impaginazione.mjs', [{nome: 'si', url: 'stretto-si.html'}, {nome: 'no', url: 'stretto-no.html'}, {nome: 'parola', url: 'stretto-parola.html'}], [m, 'normale', '', '1440x900']);
+    prova(`${m}: STRETTO trova il menu da 60 px e tace sul menu largo e sulle parole singole`, () => {
+      assert.match(e.stdout, /si · 1440×900 · testo 100%:[\s\S]*STRETTO div «Elimina conversazioneRinomina» largo 60px/);
+      assert.match(e.stdout, /no · 1440×900 · testo 100%: pulito/); assert.match(e.stdout, /parola · 1440×900 · testo 100%: pulito/);
+    });
+    const k = lancia('esame-impaginazione.mjs', [{nome: 'si', url: 'stretto-si.html'}], [m, 'normale', '', '1440x900'], {strettoCaratteri: 5});
+    prova(`${m}: STRETTO segue la soglia del progetto`, () => assert.doesNotMatch(k.stdout, /STRETTO/));
+    pagina('colonna.html', '', '<main style="max-width:450px;margin:0 auto"><h1>Titolo</h1><p>Testo</p><div style="height:900px"></div><a class="azione" href="#">Comincia</a></main>');
+    const comp = [{daLarghezza: 1024, contenuto: 'main', larghezzaMinima: 900, primaAzione: 'main .azione', entro: 700}];
+    const k1 = lancia('esame-impaginazione.mjs', [{nome: 'colonna', url: 'colonna.html'}], [m, 'normale', '', '1440x900,390x844'], {composizione: comp});
+    const k0 = lancia('esame-impaginazione.mjs', [{nome: 'colonna', url: 'colonna.html'}], [m, 'normale', '', '1440x900']);
+    prova(`${m}: COMPOSIZIONE solo con le decisioni del progetto e solo dalla larghezza dichiarata`, () => {
+      assert.match(k1.stdout, /colonna · 1440×900[^\n]*\n(?:  .*\n)*?  COMPOSIZIONE main largo 450px su 1440/); assert.match(k1.stdout, /COMPOSIZIONE main \.azione comincia a \d+px/);
+      assert.match(k1.stdout, /colonna · 390×844 · testo 100%: pulito/); assert.doesNotMatch(k0.stdout, /COMPOSIZIONE/);
+    });
+    const c = lancia('contrasto-qa.mjs', [{nome: 'contrasto', url: 'contrasto.html'}, {nome: 'coperto', url: 'coperto.html'}, {nome: 'pulito', url: 'pulito.html'}, {nome: 'soglia', url: 'soglia.html'}], [m, '', '1024x768']);
+    const r = JSON.parse(readFileSync(join(root, 'qa', 'contrasto', m, 'risultati.json'), 'utf8'));
+    const caso = (pg, tema) => r.casi.find(x => x.pagina === pg && x.tema === tema);
+    const valore = (pg, tema, cls) => caso(pg, tema).sotto.find(x => x.nome.includes(cls))?.rapporto;
+    prova(`${m}: contrasto reso uguale al calcolo (4,54 chiaro, 6,71 scuro, 1,17 inserto scuro, 1,92 testo d'esempio)`, () => {
+      assert.equal(c.status, 1, c.stdout + c.stderr);
+      assert.ok(Math.abs(valore('contrasto', 'light', 'medio') - 4.54) < 0.05); assert.ok(Math.abs(valore('contrasto', 'dark', 'medio') - 6.71) < 0.05);
+      assert.ok(Math.abs(valore('contrasto', 'dark', 'ritorno') - 1.17) < 0.05); assert.equal(valore('contrasto', 'light', 'ritorno'), undefined);
+      assert.ok(Math.abs(valore('contrasto', 'light', 'segnaposto') - 1.92) < 0.05);
+    });
+    prova(`${m}: il testo grande usa il suo minimo; comandi disattivati e testo per i lettori non contano`, () => {
+      for (const t of ['light', 'dark']) { const nomi = caso('contrasto', t).sotto.map(x => x.nome).join(' '); assert.doesNotMatch(nomi, /grande|spento|sr-only/); }
+    });
+    prova(`${m}: sopra un gradiente conta la parte peggiore, con il fondo vario dichiarato`, () => {
+      const x = caso('contrasto', 'light').sotto.find(v => v.nome.includes('sopra-foto')); assert.ok(x, JSON.stringify(caso('contrasto', 'light').sotto.map(v => v.nome)));
+      assert.ok(x.rapporto < 2 && x.fondoVario && x.mediano >= x.rapporto, JSON.stringify(x));
+    });
+    prova(`${m}: un riempimento a gradiente si stima dai pixel`, () => {
+      const x = caso('contrasto', 'light').sotto.find(v => v.nome.includes('riempito')); assert.ok(x && x.stima && x.rapporto < 1.5, JSON.stringify(x));
+    });
+    prova(`${m}: la soglia non si arrotonda: 6,9997:1 non raggiunge 7:1`, () => {
+      const x = caso('soglia', 'light').sotto[0]; assert.ok(x && x.rapporto === 6.99 && x.esatto > 6.99 && x.esatto < 7, JSON.stringify(x));
+    });
+    prova(`${m}: il testo coperto da un altro strato non conta; la pagina pulita passa`, () => {
+      assert.equal(caso('coperto', 'light').sotto.length, 0, JSON.stringify(caso('coperto', 'light')));
+      assert.ok(caso('coperto', 'light').testi >= 1);
+      for (const t of ['light', 'dark']) assert.equal(caso('pulito', t).sotto.length, 0, JSON.stringify(caso('pulito', t).sotto));
+    });
+  }
+  console.log(`${n} controprove dei controlli visivi passate`);
+} finally { rmSync(root, {recursive: true, force: true}); }

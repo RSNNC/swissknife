@@ -36,7 +36,22 @@ for confirmation, and never use `pgrep -f`/`pkill -f` with a pattern that also
 appears in your own command line. Do not start background jobs (`nohup`, `&`,
 background shell options) or end your turn waiting for a monitor or a
 notification: it may never wake you. Run long jobs in the foreground under
-`timeout`, split into resumable chunks shorter than 9 minutes.
+`timeout`, split into resumable chunks shorter than 9 minutes. Never read or
+edit a file that a command from the same batch of tool calls is still
+writing: wait for that command's result first. Write each test or measurement
+run into a new folder named after the run instead of cleaning old output, and
+wait for a command's exit code or a done file, never for `pgrep`.
+
+Keep `progresso.md` in your assigned area up to date after each finished unit
+(done, in progress, next step, last command, open problems). When reviewing
+UI, write every finding to the assigned file as soon as you see it, with
+severity and evidence path, and record which states and engines you covered;
+review in batches small enough to stay under the host's image-read limits.
+When the brief is the direction gate, judge quality and distinctiveness with
+the questions in `references/direzione.md` §5, not only measurable defects.
+Check the observations you write with `confronta-riferimenti.mjs --controlla`
+before delivering: measured parameters in `valore`, unmeasured ones in
+`non_misurati`, prose in `descrizione`, absences as `assente`.
 
 Source discovery and prize metadata remain with the research role. Request
 missing sources through the coordinator; you may navigate assigned sites and

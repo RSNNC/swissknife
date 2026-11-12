@@ -25,10 +25,22 @@ con `id` univoco, metadati di fonte (URL, categoria, anno, premio) e `osservazio
 `motivo` se non osservata. Altri dettagli vengono conservati. Non mettere nei valori i nomi del sito o i percorsi
 alle prove: questi stanno nei metadati, per non creare differenze artificiali.
 
-`valore` è un dato JSON: testo, numero, elenco ordinato o oggetto di parametri. Non assegnare un valore a un
-parametro non misurato per ottenere uguaglianza. Confronta separatamente le caratteristiche note. L'uguaglianza
-è esatta (ordine delle chiavi degli oggetti escluso); unità e definizioni si normalizzano prima con una regola
-scritta, senza arrotondare o eliminare particolari per farli coincidere.
+`valore` è un dato JSON: testo, numero, elenco ordinato o oggetto di parametri. Contiene soltanto parametri misurati
+o categorie: i parametri non misurati vanno per nome in `non_misurati` (mai `null` dentro il valore), la descrizione
+a parole in `descrizione`. Un'assenza è `stato: "assente"` con la sua prova, non un valore come «nessuno». Non
+assegnare un valore a un parametro non misurato per ottenere uguaglianza. Confronta separatamente le caratteristiche
+note. L'uguaglianza è esatta (ordine delle chiavi degli oggetti escluso); unità e definizioni si normalizzano prima
+con una regola scritta, senza arrotondare o eliminare particolari per farli coincidere.
+
+```json
+{"caratteristica": "apertura del pannello", "ambito": "menu telefono", "stato": "presente",
+ "valore": {"durata_ms": 320, "direzione": "dal basso"}, "non_misurati": ["curva"],
+ "descrizione": "il pannello sale e la lista entra dopo, una riga alla volta", "evidenze": ["foto/014-clic.jpg"]}
+```
+
+Chi compila le osservazioni le controlla prima di consegnare, con tutti gli errori e gli avvisi in un giro:
+`node <skill>/scripts/confronta-riferimenti.mjs --controlla osservazioni.json` (uscita 2 con errori, 1 con avvisi
+come assenze travestite o prosa nel valore). Così il confronto non richiede un passaggio di normalizzazione.
 
 L'output conserva le schede originali e, per ogni riga, presenti/assenti/non osservati, varianti con i siti e le
 prove, `comune_identica` soltanto con copertura completa e una variante, `meccanismo_comune` con copertura completa,
@@ -46,8 +58,10 @@ una variante per una superficie specifica. Conserva la peculiarità che dà sens
 il suo nome generico. Due effetti diversi non diventano uno solo perché entrambi muovono un'immagine.
 
 Le incompatibilità si esplicitano e si confrontano sul progetto; le esclusioni richiedono un motivo legato a
-compito o vincolo, mai alla scarsa frequenza. Una caratteristica senza destinazione o motivo è una lacuna da
-risolvere, non un dettaglio che può sparire. Tutta la matrice e i collegamenti sono accessibili dal catalogo.
+compito, vincolo o conflitto, mai alla scarsa frequenza. Un requisito funzionale (movimento ridotto, senza
+JavaScript, tastiera, testo grande…) non esclude: chiede un ripiego che conservi informazione e controllo.
+Una caratteristica senza destinazione o motivo è una lacuna da risolvere, non un dettaglio che può sparire.
+Formato delle decisioni, criterio di ambizione e controllo eseguibile sono in `direzione.md`. Tutta la matrice e i collegamenti sono accessibili dal catalogo.
 Schede, confronto e catalogo leggono le stesse osservazioni e decisioni tramite identificatori e collegamenti:
 non mantenere copie manuali concorrenti. Le viste conservano contesto, dettagli, peculiarità e prove originali.
 

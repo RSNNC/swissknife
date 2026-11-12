@@ -1,0 +1,145 @@
+// Il contrasto del testo come è davvero disegnato, non quello delle coppie di token dichiarate: per ogni testo visibile
+// di ogni pagina, a ogni misura e in ogni tema, il colore del testo contro i pixel che ha dietro (fondi, gradienti,
+// immagini, veli e strati compresi). Le pagine si guardano schermata per schermata: una foto con il testo e una con
+// tutto il testo reso trasparente; la seconda dà il fondo vero dietro a ogni lettera.
+// Il minimo è quello del progetto (contrasto: {normale, grande} nella configurazione), altrimenti WCAG 2.2 AAA (1.4.6):
+// 7:1 per il testo normale, 4,5:1 per il testo grande (18 pt = 24 px, o 14 pt ≈ 18,66 px con peso almeno 700, come la
+// regola ACT 09o5cg). Luminanza relativa e rapporto secondo WCAG 2.2; la soglia non si arrotonda. Sopra fondi vari
+// (gradienti, immagini) conta la parte peggiore dietro le lettere (il 5° percentile dei pixel), come nelle tecniche
+// G18/G17 che misurano lettere e pixel subito accanto; il mediano accompagna il valore per il giudizio a vista. Il testo dei comandi disattivati
+// e quello nascosto ai lettori non contano, come in WCAG; i loghi si escludono con «escludi» o data-qa-salta.
+// Uso (dalla cartella del progetto, con metodo.config.mjs):
+//   node scripts/contrasto-qa.mjs [chromium|firefox|webkit] [parte del nome della pagina] [misure 390x844,1440x900]
+import {writeFileSync} from 'node:fs';
+import {config, url, filtra, riciclabile, pagina, cartella, assesta} from './lib/comune.mjs';
+const c = await config();
+const [motore = 'chromium', filtro = '', misureArg = ''] = process.argv.slice(2);
+const MISURE = (misureArg || '390x844,1440x900').split(',').map(x => x.split('x').map(Number));
+const TEMI = c.temi || ['light', 'dark'];
+const MINIMI = {normale: 7, grande: 4.5, ...(c.contrasto || {})};
+const PAGINE = filtra(c.pagine, filtro);
+if (!PAGINE.length) { console.log('Nessuna pagina: controlla «pagine» in metodo.config.mjs e il filtro'); process.exit(2); }
+const out = cartella(c, `contrasto/${motore}`);
+
+// Nella pagina: i testi visibili in questa schermata, con il colore dichiarato (alfa compresa l'opacità degli antenati)
+function raccogli({escludi, gia}) {
+  const ESCLUSI = ['.sr-only', '.visually-hidden', '[aria-hidden="true"]', 'script', 'style', 'svg', 'noscript', '[data-qa-salta]', escludi].filter(Boolean).join(', ');
+  const vis = el => { for (let e = el; e && e !== document.documentElement; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < .05) return false; } return !el.closest('[hidden], [inert], details:not([open]) > :not(summary), dialog:not([open])'); };
+  const disattivo = el => el.closest(':disabled, [aria-disabled="true"]');
+  const rgba = t => { const m = t.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
+  const nome = el => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : ''}`;
+  const W = innerWidth, H = innerHeight, voci = [];
+  const aggiungi = (el, rects, testo, colore) => {
+    if (!el.__contrasto) el.__contrasto = String(Math.random()).slice(2);
+    if (gia.includes(el.__contrasto)) return;
+    const vista = rects.map(q => ({x: Math.max(0, q.left), y: Math.max(0, q.top), w: Math.min(W, q.right) - Math.max(0, q.left), h: Math.min(H, q.bottom) - Math.max(0, q.top)})).filter(q => q.w >= 2 && q.h >= 4);
+    if (!vista.length) return;
+    // coperto da un altro strato (una finestra aperta sopra): non è il testo che si vede
+    const q = vista[0], sopra = document.elementFromPoint(q.x + Math.min(q.w / 2, 6), q.y + q.h / 2);
+    if (sopra && sopra !== el && !el.contains(sopra) && !sopra.contains(el)) return;
+    const s = getComputedStyle(el); let alfa = colore[3], filtro = false;
+    for (let e = el; e && e !== document.documentElement; e = e.parentElement) { const t = getComputedStyle(e); alfa *= Number(t.opacity); if (t.filter !== 'none' || t.mixBlendMode !== 'normal' || t.backdropFilter && t.backdropFilter !== 'none' && e === el) filtro = true; }
+    const px = parseFloat(s.fontSize), peso = Number(s.fontWeight) || (s.fontWeight === 'bold' ? 700 : 400);
+    const riempimento = s.webkitTextFillColor && rgba(s.webkitTextFillColor);
+    // un testo riempito dal fondo (background-clip: text) non sparisce con il colore: nella seconda foto si toglie il fondo
+    if (/text/.test(s.backgroundClip || s.webkitBackgroundClip || '')) el.setAttribute('data-qa-riempito', '');
+    const trasparente = riempimento ? riempimento[3] === 0 : colore[3] === 0;
+    voci.push({id: el.__contrasto, nome: nome(el), testo: testo.trim().replace(/\s+/g, ' ').slice(0, 40), rects: vista, colore: [colore[0], colore[1], colore[2], alfa],
+      stimare: filtro || trasparente, grande: px >= 24 || (px >= 18.66 && peso >= 700), px: Math.round(px * 10) / 10, peso});
+    gia.push(el.__contrasto);
+  };
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode()) {
+    const n = tw.currentNode, el = n.parentElement; if (!el || !n.textContent.trim() || el.closest(ESCLUSI) || disattivo(el) || !vis(el)) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    const rects = [...r.getClientRects()].filter(q => q.width > 1 && q.height > 1 && q.bottom > 0 && q.top < H);
+    if (rects.length) aggiungi(el, rects, n.textContent, rgba(getComputedStyle(el).color));
+  }
+  for (const el of document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea')) {
+    if (el.closest(ESCLUSI) || disattivo(el) || !vis(el)) continue;
+    const q = el.getBoundingClientRect(); if (q.bottom <= 0 || q.top >= H) continue;
+    const s = getComputedStyle(el), dentro = {left: q.left + parseFloat(s.paddingLeft) + parseFloat(s.borderLeftWidth), right: q.right - parseFloat(s.paddingRight) - parseFloat(s.borderRightWidth), top: q.top + parseFloat(s.paddingTop) + parseFloat(s.borderTopWidth), bottom: q.bottom - parseFloat(s.paddingBottom) - parseFloat(s.borderBottomWidth)};
+    if (el.value) aggiungi(el, [dentro], el.value, rgba(s.color));
+    else if (el.placeholder) { let p = null; try { p = rgba(getComputedStyle(el, '::placeholder').color); } catch {} aggiungi(el, [dentro], el.placeholder + ' (testo d\'esempio)', p || rgba(s.color)); }
+  }
+  return {voci, gia, dpr: devicePixelRatio};
+}
+
+// In una pagina vuota a parte: decodifica le due foto e confronta ogni testo con i pixel che ha dietro
+async function analizza({a, b, voci, dpr}) {
+  const leggi = async s => { const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${s}`)).blob()); const cv = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(bmp.width, bmp.height) : Object.assign(document.createElement('canvas'), {width: bmp.width, height: bmp.height}); const x = cv.getContext('2d'); x.drawImage(bmp, 0, 0); return x.getImageData(0, 0, bmp.width, bmp.height); };
+  const [A, B] = [await leggi(a), await leggi(b)];
+  const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const lum = (r, g, bl) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(bl);
+  const rapporto = (l1, l2) => (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  return voci.map(v => {
+    const sfondo = [], lettere = [], cand = [];
+    for (const q of v.rects) {
+      const x0 = Math.floor(q.x * dpr), y0 = Math.floor(q.y * dpr), x1 = Math.min(A.width, Math.ceil((q.x + q.w) * dpr)), y1 = Math.min(A.height, Math.ceil((q.y + q.h) * dpr));
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        const i = (y * A.width + x) * 4, d = Math.abs(A.data[i] - B.data[i]) + Math.abs(A.data[i + 1] - B.data[i + 1]) + Math.abs(A.data[i + 2] - B.data[i + 2]);
+        const p = [B.data[i], B.data[i + 1], B.data[i + 2]]; sfondo.push(p);
+        if (d > 24) { lettere.push(p); cand.push([d, A.data[i], A.data[i + 1], A.data[i + 2]]); }
+      }
+    }
+    if (!sfondo.length) return null;
+    // il fondo dietro le lettere; se le lettere non si distinguono (contrasto quasi nullo) tutto il riquadro
+    const dietro = lettere.length >= 6 ? lettere : sfondo;
+    let colore = v.colore, stima = false;
+    if (v.stimare) {
+      if (cand.length < 6) return {...v, rapporto: null, nota: 'colore del testo non leggibile (filtro, fusione o riempimento trasparente): guardalo a vista'};
+      cand.sort((p, q) => q[0] - p[0]); const top = cand.slice(0, Math.max(3, Math.floor(cand.length / 10)));
+      const med = k => { const s = top.map(t => t[k]).sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
+      colore = [med(1), med(2), med(3), 1]; stima = true;
+    }
+    const valori = dietro.map(([r, g, bl]) => { const al = colore[3]; const f = [0, 1, 2].map(k => al * colore[k] + (1 - al) * [r, g, bl][k]); return rapporto(lum(...f), lum(r, g, bl)); }).sort((p, q) => p - q);
+    // la soglia non si arrotonda (WCAG: 4,499:1 non raggiunge 4,5:1): si confronta il valore esatto, si mostra troncato
+    const minimo = valori[Math.floor(valori.length * 0.05)], mediano = valori[Math.floor(valori.length / 2)], tronca = x => Math.floor(x * 100) / 100;
+    return {...v, esatto: minimo, rapporto: tronca(minimo), mediano: tronca(mediano), stima, fondoVario: valori[valori.length - 1] / valori[0] > 1.5};
+  }).filter(Boolean);
+}
+
+// Una regola per selettore: se un motore non conosce uno pseudo-elemento, perde solo quella regola, non tutte
+const NASCONDI = ['*', '*::before', '*::after', '*::placeholder', '*::marker'].map(x => `${x} { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; text-decoration-color: transparent !important; }`).join('\n') +
+  '\n[data-qa-riempito] { background: none !important; }';
+const bro = riciclabile(motore, {}, c.riciclo ?? 50);
+let difetti = 0, testi = 0, daGuardare = 0; const casi = [];
+for (const tema of TEMI) for (const [w, h] of MISURE) {
+  // bypassCSP: il foglio che rende trasparente il testo deve entrare anche nelle pagine con una CSP senza 'unsafe-inline'
+  const ctx = await (await bro.browser()).newContext({viewport: {width: w, height: h}, locale: c.lingua, colorScheme: tema, reducedMotion: 'reduce', bypassCSP: true});
+  const aiuto = await ctx.newPage(); await aiuto.goto('about:blank');
+  for (const pg of PAGINE) {
+    const err = []; const p = pagina(await ctx.newPage(), err); bro.conta();
+    try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await assesta(p); }
+    catch (e) { err.push(e.message.split('\n')[0]); }
+    const risultati = []; let gia = [];
+    const altezza = await p.evaluate(() => document.documentElement.scrollHeight).catch(() => h);
+    for (let y = 0; y < altezza; y += h) {
+      await p.evaluate(y => scrollTo(0, y), y).catch(() => {}); await p.waitForTimeout(250); await assesta(p);
+      const r = await p.evaluate(raccogli, {escludi: c.escludi || '', gia}).catch(e => ({errore: e.message}));
+      if (r.errore) { err.push(r.errore); break; }
+      gia = r.gia; if (!r.voci.length) continue;
+      const a = (await p.screenshot()).toString('base64');
+      const stile = await p.addStyleTag({content: NASCONDI}); await assesta(p);
+      const b = (await p.screenshot()).toString('base64');
+      await stile.evaluate(s => s.remove()); await assesta(p);
+      risultati.push(...await aiuto.evaluate(analizza, {a, b, voci: r.voci, dpr: r.dpr}));
+    }
+    testi += risultati.length;
+    const bassi = risultati.filter(x => x.rapporto !== null && x.esatto < (x.grande ? MINIMI.grande : MINIMI.normale));
+    const vista = risultati.filter(x => x.rapporto === null);
+    difetti += bassi.length + err.length; daGuardare += vista.length;
+    const righe = [...err.map(x => 'ERRORE ' + x),
+      ...bassi.sort((x, y) => x.rapporto - y.rapporto).map(x => `CONTRASTO BASSO ${x.rapporto}:1 (minimo ${x.grande ? MINIMI.grande : MINIMI.normale}:1${x.grande ? ', testo grande' : ''}${x.stima ? ', colore stimato dai pixel' : ''}${x.fondoVario ? `, fondo vario: mediano ${x.mediano}:1` : ''}) ${x.nome} «${x.testo}»`),
+      ...vista.map(x => `DA GUARDARE ${x.nome} «${x.testo}»: ${x.nota}`)];
+    casi.push({pagina: pg.nome, misura: `${w}x${h}`, tema, testi: risultati.length, errori: err, sotto: bassi, daGuardare: vista});
+    console.log(`${pg.nome} · ${w}×${h} · ${tema === 'dark' ? 'scuro' : tema === 'light' ? 'chiaro' : tema}: ${risultati.length} testi${righe.length ? '\n  ' + righe.slice(0, 30).join('\n  ') + (righe.length > 30 ? `\n  … e altri ${righe.length - 30}` : '') : ', tutti sopra il minimo'}`);
+    await p.close();
+  }
+  await ctx.close(); await bro.fineContesto();
+}
+await bro.chiudi();
+console.log(difetti ? `\n${difetti} testi sotto il minimo o errori su ${testi} testi misurati${daGuardare ? `; ${daGuardare} da guardare a vista` : ''} (minimi ${MINIMI.normale}:1 e ${MINIMI.grande}:1)` : `\n${testi} testi tutti sopra il minimo (${MINIMI.normale}:1 e ${MINIMI.grande}:1)${daGuardare ? `; ${daGuardare} da guardare a vista` : ''}`);
+writeFileSync(`${out}/risultati.json`, JSON.stringify({motore, minimi: MINIMI, temi: TEMI, misure: MISURE.map(m => m.join('x')), generato: new Date().toISOString(), casi}, null, 1));
+console.log(`Dettagli in ${out}/risultati.json. Il contrasto misurato non sostituisce la revisione visiva.`);
+process.exitCode = difetti ? 1 : 0;

@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// Quanto regge la macchina (references/esecuzione.md, prove.md): processori, memoria, limite dei processi e, con
+// --misura, il costo reale di un browser per motore su una pagina vera. Il numero di browser in parallelo viene da qui,
+// non da una stima: uno solo lascia ferma la macchina, troppi la fanno cadere.
+//
+//   node capacita.mjs                          la macchina adesso e l'ultima misura salvata
+//   node capacita.mjs --misura [url] [--pagine=3] [--motori=chromium,firefox,webkit] [--file=metodo-capacita.json]
+//
+// La misura apre un browser alla volta, carica la pagina --pagine volte in contesti nuovi (con una foto ciascuna) e
+// conta i thread, la memoria (PSS) e il tempo di processore dei processi nuovi. I processori misurati qui sono quelli
+// di un caricamento: un lavoro di prova che lavora senza pause ne usa di più, e coda.mjs lo impara dai lavori veri. Senza url usa una pagina locale con
+// testo, immagini e un'animazione. Il risultato si scrive nel progetto (metodo-capacita.json) e lo legge coda.mjs.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {limiti, consumo, elencoPid, statoProcesso, QUOTA_PROCESSI, MEMORIA_MINIMA_MB, COSTO} from './lib/posti.mjs';
+
+const leggi = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
+export const FILE = 'metodo-capacita.json';
+export const QUOTA_CPU = 0.85; // i lavori non portano i processori oltre l'85%: il resto serve all'host e ai worker
+
+// I processori utilizzabili: il minore fra quelli visibili, quelli del cgroup (cpu.max = quota periodo) e l'affinità
+export function processori({radice = '/sys/fs/cgroup', proc = '/proc'} = {}) {
+  let n = os.availableParallelism?.() || os.cpus().length || 1;
+  const v2 = (leggi(`${proc}/self/cgroup`) || '').split('\n').find(r => r.startsWith('0::'))?.slice(3);
+  if (v2 !== undefined) for (let p = v2 || '/'; ; p = path.posix.dirname(p)) {
+    const m = (leggi(path.posix.join(radice, p, 'cpu.max')) || '').trim().split(/\s+/);
+    if (m[0] && m[0] !== 'max' && Number(m[1]) > 0) n = Math.min(n, Number(m[0]) / Number(m[1]));
+    if (p === '/' || p === '.' || p === '') break;
+  }
+  return Math.round(n * 100) / 100;
+}
+
+// Il tempo di processore usato finora (secondi): quello del cgroup se c'è, altrimenti quello di tutta la macchina
+export function tempoProcessore({radice = '/sys/fs/cgroup', proc = '/proc'} = {}) {
+  const v2 = (leggi(`${proc}/self/cgroup`) || '').split('\n').find(r => r.startsWith('0::'))?.slice(3);
+  if (v2 !== undefined) { const u = (leggi(path.posix.join(radice, v2 || '/', 'cpu.stat')) || '').match(/^usage_usec (\d+)/m); if (u) return Number(u[1]) / 1e6; }
+  const c = (leggi(`${proc}/stat`) || '').match(/^cpu\s+(.+)$/m);
+  if (!c) return null;
+  const v = c[1].trim().split(/\s+/).map(Number); // user nice system idle iowait irq softirq steal
+  return (v[0] + v[1] + v[2] + v[5] + v[6] + (v[7] || 0)) / 100; // in centesimi di secondo (USER_HZ = 100)
+}
+
+// Quanti browser di un motore stanno insieme, con il costo misurato: il limite più stretto fra processi, memoria e processori
+export function consigliati({costo, l, cpu}) {
+  const perProcessi = l.processi ? Math.floor((Math.floor(l.processi.max * QUOTA_PROCESSI) - l.processi.attuali) / costo.thread) : Infinity;
+  const perMemoria = Math.floor((l.liberaMB - MEMORIA_MINIMA_MB) / costo.memoriaMB);
+  const perProcessori = costo.processori > 0 ? Math.floor(cpu * QUOTA_CPU / costo.processori) : Infinity;
+  const n = Math.max(1, Math.min(perProcessi, perMemoria, perProcessori, 64));
+  const vincolo = n === perProcessori ? 'processori' : n === perMemoria ? 'memoria' : n === perProcessi ? 'processi' : 'minimo';
+  return {n, vincolo, perProcessi: Number.isFinite(perProcessi) ? perProcessi : null, perMemoria, perProcessori: Number.isFinite(perProcessori) ? perProcessori : null};
+}
+
+const PAGINA = `<!doctype html><html lang="it"><meta charset="utf-8"><title>misura</title><style>body{font:16px sans-serif;margin:0}
+section{padding:24px;columns:3 18em}img{width:100%;height:auto;display:block}.g{animation:g 1.2s linear infinite;width:80px;height:80px;background:linear-gradient(90deg,#246,#6a4)}
+@keyframes g{to{transform:rotate(1turn)}}</style><body><div class="g"></div><section>${Array.from({length: 40}, (_, i) =>
+  `<p>Paragrafo ${i} con abbastanza testo da andare a capo più volte e riempire la colonna, come una pagina vera.</p><img alt="" width="400" height="240" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240'><rect width='400' height='240' fill='hsl(${i * 9},40%,60%)'/><circle cx='200' cy='120' r='${40 + i}' fill='white' opacity='.5'/></svg>`)}">`).join('')}</section></body></html>`;
+
+async function misuraMotore(motore, url, pagine) {
+  const {avvia} = await import('./lib/comune.mjs');
+  const prima = new Set(elencoPid()), cpu0 = tempoProcessore(), t0 = Date.now();
+  let browser;
+  try { browser = await avvia(motore); } catch (e) { return {motore, errore: String(e.message || e).split('\n')[0]}; }
+  let picco = {thread: 0, rssMB: 0, processi: 0}, tempoPagine = 0;
+  const nuovi = () => [...new Set(elencoPid().filter(p => !prima.has(p)).map(p => statoProcesso(p)?.pgid).filter(Boolean))].filter(g => g !== statoProcesso(process.pid)?.pgid);
+  try {
+    for (let i = 0; i < pagine; i++) {
+      const ctx = await browser.newContext({viewport: {width: 1440, height: 900}}), p = await ctx.newPage(), inizio = Date.now();
+      await p.goto(url, {waitUntil: 'load', timeout: 60000}).catch(() => {});
+      await p.waitForTimeout(1500); await p.screenshot({fullPage: false}).catch(() => {});
+      tempoPagine += (Date.now() - inizio) / 1000;
+      const c = consumo(nuovi()); if (c.thread > picco.thread) picco = c;
+      await ctx.close();
+    }
+  } finally { await browser.close().catch(() => {}); }
+  const durata = (Date.now() - t0) / 1000, cpu = cpu0 === null ? null : tempoProcessore() - cpu0;
+  // Il tempo di processore del cgroup comprende anche il resto della macchina: è un tetto prudente del costo del browser
+  return {motore, thread: picco.thread, memoriaMB: picco.rssMB, processi: picco.processi, secondiPerPagina: Math.round(tempoPagine / pagine * 10) / 10,
+    processori: cpu === null ? null : Math.round(cpu / durata * 100) / 100, durata_s: Math.round(durata)};
+}
+
+export function leggiMisura(file = FILE) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; } }
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const args = process.argv.slice(2), opz = k => args.find(a => a.startsWith(`--${k}=`))?.split('=').slice(1).join('=');
+  const file = opz('file') || FILE, cpu = processori(), l = limiti();
+  console.log(`macchina: ${cpu} processori utilizzabili, carico ${l.carico.toFixed(1)}, memoria libera ${l.liberaMB} MB, processi ${l.processi ? `${l.processi.attuali}/${l.processi.max}` : 'senza limite noto'}`);
+  if (!args.includes('--misura')) {
+    const m = leggiMisura(file);
+    if (!m) { console.log(`nessuna misura in ${file}: node capacita.mjs --misura (dalla cartella del progetto, con Playwright)`); process.exit(0); }
+    console.log(`misura del ${m.data} (${file}):`);
+    for (const [motore, c] of Object.entries(m.motori || {})) {
+      if (c.errore) { console.log(`  ${motore}: non avviato (${c.errore})`); continue; }
+      const k = consigliati({costo: c, l, cpu});
+      console.log(`  ${motore}: ${c.thread} thread, ${c.memoriaMB} MB, ${c.processori ?? '?'} processori nel caricamento, ${c.secondiPerPagina} s per pagina → adesso fino a ${k.n} insieme (vincolo: ${k.vincolo})`);
+    }
+    process.exit(0);
+  }
+  const url = args.find(a => !a.startsWith('--') && a !== '--misura') || null, pagine = Number(opz('pagine') || 3);
+  const motori = (opz('motori') || 'chromium,firefox,webkit').split(',');
+  let indirizzo = url, tmp = null;
+  if (!indirizzo) { tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'metodo-capacita-')); fs.writeFileSync(path.join(tmp, 'pagina.html'), PAGINA); indirizzo = pathToFileURL(path.join(tmp, 'pagina.html')).href; }
+  const risultato = {versione: 1, data: new Date().toISOString(), pagina: url || 'pagina locale di prova', macchina: {processori: cpu, memoriaLiberaMB: l.liberaMB, processi: l.processi}, motori: {}};
+  for (const m of motori) {
+    process.stdout.write(`misuro ${m}… `);
+    const r = await misuraMotore(m, indirizzo, pagine);
+    risultato.motori[m] = r;
+    if (r.errore) { console.log(`non avviato: ${r.errore}`); continue; }
+    const k = consigliati({costo: r, l: limiti(), cpu});
+    risultato.motori[m].consigliati = k.n;
+    console.log(`${r.thread} thread, ${r.memoriaMB} MB, ${r.processori ?? '?'} processori nel caricamento, ${r.secondiPerPagina} s per pagina → fino a ${k.n} insieme (vincolo: ${k.vincolo})`);
+  }
+  fs.writeFileSync(file, JSON.stringify(risultato, null, 1) + '\n');
+  console.log(`scritto ${file}. Il costo cambia con le pagine: misura su una pagina del progetto quando c'è (node capacita.mjs --misura <url>).`);
+  if (tmp) fs.rmSync(tmp, {recursive: true, force: true});
+  if (!Object.values(risultato.motori).some(r => !r.errore)) process.exitCode = 1;
+}
+export {COSTO};

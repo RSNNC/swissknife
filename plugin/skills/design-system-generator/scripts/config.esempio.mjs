@@ -71,5 +71,11 @@ export default {
 
   lingua: 'it-IT',
   attesa: 600,                 // ms dopo il caricamento prima di guardare
+  // strettoCaratteri: 12,     // STRETTO: un testo che va a capo in un contenitore più stretto di tanti caratteri
+  // composizione: [{daLarghezza: 1024, contenuto: 'main', larghezzaMinima: 900, primaAzione: 'main .azione', entro: 700}],
+  //                           // COMPOSIZIONE: solo le decisioni del progetto sulla composizione ai computer
+  // riciclo: 50,              // pagine dopo cui gli strumenti rinnovano il browser (la memoria di Firefox cresce)
+  // contrasto: {normale: 7, grande: 4.5},  // contrasto-qa.mjs: i minimi del progetto (senza: WCAG AAA)
+  // temi: ['light', 'dark'],  // contrasto-qa.mjs: le preferenze di colore da provare
   cartella: '/tmp/metodo-qa',  // foto e risultati
 };

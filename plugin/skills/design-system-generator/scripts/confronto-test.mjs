@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import {confronta} from './confronta-riferimenti.mjs';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {confronta, controllaOsservazioni} from './confronta-riferimenti.mjs';
 let n = 0;
 const prova = (nome, fn) => { fn(); console.log(`ok ${++n} ${nome}`); };
 const obs = (caratteristica, valore, extra = {}) => ({caratteristica, ambito: 'apertura desktop', stato: 'presente', valore, evidenze: ['sequenza.json'], ...extra});
@@ -20,4 +25,33 @@ prova('campioni vuoti e identificatori duplicati rifiutati', () => { assert.thro
 prova('assenza senza evidenza non conta come osservata', () => { const x = structuredClone(input); x.riferimenti[1].osservazioni[2].evidenze = []; assert.throws(() => confronta(x), /evidenze/); });
 prova('valori ignoti e righe duplicate richiedono correzione', () => { const x = structuredClone(input); x.riferimenti[0].osservazioni[0].valore = null; assert.throws(() => confronta(x), /ignoto/); x.riferimenti[0].osservazioni = [obs('x', 1), obs('x', 2)]; assert.throws(() => confronta(x), /duplicata/); });
 prova('parametri ignoti annidati non diventano caratteristiche identiche', () => { const x = structuredClone(input); x.riferimenti[0].osservazioni[0].valore = {durata: 100, curva: null}; assert.throws(() => confronta(x), /ignoto/); });
+prova('il controllo del worker elenca tutti gli errori insieme, con il posto', () => {
+  const x = structuredClone(input); x.riferimenti[0].osservazioni[0].valore = {durata: 100, curva: null}; x.riferimenti[1].osservazioni[2].evidenze = [];
+  const {errori} = controllaOsservazioni(x);
+  assert.equal(errori.length, 2); assert.match(errori[0], /^A · «comune» \(apertura desktop\).*curva senza valore.*non_misurati/); assert.match(errori[1], /^B · «unica».*evidenze/);
+});
+prova('i parametri non misurati stanno in non_misurati, la prosa in descrizione', () => {
+  const ok = {id: 'A', osservazioni: [obs('apertura', {durata_ms: 320}, {non_misurati: ['curva'], descrizione: 'il pannello sale dal basso e la lista entra dopo, una riga alla volta'})]};
+  assert.deepEqual(controllaOsservazioni(ok), {errori: [], avvisi: []});
+  const doppio = structuredClone(ok); doppio.osservazioni[0].valore.curva = 'ease-out'; assert.match(controllaOsservazioni(doppio).errori[0], /curva sia misurato sia in «non_misurati»/);
+  const rotto = structuredClone(ok); rotto.osservazioni[0].non_misurati = 'curva'; assert.match(controllaOsservazioni(rotto).errori[0], /elenco di nomi/);
+});
+prova('assenze travestite da valore e prosa nel valore: avvisi', () => {
+  const x = {id: 'A', osservazioni: [obs('suono', 'nessuno'), obs('video', false), obs('menu', {tipo: 'il menu si apre dal lato e copre metà della pagina con un velo scuro'})]};
+  const {errori, avvisi} = controllaOsservazioni(x);
+  assert.equal(errori.length, 0); assert.equal(avvisi.length, 3); assert.match(avvisi[0], /sembra un'assenza/); assert.match(avvisi[2], /prosa nel valore/);
+});
+prova('formati ammessi: elenco, riferimento singolo, oggetto con riferimenti', () => {
+  for (const f of [input.riferimenti, input.riferimenti[0], input]) assert.equal(controllaOsservazioni(f).errori.length, 0);
+  assert.match(controllaOsservazioni({}).errori[0], /non vuoti/);
+});
+prova('riga di comando --controlla: 2 con errori, 1 con avvisi, 0 pulito', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'vibe-osservazioni-')), script = join(dirname(fileURLToPath(import.meta.url)), 'confronta-riferimenti.mjs');
+  const corri = (...a) => spawnSync(process.execPath, [script, ...a], {encoding: 'utf8'});
+  const scrivi = (nome, v) => { writeFileSync(join(dir, nome), JSON.stringify(v)); return join(dir, nome); };
+  assert.equal(corri('--controlla', scrivi('ok.json', input.riferimenti[0])).status, 0);
+  assert.equal(corri('--controlla', scrivi('avviso.json', {id: 'A', osservazioni: [obs('suono', 'none')]})).status, 1);
+  const k = corri('--controlla', scrivi('ko.json', {id: 'A', osservazioni: [obs('x', null)]})); assert.equal(k.status, 2); assert.match(k.stdout, /ERRORE .*non_misurati/);
+  assert.equal(corri('--controlla').status, 2);
+});
 console.log(`${n} prove del confronto passate`);

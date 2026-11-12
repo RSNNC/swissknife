@@ -68,6 +68,20 @@ export async function avvia(motore = 'chromium', {px = 16, finestra = false, arg
   }
   return pw.chromium.launch({headless: !finestra, ...(process.env.CFT ? {executablePath: process.env.CFT} : {}), args: [...(finestra ? ['--ozone-platform=wayland'] : []), ...args]});
 }
+// Un browser che si rinnova ogni «ogni» pagine (riciclo nella configurazione del progetto, 50 se non è scritto): in una
+// matrice lunga lo stesso Firefox senza finestra è arrivato a 5,3 GB in quattro minuti (10/11/2026), mentre Chromium e
+// WebKit restavano a qualche centinaio di MB. Si rinnova soltanto fra un contesto e l'altro, mai con pagine aperte.
+export function riciclabile(motore, opzioni = {}, ogni = 50) {
+  let b = null, pagine = 0, rinnovi = 0;
+  return {
+    async browser() { if (!b) { b = await avvia(motore, opzioni); pagine = 0; } return b; },
+    conta() { pagine++; },
+    async fineContesto() { if (b && pagine >= ogni) { await b.close().catch(() => {}); b = null; rinnovi++; } },
+    async chiudi() { if (b) await b.close().catch(() => {}); b = null; },
+    get rinnovi() { return rinnovi; },
+  };
+}
+
 // ---------- Testo grande e zoom: una definizione sola ----------
 // La usano esame-impaginazione.mjs e passo.mjs, così «200%» vuol dire la stessa cosa nelle prove del progetto e nelle
 // visite dei riferimenti. Carattere: il carattere predefinito del browser (16 px al 100%; il monospazio 13 px al 100%).
@@ -108,8 +122,13 @@ export const assesta = p => p.evaluate(() => document.fonts.ready.then(() => new
 export const cartella = (c, nome) => { const d = `${c.cartella}/${nome}`; mkdirSync(d, {recursive: true}); return d; };
 
 // ---------- L'esame dell'impaginazione (gira nella pagina: niente riferimenti fuori dalla funzione) ----------
-export const ETICHETTE = {fuori: 'FUORI', tagliati: 'TAGLIATO', sotto: 'TAGLIATO SOTTO', spezzate: 'SPEZZATA', insieme: 'A CAPO NEL MEZZO', esce: 'ESCE', sopra: 'SOPRA', tasti: 'TASTI SOPRA', parola: 'UNA PAROLA PER RIGA'};
-export function esame({escludi = '', zone = ''} = {}) {
+export const ETICHETTE = {fuori: 'FUORI', tagliati: 'TAGLIATO', sotto: 'TAGLIATO SOTTO', spezzate: 'SPEZZATA', insieme: 'A CAPO NEL MEZZO', esce: 'ESCE', sopra: 'SOPRA', tasti: 'TASTI SOPRA', parola: 'UNA PAROLA PER RIGA', stretti: 'STRETTO', composizione: 'COMPOSIZIONE'};
+// STRETTO: un testo che va a capo in un contenitore più stretto di circa 12 caratteri del suo carattere (un menu di 60 px
+// con le parole spezzate una o due lettere per riga non trabocca e non taglia: nessun altro controllo lo vede).
+// minimoCaratteri si cambia con «strettoCaratteri» nella configurazione del progetto.
+// COMPOSIZIONE: solo le decisioni dichiarate dal progetto in «composizione» (nessuna soglia di serie): da una certa
+// larghezza della finestra, la larghezza minima di un contenitore e quanto in basso può stare la prima azione.
+export function esame({escludi = '', zone = '', minimoCaratteri = 12, composizione = []} = {}) {
   const vis = el => { for (let e = el; e && e !== document.documentElement; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < .05) return false; } return !el.closest('[hidden], [data-uscita], [inert], details:not([open]) > :not(summary), dialog:not([open])'); };
   // Ciò che è piccolo o fuori apposta (configurabile): il nascosto per i lettori, le icone, il codice, [data-qa-salta]
   const ESCLUSI = ['.sr-only', '.visually-hidden', '.nascosto', '[aria-hidden="true"]', 'script', 'style', 'svg', 'code', 'pre', '[data-qa-salta]', escludi].filter(Boolean).join(', ');
@@ -123,7 +142,16 @@ export function esame({escludi = '', zone = ''} = {}) {
   const fisso = el => { for (let p = el; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p).position; if (s === 'fixed' || s === 'sticky') return p; } return null; };
   const W = innerWidth, sy = scrollY;
   const R = q => ({l: q.left, r: q.right, t: q.top + sy, b: q.bottom + sy, w: q.width, h: q.height});
-  const d = {lato: '', fuori: [], tagliati: [], sotto: [], spezzate: [], insieme: [], esce: [], sopra: [], tasti: [], parola: []};
+  const d = {lato: '', fuori: [], tagliati: [], sotto: [], spezzate: [], insieme: [], esce: [], sopra: [], tasti: [], parola: [], stretti: [], composizione: []};
+  for (const k of composizione || []) {
+    if (innerWidth < (k.daLarghezza || 0)) continue;
+    if (k.contenuto && k.larghezzaMinima) { const el = document.querySelector(k.contenuto); const w = el ? Math.round(el.getBoundingClientRect().width) : null; if (w === null) d.composizione.push(`${k.contenuto} non c'è`); else if (w < k.larghezzaMinima) d.composizione.push(`${k.contenuto} largo ${w}px su ${innerWidth}: il progetto ha deciso almeno ${k.larghezzaMinima}px da ${k.daLarghezza || 0}px`); }
+    if (k.primaAzione && k.entro) { const el = document.querySelector(k.primaAzione); const y = el ? Math.round(el.getBoundingClientRect().top + scrollY) : null; if (y === null) d.composizione.push(`${k.primaAzione} non c'è`); else if (y > k.entro) d.composizione.push(`${k.primaAzione} comincia a ${y}px: il progetto ha deciso entro ${k.entro}px da ${k.daLarghezza || 0}px`); }
+  }
+  const tela = document.createElement('canvas').getContext('2d'), larghezzaMedia = new Map();
+  const mediaCarattere = s => { const f = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if (!larghezzaMedia.has(f)) { tela.font = f; larghezzaMedia.set(f, tela.measureText('abcdefghijklmnopqrstuvwxyz').width / 26); } return larghezzaMedia.get(f); };
+  const blocco = el => { let b = el; while (b && b.parentElement && getComputedStyle(b).display === 'inline') b = b.parentElement; return b; };
+  const strettiVisti = new Set();
   // Ciò che si legge come una cosa sola (italiano e inglese): l'orario dalle–alle, un numero con la sua unità, il giorno
   // con il mese, l'ora con la parola prima, la percentuale, la parola corta con il trattino. Fra i pezzi: spazi, spazi
   // che non si spezzano e l'unione invisibile (U+2060).
@@ -147,6 +175,12 @@ export function esame({escludi = '', zone = ''} = {}) {
     const lh = parseFloat(getComputedStyle(el).lineHeight);
     for (const q0 of r.getClientRects()) { let q = q0.width > 1 && q0.height > 1 && visibile(el, q0); if (q && lh < q.height) { const k = (q.height - lh) / 2; q = {...q, top: q.top + k, bottom: q.bottom - k, height: lh}; } if (q) testi.push({el, q: R(q), t: n.textContent.trim().slice(0, 24), zona: el.closest(ZONE), fisso: fisso(el)}); }
     const parole = n.textContent.trim().split(/\s+/).length;
+    const b = blocco(el);
+    if (b && !strettiVisti.has(b) && getComputedStyle(b).writingMode.startsWith('horizontal')) {
+      const righeTesto = new Set([...r.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top / 4))).size;
+      const sb = getComputedStyle(b), largo = b.clientWidth - parseFloat(sb.paddingLeft) - parseFloat(sb.paddingRight), media = mediaCarattere(getComputedStyle(el));
+      if (righeTesto > 1 && largo > 0 && media > 0 && largo < minimoCaratteri * media) { strettiVisti.add(b); d.stretti.push(`${nome(b)} «${corto(b)}» largo ${Math.round(largo)}px, circa ${Math.floor(largo / media)} caratteri, su ${righeTesto} righe`); }
+    }
     if (parole >= 6) { const righe = new Set([...r.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top / 4))).size; if (righe >= parole * .8) d.parola.push(`${nome(el)} «${n.textContent.trim().slice(0, 32)}» (${parole} parole, ${righe} righe)`); }
     const sill = getComputedStyle(el).hyphens === 'auto';
     for (const m of n.textContent.matchAll(/[\p{L}\p{N}’']{2,}/gu)) {

@@ -49,8 +49,17 @@ I subagenti lavorano direttamente senza creare altri agenti.
 
 Dimensiona l’incarico per un artefatto verificabile e le sue dipendenze, non per un timer: per esempio una scheda
 completa o un gruppo coerente di scene. Passa solo regole, fonti e prove pertinenti, con accesso agli originali.
-Il brief e l’avanzamento locale esplicito indicano artefatto disponibile, lacune e prossimo passo, così un’attività
-può riprendere senza ricostruire tutto dai transcript. Non introdurre memoria o passaggi automatici globali.
+Un incarico grande si divide in unità, ciascuna con un punto fermo su disco: un worker bloccato costa un'unità,
+non un pomeriggio.
+
+- **Il brief sta su disco prima del lancio**, in `incarichi/<attività>.md` nel progetto; il prompt del worker
+  rimanda a quel file. Chi riprende il lavoro non deve ripescarlo dal transcript.
+- **Il worker tiene `progresso.md` nella sua area** e lo aggiorna a ogni unità finita: fatto, in corso, prossimo
+  passo, ultimo comando, problemi aperti. I risultati di una revisione (difetti, giudizi, copertura) si scrivono
+  su file mentre si trovano, non solo nella risposta finale: un worker che cade non deve portarli con sé.
+- **Chi subentra** parte da brief e `progresso.md`, poi verifica sui file prodotti, senza rifare ciò che è valido.
+
+Sono file espliciti dell'incarico, non una memoria o un passaggio automatico globale.
 
 Ogni incarico contiene: ID dell'attività, scopo, regole del progetto, percorso della skill, fonti già raccolte,
 prove originali pertinenti, percorsi dei risultati, file di cui il worker è responsabile e condizioni di
@@ -75,9 +84,38 @@ Monitor), una riga per evento:
 node <skill>/scripts/sorveglia.mjs --claude      # oppure --codex, oppure --cartella=<transcript dei worker>
 ```
 
-Segnala risorse oltre i limiti, posti abbandonati e worker che non scrivono da 10 minuti senza aver finito. Per un
-worker fermo chiedi all'utente di guardare il terminale (può esserci una richiesta di permesso) oppure scrivigli.
-Dopo un crash dell'host: `node <skill>/scripts/passo.mjs pulisci`, poi rilancia solo il lavoro non finito.
+Segnala risorse oltre i limiti, posti abbandonati e worker che non scrivono da 10 minuti senza aver finito, dicendo
+se l'ultima voce è un comando senza risultato (forse una richiesta di permesso) o una richiesta all'API senza
+risposta. Per un worker fermo chiedi all'utente di guardare il terminale oppure scrivigli. Una `PAUSA DEL SISTEMA`
+(macchina o container sospesi) si segnala una volta e azzera i tempi di fermo; i worker `DA RILANCIARE` erano su
+una richiesta all'API quando il sistema si è fermato: rilanciali dal loro `progresso.md`. Per lavori lunghi chiedi
+all'utente di tenere la macchina sveglia. Dopo un crash dell'host: `node <skill>/scripts/passo.mjs pulisci`, poi
+rilancia solo il lavoro non finito.
+
+Più worker sullo stesso catalogo lavorano su aree separate (cartelle e file propri, per esempio una parte di dati
+e una di stile per area) che il catalogo scopre per convenzione, così nessuno tocca il nucleo per registrare le
+sue pagine. Il server locale lo avvia una volta chi coordina e ne passa l'indirizzo negli incarichi.
+
+### Capacità della macchina e lavori lunghi
+
+Prima di visite in parallelo o di matrici di prove misura la macchina una volta per sessione:
+`node <skill>/scripts/capacita.mjs --misura` scrive `metodo-capacita.json` con processori, memoria, limite dei
+processi e costo reale di un browser per motore, e indica quanti browser per motore reggono insieme. Il numero
+dei worker o dei lavori paralleli viene da lì, non da una stima: uno solo lascia ferma la macchina, troppi la fanno
+cadere. Le matrici lunghe le esegue `coda.mjs` (`prove.md`), una coda sola che ammette un lavoro alla volta secondo
+le risorse correnti: worker che controllano e poi lanciano ciascuno per conto suo si contendono la stessa risorsa.
+
+### Stato del lavoro e consumi
+
+`STATO.md` nel progetto ha una riga per fase di `metodo.md` (fatta, in corso, da fare) e, per ogni attività, worker,
+inizio e fine, durata, comandi e token misurati, esito e prossimo passo. Riporta anche il tempo perso con il motivo
+(un worker bloccato, una correzione rifatta, una sospensione) e la stima di ciò che resta, con il modo in cui è
+stata calcolata. Durata, comandi e token vengono da `modello-effettivo.mjs`; i tempi delle matrici da `coda.mjs`.
+Aggiornalo dopo ogni attività e mostralo all'utente ai traguardi: attività finita, decisione presa o da prendere,
+problema trovato, con che cosa hanno comprato tempo e token. Non mandare un messaggio a ogni giro della
+sorveglianza. Prima di un lavoro lungo dichiara il piano (quanti casi, quanti in parallelo, stima del tempo);
+dopo, il tempo misurato. Una stima molto lontana dal misurato si spiega e si ripianifica il modo di lavorare,
+senza ridurre la copertura.
 
 Misure, intersezioni e controlli ripetibili restano agli script. I modelli interpretano i dati, guidano le
 visite e prendono decisioni. Non ridurre le 21 dimensioni, le peculiarità, gli effetti, gli stati o tutti i
@@ -97,7 +135,7 @@ python3 <skill>/scripts/instradamento.py --runtime claude --activity escalation 
 Conserva nei risultati del progetto attività, ruolo, modello configurato/richiesto, ID del worker se disponibile,
 strumenti usati, prove, esito e lacune. Il modello effettivo viene dai metadati dell'host:
 `node <skill>/scripts/modello-effettivo.mjs <transcript o cartella dei worker>` legge il modello che ha risposto
-(Claude Code: le risposte dell'API nei transcript dei subagenti; Codex: i turni dei rollout). Se i metadati non ci
-sono scrivi «non verificabile», senza usare l'autodichiarazione del modello come prova. Nessuna telemetria
-o registrazione globale. Questi profili sono una scelta iniziale: i test di routing non dimostrano parità
+(Claude Code: le risposte dell'API nei transcript dei subagenti; Codex: i turni dei rollout) e i consumi di ogni
+worker per `STATO.md`. Se i metadati non ci sono scrivi «non verificabile», senza usare l'autodichiarazione
+del modello come prova. Nessuna telemetria o registrazione globale. Questi profili sono una scelta iniziale: i test di routing non dimostrano parità
 qualitativa o risparmio sul progetto; quelli richiedono confronti sui risultati e consumi reali.

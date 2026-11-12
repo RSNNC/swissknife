@@ -2,7 +2,7 @@
 // l'esame dell'impaginazione più le cose ferme a metà della loro entrata, gli errori della pagina e una foto ciascuna.
 // Uso (dalla cartella del progetto, con metodo.config.mjs):
 //   node scripts/dispositivi-qa.mjs [chromium|firefox|webkit] [parte del nome della pagina] [parte del nome del dispositivo]
-import {config, url, filtra, avvia, tocco, pagina, cartella, esame, fermi, ETICHETTE, assesta} from './lib/comune.mjs';
+import {config, url, filtra, riciclabile, tocco, pagina, cartella, esame, fermi, ETICHETTE, assesta} from './lib/comune.mjs';
 import {DISPOSITIVI} from './dispositivi.mjs';
 import {writeFileSync} from 'node:fs';
 const c = await config();
@@ -16,15 +16,15 @@ const salva = () => writeFileSync(`${out}/risultati.json`, JSON.stringify({motor
   generato: new Date().toISOString(), completo: risultati.every(r => r.stato !== 'non_eseguito'),
   dispositivi: DISPOSITIVI, risultati}, null, 2));
 salva();
-const b = await avvia(motore);
+const b = riciclabile(motore, {}, c.riciclo ?? 50);
 let difetti = 0, casi = 0;
 for (const d of DISPOSITIVI.filter(x => !filtroDisp || x.nome.toLowerCase().includes(filtroDisp.toLowerCase()))) {
-  const ctx = await b.newContext({viewport: {width: d.w, height: d.h}, locale: c.lingua, ...tocco(motore, d.w < 900)});
+  const ctx = await (await b.browser()).newContext({viewport: {width: d.w, height: d.h}, locale: c.lingua, ...tocco(motore, d.w < 900)});
   for (const pg of filtra(c.pagine, filtro)) {
-    const err = []; const p = pagina(await ctx.newPage(), err); casi++;
+    const err = []; const p = pagina(await ctx.newPage(), err); casi++; b.conta();
     try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await p.waitForTimeout(300); await assesta(p); }
     catch (e) { err.push(e.message.split('\n')[0]); }
-    const r = await p.evaluate(esame, {escludi: c.escludi, zone: c.zone}).catch(e => ({errore: e.message}));
+    const r = await p.evaluate(esame, {escludi: c.escludi, zone: c.zone, minimoCaratteri: c.strettoCaratteri, composizione: c.composizione}).catch(e => ({errore: e.message}));
     await p.screenshot({path: `${out}/${pg.nome.replace(/[^\w-]/g, '_')}-${d.w}x${d.h}.png`}).catch(() => {});
     const f = await p.evaluate(fermi).catch(() => []);
     const righe = [...err.map(x => 'ERRORE ' + x), ...(r.errore ? ['ERRORE ESAME ' + r.errore] : []), ...(r.lato ? ['SCORRE DI LATO ' + r.lato] : []),
@@ -37,7 +37,8 @@ for (const d of DISPOSITIVI.filter(x => !filtroDisp || x.nome.toLowerCase().incl
     await p.close();
   }
   await ctx.close();
+  await b.fineContesto();
 }
-await b.close();
+await b.chiudi();
 console.log(difetti ? `\n${difetti} cose da guardare su ${casi} casi (foto in ${out}). Sono simulazioni, non telefoni veri.` : `\n${casi} casi puliti (foto in ${out}). Sono simulazioni, non telefoni veri.`);
 process.exitCode = difetti ? 1 : 0;

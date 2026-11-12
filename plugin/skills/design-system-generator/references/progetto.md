@@ -19,6 +19,7 @@ Scrivi una scheda con queste parti:
 | **Perché lo fa** | Quale bisogno e quale obiettivo del progetto motivano ciascuna funzione? Perché quel meccanismo? | Decisioni, ricerca, richieste o ipotesi dichiarate; niente intenzioni inventate |
 | Persone e contesti | Chi scopre, usa, amministra, paga o controlla? Con quale competenza, frequenza, attenzione e dispositivo? | Livelli d'uso e lacune; età e mestieri solo se noti |
 | Superfici | Quale lavoro fanno sito, app, backoffice, documenti e messaggi, se presenti? Come si passa fra loro? | Mappa dei canali e dei compiti, con stato di implementazione e contratto di identità/adattamento, senza ridurli alla home |
+| Piattaforme e motori | Su quali motori di rendering e piattaforme gira davvero ogni superficie (browser, WebView di sistema, app desktop o mobile)? | Elenco per superficie con fonte: decide l'ordine delle prove e la priorità della revisione (`prove.md`) |
 | Regole e conseguenze | Cosa si salva, invia, modifica o elimina? Cosa è reversibile? Quali permessi, attese, errori e recuperi esistono? | Contratti e comportamenti osservabili |
 | Esito utile | Come si capisce che il compito è riuscito? Che cosa sarebbe un fallimento per questa persona? | Segnali e misure di prodotto, non voti all'estetica |
 | Vincoli e confini | Cosa è deciso, obbligatorio, non disponibile o escluso? | Vincoli tecnici, editoriali, di marchio, accessibilità e dominio con fonte |

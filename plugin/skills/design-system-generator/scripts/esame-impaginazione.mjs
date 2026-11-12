@@ -1,7 +1,8 @@
 // L'esame dell'impaginazione: ogni pagina del progetto a più misure, con il testo ingrandito e con lo zoom, in un motore.
 // Cerca in tutta la pagina: la pagina che scorre di lato, testi fuori dallo schermo, tagliati (di lato o sotto), parole
 // spezzate a metà, cose che devono stare intere e vanno a capo nel mezzo, testi che escono dalla loro scheda, testi o
-// tasti uno sopra l'altro, frasi ridotte a una parola per riga.
+// tasti uno sopra l'altro, frasi ridotte a una parola per riga, testi che vanno a capo in contenitori più stretti di
+// circa 12 caratteri (STRETTO).
 // Modi: normale (testo al 100%) · carattere (il carattere del browser al 125, 150, 200%) · zoom (la pagina ingrandita
 // al 125, 150, 200%: lo schermo ha meno px CSS) · sistema (il testo del telefono, che la pagina segue con
 // <meta name="text-scale" content="scale">: serve Chrome 146+, CFT=percorso di Chrome for Testing) · tutti.
@@ -9,7 +10,7 @@
 // La foto «pagina intera» di Playwright rimette il carattere a 16 px: le foto sono schermata per schermata.
 // Uso (dalla cartella del progetto, con metodo.config.mjs):
 //   node scripts/esame-impaginazione.mjs [chromium|firefox|webkit] [normale|carattere|zoom|sistema|tutti] [parte del nome della pagina] [misure 360x760,...]
-import {config, url, filtra, avvia, tocco, pagina, cartella, esame, ETICHETTE, assesta, PERCENTUALI_TESTO, fontiCarattere, vistaZoom} from './lib/comune.mjs';
+import {config, url, filtra, riciclabile, tocco, pagina, cartella, esame, ETICHETTE, assesta, PERCENTUALI_TESTO, fontiCarattere, vistaZoom} from './lib/comune.mjs';
 const c = await config();
 const [motore = 'chromium', modo = 'tutti', filtro = '', misureArg = ''] = process.argv.slice(2);
 const ff = motore === 'firefox', wk = motore === 'webkit';
@@ -28,18 +29,18 @@ if (!PAGINE.length) { console.log('Nessuna pagina: controlla «pagine» in metod
 let difetti = 0; const conto = {}; const browser = {};
 for (const caso of CASI) {
   const chiave = ff ? caso.px : 0;
-  browser[chiave] ??= await avvia(motore, {px: caso.px});
+  browser[chiave] ??= riciclabile(motore, {px: caso.px}, c.riciclo ?? 50);
   for (const [w0, h0] of MISURE) {
     const [w, h] = caso.tipo === 'zoom' ? vistaZoom(w0, h0, caso.percento) : [w0, h0];
-    const ctx = await browser[chiave].newContext({viewport: {width: w, height: h}, locale: c.lingua, reducedMotion: 'reduce', ...(ff ? {} : {hasTouch: w0 < 900})});
+    const ctx = await (await browser[chiave].browser()).newContext({viewport: {width: w, height: h}, locale: c.lingua, reducedMotion: 'reduce', ...(ff ? {} : {hasTouch: w0 < 900})});
     const coda = [...PAGINE];
     const lavora = async () => { for (let pg; (pg = coda.shift());) {
-      const err = []; const p = pagina(await ctx.newPage(), err);
+      const err = []; const p = pagina(await ctx.newPage(), err); browser[chiave].conta();
       if (!ff && !wk && caso.tipo === 'carattere') { const s = await ctx.newCDPSession(p); await s.send('Page.setFontSizes', {fontSizes: fontiCarattere(caso.percento)}); }
       if (caso.tipo === 'sistema') { const s = await ctx.newCDPSession(p); await s.send('Emulation.setEmulatedOSTextScale', {scale: caso.k}); }
       try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await assesta(p); }
       catch (e) { err.push(e.message.split('\n')[0]); }
-      const r = await p.evaluate(esame, {escludi: c.escludi, zone: c.zone}).catch(e => ({errore: e.message}));
+      const r = await p.evaluate(esame, {escludi: c.escludi, zone: c.zone, minimoCaratteri: c.strettoCaratteri, composizione: c.composizione}).catch(e => ({errore: e.message}));
       await p.screenshot({path: `${out}/${pg.nome.replace(/[^\w-]/g, '_')}-${w0}x${h0}-${caso.tipo}${caso.tipo === 'zoom' ? caso.z * 100 : caso.tipo === 'sistema' ? caso.k * 100 : caso.px}.png`}).catch(() => {});
       const righe = [...err.map(x => 'ERRORE ' + x), ...(r.errore ? ['ERRORE ESAME ' + r.errore] : []), ...(r.lato ? ['SCORRE DI LATO ' + r.lato] : [])];
       // Chrome arrotonda la scala del sistema a pochi gradini (125% → circa 131%)
@@ -52,9 +53,10 @@ for (const caso of CASI) {
     } };
     await Promise.all([lavora(), lavora(), lavora(), lavora()]);
     await ctx.close();
+    await browser[chiave].fineContesto();
   }
 }
-for (const b of Object.values(browser)) await b.close();
+for (const b of Object.values(browser)) await b.chiudi();
 console.log(`\n${Object.entries(conto).map(([k, v]) => `${k}: ${v}`).join(' · ')}`);
 console.log(difetti ? `${difetti} cose da guardare (foto in ${out})` : `Tutto pulito (foto in ${out})`);
 process.exitCode = difetti ? 1 : 0;

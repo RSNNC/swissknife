@@ -46,7 +46,10 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   Le visite usano prima Chrome MCP o un browser interattivo equivalente; `passo.mjs` dà posti con
   segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione
   proprietaria finisce. Le regole per worker in parallelo sono in `references/browser.md` ed
-  `esecuzione.md`; il coordinatore ha `sorveglia.mjs` e `modello-effettivo.mjs`.
+  `esecuzione.md`; il coordinatore ha `sorveglia.mjs`, `modello-effettivo.mjs`, `capacita.mjs` e `coda.mjs`.
+  La direzione parte da un criterio di ambizione positivo, tratta i requisiti funzionali come ripieghi e
+  passa da un percorso rivisto e mostrato all'utente prima di estendersi (`references/direzione.md`,
+  `controlla-direzione.mjs`); `contrasto-qa.mjs` misura il contrasto del testo reso.
   **Ottimizzazione del processo (decisione del 10/11/2026):** preservare qualità e copertura eliminando
   acquisizioni, riletture e verifiche duplicate; niente tetti di tempo o token. Incarichi per risultati
   coerenti, revisione visiva anticipata e regressioni per dipendenze, con ampliamento se l'impatto è ignoto.
