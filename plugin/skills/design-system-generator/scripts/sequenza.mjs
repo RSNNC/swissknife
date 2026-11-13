@@ -9,6 +9,8 @@
 //   --nome arrivo                     il nome della sequenza nei file
 //   --pagina index.html               la pagina da aprire quando si passa una cartella
 //   --tema light|dark   --ridotto (con «riduci movimento»)   --senza-video
+//   --consenso                        prima di registrare chiude l'avviso dei cookie in una visita a parte, così non
+//                                     copre il primo schermo e non blocca lo scorrimento (siti di altri)
 // Una cartella si serve da sé su una porta locale. I tempi sono quelli della macchina: ogni fotogramma porta l'istante
 // chiesto e quello in cui è stato scattato davvero. In un browser senza finestra audio e video possono correre più del
 // tempo reale: se succede lo strumento lo dice (OROLOGIO) e i tempi letti da quei media non valgono.
@@ -16,9 +18,9 @@ import http from 'node:http';
 import {createReadStream, existsSync, mkdirSync, renameSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {extname, join, resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {avvia} from './lib/comune.mjs';
+import {avvia, chiudiConsenso} from './lib/comune.mjs';
 
-const BANDIERE = ['senza-video', 'ridotto'], opz = {}, posizionali = [];
+const BANDIERE = ['senza-video', 'ridotto', 'consenso'], opz = {}, posizionali = [];
 for (let i = 2; i < process.argv.length; i++) {
   const a = process.argv[i];
   if (!a.startsWith('--')) { posizionali.push(a); continue; }
@@ -75,8 +77,17 @@ const foglio = await b.newPage({deviceScaleFactor: 1});
 let difetti = 0; const fatte = [];
 for (const [w, h] of MISURE) {
   const telefono = w < 900, base = `${nome}-${w}x${h}`, errori = [];
-  const ctx = await b.newContext({viewport: {width: w, height: h}, deviceScaleFactor: 1, locale: 'it-IT', colorScheme: opz.tema === 'dark' ? 'dark' : 'light',
-    reducedMotion: opz.ridotto ? 'reduce' : 'no-preference', ...(telefono ? {isMobile: true, hasTouch: true} : {}),
+  const vista = {viewport: {width: w, height: h}, deviceScaleFactor: 1, locale: 'it-IT', colorScheme: opz.tema === 'dark' ? 'dark' : 'light',
+    reducedMotion: opz.ridotto ? 'reduce' : 'no-preference', ...(telefono ? {isMobile: true, hasTouch: true} : {})};
+  // l'avviso dei cookie si chiude in una visita a parte, senza video; la scelta passa alla registrazione con i dati salvati
+  let consenso = null, memoria;
+  if (opz.consenso) {
+    const prima = await b.newContext(vista), q = await prima.newPage();
+    try { await q.goto(indirizzo, {waitUntil: 'load'}); await sleep(attesa); consenso = await chiudiConsenso(q); memoria = await prima.storageState(); }
+    catch (e) { errori.push(`consenso: ${e.message.split('\n')[0]}`); }
+    await prima.close();
+  }
+  const ctx = await b.newContext({...vista, ...(memoria ? {storageState: memoria} : {}),
     ...(opz['senza-video'] ? {} : {recordVideo: {dir: uscita, size: {width: w, height: h}}})});
   const p = await ctx.newPage();
   p.on('pageerror', e => errori.push(String(e).split('\n')[0]));
@@ -87,10 +98,11 @@ for (const [w, h] of MISURE) {
     else {
       await p.goto(indirizzo, {waitUntil: 'load'}); await sleep(attesa);
       if (gesto === 'scorri') {
-        // scorrimento a velocità costante dall'inizio alla fine della pagina, per tutta la durata della sequenza
+        // scorrimento a velocità costante dall'inizio alla fine della pagina, per tutta la durata della sequenza; «instant»
+        // perché con scroll-behavior: smooth nella pagina le chiamate a ogni fotogramma si annullano e la pagina non si muove
         t0 = Date.now();
         await p.evaluate(ms => { const d = document.documentElement.scrollHeight - innerHeight, s = performance.now();
-          const passo = () => { const q = Math.min(1, (performance.now() - s) / ms); scrollTo(0, d * q); if (q < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }, Math.max(ISTANTI.at(-1) * 1000, 1));
+          const passo = () => { const q = Math.min(1, (performance.now() - s) / ms); scrollTo({top: d * q, behavior: 'instant'}); if (q < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }, Math.max(ISTANTI.at(-1) * 1000, 1));
       } else {
         const selettore = gesto.slice(gesto.indexOf(':') + 1);
         if (gesto.startsWith('premi:')) await p.click(selettore, {timeout: 5000}); else await p.hover(selettore, {timeout: 5000});
@@ -138,10 +150,11 @@ for (const [w, h] of MISURE) {
   }
   if (fotogrammi.length < ISTANTI.length && !errori.length) errori.push('mancano fotogrammi');
   difetti += errori.length;
-  writeFileSync(join(uscita, `${base}.json`), JSON.stringify({pagina: indirizzo, misura: `${w}x${h}`, sequenza: nome, gesto: gesto || null, ridotto: !!opz.ridotto,
+  writeFileSync(join(uscita, `${base}.json`), JSON.stringify({pagina: indirizzo, misura: `${w}x${h}`, sequenza: nome, gesto: gesto || null, ridotto: !!opz.ridotto, ...(opz.consenso ? {consenso} : {}),
     istanti: ISTANTI, fotogrammi, foglio: fileFoglio, video: fileVideo, orologio, errori, misurato: new Date().toISOString()}, null, 1));
   fatte.push(base);
   console.log(`SEQUENZA ${nome} ${w}×${h}: ${fotogrammi.length} fotogrammi${fileFoglio ? ` · foglio ${fileFoglio}` : ''}${fileVideo ? ` · video ${fileVideo}` : ''}`);
+  if (opz.consenso) console.log(consenso ? `  avviso dei cookie chiuso prima di registrare: «${consenso}»` : '  nessun avviso dei cookie trovato da chiudere');
   if (orologio.pagina !== null && Math.abs(orologio.pagina - 1) > 0.15) console.log(`  ⚠ OROLOGIO: il tempo della pagina avanza ${virgola(orologio.pagina)}× rispetto a quello vero`);
   for (const m of orologio.media) if (Math.abs(m.rapporto - 1) > 0.25) console.log(`  ⚠ OROLOGIO: un audio o un video avanza ${virgola(m.rapporto)}× rispetto al tempo vero: i tempi letti da lì non valgono`);
   for (const e of errori) console.log(`  ERRORE ${e}`);

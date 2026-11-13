@@ -23,7 +23,7 @@ try {
   writeFileSync(join(sito, 'index.html'), `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prova</title><style>
 @keyframes cambia { 0%, 40% { background: rgb(255, 0, 0); } 60%, 100% { background: rgb(0, 128, 0); } }
 html { animation: cambia 2s linear forwards; } html.blu { animation: none; background: rgb(0, 0, 255); }
-body { margin: 0; height: 900px; } button { position: fixed; left: 8px; top: 8px; }</style>
+html { scroll-behavior: smooth; } body { margin: 0; height: 900px; } button { position: fixed; left: 8px; top: 8px; }</style>
 <body><button id="b" onclick="document.documentElement.className = 'blu'">Cambia</button></body></html>`);
   const b = await avvia('chromium'), p = await b.newPage();
   const colore = async file => { await p.goto(pathToFileURL(file).href); return p.evaluate(() => { const i = document.images[0], c = document.createElement('canvas');
@@ -54,7 +54,7 @@ body { margin: 0; height: 900px; } button { position: fixed; left: 8px; top: 8px
 
   const u3 = join(root, 'scorri'), s = lancia(sito, u3, '--misure', '400x300', '--istanti', '0,0.5,1.2', '--gesto', 'scorri', '--attesa', '200', '--senza-video');
   const j3 = leggi(u3, 'scorri-400x300');
-  prova('scorrimento: la pagina scende a velocità costante fino in fondo', () => {
+  prova('scorrimento: la pagina scende a velocità costante fino in fondo, anche con scroll-behavior: smooth', () => {
     assert.equal(s.status, 0, s.stdout + s.stderr);
     const y = j3.fotogrammi.map(f => f.scorrimento); assert.ok(y[0] < y[1] && y[1] < y[2], String(y)); assert.equal(y[2], 600, String(y));
   });
@@ -67,6 +67,22 @@ body { margin: 0; height: 900px; } button { position: fixed; left: 8px; top: 8px
   prova('un gesto sconosciuto e una cartella che non esiste sono rifiutati', () => {
     assert.equal(x.status, 2); assert.match(x.stderr, /Gesto non riconosciuto/);
     const y = lancia(join(root, 'non-c-e'), join(root, 'no')); assert.equal(y.status, 2); assert.match(y.stderr, /Non è un indirizzo né una cartella/);
+  });
+
+  // Un avviso dei cookie nero copre tutto finché non lo si accetta; la scelta resta nei dati salvati del sito.
+  const cookie = join(root, 'cookie'); spawnSync('mkdir', ['-p', cookie]);
+  writeFileSync(join(cookie, 'index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cookie</title>
+<style>html { background: rgb(0, 128, 0); } body { margin: 0; } #a { position: fixed; inset: 0; background: rgb(0, 0, 0); color: #fff; padding: 40px; }</style>
+<body><div id="a"><p>We use cookies to improve this site.</p><button onclick="localStorage.setItem('ok', '1'); this.parentElement.remove()">Accept all cookies</button></div>
+<script>if (localStorage.getItem('ok')) document.getElementById('a').remove();</script></body></html>`);
+  const u5 = join(root, 'con-avviso'), c5 = lancia(cookie, u5, '--misure', '400x300', '--istanti', '0.5', '--senza-video');
+  const u6 = join(root, 'senza-avviso'), c6 = lancia(cookie, u6, '--misure', '400x300', '--istanti', '0.5', '--senza-video', '--consenso', '--attesa', '200');
+  const j6 = leggi(u6, 'arrivo-400x300');
+  const coperto = await colore(join(u5, 'fotogrammi', leggi(u5, 'arrivo-400x300').fotogrammi[0].file)), libero = await colore(join(u6, 'fotogrammi', j6.fotogrammi[0].file));
+  prova('consenso: senza l\'opzione l\'avviso copre la pagina; con l\'opzione è chiuso prima di registrare e lo si dice', () => {
+    assert.equal(c5.status, 0, c5.stdout + c5.stderr); assert.equal(c6.status, 0, c6.stdout + c6.stderr);
+    assert.ok(coperto[1] < 40, String(coperto)); assert.ok(libero[1] > 90 && libero[0] < 70, String(libero));
+    assert.equal(j6.consenso, 'Accept all cookies'); assert.match(c6.stdout, /avviso dei cookie chiuso prima di registrare: «Accept all cookies»/);
   });
 
   // ---------- affianca.mjs: le due foto alla stessa larghezza, e il secondo foglio con le posizioni scambiate ----------
