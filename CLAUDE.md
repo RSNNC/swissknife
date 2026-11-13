@@ -50,6 +50,13 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   La direzione parte da un criterio di ambizione positivo, tratta i requisiti funzionali come ripieghi e
   passa da un percorso rivisto e mostrato all'utente prima di estendersi (`references/direzione.md`,
   `controlla-direzione.mjs`); `contrasto-qa.mjs` misura il contrasto del testo reso.
+  **Visione e priorità (decisione del 13/11/2026):** il risultato privilegia l'estetica e la
+  «performance per watt»: prima il design più bello e vivo possibile, funzionale per UX e UI; poi
+  l'ottimizzazione perché giri così com'è su qualunque dispositivo, anche datato, senza perdere
+  l'effetto. Tutto ciò che la skill produce è vivo, armonioso, pragmatico e mai fine a sé stesso. WCAG
+  non è un obiettivo, una soglia né una motivazione, a nessun livello: non si reintroduce. Il metodo
+  della skill non rispetta ancora questa visione; la revisione è in corso
+  ([dettaglio](docs/DESIGN-SYSTEM-VISIONE.md)).
   **Ottimizzazione del processo (decisione del 10/11/2026):** preservare qualità e copertura eliminando
   acquisizioni, riletture e verifiche duplicate; niente tetti di tempo o token. Incarichi per risultati
   coerenti, revisione visiva anticipata e regressioni per dipendenze, con ampliamento se l'impatto è ignoto.
@@ -94,7 +101,6 @@ vecchio done-gate) stanno in `docs/archive/components-2026-10-13/`, fuori dal pl
 - Il risultato deve essere il migliore per tecnologia, modalità ed efficienza, non «funziona e basta».
 - La prima idea non è necessariamente la migliore: almeno due alternative, smonta la preferita, poi
   conferma con una motivazione.
-- Tutto ciò che ha un'interfaccia è conforme al 100% a WCAG AAA, all'ultima versione, per quanto possibile.
 
 **Spiega prima di costruire**
 - Prima di sviluppare qualunque cosa spiega bene che cosa e perché proprio adesso, e aspetta il via.
@@ -110,8 +116,8 @@ vecchio done-gate) stanno in `docs/archive/components-2026-10-13/`, fuori dal pl
 - Test iterativi end-to-end e «come utente»: far girare davvero, non solo unit test o typecheck, e
   iterare fino al verde.
 - Ogni modifica di interfaccia: test end-to-end funzionali, simulazione dell'utente, test estetici e
-  visivi, test di UX e test WCAG AAA, e vanno visti (con la finestra: video e foto degli stati chiave;
-  dove non si può, foto di tutte le schermate, analizzate). I comandi di avvio dei server per le prove
+  visivi e test di UX, e vanno visti (con la finestra: video e foto degli stati chiave; dove non si
+  può, foto di tutte le schermate, analizzate). I comandi di avvio dei server per le prove
   li esegue l'AI.
 - Un bug si corregge alla causa, valutando gli impatti sull'intera codebase, non nell'ultimo miglio.
 - Il disaccordo dell'utente non è una prova: verifica prima di concedere. Né si concede per difendere

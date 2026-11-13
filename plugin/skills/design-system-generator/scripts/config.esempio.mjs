@@ -75,7 +75,7 @@ export default {
   // composizione: [{daLarghezza: 1024, contenuto: 'main', larghezzaMinima: 900, primaAzione: 'main .azione', entro: 700}],
   //                           // COMPOSIZIONE: solo le decisioni del progetto sulla composizione ai computer
   // riciclo: 50,              // pagine dopo cui gli strumenti rinnovano il browser (la memoria di Firefox cresce)
-  // contrasto: {normale: 7, grande: 4.5},  // contrasto-qa.mjs: i minimi del progetto (senza: WCAG AAA)
+  // contrasto: {normale: 5, grande: 4},  // contrasto-qa.mjs: i minimi che il progetto dichiara (senza: misura e non giudica)
   // temi: ['light', 'dark'],  // contrasto-qa.mjs: le preferenze di colore da provare
   cartella: '/tmp/metodo-qa',  // foto e risultati
 };

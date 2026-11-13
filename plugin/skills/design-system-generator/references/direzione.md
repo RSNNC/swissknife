@@ -31,9 +31,8 @@ perché nessun ripiego è possibile. Frequenza e rarità non sono motivi (`confr
 
 Le fonti di riferimento vanno nella stessa direzione. «Riduci il movimento» vuol dire ridurre o sostituire, non
 togliere (MDN; Apple chiede di non eliminare un'animazione che porta significato ma di sostituirla con
-un'alternativa senza movimento); WCAG 2.3.3 chiede che il movimento non essenziale si possa disattivare, non che
-manchi. Il funzionamento senza JavaScript è il livello di base del miglioramento progressivo, non il tetto
-dell'esperienza: l'espressione si aggiunge sopra.
+un'alternativa senza movimento). Il funzionamento senza JavaScript è il livello di base del miglioramento
+progressivo, non il tetto dell'esperienza: l'espressione si aggiunge sopra.
 
 Anche l'adattamento ha un limite: se l'attenuazione toglie ciò che rendeva la peculiarità tale, dichiaralo come
 esclusione motivata, non come «adattata».

@@ -186,10 +186,12 @@ continue si valutano rispetto a funzione, controllo, preferenze e budget del pro
 **Il contrasto reso** (`contrasto-qa.mjs [motore] [filtro] [misure]`): per ogni testo visibile, schermata per
 schermata, in ogni tema (`temi`, di serie chiaro e scuro), il colore del testo contro i pixel che ha davvero dietro:
 fondi, gradienti, immagini, veli e strati compresi. Si fanno due foto, una con il testo e una con il testo reso
-trasparente; conta la parte peggiore del fondo dietro le lettere (fondo vario dichiarato). I minimi sono quelli del
-progetto (`contrasto: {normale, grande}`), altrimenti WCAG 2.2 AAA (1.4.6): 7:1 e 4,5:1 per il testo grande (18 pt
-= 24 px, o 14 pt ≈ 18,66 px con peso almeno 700). La soglia non si arrotonda: 6,99:1 non raggiunge 7:1. Il colore di un testo con filtri, fusioni o riempimento a gradiente si stima dai pixel e lo
-dice; quando non si legge resta «da guardare». Controllare le coppie di token dichiarate non basta: una coppia
+trasparente; conta la parte peggiore del fondo dietro le lettere (fondo vario dichiarato). Lo strumento non ha una
+soglia sua. Se il progetto dichiara i suoi minimi (`contrasto: {normale, grande}`; «grande» è il testo da 24 px, o da
+18,66 px con peso almeno 700, e senza valore usa quello di «normale») segnala i testi che stanno sotto, e un minimo
+dichiarato non si arrotonda: 6,99:1 non raggiunge 7:1. Se non li dichiara riporta i valori e i più bassi di ogni
+pagina, da guardare a vista, senza giudicare. Il colore di un testo con filtri, fusioni o riempimento a gradiente si
+stima dai pixel e lo dice; quando non si legge resta «da guardare». Controllare le coppie di token dichiarate non basta: una coppia
 non dichiarata, un inserto o uno stato possono scendere a 1:1 senza che nessun controllo dei token lo veda.
 
 **I sorgenti** (`controlla-sorgenti.mjs`): valori solo nel file dei token, caratteri presi dai token, nessun

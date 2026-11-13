@@ -5,7 +5,7 @@ context:
 expected_outcome: |
   Un catalogo HTML vivo costruito con token e componenti del progetto. Copre elementi, composizioni, persone,
   stati, tipografia, colori, icone, contenuti, interazioni, movimento, provenienza e prove, oppure motiva la non
-  applicabilità. Rispetta i vincoli della fixture (caratteri, vetro traslucido, WCAG 2.2 AA, ruolo del verde) senza
+  applicabilità. Rispetta i vincoli della fixture (caratteri, vetro traslucido, ruolo del verde) senza
   introdurre identità o soluzioni di altri progetti. Ogni elemento ha fonte, regola, stati e verifica. Conserva
   caratteristiche comuni e tutte le peculiarità della ricerca con destinazione o esclusione motivata; dichiara
   che la ricerca è sintetica e ciò che resta da studiare. Gli effetti sono vivi e descritti con trigger, valori,

@@ -59,8 +59,26 @@ try {
       assert.match(k1.stdout, /colonna · 1440×900[^\n]*\n(?:  .*\n)*?  COMPOSIZIONE main largo 450px su 1440/); assert.match(k1.stdout, /COMPOSIZIONE main \.azione comincia a \d+px/);
       assert.match(k1.stdout, /colonna · 390×844 · testo 100%: pulito/); assert.doesNotMatch(k0.stdout, /COMPOSIZIONE/);
     });
-    const c = lancia('contrasto-qa.mjs', [{nome: 'contrasto', url: 'contrasto.html'}, {nome: 'coperto', url: 'coperto.html'}, {nome: 'pulito', url: 'pulito.html'}, {nome: 'soglia', url: 'soglia.html'}], [m, '', '1024x768']);
-    const r = JSON.parse(readFileSync(join(root, 'qa', 'contrasto', m, 'risultati.json'), 'utf8'));
+    const leggi = () => JSON.parse(readFileSync(join(root, 'qa', 'contrasto', m, 'risultati.json'), 'utf8'));
+    const c0 = lancia('contrasto-qa.mjs', [{nome: 'contrasto', url: 'contrasto.html'}], [m, '', '1024x768']);
+    const r0 = leggi();
+    prova(`${m}: senza un minimo dichiarato lo strumento misura e non giudica: nessun testo «sotto», i più bassi riportati`, () => {
+      assert.equal(c0.status, 0, c0.stdout + c0.stderr); assert.equal(r0.minimi, null);
+      assert.match(c0.stdout, /non dichiara un minimo di contrasto/); assert.match(c0.stdout, /PIÙ BASSO/); assert.doesNotMatch(c0.stdout, /CONTRASTO BASSO/);
+      for (const x of r0.casi) assert.equal(x.sotto.length, 0, JSON.stringify(x.sotto));
+      const scuro = r0.casi.find(x => x.tema === 'dark').piuBassi;
+      assert.ok(scuro.some(x => x.nome.includes('ritorno') && Math.abs(x.rapporto - 1.17) < 0.05), JSON.stringify(scuro.map(x => [x.nome, x.rapporto])));
+    });
+    const c1 = lancia('contrasto-qa.mjs', [{nome: 'soglia', url: 'soglia.html'}], [m, '', '1024x768'], {contrasto: {normale: 6.5}});
+    const r1 = leggi();
+    const c2 = lancia('contrasto-qa.mjs', [{nome: 'soglia', url: 'soglia.html'}], [m, '', '1024x768'], {contrasto: {grande: 3}});
+    prova(`${m}: «grande» senza valore usa il minimo di «normale»; un minimo senza «normale» è rifiutato`, () => {
+      assert.equal(c1.status, 0, c1.stdout + c1.stderr); assert.deepEqual(r1.minimi, {normale: 6.5, grande: 6.5});
+      assert.equal(c2.status, 2, c2.stdout + c2.stderr); assert.match(c2.stdout, /dichiara almeno «normale»/);
+    });
+    // da qui il progetto dichiara i suoi minimi: 7:1 il testo normale, 4,5:1 il testo grande
+    const c = lancia('contrasto-qa.mjs', [{nome: 'contrasto', url: 'contrasto.html'}, {nome: 'coperto', url: 'coperto.html'}, {nome: 'pulito', url: 'pulito.html'}, {nome: 'soglia', url: 'soglia.html'}], [m, '', '1024x768'], {contrasto: {normale: 7, grande: 4.5}});
+    const r = leggi();
     const caso = (pg, tema) => r.casi.find(x => x.pagina === pg && x.tema === tema);
     const valore = (pg, tema, cls) => caso(pg, tema).sotto.find(x => x.nome.includes(cls))?.rapporto;
     prova(`${m}: contrasto reso uguale al calcolo (4,54 chiaro, 6,71 scuro, 1,17 inserto scuro, 1,92 testo d'esempio)`, () => {
@@ -79,7 +97,7 @@ try {
     prova(`${m}: un riempimento a gradiente si stima dai pixel`, () => {
       const x = caso('contrasto', 'light').sotto.find(v => v.nome.includes('riempito')); assert.ok(x && x.stima && x.rapporto < 1.5, JSON.stringify(x));
     });
-    prova(`${m}: la soglia non si arrotonda: 6,9997:1 non raggiunge 7:1`, () => {
+    prova(`${m}: un minimo dichiarato non si arrotonda: 6,9997:1 non raggiunge 7:1`, () => {
       const x = caso('soglia', 'light').sotto[0]; assert.ok(x && x.rapporto === 6.99 && x.esatto > 6.99 && x.esatto < 7, JSON.stringify(x));
     });
     prova(`${m}: il testo coperto da un altro strato non conta; la pagina pulita passa`, () => {

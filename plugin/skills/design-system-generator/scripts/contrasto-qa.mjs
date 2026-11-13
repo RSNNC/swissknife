@@ -2,12 +2,14 @@
 // di ogni pagina, a ogni misura e in ogni tema, il colore del testo contro i pixel che ha dietro (fondi, gradienti,
 // immagini, veli e strati compresi). Le pagine si guardano schermata per schermata: una foto con il testo e una con
 // tutto il testo reso trasparente; la seconda dà il fondo vero dietro a ogni lettera.
-// Il minimo è quello del progetto (contrasto: {normale, grande} nella configurazione), altrimenti WCAG 2.2 AAA (1.4.6):
-// 7:1 per il testo normale, 4,5:1 per il testo grande (18 pt = 24 px, o 14 pt ≈ 18,66 px con peso almeno 700, come la
-// regola ACT 09o5cg). Luminanza relativa e rapporto secondo WCAG 2.2; la soglia non si arrotonda. Sopra fondi vari
-// (gradienti, immagini) conta la parte peggiore dietro le lettere (il 5° percentile dei pixel), come nelle tecniche
-// G18/G17 che misurano lettere e pixel subito accanto; il mediano accompagna il valore per il giudizio a vista. Il testo dei comandi disattivati
-// e quello nascosto ai lettori non contano, come in WCAG; i loghi si escludono con «escludi» o data-qa-salta.
+// Lo strumento non ha una soglia sua. Se il progetto dichiara un minimo (contrasto: {normale, grande} nella
+// configurazione; «grande» senza valore usa quello di «normale») segnala i testi che stanno sotto; se non lo dichiara
+// misura, riporta i valori e mostra i più bassi di ogni pagina, da guardare a vista, senza giudicare. «Grande» è il
+// testo da 24 px, o da 18,66 px con peso almeno 700. Il rapporto è quello fra le luminanze relative sRGB del testo e del
+// fondo, (L1 + 0,05) / (L2 + 0,05), lo stesso che mostrano gli strumenti dei browser; un minimo dichiarato non si
+// arrotonda. Sopra fondi vari (gradienti, immagini) conta la parte peggiore dietro le lettere (il 5° percentile dei
+// pixel); il mediano accompagna il valore per il giudizio a vista. Il testo dei comandi disattivati e quello nascosto ai
+// lettori non contano; i loghi si escludono con «escludi» o data-qa-salta.
 // Uso (dalla cartella del progetto, con metodo.config.mjs):
 //   node scripts/contrasto-qa.mjs [chromium|firefox|webkit] [parte del nome della pagina] [misure 390x844,1440x900]
 import {writeFileSync} from 'node:fs';
@@ -16,7 +18,8 @@ const c = await config();
 const [motore = 'chromium', filtro = '', misureArg = ''] = process.argv.slice(2);
 const MISURE = (misureArg || '390x844,1440x900').split(',').map(x => x.split('x').map(Number));
 const TEMI = c.temi || ['light', 'dark'];
-const MINIMI = {normale: 7, grande: 4.5, ...(c.contrasto || {})};
+if (c.contrasto && !Number.isFinite(c.contrasto.normale)) { console.log('contrasto: in metodo.config.mjs dichiara almeno «normale» (un numero), oppure togli la voce'); process.exit(2); }
+const MINIMI = c.contrasto ? {normale: c.contrasto.normale, grande: Number.isFinite(c.contrasto.grande) ? c.contrasto.grande : c.contrasto.normale} : null;
 const PAGINE = filtra(c.pagine, filtro);
 if (!PAGINE.length) { console.log('Nessuna pagina: controlla «pagine» in metodo.config.mjs e il filtro'); process.exit(2); }
 const out = cartella(c, `contrasto/${motore}`);
@@ -93,7 +96,7 @@ async function analizza({a, b, voci, dpr}) {
       colore = [med(1), med(2), med(3), 1]; stima = true;
     }
     const valori = dietro.map(([r, g, bl]) => { const al = colore[3]; const f = [0, 1, 2].map(k => al * colore[k] + (1 - al) * [r, g, bl][k]); return rapporto(lum(...f), lum(r, g, bl)); }).sort((p, q) => p - q);
-    // la soglia non si arrotonda (WCAG: 4,499:1 non raggiunge 4,5:1): si confronta il valore esatto, si mostra troncato
+    // un minimo dichiarato non si arrotonda (4,499:1 non raggiunge 4,5:1): si confronta il valore esatto, si mostra troncato
     const minimo = valori[Math.floor(valori.length * 0.05)], mediano = valori[Math.floor(valori.length / 2)], tronca = x => Math.floor(x * 100) / 100;
     return {...v, esatto: minimo, rapporto: tronca(minimo), mediano: tronca(mediano), stima, fondoVario: valori[valori.length - 1] / valori[0] > 1.5};
   }).filter(Boolean);
@@ -126,20 +129,28 @@ for (const tema of TEMI) for (const [w, h] of MISURE) {
       risultati.push(...await aiuto.evaluate(analizza, {a, b, voci: r.voci, dpr: r.dpr}));
     }
     testi += risultati.length;
-    const bassi = risultati.filter(x => x.rapporto !== null && x.esatto < (x.grande ? MINIMI.grande : MINIMI.normale));
+    const misurati = risultati.filter(x => x.rapporto !== null).sort((x, y) => x.esatto - y.esatto);
+    // senza un minimo dichiarato nessun testo è «sotto»: restano i più bassi, da guardare
+    const bassi = MINIMI ? misurati.filter(x => x.esatto < (x.grande ? MINIMI.grande : MINIMI.normale)) : [];
+    const piuBassi = misurati.slice(0, 10);
     const vista = risultati.filter(x => x.rapporto === null);
     difetti += bassi.length + err.length; daGuardare += vista.length;
+    const note = x => [x.grande && 'testo grande', x.stima && 'colore stimato dai pixel', x.fondoVario && `fondo vario: mediano ${x.mediano}:1`].filter(Boolean);
     const righe = [...err.map(x => 'ERRORE ' + x),
-      ...bassi.sort((x, y) => x.rapporto - y.rapporto).map(x => `CONTRASTO BASSO ${x.rapporto}:1 (minimo ${x.grande ? MINIMI.grande : MINIMI.normale}:1${x.grande ? ', testo grande' : ''}${x.stima ? ', colore stimato dai pixel' : ''}${x.fondoVario ? `, fondo vario: mediano ${x.mediano}:1` : ''}) ${x.nome} «${x.testo}»`),
+      ...(MINIMI ? bassi.map(x => `CONTRASTO BASSO ${x.rapporto}:1 (${[`minimo ${x.grande ? MINIMI.grande : MINIMI.normale}:1`, ...note(x)].join(', ')}) ${x.nome} «${x.testo}»`)
+        : piuBassi.slice(0, 5).map(x => `PIÙ BASSO ${x.rapporto}:1${note(x).length ? ` (${note(x).join(', ')})` : ''} ${x.nome} «${x.testo}»`)),
       ...vista.map(x => `DA GUARDARE ${x.nome} «${x.testo}»: ${x.nota}`)];
-    casi.push({pagina: pg.nome, misura: `${w}x${h}`, tema, testi: risultati.length, errori: err, sotto: bassi, daGuardare: vista});
-    console.log(`${pg.nome} · ${w}×${h} · ${tema === 'dark' ? 'scuro' : tema === 'light' ? 'chiaro' : tema}: ${risultati.length} testi${righe.length ? '\n  ' + righe.slice(0, 30).join('\n  ') + (righe.length > 30 ? `\n  … e altri ${righe.length - 30}` : '') : ', tutti sopra il minimo'}`);
+    casi.push({pagina: pg.nome, misura: `${w}x${h}`, tema, testi: risultati.length, errori: err, sotto: bassi, piuBassi, daGuardare: vista});
+    console.log(`${pg.nome} · ${w}×${h} · ${tema === 'dark' ? 'scuro' : tema === 'light' ? 'chiaro' : tema}: ${risultati.length} testi${righe.length ? '\n  ' + righe.slice(0, 30).join('\n  ') + (righe.length > 30 ? `\n  … e altri ${righe.length - 30}` : '') : MINIMI ? ', tutti sopra il minimo' : ''}`);
     await p.close();
   }
   await ctx.close(); await bro.fineContesto();
 }
 await bro.chiudi();
-console.log(difetti ? `\n${difetti} testi sotto il minimo o errori su ${testi} testi misurati${daGuardare ? `; ${daGuardare} da guardare a vista` : ''} (minimi ${MINIMI.normale}:1 e ${MINIMI.grande}:1)` : `\n${testi} testi tutti sopra il minimo (${MINIMI.normale}:1 e ${MINIMI.grande}:1)${daGuardare ? `; ${daGuardare} da guardare a vista` : ''}`);
+const coda = daGuardare ? `; ${daGuardare} da guardare a vista` : '';
+console.log(!MINIMI ? `\n${testi} testi misurati${difetti ? `, ${difetti} errori` : ''}${coda}. Il progetto non dichiara un minimo di contrasto: lo strumento riporta i valori e i più bassi di ogni pagina, non giudica.`
+  : difetti ? `\n${difetti} testi sotto il minimo o errori su ${testi} testi misurati${coda} (minimi del progetto ${MINIMI.normale}:1 e ${MINIMI.grande}:1)`
+  : `\n${testi} testi tutti sopra il minimo del progetto (${MINIMI.normale}:1 e ${MINIMI.grande}:1)${coda}`);
 writeFileSync(`${out}/risultati.json`, JSON.stringify({motore, minimi: MINIMI, temi: TEMI, misure: MISURE.map(m => m.join('x')), generato: new Date().toISOString(), casi}, null, 1));
 console.log(`Dettagli in ${out}/risultati.json. Il contrasto misurato non sostituisce la revisione visiva.`);
 process.exitCode = difetti ? 1 : 0;
