@@ -23,7 +23,8 @@ elementi, stati, percorsi, effetti e dispositivi, non dalla somiglianza con un a
 
 Prima di assegnare il lavoro leggi `references/esecuzione.md` e la sola tabella del tuo host: Codex oppure
 Claude Code. Applica i ruoli nativi previsti da `routing.json`: raccolta Luna/Haiku, visita e analisi visiva
-Terra/Sonnet, sintesi e costruzione Sol/Sonnet, escalation motivata Astra/Opus. Delega soltanto le attività
+Terra/Sonnet, idea e direzioni rese Astra/Opus, giudizio accanto ai riferimenti Astra/Opus (mai chi ha costruito),
+sintesi e costruzione Sol/Sonnet, escalation motivata Astra/Opus. Delega soltanto le attività
 necessarie, attendi le evidenze e registra eventuali ruoli/modelli indisponibili senza sostituzioni silenziose.
 Se sei già un worker incaricato di una fase, eseguila direttamente senza applicare di nuovo la delega del coordinatore.
 
@@ -50,7 +51,8 @@ Gli script affiancano la visita con misure e prove; i blocchi persistenti e le p
 | Fasi del lavoro e passaggio dalle evidenze alle scelte | `references/metodo.md` |
 | Scelta dei vincitori, visita, scheda individuale | `references/riferimenti.md` |
 | Caratteristiche identiche, varianti e peculiarità di ciascun sito | `references/confronto.md` |
-| Ambizione, ripieghi, formato delle decisioni e cancello della direzione | `references/direzione.md` |
+| Idea, tre direzioni rese, formato delle decisioni e cancello della direzione | `references/direzione.md` |
+| Scheda di giudizio di sensazione, estetica, esperienza d'uso e movimento | `references/giudizio.md` |
 | Inventario e analisi dettagliata di ogni effetto e animazione | `references/movimento.md` |
 | Elementi, stati, simulazioni e prove visibili nel catalogo | `references/catalogo.md` |
 | Tutti i dispositivi, tre motori e controprove | `references/prove.md`, `scripts/dispositivi.mjs` |
@@ -116,8 +118,10 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `alfabeti-qa.mjs`, `controlla-lingue.mjs` | Copertura dei caratteri e integrità delle traduzioni |
 | `controlla-sorgenti.mjs` | Fonte unica dei valori e vincoli dichiarati dal progetto |
 | `foto.mjs`, `mostra.mjs` | Foto e finestre reali per la revisione |
+| `sequenza.mjs` | I primi secondi di una pagina o un gesto: foglio di fotogrammi per chi giudica, video per chi decide; i tempi sono quelli della macchina |
+| `affianca.mjs` | Due foto affiancate alla stessa larghezza, in due fogli con le posizioni scambiate, per il giudizio a coppie |
 | `prepara-motori.sh`, `risolvi-deb.py`, `lib/comune.mjs` | Preparazione e funzioni comuni dei browser |
-| `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs` | Regressioni e controprove degli strumenti |
+| `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs` | Regressioni e controprove degli strumenti |
 
 Le analisi e il catalogo si salvano nel progetto. I dati di un progetto non si scrivono nelle istruzioni di questa
 skill; nello storico si aggiornano solo osservazioni verificabili dei riferimenti, con limiti e provenienza.

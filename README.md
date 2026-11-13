@@ -47,8 +47,9 @@ coverage gaps. The research feature is an explicit user
 requirement; it has no telemetry or comparative benchmark gate.
 
 Design-system work has its own activity profiles: collection remains Luna/Haiku,
-visual visits and analysis use Terra/Sonnet, synthesis and implementation use
-Sol/Sonnet, and a justified unresolved problem may use Astra/Opus. The profiles,
+visual visits and analysis use Terra/Sonnet, the idea with its rendered directions
+and their judgment against the references use Astra/Opus, synthesis and implementation
+use Sol/Sonnet, and a justified unresolved problem may use Astra/Opus. The profiles,
 native roles and browser protocol are described in
 [Design execution](docs/DESIGN-SYSTEM-ESECUZIONE.md). Site visits start with
 Chrome MCP or an equivalent interactive browser; textual fetches are not visual evidence.
@@ -135,7 +136,7 @@ shell commands and unrelated MCP tools are outside that hosted-search setting.
 Codex preparation maintains only:
 
 - `.codex/agents/vibe_research.toml`, regenerated from the native catalog;
-- `.codex/agents/vibe_design_{visual,build,review}.toml`, for the available configured models;
+- `.codex/agents/vibe_design_{visual,direction,judge,build,review}.toml`, for the available configured models;
 - `.codex/vibe-design-routing.json`, a preparation report, not a runtime or usage log;
 - the project `web_search` default in `.codex/config.toml`;
 - the marked coordinator block in `AGENTS.md`;

@@ -44,26 +44,41 @@ contraddetta qui.
 I bisogni che un progetto dichiara per le sue persone restano dati di quel progetto e fanno parte della sua
 esperienza d'uso: la skill non li impone e non li toglie.
 
-## Punti aperti, da decidere con il proprietario
+## Decisioni del 13 novembre sui punti che erano aperti
 
-- **«Ciascuna delle peculiarità».** Presa alla lettera, la regola del 7 novembre («ogni peculiarità ha una
-  destinazione») ha prodotto un collage in un progetto reale. Proposta da confermare: ogni peculiarità si prova resa
-  dentro il design e resta se rafforza l'insieme («armonioso e mai fine a se stesso» è il filtro).
-- **Studio sul colore.** Idea del proprietario, da decidere: uno studio preliminare salvato nella skill
-  (colorimetria, psicometria, psicologia del colore, cromoterapia, fototerapia) da cui ricavare i colori di base,
-  lasciando ai vincitori solo tinta, saturazione, luminosità e brillantezza. In alternativa o insieme: i colori
-  comuni ai vincitori del genere. Prima la ricerca sulle basi di ciascuna disciplina.
-- **Modelli per scopo.** Valutare una ristrutturazione dell'assegnazione dei modelli alle attività, per Claude Code e
-  per Codex insieme. Nella prova alla cieca il modello più forte, con il metodo attuale, ha dato un risultato quasi
-  uguale a quello del modello assegnato oggi; con un metodo diverso la differenza fra i due c'era, su un solo caso.
+Prese dal proprietario sulla proposta del nuovo metodo, dopo cinque ricerche sullo stato dell'arte (colore, giudizio
+di estetica ed esperienza d'uso, prestazioni sui dispositivi lenti, metodo degli studi premiati, modelli per scopo).
+
+- **Peculiarità.** Ognuna è candidata e riceve una decisione: resta se, provata resa dentro il design, rafforza
+  l'insieme. «Provata, indebolisce l'insieme», con la prova, è una motivazione valida. Sostituisce «ogni peculiarità
+  ha una destinazione» della decisione del 7 novembre; i tratti comuni restano la base e si adottano in modo che si
+  riconoscano.
+- **L'aspetto si decide guardando.** Tre direzioni rese in movimento, con il prodotto mostrato al lavoro; un agente
+  diverso dall'autore le confronta a coppie con i riferimenti più forti; sceglie il proprietario
+  (`references/direzione.md`, `references/giudizio.md`). Il giudizio di gusto non è più vietato.
+- **Modelli per scopo**, per Claude Code e Codex: il modello più forte dove si decide l'idea e dove si giudica
+  (Opus, GPT-6 Astra), quello economico con più ragionamento dove si visita e si costruisce (Sonnet, GPT-6.1 Terra e
+  Sol). Fable resta escluso ([esecuzione](DESIGN-SYSTEM-ESECUZIONE.md)).
+- **Colore.** Una base di colorimetria e di associazioni colore-emozione, senza cromoterapia né fototerapia (la
+  prima non ha prove, la seconda non riguarda gli schermi), da costruire dopo la prova. Le convenzioni di un genere
+  si misurano sui vincitori visitati, non su tabelle per settore.
+- **Performance per watt.** Viene dopo l'approvazione dell'aspetto: si fissa il riferimento in video e fotogrammi, si
+  ottimizza, si confronta sul profilo lento. Non si promette in anticipo «niente perso su qualunque dispositivo»:
+  nessuna fonte lo documenta. Il metodo dice dove il riferimento non regge e lì decide il proprietario.
 
 ## Stato al 13 novembre 2026
 
-Fatto nel checkout, non rilasciato: WCAG tolto da `CLAUDE.md`, da `contrasto-qa.mjs` e dalle sue controprove, da
-`references/prove.md`, `references/direzione.md`, `scripts/config.esempio.mjs` e dal progetto inventato
-`evals/catalogo-progetto-nuovo`. La versione installata resta la 0.45.0.
+Nel checkout, non rilasciato (la versione installata resta la 0.45.0):
 
-Da fare: la revisione del metodo sui cinque passi, preceduta dalla ricerca sullo stato dell'arte; poi la prova su un
-progetto reale dalla copia di lavoro, giudicata a vista dal proprietario anche in movimento; il rilascio solo se la
-prova convince. Restano nel metodo attuale, e si rivedono con esso, le parti che trattano l'accessibilità come
-attività a sé (`routing.json`, `references/presidi.md`, `references/progetto.md` e i riferimenti di esecuzione).
+- WCAG tolto da `CLAUDE.md`, da `contrasto-qa.mjs` e dalle sue controprove, da `references/prove.md`,
+  `references/direzione.md`, `scripts/config.esempio.mjs` e dal progetto inventato `evals/catalogo-progetto-nuovo`.
+- Ciò che serve alla prova dell'aspetto: `references/direzione.md` riscritto, `references/giudizio.md`,
+  `scripts/sequenza.mjs` (fotogrammi per chi giudica, video per chi decide) e `scripts/affianca.mjs` (fogli a
+  coppie) con le controprove, i ruoli `design-direction` e `design-judge` e il livello di ragionamento per ruolo in
+  `routing.json`, negli agenti e nelle tabelle dei due host.
+
+Da fare dopo la prova, se il proprietario approva il risultato a vista: allineare il resto della skill al nuovo
+ordine (`SKILL.md` ciclo, `metodo.md`, `prove.md`, `controlla-direzione.mjs`), la fase delle prestazioni con i suoi
+strumenti, la base sul colore, i token per l'applicazione, le valutazioni, la verifica dei ruoli su Codex; poi il
+rilascio, con autorizzazione. Restano nel metodo attuale, e si rivedono con esso, le parti che trattano
+l'accessibilità come attività a sé (`routing.json`, `references/presidi.md`, `references/progetto.md`).

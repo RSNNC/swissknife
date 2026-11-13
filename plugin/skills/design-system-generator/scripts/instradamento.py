@@ -43,6 +43,7 @@ def markdown(runtime):
             "|---|---|---|"]
     for task in load_routing()["activities"]:
         delegates = "; ".join(f"`{host['roles'][key]['agent_type']}` → `{host['roles'][key]['model']}`"
+                              + (f" (`{host['roles'][key]['effort']}`)" if host["roles"][key].get("effort") else "")
                               for key in task["roles"])
         label = task["label"] + (" (solo escalation motivata)" if task.get("escalation") else "")
         rows.append(f"| {label} | {delegates} | {'Script + giudizio' if task.get('scripts') else 'Giudizio'} |")

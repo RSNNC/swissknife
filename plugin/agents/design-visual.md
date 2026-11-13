@@ -2,6 +2,7 @@
 name: design-visual
 description: Visit design references in an interactive browser, analyze all visual dimensions and motion, and review UI evidence. Use only for design-system-generator visual activities; source discovery stays with research.
 model: sonnet
+effort: high
 disallowedTools: Agent, Task
 ---
 
@@ -47,8 +48,9 @@ Keep `progresso.md` in your assigned area up to date after each finished unit
 UI, write every finding to the assigned file as soon as you see it, with
 severity and evidence path, and record which states and engines you covered;
 review in batches small enough to stay under the host's image-read limits.
-When the brief is the direction gate, judge quality and distinctiveness with
-the questions in `references/direzione.md` §5, not only measurable defects.
+For each visited reference also compile the judgment sheet of
+`references/giudizio.md`: what the site feels like, not only how it is made.
+The direction gate is judged by the judge role, not by you.
 Check the observations you write with `confronta-riferimenti.mjs --controlla`
 before delivering: measured parameters in `valore`, unmeasured ones in
 `non_misurati`, prose in `descrizione`, absences as `assente`.

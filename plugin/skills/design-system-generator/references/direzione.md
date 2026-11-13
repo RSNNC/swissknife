@@ -1,13 +1,13 @@
-# La direzione: ambizione, trasferimento e cancello
+# La direzione: un'idea, tre direzioni rese, la scelta del proprietario
 
-Una direzione può rispettare ogni regola di provenienza ed essere comunque un modello generico: valori sicuri, nessun
-momento che una persona noterebbe, peculiarità attenuate fino a sparire. Questo riferimento serve a evitarlo. Non
-prescrive un'estetica: chiede di dichiarare in positivo che cosa renderà riconoscibile **questo** progetto, di non
-usare i requisiti funzionali come divieti e di vedere un percorso vero prima di estendere il lavoro.
+Una direzione decisa a parole produce un modello generico, con valori sicuri e nessun momento che resti in mente,
+oppure un collage di tratti presi da siti diversi. L'aspetto si decide guardandolo: più direzioni vere, in movimento,
+accanto ai riferimenti, e la scelta è del proprietario. Prima viene la versione più bella e viva possibile, purché
+funzioni per chi la usa; l'ottimizzazione per i dispositivi viene dopo l'approvazione e non riduce l'idea.
 
-## 1. Il criterio di ambizione
+## 1. L'idea e l'ambizione
 
-Prima delle decisioni scrivi almeno un criterio di ambizione **positivo**. Per ognuno:
+Prima di ogni direzione scrivi almeno un criterio di ambizione **positivo**. Per ognuno:
 
 - **che cosa** il prodotto fa o mostra che nessuno dei riferimenti e dei concorrenti mostra, ricavato da ciò che il
   prodotto fa davvero (`progetto.md`), non da un aggettivo;
@@ -16,38 +16,63 @@ Prima delle decisioni scrivi almeno un criterio di ambizione **positivo**. Per o
 - **come si riconosce**: che cosa noterebbe e ricorderebbe una persona dopo averlo usato.
 
 La distanza dai concorrenti (colore, carattere, forma diversi) è necessaria ma non basta: un valore qualunque la
-soddisfa. Un criterio scritto solo come «diverso da…» non è un criterio di ambizione. Se l'utente ha delegato le
-scelte («niente alternative, decidi tu»), completare i criteri con un obiettivo di ambizione spetta a chi coordina:
-la delega non abbassa l'obiettivo.
+soddisfa. Se l'utente ha delegato le scelte, completare i criteri spetta a chi coordina: la delega non abbassa
+l'obiettivo.
 
-## 2. I requisiti funzionali sono ripieghi, non divieti
+**Il prodotto si mostra al lavoro.** Dove una pagina presenta un prodotto, lo fa vedere mentre fa ciò che fa: una
+dimostrazione viva, l'interfaccia vera in movimento, un video. Una ricostruzione è ammessa se è fedele a ciò che il
+prodotto fa oggi e lo dice.
 
-Movimento ridotto, funzionamento senza JavaScript, tastiera, testo grande e zoom, contrasto, lettori di schermo,
-colori forzati, dispositivi lenti e reti lente, tocco e lingue sono **obblighi di ripiego**: la versione espressiva
-e il suo equivalente convivono. Un equivalente conserva informazione e controllo, non necessariamente la stessa
-forma. Una peculiarità non si esclude perché richiede un ripiego: si trasferisce o si adatta e si descrive il ripiego.
-Un'esclusione si motiva soltanto con il compito, un vincolo dichiarato o un conflitto con un'altra scelta, spiegando
-perché nessun ripiego è possibile. Frequenza e rarità non sono motivi (`confronto.md`).
+**Una supposizione non diventa una regola.** Ciò che `progetto.md` segna come supposizione di chi scrive non può
+vietare, escludere o attenuare nulla finché il proprietario non la conferma. Prima della direzione chi coordina gli
+porta, in una volta sola, le supposizioni da cui dipende una scelta.
 
-Le fonti di riferimento vanno nella stessa direzione. «Riduci il movimento» vuol dire ridurre o sostituire, non
-togliere (MDN; Apple chiede di non eliminare un'animazione che porta significato ma di sostituirla con
-un'alternativa senza movimento). Il funzionamento senza JavaScript è il livello di base del miglioramento
-progressivo, non il tetto dell'esperienza: l'espressione si aggiunge sopra.
+## 2. Tratti comuni, peculiarità e tre direzioni rese
 
-Anche l'adattamento ha un limite: se l'attenuazione toglie ciò che rendeva la peculiarità tale, dichiaralo come
-esclusione motivata, non come «adattata».
+- **I tratti comuni sono la base.** Ciò che i riferimenti dello stesso genere hanno in comune si adotta in modo che
+  si riconosca nel risultato messo accanto alle fonti. Un tratto «adattato» fino a non vedersi più non è adottato.
+- **Ogni peculiarità è candidata.** Riceve una decisione dopo essere stata provata resa dentro una direzione: resta
+  se rafforza l'insieme. «Provata, indebolisce l'insieme», con la foto o la sequenza della prova, è una motivazione
+  valida. Frequenza e rarità non sono motivi (`confronto.md`).
+- **Un tratto passa fra superfici dello stesso tipo.** Ciò che funziona in un sito di presentazione non vale da solo
+  per l'interfaccia di un'applicazione, e viceversa: si prende da una superficie dello stesso tipo o si prova reso.
 
-## 3. Fonti e invenzione
+Prepara **tre direzioni**. Ognuna ha un'idea sola, detta in una frase, da cui discende il resto. Tutte partono dai
+tratti comuni; ognuna prende un sottoinsieme diverso di peculiarità. Differiscono in almeno quattro fra tipografia,
+colore, composizione, linguaggio grafico e immagini, movimento, modo di mostrare il prodotto: tre palette sulla
+stessa pagina non sono tre direzioni.
 
-Ogni valore ha una fonte **oppure** una motivazione progettuale dichiarata, legata a persona, compito o ambizione.
-Dove le evidenze non danno un valore che serve il criterio di ambizione, inventare è legittimo e atteso: si registra
-come scelta progettuale, non come lacuna. La variante osservata più prudente non è una scelta di riserva automatica.
-I valori presi soltanto da concorrenti diretti dicono come il prodotto resta riconoscibile.
+Ogni direzione si **rende**, non si descrive:
+
+- il primo schermo vero, in HTML e CSS con i contenuti reali, alla misura del computer e a quella del telefono;
+- **in movimento**: ciò che accade all'arrivo e almeno un gesto. Il linguaggio del movimento (che cosa si muove, in
+  che ordine, con quali curve e durate) si decide insieme all'impaginazione, non dopo (`movimento.md`);
+- con il prodotto mostrato al lavoro, dove la pagina lo presenta;
+- con le prove: `sequenza.mjs` dà il foglio di fotogrammi per chi giudica e il video per chi decide.
+
+Chi rende una direzione la guarda accanto ai riferimenti prima di consegnarla e corregge ciò che stona. Le direzioni
+non si fondono: scelta una, non si recuperano pezzi delle altre, salvo richiesta del proprietario.
+
+## 3. Fonti, invenzione e stile di default
+
+Ogni valore ha una fonte, cioè un riferimento con la sua foto, **oppure** una motivazione progettuale dichiarata,
+legata a persona, compito o ambizione. Dove le evidenze non danno un valore che serve l'ambizione, inventare è
+legittimo e atteso: si registra come scelta progettuale, non come lacuna. La variante osservata più prudente non è
+una scelta di riserva automatica.
+
+- **Un valore si sceglie guardandolo reso**, mai con una regola sulle misure: non il colore con la croma più alta,
+  non la mediana delle dimensioni.
+- **Colore.** La tinta viene dalle convenzioni dei vincitori dello stesso genere e dal progetto; saturazione e
+  luminosità si scelgono guardandole rese, perché pesano sull'effetto quanto la tinta. I calcoli si fanno in uno
+  spazio percettivo (OKLCH).
+- **Stile di default.** Chi genera un'interfaccia ricade su pochi stili fissi (`giudizio.md`, parte E). Un tratto di
+  quell'elenco entra in una direzione soltanto se un vincitore dello stesso genere lo usa, e lo si dichiara.
 
 ## 4. Il formato e il controllo
 
-`direzione.json` nel progetto raccoglie criteri, regole e decisioni; schede, confronto e catalogo lo leggono
-come fonte, senza copie concorrenti (`lavoro-incrementale.md`).
+`direzione.json` nel progetto raccoglie criteri, regole e decisioni **della direzione scelta**; si scrive dopo il
+cancello del §5. Schede, confronto e catalogo lo leggono come fonte, senza copie concorrenti
+(`lavoro-incrementale.md`).
 
 ```json
 {
@@ -63,7 +88,7 @@ come fonte, senza copie concorrenti (`lavoro-incrementale.md`).
     "destinazione": "token, componente, composizione, effetto, variante o superficie",
     "persona": "…", "compito": "…", "motivo": "…", "adattamento": "…",
     "motivo_tipo": "compito | vincolo | conflitto (solo per le esclusioni)",
-    "requisiti_funzionali": ["movimento_ridotto", "senza_js"], "ripiego": "…",
+    "requisiti_funzionali": ["senza_js"], "ripiego": "…",
     "ambizione": ["A1"], "regole": ["RG1"], "identita": true, "distinzione": "…",
     "candidati": [{"valore": "…", "fonte": "…", "eliminato_da": "K1"}], "valore": "…",
     "prova": "…", "verifica": "…"
@@ -72,8 +97,10 @@ come fonte, senza copie concorrenti (`lavoro-incrementale.md`).
 ```
 
 `fonti` usa gli stessi `caratteristica` e `ambito` delle osservazioni, così il controllo collega ogni decisione al
-confronto. `candidati` è facoltativo: quando l'utente chiede di decidere senza alternative, l'insieme completo dei
-candidati con l'eliminazione che lascia un solo valore rende la scelta ricostruibile.
+confronto. Una peculiarità provata resa e scartata è un'esclusione con `motivo_tipo` «conflitto» (con l'idea della
+direzione) e in `prova` la foto o la sequenza della prova. `candidati` è facoltativo: quando l'utente chiede di
+decidere senza alternative, l'insieme completo dei candidati con l'eliminazione che lascia un solo valore rende la
+scelta ricostruibile.
 
 ```bash
 node <skill>/scripts/controlla-direzione.mjs direzione.json --confronto confronto.json
@@ -82,50 +109,32 @@ node <skill>/scripts/controlla-direzione.mjs direzione.json --confronto confront
 Errori (uscita 2): manca un'ambizione positiva o non ha destinazioni; un'esclusione per requisito funzionale, per
 frequenza o senza tipo di motivo; un requisito funzionale senza ripiego; fonti solo da concorrenti diretti senza
 distinzione; regole citate inesistenti; candidati che non lasciano un solo valore; una caratteristica comune, una
-variante o una peculiarità del confronto senza destinazione né esclusione. Da rivedere (uscita 1): motivi che
-sembrano appoggiarsi alla frequenza, valori d'identità senza candidati, regole proposte non accolte, un concorrente
-diretto come fonte principale dell'identità. Il riepilogo conta esiti, esclusioni per motivo, decisioni per
-ambizione e riferimenti usati come unica fonte. Il controllo verifica il metodo, non la qualità visiva: quella
-la giudica la revisione del §5.
+variante o una peculiarità del confronto senza decisione. Da rivedere (uscita 1): motivi che sembrano appoggiarsi
+alla frequenza, valori d'identità senza candidati, regole proposte non accolte, un concorrente diretto come fonte
+principale dell'identità. Il controllo verifica il metodo, non la qualità visiva: quella la giudicano il §5 e il
+proprietario.
 
 Chi costruisce e trova una regola nuova la aggiunge a `regole_proposte` con la fonte, senza rinumerare le altre;
 chi coordina la accoglie fra le `regole` o la respinge. Gli identificatori non si riusano.
 
-## 5. Il cancello della direzione
+## 5. Il cancello: il giudizio e la scelta del proprietario
 
-Dopo le decisioni costruisci **un percorso completo** di una persona: contenuti reali, stati, errori e recupero,
-movimento e reazioni, almeno su telefono e computer. Il ruolo visivo lo rivede per la **qualità e la riconoscibilità**,
-non soltanto per i difetti misurabili, con le domande qui sotto. Poi mostralo all'utente, con il criterio di ambizione
-accanto, e attendi l'approvazione prima di estendere le regole alle altre superfici, congelare i token o lanciare la
-matrice completa delle prove. Si attende quando l'utente può rispondere durante la sessione. Se ha delegato
-espressamente anche questa approvazione (non basta «decidi tu» sulle scelte), o se la sessione non ha un utente
-che possa rispondere (un'esecuzione non interattiva), prosegui: il percorso resta il primo risultato mostrato e
-`STATO.md` registra che la direzione non è stata approvata e perché. Una direzione respinta si corregge qui, quando
-costa un percorso e non un catalogo.
+1. **Il giudizio.** Un agente che non ha reso le direzioni le confronta, una per una, con i tre riferimenti più
+   forti dello stesso tipo di superficie, con la scheda e il metodo a coppie di `giudizio.md`. Scrive i problemi con
+   la gravità e le prove. Chi ha reso una direzione corregge una volta i problemi bloccanti.
+2. **La scelta.** Mostra al proprietario le tre direzioni: il video e la pagina viva di ognuna, la sua idea in una
+   frase e il riassunto del giudizio, i problemi per primi. Sceglie una direzione, oppure le respinge tutte. Finché
+   non ha scelto non si congelano token, non si estendono regole, non si lancia la matrice delle prove.
+3. **Se le respinge.** Si rifà il §2 a partire da ciò che ha detto. Dopo due giri respinti si propone il ripiego:
+   partire dal riferimento più forte dello stesso tipo e adattarlo al progetto, dichiarandolo.
+4. **Il percorso.** Nella direzione scelta si costruisce un percorso completo di una persona: contenuti reali, stati,
+   errori e recupero, movimento e reazioni, su telefono e computer. Si giudica di nuovo come al punto 1 e si mostra
+   al proprietario prima di estendere il lavoro alle altre superfici.
 
-Domande della revisione di qualità. Come in una critica di design, si giudica rispetto agli obiettivi dichiarati
-(ambizione, persone, compiti) e non al gusto; ogni risposta è motivata da evidenze (foto, sequenze, schede):
+Si attende quando il proprietario può rispondere durante la sessione. Se ha delegato espressamente anche questa
+scelta (non basta «decidi tu» sulle singole scelte), o se la sessione non ha un utente che possa rispondere, si
+prosegue con la direzione che il giudizio indica come più forte e `STATO.md` registra che la scelta non è del
+proprietario e perché. Una direzione respinta qui costa tre primi schermi, non un catalogo.
 
-1. **L'ambizione si vede?** Dove, in quale momento, per chi; che cosa noterebbe e ricorderebbe una persona.
-2. **È di questo prodotto, ed è meglio o soltanto diverso?** Coprendo nome e logo, la schermata potrebbe essere di
-   un altro prodotto o di un modello generico? Che cosa la lega a ciò che il prodotto fa? Che cosa è nuovo rispetto
-   ai riferimenti, e che cosa è differenza fine a se stessa? (Coprire il logo è una prova pratica, non una misura.)
-3. **Ordine ed espressione:** il risultato è chiaro e ordinato e insieme ha un carattere proprio? Sono qualità
-   distinte e servono entrambe. Le convenzioni che aiutano a orientarsi (navigazione, comandi, stati) restano
-   riconoscibili: la riconoscibilità sta dove serve l'ambizione, non nel rendere insolito ciò che deve essere ovvio.
-4. **Gerarchia e compito:** in ogni schermata è chiaro che cosa conta di più e qual è la prossima azione (aiutano la
-   foto sfocata e quella in bianco e nero)? Titoli, testi e comandi dicono cose diverse e utili, o si ripetono?
-5. **Composizione a ogni misura:** lo spazio del computer serve il compito o è il telefono allargato? Il telefono
-   conserva l'essenziale?
-6. **Movimento e reazioni:** ogni effetto serve il compito o l'ambizione? C'è almeno un momento che una persona
-   noterebbe? Il ripiego conserva informazione e controllo?
-7. **Peculiarità e confronto con le schede:** le peculiarità trasferite hanno conservato ciò che le rendeva tali, o
-   l'adattamento le ha spente? Contenuto, struttura e navigazione, aspetto, funzionamento, interattività,
-   innovazione ed esperienza complessiva (i criteri con cui sono stati premiati i riferimenti) reggono il confronto
-   con i riferimenti studiati per lo stesso compito? Che cosa manca?
-8. **Contenuti:** nessuno spazio vuoto lasciato da dati finti o da una dimostrazione assente.
-
-Le risposte si scrivono in un file del progetto mentre si guarda, con gravità (bloccante, importante, minore) e prove;
-restano distinte dai difetti tecnici. Un aspetto curato rende tollerabili i difetti piccoli, non gli ostacoli al
-compito: la qualità visiva non compensa un difetto d'uso. Un giudizio senza legame con ambizione, persona, compito o
-evidenza è un gusto, non un esito della revisione.
+Un aspetto curato rende tollerabili i difetti piccoli, non gli ostacoli al compito: la qualità visiva non compensa
+un difetto d'uso. E un risultato corretto ma senza un momento che resti in mente non ha superato il cancello.

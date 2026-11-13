@@ -7,7 +7,7 @@ La raccolta generica delle fonti conserva latest Luna/Haiku e l'inventario degli
 
 ## Fonte e ruoli
 
-`plugin/skills/design-system-generator/routing.json` associa le 19 attività del ciclo e l'escalation ai ruoli.
+`plugin/skills/design-system-generator/routing.json` associa le 21 attività del ciclo e l'escalation ai ruoli.
 Le tabelle `references/esecuzione-codex.md` e `references/esecuzione-claude.md` sono generate dalla stessa fonte.
 `scripts/instradamento.py --runtime <codex|claude> --activity <id>` restituisce la delega; il coordinatore usa
 gli strumenti nativi per eseguirla. Non è un runner API separato e non avvia automaticamente l'intero ciclo.
@@ -16,11 +16,20 @@ gli strumenti nativi per eseguirla. Non è un runner API separato e non avvia au
 |---|---|---|
 | Raccolta fonti e metadati | `vibe_research`, latest Luna | `vibe-next:research`, Haiku |
 | Visita, analisi visiva e motion, visual QA | `vibe_design_visual`, GPT-6.1 Terra | `vibe-next:design-visual`, Sonnet |
-| Sintesi, progettazione, codice e controlli | `vibe_design_build`, GPT-6.1 Sol | `vibe-next:design-build`, Sonnet |
+| Idea e direzioni rese in movimento | `vibe_design_direction`, GPT-6 Astra | `vibe-next:design-direction`, Opus |
+| Giudizio a coppie accanto ai riferimenti | `vibe_design_judge`, GPT-6 Astra | `vibe-next:design-judge`, Opus |
+| Sintesi, costruzione, codice e controlli | `vibe_design_build`, GPT-6.1 Sol | `vibe-next:design-build`, Sonnet (xhigh) |
 | Problema complesso irrisolto e motivato | `vibe_design_review`, GPT-6 Astra | `vibe-next:design-review`, Opus |
 
+Aggiornamento del 13 novembre 2026 (decisione del proprietario): i modelli si assegnano per scopo. Il modello più
+forte decide l'idea e giudica, perché è poco volume e pesa su tutto; il modello economico con più ragionamento visita
+(Sonnet, high) e costruisce (Sonnet, xhigh). Chi giudica non ha reso né costruito ciò che giudica. Fable resta
+escluso. In una prova alla cieca il modello più forte con il metodo precedente aveva dato quasi lo stesso risultato
+del modello economico: il modello da solo non corregge il metodo.
+
 I ruoli design Codex partono con effort medium. È una configurazione iniziale, non una prova di equivalenza
-qualitativa fra modelli o di risparmio. La revisione superiore non è una fase obbligatoria.
+qualitativa fra modelli o di risparmio: i livelli si confermano con una prova su Codex. La revisione superiore non
+è una fase obbligatoria.
 
 ## Preparazione e limiti
 

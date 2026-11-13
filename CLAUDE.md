@@ -67,11 +67,14 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   | Attività | Codex | Claude Code |
   |---|---|---|
   | Raccolta delle fonti | Luna latest | Haiku latest |
-  | Visite, analisi visiva e motion, visual QA | GPT-6.1 Terra | Sonnet |
-  | Sintesi, progettazione, codice, verifiche | GPT-6.1 Sol | Sonnet |
+  | Visite, analisi visiva e motion, schede di giudizio, visual QA | GPT-6.1 Terra | Sonnet (high) |
+  | Idea e direzioni rese in movimento | GPT-6 Astra | Opus |
+  | Giudizio accanto ai riferimenti (mai chi ha costruito) | GPT-6 Astra | Opus |
+  | Sintesi, costruzione, codice, verifiche | GPT-6.1 Sol | Sonnet (xhigh) |
   | Problema irrisolto, con evidenze | GPT-6 Astra | Opus |
 
-  È una politica operativa per contenere il costo, non una parità dimostrata. Fable è escluso.
+  Assegnazione per scopo (decisione del 13/11/2026): il modello più forte dove si decide e si giudica,
+  quello economico con più ragionamento dove si esegue. Non è una parità dimostrata. Fable è escluso.
   L'escalation non è automatica; il modello principale resta quello scelto dall'utente. Ruoli, modelli
   o strumenti mancanti si dichiarano, senza sostituzioni silenziose. I worker non creano altri agenti,
   non cancellano file, non usano comandi che chiedono conferma né lavori in background da aspettare.

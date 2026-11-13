@@ -6,6 +6,8 @@
       "roles": {
         "collect": {"agent_type": "vibe_research", "model": "latest-luna", "source": "research", "effort": "catalog-default"},
         "visual": {"agent_type": "vibe_design_visual", "model": "gpt-6.1-terra", "source": "design-visual", "effort": "medium"},
+        "direction": {"agent_type": "vibe_design_direction", "model": "gpt-6-astra", "source": "design-direction", "effort": "medium"},
+        "judge": {"agent_type": "vibe_design_judge", "model": "gpt-6-astra", "source": "design-judge", "effort": "medium"},
         "build": {"agent_type": "vibe_design_build", "model": "gpt-6.1-sol", "source": "design-build", "effort": "medium"},
         "review": {"agent_type": "vibe_design_review", "model": "gpt-6-astra", "source": "design-review", "effort": "medium"}
       }
@@ -14,8 +16,10 @@
       "tool": "Agent",
       "roles": {
         "collect": {"agent_type": "vibe-next:research", "model": "haiku", "source": "research"},
-        "visual": {"agent_type": "vibe-next:design-visual", "model": "sonnet", "source": "design-visual"},
-        "build": {"agent_type": "vibe-next:design-build", "model": "sonnet", "source": "design-build"},
+        "visual": {"agent_type": "vibe-next:design-visual", "model": "sonnet", "source": "design-visual", "effort": "high"},
+        "direction": {"agent_type": "vibe-next:design-direction", "model": "opus", "source": "design-direction"},
+        "judge": {"agent_type": "vibe-next:design-judge", "model": "opus", "source": "design-judge"},
+        "build": {"agent_type": "vibe-next:design-build", "model": "sonnet", "source": "design-build", "effort": "xhigh"},
         "review": {"agent_type": "vibe-next:design-review", "model": "opus", "source": "design-review"}
       }
     }
@@ -25,11 +29,13 @@
     {"id": "research-plan", "label": "Campione, categorie Webby e competenze da studiare", "roles": ["build"]},
     {"id": "sources", "label": "Fonti, vincitori, anni, categorie e motivazioni ufficiali", "roles": ["collect"]},
     {"id": "visit", "label": "Visita interattiva, percorsi, gesti e stati", "roles": ["visual"]},
-    {"id": "site-analysis", "label": "Analisi individuale delle 21 dimensioni e peculiarità", "roles": ["visual"]},
+    {"id": "site-analysis", "label": "Analisi individuale delle 21 dimensioni e peculiarità, scheda di giudizio", "roles": ["visual"]},
     {"id": "motion", "label": "Inventario e analisi dettagliata di effetti e animazioni", "roles": ["visual"], "scripts": true},
     {"id": "comparison", "label": "Intersezione, varianti, peculiarità e confronto contestuale", "roles": ["build"], "scripts": true},
     {"id": "history", "label": "Confronto storico dopo le schede indipendenti", "roles": ["collect", "build"]},
-    {"id": "direction", "label": "Trasferimento delle caratteristiche e decisioni progettuali", "roles": ["build"]},
+    {"id": "direction", "label": "Idea, direzioni rese in movimento e scelta del proprietario", "roles": ["direction"]},
+    {"id": "direction-judgment", "label": "Giudizio a coppie di direzioni e percorso accanto ai riferimenti", "roles": ["judge"]},
+    {"id": "direction-record", "label": "Decisioni della direzione scelta e controllo del metodo", "roles": ["build"], "scripts": true},
     {"id": "tokens", "label": "Token semantici, tipografia, colore, forme e composizione", "roles": ["build"]},
     {"id": "components", "label": "Componenti, varianti, stati, interazioni e movimento", "roles": ["build"]},
     {"id": "assets", "label": "Icone, immagini, illustrazioni, audio, video e 3D pertinenti", "roles": ["build", "visual"]},

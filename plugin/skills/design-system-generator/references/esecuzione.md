@@ -26,14 +26,19 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
 
 ## Preparazione e disponibilità
 
-- **Codex:** il launcher Vibe Next prepara `vibe_research`, `vibe_design_visual`, `vibe_design_build` e
-  `vibe_design_review` in `.codex/agents/`, verificando i modelli nel catalogo nativo. La raccolta segue latest
+- **Codex:** il launcher Vibe Next prepara `vibe_research`, `vibe_design_visual`, `vibe_design_direction`,
+  `vibe_design_judge`, `vibe_design_build` e `vibe_design_review` in `.codex/agents/`, verificando i modelli nel
+  catalogo nativo. La raccolta segue latest
   Luna; gli altri modelli sono quelli espliciti della tabella. Il riepilogo `.codex/vibe-design-routing.json`
   indica ruoli preparati e indisponibili; non è un log di esecuzione. La sola installazione della skill non
   crea ruoli nativi. Usa `python3 <checkout-vibe-next>/tools/vibe.py codex --cwd <progetto> --prepare-only`
   per prepararli, poi una nuova sessione. Verifica che i ruoli compaiano davvero negli strumenti della sessione.
 - **Claude Code:** il plugin distribuisce i subagenti `vibe-next:research`, `vibe-next:design-visual`,
-  `vibe-next:design-build` e `vibe-next:design-review`. Frontmatter e hook applicano gli alias della tabella.
+  `vibe-next:design-direction`, `vibe-next:design-judge`, `vibe-next:design-build` e `vibe-next:design-review`.
+  Frontmatter e hook applicano gli alias della tabella; il frontmatter fissa anche il livello di ragionamento.
+- **Chi decide, chi giudica, chi esegue.** Il modello più forte sta dove si decide l'idea e dove si giudica, che
+  sono poco volume e pesano su tutto; il modello economico con più ragionamento sta dove si visita e si costruisce.
+  Chi giudica non è mai chi ha reso o costruito ciò che giudica.
   I tool MCP disponibili sono ereditati, con i limiti dell'host. Per visite interattive usa agenti in primo
   piano quando l'host limita i tool MCP in background.
 - Un ruolo/modello o un browser mancante si dichiara come impedimento per la relativa attività. Non delegare

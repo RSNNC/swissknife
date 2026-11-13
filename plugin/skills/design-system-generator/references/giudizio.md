@@ -1,0 +1,94 @@
+# Il giudizio: sensazione, estetica, esperienza d'uso e movimento
+
+Una scheda sola, per due lavori: descrivere ogni riferimento visitato (`riferimenti.md`) e giudicare ciò che il
+progetto produce, direzioni e risultato, accanto ai riferimenti (`direzione.md` §5). Le voci sono le stesse, così i
+due giudizi si confrontano. Le misure tecniche dicono come un sito è fatto; questa scheda dice che effetto fa.
+
+## Come si giudica
+
+- **Guardando.** Primo schermo a grandezza vera, pagina intera, sequenza dei primi secondi e sequenze dei gesti
+  (`sequenza.mjs`, `passo.mjs`). Mai dal codice, da una descrizione o dalle note di chi ha costruito.
+- **A voci atomiche.** Ogni voce ha una risposta (sì, no, in parte) e una prova: il file e che cosa vi si vede.
+  «È pulito» non è una risposta. «Titolo e comando stanno in una riga sola e niente altro compete» lo è.
+- **Anche il gusto.** Si dice che cosa è bello e che cosa è goffo, datato, generico, rumoroso o sbilanciato, e
+  perché. Fermarsi a «mi piace» o a «non mi piace» non basta; tacere sull'aspetto nemmeno.
+- **Prima i problemi, poi i punti forti**, ognuno con gravità: bloccante, importante, minore.
+- **Con i limiti in mente.** Un modello che giudica da solo sottostima il piacere estetico, sovrastima la facilità
+  d'uso e sbaglia quasi a caso quando la differenza è piccola. Per questo il giudizio di ciò che produciamo si fa a
+  coppie, con i riferimenti accanto, da chi non l'ha costruito; e l'ultima parola è del proprietario.
+
+## La scheda
+
+### A. L'idea
+- **A1** L'idea in una frase: che cosa tiene insieme tutto.
+- **A2** Il momento che resta in mente: dove e quando.
+- **A3** Nei primi cinque secondi si capisce che cos'è, per chi è e che cosa fare dopo? Una risposta per ognuna.
+- **A4** Coprendo nome e logo, si riconosce questo prodotto? Da che cosa?
+- **A5** Il prodotto si vede al lavoro? Come: video, dimostrazione viva, interfaccia animata, foto.
+
+### B. Estetica
+Le quattro facce dell'estetica percepita di un sito (VisAWI).
+- **Semplicità.** B1 si coglie a colpo d'occhio. B2 tutto sta insieme: nessuna parte sembra venire da un altro sito.
+  B3 non è troppo fitta. B4 la struttura è chiara.
+- **Varietà.** B5 è inventiva. B6 ha ritmo e cambia in modo piacevole. B7 non è piatta né senza ispirazione. B8 è viva.
+- **Colore.** B9 i colori insieme sono attraenti. B10 stanno bene fra loro. B11 ognuno ha un ruolo che si riconosce.
+- **Mestiere.** B12 sembra fatta da professionisti. B13 è attuale. B14 è curata nei dettagli: allineamenti, spazi,
+  righe, distanze fra le lettere. B15 ha un concetto.
+
+B2 e B15 negativi descrivono il collage; B5, B7 e B8 negativi il risultato timido.
+
+### C. Esperienza d'uso
+- **C1** Si capisce dove si è e che cosa si può fare. **C2** La prossima azione è evidente e a portata.
+- **C3** I comandi rispondono: gli stati si vedono (sopra, premuto, in corso, fatto, errore).
+- **C4** Invoglia a continuare. **C5** Mostra qualcosa che in questo genere non si è già visto.
+- **C6** Le convenzioni che orientano restano riconoscibili: navigazione, comandi, stati.
+- **C7** Una riga per ogni criterio con cui i riferimenti sono stati premiati: contenuto, struttura e navigazione,
+  aspetto, funzionamento, interattività, innovazione, esperienza complessiva.
+
+### D. Movimento
+- **D1** Che cosa si muove nei primi cinque secondi senza toccare nulla, con la sequenza.
+- **D2** Che cosa risponde ai gesti: scorrere, puntare, premere.
+- **D3** Lo scopo di ogni movimento: orientare, rispondere, collegare due stati, raccontare o mostrare il prodotto,
+  dare carattere.
+- **D4** La prova della rimozione: se diventasse un cambio istantaneo, che cosa si perderebbe? Significato, soltanto
+  bellezza, niente. Un movimento che non fa perdere niente è da togliere; uno che fa perdere soltanto bellezza può
+  restare se dà carattere e non ostacola.
+- **D5** La qualità: che cosa parte prima e che cosa segue, se parte e si ferma in modo naturale o meccanico, quanto
+  dura.
+- **D6** C'è un momento di movimento che una persona noterebbe e ricorderebbe?
+- **D7** Movimento, forma e tipografia parlano la stessa lingua?
+
+### E. Stile di default (solo per ciò che il progetto produce)
+I modelli che generano interfacce ricadono su pochi stili fissi, descritti dai loro stessi fornitori. A novembre
+2026 i più noti sono: fondo crema o avorio con un carattere con le grazie, una parola in corsivo come accento nel
+titolo e un accento mattone o ambra; gradiente viola su bianco o su scuro; Inter, Roboto, Arial o il carattere di
+sistema usati senza una scelta; griglia di schede tutte uguali; etichette numerate 01, 02, 03; etichette in
+monospazio maiuscolo; pulsanti a pillola; palette beige e sabbia o blu ardesia.
+
+- **E1** Quali di questi compaiono? **E2** Per ognuno: quale vincitore dello stesso genere lo usa, con la foto?
+
+Un tratto di default senza un riferimento che lo giustifichi è un difetto importante: non viene dal progetto né dalla
+ricerca. L'elenco invecchia con i modelli e si aggiorna; chiedere genericamente di «evitare l'aspetto da IA» sposta
+soltanto su un altro default.
+
+## Il giudizio a coppie
+
+Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più forti dello stesso tipo di superficie:
+
+1. Un foglio con i due primi schermi affiancati alla stessa misura, e un secondo foglio con le posizioni scambiate.
+   Accanto, le due sequenze dei primi secondi.
+2. Le voci B, C e D per tutti e due, con le prove.
+3. Per ogni faccia: regge il confronto, non lo regge, è meglio. E perché.
+4. In assoluto: fra i vincitori della sua categoria starebbe al suo posto o stonerebbe? Che cosa è goffo, datato,
+   generico, rumoroso o sbilanciato? Che cosa ha che gli altri non hanno?
+5. Le voci A ed E per ciò che il progetto ha prodotto.
+
+Chi giudica non è chi ha costruito e guarda prima di leggere qualunque nota. Il giudizio si scrive mentre si guarda,
+in un file del progetto. Se due risposte cambiano scambiando le posizioni, la differenza è troppo piccola per
+deciderla qui: si dichiara e la decide il proprietario.
+
+## Fonti e limiti
+
+Facce dell'estetica: VisAWI (Moshagen e Thielsch, 2010). Criteri del premio: Webby Awards. La prova della rimozione
+è una pratica di progetto, non una misura validata; nessuno strumento validato misura il movimento. La scheda
+ordina il giudizio e lo rende confrontabile: non lo rende oggettivo.

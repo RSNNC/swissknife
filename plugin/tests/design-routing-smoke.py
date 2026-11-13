@@ -34,7 +34,9 @@ class DesignRouting(unittest.TestCase):
         groups = {
             "collect": {"sources"},
             "visual": {"visit", "site-analysis", "motion", "visual-qa"},
-            "build": {"project", "research-plan", "comparison", "direction", "tokens",
+            "direction": {"direction"},
+            "judge": {"direction-judgment"},
+            "build": {"project", "research-plan", "comparison", "direction-record", "tokens",
                       "components", "language", "catalog", "technical-qa", "integration"},
             "collect,build": {"history", "history-update"},
             "build,visual": {"assets", "accessibility-performance"},
@@ -53,10 +55,14 @@ class DesignRouting(unittest.TestCase):
         for runtime, tool, expected in (
             ("codex", "spawn_agent", {"sources": ("vibe_research", "latest-luna"),
               "motion": ("vibe_design_visual", "gpt-6.1-terra"),
-              "direction": ("vibe_design_build", "gpt-6.1-sol")}),
+              "direction": ("vibe_design_direction", "gpt-6-astra"),
+              "direction-judgment": ("vibe_design_judge", "gpt-6-astra"),
+              "direction-record": ("vibe_design_build", "gpt-6.1-sol")}),
             ("claude", "Agent", {"sources": ("vibe-next:research", "haiku"),
               "motion": ("vibe-next:design-visual", "sonnet"),
-              "direction": ("vibe-next:design-build", "sonnet")}),
+              "direction": ("vibe-next:design-direction", "opus"),
+              "direction-judgment": ("vibe-next:design-judge", "opus"),
+              "direction-record": ("vibe-next:design-build", "sonnet")}),
         ):
             for activity, (role, model) in expected.items():
                 plan = route(runtime, activity)
@@ -90,12 +96,16 @@ class DesignRouting(unittest.TestCase):
             source = (ROOT / "plugin" / "agents" / f"{assignment['source']}.md").read_text()
             frontmatter = source.split("---", 2)[1]
             self.assertEqual(re.search(r"(?m)^model: (.+)$", frontmatter)[1], assignment["model"])
+            effort = re.search(r"(?m)^effort: (.+)$", frontmatter)
+            self.assertEqual(effort[1] if effort else None, assignment.get("effort"),
+                             "the reasoning level in the frontmatter must be the one in the routing table")
             self.assertIsNone(re.search(r"(?m)^tools:", frontmatter), "Browser MCP must be inherited from the host")
             self.assertIn("Agent", re.search(r"(?m)^disallowedTools: (.+)$", frontmatter)[1])
 
     def test_owned_claude_roles_bind_models_preserving_arguments_and_permissions(self):
         with patch.dict(os.environ, {}, clear=True):
-            for role, model in (("design-visual", "sonnet"), ("design-build", "sonnet"), ("design-review", "opus")):
+            for role, model in (("design-visual", "sonnet"), ("design-direction", "opus"), ("design-judge", "opus"),
+                                ("design-build", "sonnet"), ("design-review", "opus")):
                 for tool in ("Agent", "Task"):
                     args = {"subagent_type": f"vibe-next:{role}", "model": "haiku", "prompt": "Assigned work",
                             "description": "Scoped activity", "run_in_background": False}
@@ -114,12 +124,17 @@ class DesignRouting(unittest.TestCase):
                 "subagent_type": "vibe-next:research", "model": "haiku"}}, "claude", "tool"))
 
     def test_source_search_stays_with_collection_and_workers_do_not_get_coordinator_rules(self):
-        for role in ("vibe-next:design-visual", "vibe-next:design-build", "vibe-next:design-review"):
+        for role in ("vibe-next:design-visual", "vibe-next:design-direction", "vibe-next:design-judge",
+                     "vibe-next:design-build", "vibe-next:design-review"):
             result = handle({"agent_type": role, "tool_name": "WebSearch", "tool_input": {}}, "claude", "tool")
             self.assertEqual(result["hookSpecificOutput"]["permissionDecision"], "deny")
             self.assertIsNone(handle({"agent_type": role}, "claude", "session"))
             self.assertIsNone(handle({"agent_type": role, "prompt": "analizza il design system"}, "claude", "prompt"))
         self.assertIn("vibe_design_visual", routing_context("codex"))
+        for runtime, direction, judge in (("codex", "vibe_design_direction", "vibe_design_judge"),
+                                          ("claude", "vibe-next:design-direction", "vibe-next:design-judge")):
+            self.assertIn(f"direction: '{direction}'", routing_context(runtime))
+            self.assertIn(f"judge: '{judge}'", routing_context(runtime))
         self.assertNotIn("vibe-next:design-visual", routing_context("codex"))
 
     def test_codex_prepares_exact_models_without_changing_main_or_permissions(self):
@@ -132,7 +147,8 @@ class DesignRouting(unittest.TestCase):
                 first = {p.name: p.read_text() for p in (target / ".codex/agents").glob("*.toml")}
                 launcher.prepare_codex(target, ["codex"])
             self.assertEqual(first, {p.name: p.read_text() for p in (target / ".codex/agents").glob("*.toml")})
-            for role, model in (("visual", "gpt-6.1-terra"), ("build", "gpt-6.1-sol"), ("review", "gpt-6-astra")):
+            for role, model in (("visual", "gpt-6.1-terra"), ("direction", "gpt-6-astra"), ("judge", "gpt-6-astra"),
+                                ("build", "gpt-6.1-sol"), ("review", "gpt-6-astra")):
                 agent = tomllib.loads(first[f"vibe_design_{role}.toml"])
                 self.assertEqual(agent["model"], model)
                 self.assertEqual(agent["model_reasoning_effort"], "medium")

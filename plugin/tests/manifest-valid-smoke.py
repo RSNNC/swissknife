@@ -75,8 +75,9 @@ if os.path.isdir(agents_dir):
         ok = bool(m) and "name:" in m.group(1) and "description:" in m.group(1)
         check(f"agents/{fn} frontmatter", ok)
 
-check("only research and the three design roles are installed as plugin agents",
-      set(os.listdir(agents_dir)) == {"research.md", "design-visual.md", "design-build.md", "design-review.md"})
+check("only research and the five design roles are installed as plugin agents",
+      set(os.listdir(agents_dir)) == {"research.md", "design-visual.md", "design-direction.md", "design-judge.md",
+                                      "design-build.md", "design-review.md"})
 active_commands = [h["command"] for groups in hooks.get("hooks", {}).values()
                    for group in groups for h in group.get("hooks", [])]
 check("retired file/Git detectors are outside active hooks",
