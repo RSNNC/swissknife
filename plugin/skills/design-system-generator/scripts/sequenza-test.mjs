@@ -1,6 +1,7 @@
 // Controprove di sequenza.mjs e di affianca.mjs: i fotogrammi devono mostrare ciò che la pagina mostra a quell'istante
-// (arrivo, gesto, scorrimento), con il foglio, i tempi e il video; un gesto impossibile deve fallire; i fogli a coppie
-// mettono le due foto alla stessa larghezza e scambiano le posizioni.
+// (arrivo, gesto, scorrimento), con il foglio, i tempi e il video; un gesto impossibile deve fallire; con il processore
+// rallentato la fluidità misurata scende; i fogli a coppie mettono le due foto alla stessa larghezza e scambiano le
+// posizioni.
 // Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/sequenza-test.mjs
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -83,6 +84,40 @@ html { scroll-behavior: smooth; } body { margin: 0; height: 900px; } button { po
     assert.equal(c5.status, 0, c5.stdout + c5.stderr); assert.equal(c6.status, 0, c6.stdout + c6.stderr);
     assert.ok(coperto[1] < 40, String(coperto)); assert.ok(libero[1] > 90 && libero[0] < 70, String(libero));
     assert.equal(j6.consenso, 'Accept all cookies'); assert.match(c6.stdout, /avviso dei cookie chiuso prima di registrare: «Accept all cookies»/);
+  });
+
+  // ---------- la macchina lenta: la stessa sequenza con il processore rallentato, e la fluidità ----------
+  // Un lavoro fisso a ogni fotogramma, che non guarda l'orologio: un processore più lento ci mette davvero di più.
+  const pesante = join(root, 'pesante'); spawnSync('mkdir', ['-p', pesante]);
+  writeFileSync(join(pesante, 'index.html'), `<!doctype html><html lang="it"><meta charset="utf-8"><title>Pesante</title><style>body { margin: 0; height: 900px; background: rgb(0, 128, 0); }</style>
+<body><script>const giro = () => { let s = 0; for (let i = 0; i < 8e5; i++) s += Math.sqrt(i ^ (s & 7)); document.body.dataset.s = s; requestAnimationFrame(giro); }; requestAnimationFrame(giro);</script></body></html>`);
+  const u7 = join(root, 'fluidita');
+  const piena = lancia(pesante, u7, '--misure', '400x300', '--istanti', '0,2.5', '--fluidita');
+  const lenta = lancia(pesante, u7, '--misure', '400x300', '--istanti', '0,2.5', '--fluidita', '--lento', '12');
+  const fp = JSON.parse(readFileSync(join(u7, 'arrivo-400x300-fluidita.json'), 'utf8')), fl = JSON.parse(readFileSync(join(u7, 'arrivo-400x300-lento12-fluidita.json'), 'utf8'));
+  prova('fluidità: con il processore rallentato la pagina disegna meno fotogrammi e passa più tempo a scatti', () => {
+    assert.equal(piena.status, 0, piena.stdout + piena.stderr); assert.equal(lenta.status, 0, lenta.stdout + lenta.stderr);
+    assert.equal(fp.lento, 1); assert.equal(fl.lento, 12);
+    assert.ok(fp.fluidita.fotogrammi > 20 && fp.fluidita.al_secondo > 0, JSON.stringify(fp.fluidita));
+    assert.ok(fl.fluidita.al_secondo < fp.fluidita.al_secondo * 0.7, `${fl.fluidita.al_secondo} contro ${fp.fluidita.al_secondo}`);
+    assert.ok(fl.fluidita.a_scatti > fp.fluidita.a_scatti, `${fl.fluidita.a_scatti} contro ${fp.fluidita.a_scatti}`);
+    assert.ok(fl.fluidita.intervallo_ms.mediana > fp.fluidita.intervallo_ms.mediana);
+    assert.match(lenta.stdout, /FLUIDITÀ arrivo 400×300 \(processore 12× più lento\): [\d,]+ fotogrammi al secondo/);
+  });
+  prova('fluidità: dice che cosa ha tenuto occupata la pagina, e non lascia foto né video', () => {
+    assert.ok(fl.fluidita.fotogrammi_lunghi.quanti > 0, JSON.stringify(fl.fluidita.fotogrammi_lunghi));
+    assert.equal(fl.fluidita.fotogrammi_lunghi.peggiori[0].script[0].funzione, 'giro');
+    assert.ok(!existsSync(join(u7, 'arrivo-400x300.json')) && !existsSync(join(u7, 'arrivo-400x300.webm')) && !existsSync(join(u7, 'arrivo-400x300-foglio.jpg')));
+  });
+  const u8 = join(root, 'lenta'), l4 = lancia(sito, u8, '--misure', '400x300', '--istanti', '0.3,2', '--lento', '4', '--senza-video');
+  const j8 = leggi(u8, 'arrivo-400x300-lento4'), verdeLento = await colore(join(u8, 'fotogrammi', j8.fotogrammi[1].file));
+  prova('macchina lenta: i file della sequenza rallentata portano il fattore nel nome e mostrano la stessa pagina', () => {
+    assert.equal(l4.status, 0, l4.stdout + l4.stderr); assert.equal(j8.lento, 4); assert.equal(j8.fotogrammi.length, 2);
+    assert.equal(j8.foglio, 'arrivo-400x300-lento4-foglio.jpg'); assert.match(l4.stdout, /SEQUENZA arrivo 400×300 \(processore 4× più lento\): 2 fotogrammi/);
+    assert.ok(verdeLento[1] > 90 && verdeLento[0] < 70, `a 2 s, rallentata: ${verdeLento}`);
+  });
+  prova('un fattore di rallentamento impossibile è rifiutato', () => {
+    const z = lancia(sito, join(root, 'no'), '--lento', '0'); assert.equal(z.status, 2); assert.match(z.stderr, /--lento/);
   });
 
   // ---------- affianca.mjs: le due foto alla stessa larghezza, e il secondo foglio con le posizioni scambiate ----------

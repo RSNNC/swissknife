@@ -118,7 +118,7 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `alfabeti-qa.mjs`, `controlla-lingue.mjs` | Copertura dei caratteri e integrità delle traduzioni |
 | `controlla-sorgenti.mjs` | Fonte unica dei valori e vincoli dichiarati dal progetto |
 | `foto.mjs`, `mostra.mjs` | Foto e finestre reali per la revisione |
-| `sequenza.mjs` | I primi secondi di una pagina o un gesto: foglio di fotogrammi per chi giudica, video per chi decide; i tempi sono quelli della macchina |
+| `sequenza.mjs` | I primi secondi di una pagina o un gesto: foglio di fotogrammi per chi giudica, video per chi decide; i tempi sono quelli della macchina. Con `--lento` la stessa sequenza a processore rallentato; con `--fluidita` i fotogrammi disegnati al secondo, il tempo a scatti e che cosa lo causa |
 | `affianca.mjs` | Due foto affiancate alla stessa larghezza, in due fogli con le posizioni scambiate, per il giudizio a coppie |
 | `prepara-motori.sh`, `risolvi-deb.py`, `lib/comune.mjs` | Preparazione e funzioni comuni dei browser |
 | `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs` | Regressioni e controprove degli strumenti |
