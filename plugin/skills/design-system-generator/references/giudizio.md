@@ -84,6 +84,8 @@ Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più f
 5. È la versione ricolorata di un riferimento? Se impianto, colori e forme vengono dallo stesso sito è la copia di
    un'identità, anche quando ogni valore ha la sua fonte: è un problema bloccante.
 6. Le voci A ed E per ciò che il progetto ha prodotto.
+7. Quando si giudicano più direzioni: affiancate fra loro, restano diverse in almeno quattro aspetti? Due direzioni
+   con lo stesso mondo di colore e la stessa immagine del prodotto sono una direzione sola in due impaginazioni.
 
 Chi giudica non è chi ha costruito e guarda prima di leggere qualunque nota. Il giudizio si scrive mentre si guarda,
 in un file del progetto. Se due risposte cambiano scambiando le posizioni, la differenza è troppo piccola per

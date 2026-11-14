@@ -125,7 +125,9 @@ chi coordina la accoglie fra le `regole` o la respinge. Gli identificatori non s
 
 1. **Il giudizio.** Un agente che non ha reso le direzioni le confronta, una per una, con i tre riferimenti più
    forti dello stesso tipo di superficie, con la scheda e il metodo a coppie di `giudizio.md`. Scrive i problemi con
-   la gravità e le prove. Chi ha reso una direzione corregge una volta i problemi bloccanti.
+   la gravità e le prove. Chi ha reso una direzione corregge una volta i problemi bloccanti; il giudice riguarda i
+   punti corretti e controlla che le direzioni siano rimaste diverse fra loro. Una correzione suggerita a più
+   autori nello stesso modo (la stessa tinta, la stessa composizione) le fa convergere: a ognuno la sua.
 2. **La scelta.** Mostra al proprietario le tre direzioni: il video e la pagina viva di ognuna, la sua idea in una
    frase e il riassunto del giudizio, i problemi per primi. Sceglie una direzione, oppure le respinge tutte. Finché
    non ha scelto non si congelano token, non si estendono regole, non si lancia la matrice delle prove.
