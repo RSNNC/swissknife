@@ -36,6 +36,9 @@ porta, in una volta sola, le supposizioni da cui dipende una scelta.
   valida. Frequenza e rarità non sono motivi (`confronto.md`).
 - **Un tratto passa fra superfici dello stesso tipo.** Ciò che funziona in un sito di presentazione non vale da solo
   per l'interfaccia di un'applicazione, e viceversa: si prende da una superficie dello stesso tipo o si prova reso.
+- **Una peculiarità è un tratto, non un'identità.** Da un riferimento si prende un tratto alla volta. Composizione,
+  colori e forme dello stesso sito, presi insieme, sono una copia, anche se ricolorata: una direzione «come» un
+  riferimento non è una direzione. La composizione nasce dall'idea e dai tratti comuni del genere.
 
 Prepara **tre direzioni**. Ognuna ha un'idea sola, detta in una frase, da cui discende il resto. Tutte partono dai
 tratti comuni; ognuna prende un sottoinsieme diverso di peculiarità. Differiscono in almeno quattro fra tipografia,
@@ -62,8 +65,9 @@ una scelta di riserva automatica.
 
 - **Un valore si sceglie guardandolo reso**, mai con una regola sulle misure: non il colore con la croma più alta,
   non la mediana delle dimensioni.
-- **Colore.** La tinta viene dalle convenzioni dei vincitori dello stesso genere e dal progetto; saturazione e
-  luminosità si scelgono guardandole rese, perché pesano sull'effetto quanto la tinta. I calcoli si fanno in uno
+- **Colore.** La tinta viene dalle convenzioni dei vincitori dello stesso genere e dal progetto, quando ha già un
+  colore suo (un'icona, un marchio); non dalla palette di un sito solo. Saturazione e luminosità si scelgono
+  guardandole rese, perché pesano sull'effetto quanto la tinta. I calcoli si fanno in uno
   spazio percettivo (OKLCH).
 - **Stile di default.** Chi genera un'interfaccia ricade su pochi stili fissi (`giudizio.md`, parte E). Un tratto di
   quell'elenco entra in una direzione soltanto se un vincitore dello stesso genere lo usa, e lo si dichiara.

@@ -16,6 +16,8 @@ values by seeing them rendered, never by a rule on measurements. Adopt the
 traits the references of the same genre share so that they stay recognisable;
 treat each peculiarity as a candidate that stays only if, tried rendered, it
 makes the whole stronger. A trait transfers between surfaces of the same kind.
+Take one trait at a time: the composition, colours and shapes of a single
+reference taken together are a copy of its identity, even when recoloured.
 
 A direction is one idea, said in one sentence, from which the rest follows. When
 the brief asks for alternatives, they differ in at least four of typography,

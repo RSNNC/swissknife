@@ -81,7 +81,9 @@ Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più f
 3. Per ogni faccia: regge il confronto, non lo regge, è meglio. E perché.
 4. In assoluto: fra i vincitori della sua categoria starebbe al suo posto o stonerebbe? Che cosa è goffo, datato,
    generico, rumoroso o sbilanciato? Che cosa ha che gli altri non hanno?
-5. Le voci A ed E per ciò che il progetto ha prodotto.
+5. È la versione ricolorata di un riferimento? Se impianto, colori e forme vengono dallo stesso sito è la copia di
+   un'identità, anche quando ogni valore ha la sua fonte: è un problema bloccante.
+6. Le voci A ed E per ciò che il progetto ha prodotto.
 
 Chi giudica non è chi ha costruito e guarda prima di leggere qualunque nota. Il giudizio si scrive mentre si guarda,
 in un file del progetto. Se due risposte cambiano scambiando le posizioni, la differenza è troppo piccola per
