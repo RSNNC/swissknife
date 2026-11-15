@@ -288,7 +288,7 @@ mentre si procede, con gravità e prova. La parte di qualità usa la scheda di `
   angolo arrotondato. Con la controprova (l'elemento scurito apposta deve risultare scuro).
 - **La finestra vera** (`mostra.mjs`): Chromium con la finestra sullo schermo di chi guarda, una per il computer e una
   per il telefono, così vede quello che vedi tu e lo prova con le mani. Si chiude da sola dopo tre ore.
-- **La pagina per chi decide** (`cancello.mjs <cancello.json> [--servi] [--apri]`): le cose da guardare, tre direzioni o
+- **La pagina per chi decide** (`cancello.mjs <cancello.json> [--servi [porta] | --su <indirizzo>] [--apri]`): le cose da guardare, tre direzioni o
   il percorso, ognuna con l'idea in una frase, la pagina viva e i video con un fotogramma fermo, e il riassunto del
   giudice in fondo. Dice ciò che manca (un video senza fotogramma, il giudizio, la pagina viva). La serve su questa
   macchina; la apre sullo schermo soltanto chi coordina.

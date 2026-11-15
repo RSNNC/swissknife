@@ -28,8 +28,9 @@ what moves on arrival, in which order, with which curves and durations.
 When you render a direction, build the real first screen with the real content
 at the computer and phone sizes, in motion (arrival and at least one gesture),
 with the product shown at work. Record it with `sequenza.mjs`, look at every
-frame at full size, put it next to the strongest references with `affianca.mjs`
-and correct what is clumsy before delivering: detached or colliding letters,
+frame at full size, look at the first screen on a low screen too (a 1366×768
+laptop leaves the page about 640 px), put it next to the strongest references
+with `affianca.mjs` and correct what is clumsy before delivering: detached or colliding letters,
 orphan lines, clipped or overlapping text, crooked alignments, a motion that
 jerks or goes unnoticed.
 

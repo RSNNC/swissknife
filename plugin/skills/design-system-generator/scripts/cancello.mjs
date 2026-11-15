@@ -2,7 +2,7 @@
 // tre direzioni o il percorso nella direzione scelta, l'idea in una frase, il collegamento alla pagina viva, i video
 // con un fotogramma fermo, e in fondo il riassunto del giudice. Composta a mano ogni volta, questa pagina aveva i
 // suoi difetti (video bianchi prima di «play», righe del riassunto spezzate): per questo c'è uno strumento.
-// Uso: node scripts/cancello.mjs <cancello.json> [--servi [porta]] [--apri] [--ore 12]
+// Uso: node scripts/cancello.mjs <cancello.json> [--servi [porta]] [--su <indirizzo>] [--apri] [--ore 12]
 //   senza opzioni scrive la pagina e finisce. I percorsi nel file sono relativi alla sua cartella, che è anche la
 //   cartella servita:
 //   {"titolo": "…", "premessa": "che cosa si guarda e che cosa si decide", "uscita": "cancello/index.html",
@@ -15,6 +15,7 @@
 //   indicazione l'ultimo, cioè la scena composta. Il riassunto è Markdown semplice: titoli, elenchi, grassetto, codice.
 //   --servi [porta]   serve la cartella su 127.0.0.1 (porta libera se non indicata) finché non viene fermato o passano
 //                     le ore di --ore; stampa l'indirizzo della pagina. Da lanciare in background da chi coordina.
+//   --su <indirizzo>  la cartella è già servita a quell'indirizzo (un server acceso prima): non ne avvia un altro
 //   --apri            apre anche una finestra di Chromium sullo schermo di chi decide; il suono parte solo a un suo gesto.
 //                     Si chiude con la finestra o dopo tre ore. Solo chi coordina mostra: un worker non apre finestre.
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
@@ -117,21 +118,27 @@ if (principale) {
   mkdirSync(dirname(esito.uscita), {recursive: true}); writeFileSync(esito.uscita, esito.html);
   console.log(`CANCELLO scritto: ${esito.uscita} · ${c.voci.length} ${c.voci.length === 1 ? 'voce' : 'voci'} · giudizio ${c.giudizio ? 'sì' : 'non ancora'}`);
   for (const a of esito.avvisi) console.log(`  DA GUARDARE ${a}`);
-  if (opz.servi !== undefined || opz.apri) {
-    const {servi} = await import('./lib/servi.mjs');
-    let server;
-    try { server = await servi(radice, {porta: opz.servi || 0, fresco: true}); } catch (e) { console.error(`cancello: la porta ${opz.servi} non è libera (${e.code || e.message})`); process.exit(2); }
-    const indirizzo = `http://127.0.0.1:${server.address().port}/${relative(radice, esito.uscita).split(sep).map(encodeURIComponent).join('/')}`;
-    console.log(`CANCELLO servito: ${indirizzo} (solo da questa macchina, per ${ore} ore)`);
-    const fine = setTimeout(() => { server.close(); process.exit(0); }, ore * 3600 * 1000);
+  if (opz.servi !== undefined || opz.apri || opz.su) {
+    const pagina = relative(radice, esito.uscita).split(sep).map(encodeURIComponent).join('/');
+    let server = null, indirizzo;
+    if (opz.su) {
+      if (!/^https?:\/\//.test(opz.su) || opz.servi !== undefined) { console.error('cancello: --su vuole un indirizzo http e non va insieme a --servi'); process.exit(2); }
+      indirizzo = `${opz.su.replace(/\/+$/, '')}/${pagina}`;
+      console.log(`CANCELLO già servito: ${indirizzo}`);
+    } else {
+      const {servi} = await import('./lib/servi.mjs');
+      try { server = await servi(radice, {porta: opz.servi || 0, fresco: true}); } catch (e) { console.error(`cancello: la porta ${opz.servi} non è libera (${e.code || e.message})`); process.exit(2); }
+      indirizzo = `http://127.0.0.1:${server.address().port}/${pagina}`;
+      console.log(`CANCELLO servito: ${indirizzo} (solo da questa macchina, per ${ore} ore)`);
+      setTimeout(() => { server.close(); process.exit(0); }, ore * 3600 * 1000);
+    }
     if (opz.apri) {
       const {avvia} = await import('./lib/comune.mjs');
       const b = await avvia('chromium', {finestra: true, args: ['--autoplay-policy=user-gesture-required']});
       const ctx = await b.newContext({viewport: null, locale: 'it-IT'}), p = await ctx.newPage();
-      await p.goto(indirizzo); console.log('CANCELLO aperto sullo schermo: si chiude con la finestra, al massimo fra tre ore; il server resta acceso');
+      await p.goto(indirizzo); console.log(`CANCELLO aperto sullo schermo: si chiude con la finestra, al massimo fra tre ore${server ? '; il server resta acceso' : ''}`);
       await new Promise(r => { b.on('disconnected', r); ctx.on('close', r); p.on('close', () => { if (!ctx.pages().length) r(); }); setTimeout(r, 3 * 3600 * 1000); });
       await b.close().catch(() => {});
     }
-    void fine;
   }
 }

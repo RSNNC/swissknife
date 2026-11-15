@@ -105,6 +105,7 @@ Oltre alla scheda risponde a queste domande, ognuna con la prova:
   stanca o ostacola la lettura?
 - Il primo schermo che il proprietario ha scelto è rimasto uguale o è migliorato, da fermo e durante l'arrivo, alle
   due misure, in cima come dopo aver scorso (`confronta-scelta.mjs`)? Un peggioramento è un problema bloccante.
+- Su uno schermo basso il primo schermo regge: il comando principale sta intero, niente è schiacciato o tagliato?
 - Il percorso di una persona regge: l'arrivo, il gesto principale, la decisione; con la tastiera, al telefono, senza
   JavaScript, e quando qualcosa non si carica? Che cosa mostra la scena in quel momento?
 - Ciò che un comando promette con il suo simbolo accade?

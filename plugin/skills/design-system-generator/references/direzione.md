@@ -47,7 +47,9 @@ stessa pagina non sono tre direzioni.
 
 Ogni direzione si **rende**, non si descrive:
 
-- il primo schermo vero, in HTML e CSS con i contenuti reali, alla misura del computer e a quella del telefono;
+- il primo schermo vero, in HTML e CSS con i contenuti reali, alla misura del computer e a quella del telefono; e
+  guardato anche su uno schermo basso (un portatile da 1366×768 lascia alla pagina circa 640 px), dove ciò che deve
+  stare nel primo schermo resta intero e niente viene schiacciato o tagliato;
 - **in movimento**: ciò che accade all'arrivo e almeno un gesto. Il linguaggio del movimento (che cosa si muove, in
   che ordine, con quali curve e durate) si decide insieme all'impaginazione, non dopo (`movimento.md`);
 - con il prodotto mostrato al lavoro, dove la pagina lo presenta;

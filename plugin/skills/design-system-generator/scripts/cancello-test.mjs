@@ -87,6 +87,12 @@ try {
       assert.equal((await fetch(`${base}/..%2f..%2fetc%2fpasswd`)).status, 403); assert.equal((await fetch(`${base}/non-esiste`)).status, 404);
     });
   } finally { figlio.kill(); }
+  const su = spawnSync(process.execPath, [resolve(qui, 'cancello.mjs'), join(root, 'cancello.json'), '--su', 'http://127.0.0.1:8781/'], {encoding: 'utf8', timeout: 60000});
+  const su2 = spawnSync(process.execPath, [resolve(qui, 'cancello.mjs'), join(root, 'cancello.json'), '--su', 'http://127.0.0.1:8781', '--servi'], {encoding: 'utf8', timeout: 60000});
+  await prova('cartella già servita: dà l\'indirizzo della pagina senza avviare un altro server, e non va insieme a --servi', () => {
+    assert.equal(su.status, 0, su.stdout + su.stderr); assert.match(su.stdout, /CANCELLO già servito: http:\/\/127\.0\.0\.1:8781\/cancello\/index\.html\n/);
+    assert.equal(su2.status, 2); assert.match(su2.stderr, /--su vuole un indirizzo http e non va insieme a --servi/);
+  });
   const e = spawnSync(process.execPath, [resolve(qui, 'cancello.mjs'), join(root, 'non-esiste.json')], {encoding: 'utf8', timeout: 60000});
   await prova('una descrizione che non c\'è è rifiutata', () => { assert.equal(e.status, 2); assert.match(e.stderr, /cancello: /); });
   console.log(`${n} controprove del cancello passate`);
