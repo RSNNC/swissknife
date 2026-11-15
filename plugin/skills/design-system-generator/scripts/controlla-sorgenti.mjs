@@ -36,10 +36,14 @@ for (const [f, css] of blocchi) {
   // (se la copia dei token le ha già espanse, si elencano in «soglie» nella configurazione)
   const soglie = new Set([...[...tokens.matchAll(/@custom-media[^;]*/g)].flatMap(m => m[0].match(/\d*\.?\d+(?:px|rem|em)/g) || []), ...(s.soglie || [])]);
   const senzaSoglie = senzaCommenti.replace(/@(?:media|container)[^{]*/g, q => q.replace(/\d*\.?\d+(?:px|rem|em)/g, v => soglie.has(v) ? '' : v));
-  const misura = senzaSoglie.match(/(?<![\w.-])(?!0+(?:\.0+)?(?:px|rem|ms|dvh|vh|vw|ch|s)\b)(?:\d*\.)?\d+(?:px|rem|ms|dvh|vh|vw|ch|s)\b/);
+  // Il meno davanti a una misura è un segno (margin: -14px, translate(-2rem)), non un pezzo di nome (--spazio-2px,
+  // .col-12px): prima del 15/11/2026 ogni misura negativa scritta a mano passava senza essere vista.
+  const misura = senzaSoglie.match(/(?<![\w.])(?<![\w-]-)(?!0+(?:\.0+)?(?:px|rem|ms|dvh|vh|vw|ch|s)\b)(?:\d*\.)?\d+(?:px|rem|ms|dvh|vh|vw|ch|s)\b/);
   if (misura) no.push(`${f}: una misura o un tempo scritto a mano («${misura[0]}»: stanno solo nei token)`);
   for (const prop of vincoli.effettiVietati || []) if (new RegExp(`(?:^|[;{])\\s*${prop}\\s*:`, 'i').test(senzaCommenti)) no.push(`${f}: ${prop} (vincolo del progetto)`);
-  if (vincoli.fontUnico ? /font-family\s*:(?!\s*var\(--font\s*\))/i.test(senzaCommenti) : /font-family\s*:(?!\s*(?:var\(--|inherit|initial|unset))/i.test(senzaCommenti)) no.push(vincoli.fontUnico ? `${f}: un carattere fuori dalla variabile --font (vincolo del progetto: un carattere solo)` : `${f}: un carattere scritto a mano (i caratteri stanno solo nei token)`);
+  // Dentro @font-face il nome del carattere si dichiara e non può essere una variabile: non è un uso scritto a mano
+  const senzaFacce = senzaCommenti.replace(/@font-face\s*\{[^}]*\}/g, '');
+  if (vincoli.fontUnico ? /font-family\s*:(?!\s*var\(--font\s*\))/i.test(senzaFacce) : /font-family\s*:(?!\s*(?:var\(--|inherit|initial|unset))/i.test(senzaFacce)) no.push(vincoli.fontUnico ? `${f}: un carattere fuori dalla variabile --font (vincolo del progetto: un carattere solo)` : `${f}: un carattere scritto a mano (i caratteri stanno solo nei token)`);
   if (/font-size\s*:\s*(?:calc\()?(?!100%)[\d.]+(?:px|rem|em|%)/.test(senzaCommenti)) no.push(`${f}: un font-size scritto a mano (il testo passa dai token, con la regola del testo grande)`);
   infinite += [...senzaCommenti.matchAll(/animation:[^;]*infinite/g)].length;
 }

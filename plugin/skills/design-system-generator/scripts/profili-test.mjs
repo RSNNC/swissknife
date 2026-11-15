@@ -27,6 +27,15 @@ try {
   prova('sorgenti: un colore scritto a mano è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{color:#abcdef}'); assert.equal(r.status, 1); assert.match(r.stdout, /colore scritto a mano/); });
   prova('sorgenti: un carattere scritto a mano è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{font-family:Georgia,serif}'); assert.equal(r.status, 1); assert.match(r.stdout, /carattere scritto a mano/); });
   prova('sorgenti: un vincolo dichiarato dal progetto scatta da solo, senza attivare altri vincoli', () => { const r = sorgenti('progetto', buono, {effettiVietati: ['backdrop-filter']}); assert.equal(r.status, 1); assert.match(r.stdout, /backdrop-filter/); assert.doesNotMatch(r.stdout, /un carattere/); });
+  prova('sorgenti: una misura negativa scritta a mano è vista come le altre; il meno dentro un nome non è una misura', () => {
+    const r = sorgenti('progetto', buono + '.c{margin:-14px}'); assert.equal(r.status, 1, r.stdout); assert.match(r.stdout, /misura o un tempo scritto a mano \(«14px»/);
+    const t = sorgenti('progetto', buono + '.c{transform:translate(-2rem)}'); assert.equal(t.status, 1, t.stdout);
+    const n = sorgenti('progetto', buono + '.col-12px{filter:blur(var(--sfoca))}.d{margin:calc(-1 * var(--sfoca))}'); assert.equal(n.status, 0, n.stdout);
+  });
+  prova('sorgenti: il nome dichiarato in @font-face non è un carattere scritto a mano; usato su un elemento sì', () => {
+    const r = sorgenti('progetto', '@font-face{font-family:"Esempio";src:url(esempio.woff2) format("woff2");font-display:swap}' + buono); assert.equal(r.status, 0, r.stdout);
+    const u = sorgenti('progetto', '@font-face{font-family:"Esempio";src:url(esempio.woff2)}' + buono + '.c{font-family:"Esempio"}'); assert.equal(u.status, 1); assert.match(u.stdout, /carattere scritto a mano/);
+  });
   prova('sorgenti: una variabile che non esiste nei token è un difetto ovunque', () => { const r = sorgenti('progetto', buono + '.c{color:var(--inesistente)}'); assert.equal(r.status, 1); assert.match(r.stdout, /non definita/); });
 
   // ---------- controlla-lingue: forma, chiavi, link ed e-mail uguali alla lingua di partenza ----------
