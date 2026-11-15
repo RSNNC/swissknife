@@ -1,5 +1,6 @@
-// Controprove dei controlli visivi nel browser: STRETTO, COMPOSIZIONE e COPERTO (esame-impaginazione.mjs) e il contrasto reso
-// (contrasto-qa.mjs),
+// Controprove dei controlli visivi nel browser: STRETTO, COMPOSIZIONE, COPERTO, ESCE, gli stati in vista e i limiti dichiarati
+// (esame-impaginazione.mjs, dispositivi-qa.mjs, anche ripreso a metà) e il contrasto reso, anche su una pagina che cambia mentre si
+// misura (contrasto-qa.mjs),
 // nei tre motori che si avviano. Ogni controllo deve trovare il difetto messo apposta e tacere sulla pagina pulita.
 // Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/qa-test.mjs [chromium,firefox,webkit]
 import assert from 'node:assert/strict';
@@ -89,7 +90,7 @@ try {
     const apri = `async p => { await p.click('#apri', {force: true}); await p.waitForTimeout(100); }`;
     const stati = [['sotto', apri], ['dentro', apri], ['barra', `async p => { await p.evaluate(() => { document.getElementById('scheda').hidden = false; }); }`], ['lato', apri], ['chiusa', `async p => {}`], ['assente', `async p => false`]]
       .map(([nome, dopo]) => `{nome: '${nome}', url: 'vista-${nome === 'chiusa' || nome === 'assente' ? 'dentro' : nome}.html', dopo: ${dopo}, inVista: '#scheda'}`).join(', ');
-    const conStati = (strumento, args) => { writeFileSync(join(root, 'config.mjs'), `export default {base: ${JSON.stringify(pathToFileURL(root + '/').href)}, pagine: [${stati}, {nome: 'riposo', url: 'vista-sotto.html'}], attesa: 50, cartella: ${JSON.stringify(join(root, 'qa'))}}`);
+    const conStati = (strumento, args, extra = '') => { writeFileSync(join(root, 'config.mjs'), `export default {base: ${JSON.stringify(pathToFileURL(root + '/').href)}, pagine: [${stati}, {nome: 'riposo', url: 'vista-sotto.html'}], attesa: 50, cartella: ${JSON.stringify(join(root, 'qa'))}${extra}}`);
       return spawnSync(process.execPath, [resolve(qui, strumento), ...args], {encoding: 'utf8', cwd: root, timeout: 240000, env: {...process.env, METODO_CONFIG: join(root, 'config.mjs')}}); };
     const vs = conStati('esame-impaginazione.mjs', [m, 'normale', '', '1024x600']);
     prova(`${m}: ciò che un gesto apre sotto il bordo, fuori di lato o sotto una barra è trovato; nello schermo passa; a riposo non si guarda`, () => {
@@ -104,7 +105,68 @@ try {
     });
     const vd = conStati('dispositivi-qa.mjs', [m, 'sotto', 'girato']);
     prova(`${m}: anche sui dispositivi lo stato aperto è guardato dove il gesto lo lascia`, () => assert.match(vd.stdout, /NO  sotto · [^\n]*\n  FUORI VISTA div#scheda/, vd.stdout + vd.stderr));
+    // ---------- I limiti dichiarati ----------
+    const limite = (pagina, misure, altro = `perche: 'deciso: a questa misura vince il comando'`) => `{pagina: '${pagina}', misure: '${misure}', che: 'FUORI VISTA', cosa: 'div#scheda', ${altro}}`;
+    const vl = conStati('esame-impaginazione.mjs', [m, 'normale', '', '1024x600'], `, limiti: [${limite('sotto', '1024x600')}, ${limite('dentro', '*x600')}]`);
+    prova(`${m}: un limite dichiarato sta a parte e non conta; quello non dichiarato resta un difetto; un limite che non serve è segnalato`, () => {
+      assert.match(vl.stdout, /sotto · 1024×600 · testo 100%: pulito, con un limite dichiarato\n  LIMITE DICHIARATO FUORI VISTA div#scheda: \d+ px sotto \(schermo 1024×600\) · deciso: a questa misura vince il comando/, vl.stdout + vl.stderr);
+      assert.match(vl.stdout, /lato · 1024×600 · testo 100%: \n(?:  .*\n)*?  FUORI VISTA div#scheda: \d+ px a destra/, vl.stdout);
+      assert.match(vl.stdout, /FUORI VISTA: 1(?!\d)/, vl.stdout); assert.doesNotMatch(vl.stdout, /LIMITE DICHIARATO: /);
+      assert.match(vl.stdout, /LIMITE NON USATO FUORI VISTA «div#scheda» \(dentro a \*x600\)/, vl.stdout);
+      assert.match(vl.stdout, /cose da guardare; un limite dichiarato, elencato a parte e non contato/, vl.stdout); assert.equal(vl.status, 1);
+    });
+    const vl2 = conStati('esame-impaginazione.mjs', [m, 'normale', 'sotto', '1024x600'], `, limiti: [${limite('sotto', '1024x600')}]`);
+    const vl3 = conStati('esame-impaginazione.mjs', [m, 'normale', 'sotto', '1024x600'], `, limiti: [${limite('sotto', '1024x600', `perche: ''`)}, {pagina: 'altrove', misure: '1024', che: 'ERRORE', cosa: 'x', perche: 'y'}]`);
+    prova(`${m}: con il solo limite dichiarato l'esame finisce pulito; un limite senza motivo, con una pagina o un'etichetta che non esistono è rifiutato`, () => {
+      assert.equal(vl2.status, 0, vl2.stdout + vl2.stderr); assert.match(vl2.stdout, /Tutto pulito; un limite dichiarato, elencato a parte e non contato/, vl2.stdout);
+      assert.equal(vl3.status, 2, vl3.stdout + vl3.stderr); assert.match(vl3.stdout, /manca «perche»/); assert.match(vl3.stdout, /la pagina «altrove» non è fra le pagine/);
+      assert.match(vl3.stdout, /«misure» si scrive/); assert.match(vl3.stdout, /«che» dev'essere una di: FUORI, /);
+    });
+    // ---------- I dispositivi: limiti dichiarati, giro ripreso ----------
+    const giro = () => JSON.parse(readFileSync(join(root, 'qa', 'dispositivi', m, 'risultati.json'), 'utf8'));
+    const fatti = g => g.risultati.filter(r => r.stato !== 'non_eseguito').map(r => `${r.dispositivo.nome}: ${r.stato}`).sort().join('; ');
+    const conLimite = `, limiti: [${limite('sotto', '844x390')}]`;
+    const d1 = conStati('dispositivi-qa.mjs', [m, 'sotto', 'Telefono girato'], conLimite), g1 = giro();
+    prova(`${m}: sui dispositivi il limite dichiarato sta a parte e il caso passa, con il limite scritto nel risultato`, () => {
+      assert.match(d1.stdout, /ok  sotto · Telefono girato 844×390\n  LIMITE DICHIARATO FUORI VISTA div#scheda/, d1.stdout + d1.stderr); assert.equal(d1.status, 0);
+      const r = g1.risultati.find(r => r.stato !== 'non_eseguito'); assert.equal(fatti(g1), 'Telefono girato: passato');
+      assert.equal(r.problemi.length, 0); assert.equal(r.limiti.length, 1); assert.ok(r.eseguito); assert.equal(g1.completo, false);
+    });
+    const d2 = conStati('dispositivi-qa.mjs', [m, 'sotto', 'Tablet girato', '--continua'], conLimite), g2 = giro();
+    const d3 = conStati('dispositivi-qa.mjs', [m, 'sotto', 'girato', '--continua'], conLimite), g3 = giro();
+    const d4 = conStati('dispositivi-qa.mjs', [m, 'sotto', 'Tablet girato'], conLimite), g4 = giro();
+    prova(`${m}: --continua tiene i casi già scritti con la loro ora e lancia solo quelli mancanti; senza, il giro riparte da capo`, () => {
+      assert.equal(fatti(g2), 'Tablet girato: passato; Telefono girato: passato', d2.stdout + d2.stderr);
+      const ora = g => g.risultati.find(r => r.dispositivo.nome === 'Telefono girato' && r.pagina === 'sotto').eseguito;
+      assert.equal(ora(g2), ora(g1)); assert.match(d2.stdout, /2 casi puliti \(1 in questo giro;/, d2.stdout); assert.match(d2.stdout, /1 casi ripresi dal giro di prima/);
+      assert.match(d2.stdout, /un limite dichiarato, elencato a parte e non contato/); assert.match(d2.stdout, /casi della matrice non eseguiti/);
+      assert.equal(fatti(g3), fatti(g2)); assert.equal(ora(g3), ora(g1)); assert.match(d3.stdout, /2 casi puliti \(0 in questo giro;/, d3.stdout);
+      assert.equal(fatti(g4), 'Tablet girato: passato', d4.stdout + d4.stderr); assert.doesNotMatch(d4.stdout, /ripresi/);
+    });
     const leggi = () => JSON.parse(readFileSync(join(root, 'qa', 'contrasto', m, 'risultati.json'), 'utf8'));
+    // ---------- contrasto: la pagina che cambia mentre si misura ----------
+    const osserva = fai => `<script>new MutationObserver(ms => { for (const x of ms) for (const n of x.addedNodes) if (n.nodeName === 'STYLE' && /color: transparent/.test(n.textContent)) { ${fai} } }).observe(document.documentElement, {childList: true, subtree: true});</script>`;
+    pagina('transizione.html', '<style>body{background:#fff;color:#000}a,.lento{transition:all 1.2s}a{color:#1a4fd8}</style>', '<main><p>Testo nero fermo su bianco.</p><p class="lento">Testo nero con una transizione lenta.</p><p><a href="#">Un collegamento blu con transizione</a></p></main>');
+    pagina('scena.html', '<style>body{background:#fff;color:#000}</style>', `<main><p>Una nota ferma.</p><div class="finestra" style="background:#f5f5f5;padding:16px;width:400px"><div id="riga"><span class="pulsante" style="display:inline-block;background:#005fb8;color:#fff;padding:6px 12px">Scarica la voce</span></div><p class="pronta">Voce pronta.</p></div></main>${osserva(`document.getElementById('riga')?.remove();`)}`);
+    pagina('inquieta.html', '<style>body{background:#fff;color:#000}</style>', `<main><p>Fermo.</p><p id="mai" style="color:#333">Un testo che non sta mai fermo</p></main>${osserva(`const e = document.getElementById('mai'); e.style.color = e.style.color === 'rgb(51, 51, 51)' ? '#555' : '#333';`)}`);
+    const cm = lancia('contrasto-qa.mjs', [{nome: 'transizione', url: 'transizione.html'}, {nome: 'scena', url: 'scena.html'}, {nome: 'inquieta', url: 'inquieta.html'}], [m, '', '1024x768'], {temi: ['light']});
+    const rm = leggi(), casoM = pg => rm.casi.find(x => x.pagina === pg), basso = (pg, parte) => casoM(pg).piuBassi.find(x => x.nome.includes(parte));
+    prova(`${m}: il testo con «transition: all» è misurato giusto (21:1 e 6,65:1), non mentre sfuma`, () => {
+      assert.equal(cm.status, 0, cm.stdout + cm.stderr);
+      assert.ok(basso('transizione', 'lento').rapporto > 20, JSON.stringify(casoM('transizione').piuBassi.map(x => [x.nome, x.rapporto])));
+      assert.ok(Math.abs(casoM('transizione').piuBassi.find(x => x.nome === 'a').rapporto - 6.65) < 0.15); assert.equal(casoM('transizione').daGuardare.length, 0); assert.equal(casoM('transizione').cambiati.length, 0);
+    });
+    prova(`${m}: una riga che la scena toglie fra la raccolta e le foto non dà un valore falso; ciò che si è spostato è rimisurato; resta scritto`, () => {
+      assert.equal(basso('scena', 'pulsante'), undefined, JSON.stringify(casoM('scena').piuBassi.map(x => [x.nome, x.rapporto])));
+      assert.ok(casoM('scena').cambiati.some(x => x.testo === 'Scarica la voce'), JSON.stringify(casoM('scena').cambiati));
+      assert.ok(basso('scena', 'pronta').rapporto > 15, JSON.stringify(basso('scena', 'pronta'))); assert.equal(casoM('scena').daGuardare.length, 0);
+      assert.match(cm.stdout, /scena · 1024×768 · chiaro: \d+ testi \(\d cambiat/, cm.stdout);
+    });
+    prova(`${m}: un testo che non sta mai fermo non riceve un valore: è da guardare a vista`, () => {
+      assert.ok(casoM('inquieta').daGuardare.some(x => x.nome === 'p#mai' && /cambia mentre si misura/.test(x.nota)), JSON.stringify(casoM('inquieta').daGuardare));
+      assert.match(cm.stdout, /DA GUARDARE p#mai «Un testo che non sta mai fermo»: cambia mentre si misura/, cm.stdout);
+      assert.equal(basso('inquieta', 'mai'), undefined);
+    });
     const c0 = lancia('contrasto-qa.mjs', [{nome: 'contrasto', url: 'contrasto.html'}], [m, '', '1024x768']);
     const r0 = leggi();
     prova(`${m}: senza un minimo dichiarato lo strumento misura e non giudica: nessun testo «sotto», i più bassi riportati`, () => {

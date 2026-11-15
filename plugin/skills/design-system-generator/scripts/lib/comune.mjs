@@ -311,6 +311,47 @@ export function fuoriVista(selettore) {
   return righe;
 }
 
+// ---------- I limiti dichiarati ----------
+// A certe misure non ci sta tutto (il telefono girato, uno schermo quadrato di 326 px) e la direzione decide che cosa
+// resta in vista: quella segnalazione torna a ogni giro e, mischiata alle altre, nasconde un difetto nuovo. Il progetto
+// la dichiara in «limiti» nella configurazione, una voce per decisione: quale pagina o stato, a quali misure, quale
+// segnalazione (l'etichetta, come nel confronto con la scelta), su che cosa, e dove è stata decisa. Lo strumento la
+// elenca a parte (LIMITE DICHIARATO) e non la conta fra i difetti; un limite che a una misura provata non è servito è
+// segnalato (LIMITE NON USATO): va tolto, perché coprirebbe un difetto nuovo. Errori della pagina, NON APERTO e
+// ERRORE IN VISTA non si dichiarano.
+export const ETICHETTE_LIMITE = [...Object.values(ETICHETTE), 'FUORI VISTA', 'COPERTO DOPO IL GESTO', 'SCORRE DI LATO', 'FERMO A METÀ'];
+const ETICHETTE_CONTATE = [...ETICHETTE_LIMITE, 'NON APERTO', 'ERRORE IN VISTA'];
+// l'etichetta di una riga: la più lunga con cui comincia (TAGLIATO SOTTO prima di TAGLIATO, FUORI VISTA prima di FUORI)
+export const etichettaDi = (riga, fra = ETICHETTE_CONTATE) => fra.filter(e => riga === e || riga.startsWith(e + ' ')).sort((a, b) => b.length - a.length)[0] || null;
+export function leggiLimiti(c) {
+  const errori = [], limiti = (c.limiti || []).map((l, i) => {
+    const dove = `limiti[${i}]`, pagine = [l.pagina].flat().filter(x => typeof x === 'string' && x);
+    const misure = String(l.misure || '').split(',').map(x => x.trim()).filter(Boolean);
+    if (!pagine.length) errori.push(`${dove}: manca «pagina» (il nome della pagina o dello stato, come in «pagine»)`);
+    for (const p of pagine) if (!c.pagine.some(x => x.nome === p)) errori.push(`${dove}: la pagina «${p}» non è fra le pagine della configurazione`);
+    if (!misure.length || misure.some(m => !/^(\d+|\*)x(\d+|\*)$/.test(m))) errori.push(`${dove}: «misure» si scrive '844x390, 667x375' (un asterisco al posto di un numero vale per tutte)`);
+    if (!ETICHETTE_LIMITE.includes(l.che)) errori.push(`${dove}: «che» dev'essere una di: ${ETICHETTE_LIMITE.join(', ')}`);
+    if (typeof l.cosa !== 'string' || !l.cosa.trim()) errori.push(`${dove}: manca «cosa» (un pezzo della segnalazione: il nome dell'elemento come lo scrive lo strumento)`);
+    if (typeof l.perche !== 'string' || !l.perche.trim()) errori.push(`${dove}: manca «perche» (che cosa è stato deciso e dove sta scritto)`);
+    return {pagine, misure: misure.map(m => m.split('x')), che: l.che, cosa: String(l.cosa || '').trim(), perche: String(l.perche || '').trim(), provato: 0, usato: 0};
+  });
+  if (errori.length) { console.log(`La configurazione dichiara male i limiti:\n  ${errori.join('\n  ')}`); process.exit(2); }
+  return limiti;
+}
+// Divide le segnalazioni di un caso (pagina, larghezza e altezza dichiarate) fra difetti e limiti dichiarati
+export function separaLimiti(righe, {pagina, w, h}, limiti) {
+  const miei = limiti.filter(l => l.pagine.includes(pagina) && l.misure.some(([lw, lh]) => (lw === '*' || Number(lw) === w) && (lh === '*' || Number(lh) === h)));
+  for (const l of miei) l.provato++;
+  const difetti = [], dichiarati = [];
+  for (const riga of righe) {
+    const e = etichettaDi(riga, ETICHETTE_LIMITE), l = e && miei.find(l => l.che === e && riga.slice(e.length).includes(l.cosa));
+    if (l) { l.usato++; dichiarati.push(`LIMITE DICHIARATO ${riga} · ${l.perche}`); } else difetti.push(riga);
+  }
+  return {difetti, dichiarati};
+}
+export const limitiNonUsati = limiti => limiti.filter(l => l.provato && !l.usato)
+  .map(l => `LIMITE NON USATO ${l.che} «${l.cosa}» (${l.pagine.join(', ')} a ${l.misure.map(m => m.join('x')).join(', ')}): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.`);
+
 // Scorre la pagina fino in fondo e torna su: ciò che entra quando si vede (storie, numeri che salgono) entra
 export async function scorriTutta(p) {
   await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); });

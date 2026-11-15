@@ -119,9 +119,9 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `controlla-piano.mjs` | Controllo su richiesta di requisiti scoperti, casi duplicati e risultati superati; non genera matrici né esegue prove (`references/lavoro-incrementale.md`) |
 | `misura-vincitori.mjs`, `fogli-foto.mjs`, `strisce-copie.mjs` | Misure e foto comparabili; non sostituiscono l'analisi del percorso né quella del motion design |
 | `storico.mjs` | Tendenze per edizione; descrittive, non prescrizioni per i progetti |
-| `esame-impaginazione.mjs`, `dispositivi-qa.mjs` | Layout, testo, zoom, contenitori troppo stretti, testi coperti da una scatola che non li contiene e composizione decisa dal progetto; ogni stato elencato nella configurazione (una scheda, un menu, un errore aperti) e se ciò che il gesto apre resta in vista; l'elenco completo dei dispositivi è in `dispositivi.mjs` |
+| `esame-impaginazione.mjs`, `dispositivi-qa.mjs` | Layout, testo, zoom, contenitori troppo stretti, testi coperti da una scatola che non li contiene e composizione decisa dal progetto; ogni stato elencato nella configurazione (una scheda, un menu, un errore aperti) e se ciò che il gesto apre resta in vista; i limiti già decisi dal progetto, dichiarati, stanno a parte; l'elenco completo dei dispositivi è in `dispositivi.mjs` |
 | `soglie.mjs` | Le larghezze a cui la pagina cambia impaginazione (`@media`, `@container`) e le misure da provare: ogni soglia, il pixel prima e il mezzo di ogni intervallo; non vede i cambi decisi da uno script |
-| `contrasto-qa.mjs` | Contrasto del testo come è reso, contro i pixel che ha dietro, in ogni tema |
+| `contrasto-qa.mjs` | Contrasto del testo come è reso, contro i pixel che ha dietro, in ogni tema; ciò che cambia mentre si misura è rimisurato |
 | `sopra-qa.mjs`, `gesti-meta.mjs`, `transizioni-qa.mjs` | Sovrapposizioni, stato a metà gesto e transizioni cancellate |
 | `pulsanti-finti-qa.mjs`, `tendine-qa.mjs`, `link-spenti-qa.mjs` | Coerenza con i comandi effettivi del progetto e riconoscibilità |
 | `alfabeti-qa.mjs`, `controlla-lingue.mjs` | Copertura dei caratteri e integrità delle traduzioni |

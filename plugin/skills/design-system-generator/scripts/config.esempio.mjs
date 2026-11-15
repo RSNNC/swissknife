@@ -28,6 +28,12 @@ export default {
     // {nome: 'home-errore', url: '/', dopo: async p => { await p.click('#invia'); await p.waitForTimeout(400); }, inVista: '[role="alert"]'},
   ],
 
+  // Ciò che a una misura il progetto ha deciso di non poter dare (sul telefono girato non ci sta tutto: vincono i
+  // comandi). Una voce per decisione, tutta obbligatoria: la pagina o lo stato, le misure esatte (un asterisco vale per
+  // tutte), l'etichetta della segnalazione, un pezzo della riga e dove è stato deciso. La segnalazione sta a parte
+  // (LIMITE DICHIARATO) e non conta fra i difetti; un limite che non serve più viene segnalato e va tolto.
+  // limiti: [{pagina: 'home-menu', misure: '844x390', che: 'FUORI VISTA', cosa: 'nav.menu', perche: 'deciso dalla direzione: CORREZIONI.md, «Telefono girato»'}],
+
   // Ciò che l'esame non deve guardare perché è piccolo, tagliato o fuori apposta (miniature, righe che scorrono di lato,
   // un'anteprima del messaggio troncata). Si può anche mettere data-qa-salta sull'elemento.
   escludi: '',
@@ -87,6 +93,7 @@ export default {
   // composizione: [{daLarghezza: 1024, contenuto: 'main', larghezzaMinima: 900, primaAzione: 'main .azione', entro: 700}],
   //                           // COMPOSIZIONE: solo le decisioni del progetto sulla composizione ai computer
   // riciclo: 50,              // pagine dopo cui gli strumenti rinnovano il browser (la memoria di Firefox cresce)
+  // lavoratori: 4,            // pagine provate insieme da esame-impaginazione.mjs e dispositivi-qa.mjs (meno su una macchina lenta)
   // contrasto: {normale: 5, grande: 4},  // contrasto-qa.mjs: i minimi che il progetto dichiara (senza: misura e non giudica)
   // temi: ['light', 'dark'],  // contrasto-qa.mjs: le preferenze di colore da provare
   cartella: '/tmp/metodo-qa',  // foto e risultati

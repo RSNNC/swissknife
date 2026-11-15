@@ -10,6 +10,14 @@
 // arrotonda. Sopra fondi vari (gradienti, immagini) conta la parte peggiore dietro le lettere (il 5° percentile dei
 // pixel); il mediano accompagna il valore per il giudizio a vista. Il testo dei comandi disattivati e quello nascosto ai
 // lettori non contano; i loghi si escludono con «escludi» o data-qa-salta.
+// Una scena che va avanti da sola (una riga che lascia il posto alla successiva, parole che si accendono) può cambiare
+// fra la raccolta dei testi e le due foto: il colore di un momento contro i pixel di un altro darebbe un valore falso
+// (un testo bianco su un pulsante blu, sparito prima della foto, letto 1,01:1 contro il fondo chiaro rimasto). Dopo le
+// foto ogni testo deve stare ancora dov'era, con lo stesso colore e la stessa opacità: ciò che è cambiato si misura di
+// nuovo, fino a tre volte; ciò che è sparito non è più un testo da misurare; ciò che non sta mai fermo si guarda a
+// vista (DA GUARDARE). I testi cambiati durante la misura restano scritti nel risultato («cambiati»).
+// Mentre si misura le transizioni della pagina sono ferme: con «transition: all» il testo reso trasparente sfumerebbe
+// piano e la seconda foto lo avrebbe ancora (un testo nero su bianco letto 1,13:1), e tornando sfumerebbe nella foto dopo.
 // Uso (dalla cartella del progetto, con metodo.config.mjs):
 //   node scripts/contrasto-qa.mjs [chromium|firefox|webkit] [parte del nome della pagina] [misure 390x844,1440x900]
 import {writeFileSync} from 'node:fs';
@@ -32,6 +40,13 @@ function raccogli({escludi, gia}) {
   const rgba = t => { const m = t.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
   const nome = el => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : ''}`;
   const W = innerWidth, H = innerHeight, voci = [];
+  // il segno di un testo: dove sta, quanto si vede e di che colore è. Lo rilegge «rimasti» dopo le foto
+  window.__contrastoSegno = el => {
+    if (!el.isConnected || !vis(el)) return null;
+    const q = el.getBoundingClientRect(), s = getComputedStyle(el); let op = 1;
+    for (let e = el; e && e !== document.documentElement; e = e.parentElement) op *= Number(getComputedStyle(e).opacity);
+    return [Math.round(q.left), Math.round(q.top), Math.round(q.width), Math.round(q.height), Math.round(op * 50), s.color, s.webkitTextFillColor].join(' ');
+  };
   const aggiungi = (el, rects, testo, colore) => {
     if (!el.__contrasto) el.__contrasto = String(Math.random()).slice(2);
     if (gia.includes(el.__contrasto)) return;
@@ -47,7 +62,7 @@ function raccogli({escludi, gia}) {
     // un testo riempito dal fondo (background-clip: text) non sparisce con il colore: nella seconda foto si toglie il fondo
     if (/text/.test(s.backgroundClip || s.webkitBackgroundClip || '')) el.setAttribute('data-qa-riempito', '');
     const trasparente = riempimento ? riempimento[3] === 0 : colore[3] === 0;
-    voci.push({id: el.__contrasto, nome: nome(el), testo: testo.trim().replace(/\s+/g, ' ').slice(0, 40), rects: vista, colore: [colore[0], colore[1], colore[2], alfa],
+    voci.push({id: el.__contrasto, segno: window.__contrastoSegno(el), nome: nome(el), testo: testo.trim().replace(/\s+/g, ' ').slice(0, 40), rects: vista, colore: [colore[0], colore[1], colore[2], alfa],
       stimare: filtro || trasparente, grande: px >= 24 || (px >= 18.66 && peso >= 700), px: Math.round(px * 10) / 10, peso});
     gia.push(el.__contrasto);
   };
@@ -66,6 +81,12 @@ function raccogli({escludi, gia}) {
     else if (el.placeholder) { let p = null; try { p = rgba(getComputedStyle(el, '::placeholder').color); } catch {} aggiungi(el, [dentro], el.placeholder + ' (testo d\'esempio)', p || rgba(s.color)); }
   }
   return {voci, gia, dpr: devicePixelRatio};
+}
+
+// Nella pagina, dopo le foto: i testi raccolti che stanno ancora dov'erano, con lo stesso colore e la stessa opacità
+function rimasti(voci) {
+  const per = new Map(); for (const el of document.querySelectorAll('*')) if (el.__contrasto) per.set(el.__contrasto, el);
+  return voci.filter(v => { const el = per.get(v.id); return el && window.__contrastoSegno(el) === v.segno; }).map(v => v.id);
 }
 
 // In una pagina vuota a parte: decodifica le due foto e confronta ogni testo con i pixel che ha dietro
@@ -103,6 +124,7 @@ async function analizza({a, b, voci, dpr}) {
 }
 
 // Una regola per selettore: se un motore non conosce uno pseudo-elemento, perde solo quella regola, non tutte
+const FERMA = '*, *::before, *::after { transition: none !important; }';
 const NASCONDI = ['*', '*::before', '*::after', '*::placeholder', '*::marker'].map(x => `${x} { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; text-decoration-color: transparent !important; }`).join('\n') +
   '\n[data-qa-riempito] { background: none !important; }';
 const bro = riciclabile(motore, {}, c.riciclo ?? 50);
@@ -115,18 +137,33 @@ for (const tema of TEMI) for (const [w, h] of MISURE) {
     const err = []; const p = pagina(await ctx.newPage(), err); bro.conta();
     try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await assesta(p); }
     catch (e) { err.push(e.message.split('\n')[0]); }
-    const risultati = []; let gia = [];
+    const risultati = [], cambiati = []; let gia = [];
     const altezza = await p.evaluate(() => document.documentElement.scrollHeight).catch(() => h);
-    for (let y = 0; y < altezza; y += h) {
+    schermate: for (let y = 0; y < altezza; y += h) {
       await p.evaluate(y => scrollTo(0, y), y).catch(() => {}); await p.waitForTimeout(250); await assesta(p);
-      const r = await p.evaluate(raccogli, {escludi: c.escludi || '', gia}).catch(e => ({errore: e.message}));
-      if (r.errore) { err.push(r.errore); break; }
-      gia = r.gia; if (!r.voci.length) continue;
-      const a = (await p.screenshot()).toString('base64');
-      const stile = await p.addStyleTag({content: NASCONDI}); await assesta(p);
-      const b = (await p.screenshot()).toString('base64');
-      await stile.evaluate(s => s.remove()); await assesta(p);
-      risultati.push(...await aiuto.evaluate(analizza, {a, b, voci: r.voci, dpr: r.dpr}));
+      // ciò che cambia fra la raccolta e le foto si misura di nuovo (tre giri); ciò che non sta mai fermo si guarda a vista
+      let mossi = [];
+      for (let giro = 0; giro < 3; giro++) {
+        // le transizioni si fermano prima di raccogliere e ripartono dopo il controllo: così i colori cambiano e tornano all'istante
+        const ferma = await p.addStyleTag({content: FERMA}); await assesta(p);
+        const via = async () => { await ferma.evaluate(s => s.remove()).catch(() => {}); };
+        const r = await p.evaluate(raccogli, {escludi: c.escludi || '', gia}).catch(e => ({errore: e.message}));
+        if (r.errore) { err.push(r.errore); await via(); break schermate; }
+        mossi = []; gia = r.gia; if (!r.voci.length) { await via(); break; }
+        const a = (await p.screenshot()).toString('base64');
+        const stile = await p.addStyleTag({content: NASCONDI}); await assesta(p);
+        const b = (await p.screenshot()).toString('base64');
+        await stile.evaluate(s => s.remove()); await assesta(p);
+        const fermi = await p.evaluate(rimasti, r.voci.map(v => ({id: v.id, segno: v.segno}))).catch(() => r.voci.map(v => v.id));
+        await via();
+        const buoni = r.voci.filter(v => fermi.includes(v.id)); mossi = r.voci.filter(v => !fermi.includes(v.id));
+        if (buoni.length) risultati.push(...await aiuto.evaluate(analizza, {a, b, voci: buoni, dpr: r.dpr}));
+        for (const v of mossi) if (!cambiati.some(x => x.id === v.id)) cambiati.push({id: v.id, nome: v.nome, testo: v.testo});
+        gia = gia.filter(id => !mossi.some(v => v.id === id));
+        if (!mossi.length) break;
+        await p.waitForTimeout(700);
+      }
+      for (const v of mossi) { risultati.push({...v, rapporto: null, nota: 'cambia mentre si misura (una scena in movimento): guardalo a vista'}); gia.push(v.id); }
     }
     testi += risultati.length;
     const misurati = risultati.filter(x => x.rapporto !== null).sort((x, y) => x.esatto - y.esatto);
@@ -140,8 +177,8 @@ for (const tema of TEMI) for (const [w, h] of MISURE) {
       ...(MINIMI ? bassi.map(x => `CONTRASTO BASSO ${x.rapporto}:1 (${[`minimo ${x.grande ? MINIMI.grande : MINIMI.normale}:1`, ...note(x)].join(', ')}) ${x.nome} «${x.testo}»`)
         : piuBassi.slice(0, 5).map(x => `PIÙ BASSO ${x.rapporto}:1${note(x).length ? ` (${note(x).join(', ')})` : ''} ${x.nome} «${x.testo}»`)),
       ...vista.map(x => `DA GUARDARE ${x.nome} «${x.testo}»: ${x.nota}`)];
-    casi.push({pagina: pg.nome, misura: `${w}x${h}`, tema, testi: risultati.length, errori: err, sotto: bassi, piuBassi, daGuardare: vista});
-    console.log(`${pg.nome} · ${w}×${h} · ${tema === 'dark' ? 'scuro' : tema === 'light' ? 'chiaro' : tema}: ${risultati.length} testi${righe.length ? '\n  ' + righe.slice(0, 30).join('\n  ') + (righe.length > 30 ? `\n  … e altri ${righe.length - 30}` : '') : MINIMI ? ', tutti sopra il minimo' : ''}`);
+    casi.push({pagina: pg.nome, misura: `${w}x${h}`, tema, testi: risultati.length, errori: err, sotto: bassi, piuBassi, daGuardare: vista, cambiati: cambiati.map(({nome, testo}) => ({nome, testo}))});
+    console.log(`${pg.nome} · ${w}×${h} · ${tema === 'dark' ? 'scuro' : tema === 'light' ? 'chiaro' : tema}: ${risultati.length} testi${cambiati.length ? ` (${cambiati.length} cambiat${cambiati.length === 1 ? 'o' : 'i'} mentre si misurava: rimisurat${cambiati.length === 1 ? 'o' : 'i'} o non più in vista)` : ''}${righe.length ? '\n  ' + righe.slice(0, 30).join('\n  ') + (righe.length > 30 ? `\n  … e altri ${righe.length - 30}` : '') : MINIMI ? ', tutti sopra il minimo' : ''}`);
     await p.close();
   }
   await ctx.close(); await bro.fineContesto();

@@ -172,6 +172,28 @@ Poi fa l'esame della pagina in quello stato. Le misure sono le stesse della pagi
 compresi: una scheda che a 1440×900 sta nello schermo, a 1366×640 finisce sotto il bordo e a 320 px esce di lato.
 Uno stato che a certe misure non esiste (il menu dove la barra mostra le voci) lo dice `dopo` restituendo `false`:
 lì la voce è saltata e resta scritto.
+L'esame gira con «riduci movimento», per misurare cose ferme; i dispositivi girano con il movimento vero. Uno stato
+si prova con tutti e due, e il movimento stesso si guarda con `sequenza.mjs`.
+
+**I limiti dichiarati.** A certe misure non ci sta tutto (il telefono girato, uno schermo quadrato di 326 px) e la
+direzione decide che cosa resta in vista. Quella segnalazione torna a ogni giro e, mischiata alle altre, nasconde un
+difetto nuovo. Si dichiara in `limiti`, una voce per decisione:
+
+```js
+limiti: [{pagina: 'ascolto-aperto', misure: '844x390, 667x375', che: 'FUORI VISTA', cosa: 'div.bolla-corpo',
+          perche: 'telefono girato: vincono i comandi (CORREZIONI-3.md)'}],
+```
+
+- `pagina` è il nome della pagina o dello stato (o un elenco); `misure` le misure esatte, con un asterisco al posto
+  di un numero per tutte; `che` l'etichetta della segnalazione; `cosa` un pezzo della riga, di solito il nome
+  dell'elemento come lo scrive lo strumento; `perche` che cosa è stato deciso e dove sta scritto. Tutti obbligatori.
+- La segnalazione sta a parte (LIMITE DICHIARATO), non conta fra i difetti e nei dispositivi resta scritta nel
+  risultato del caso. Un'altra segnalazione sulla stessa pagina resta un difetto.
+- Un limite che a una misura provata non è servito viene segnalato (LIMITE NON USATO): va tolto, perché coprirebbe
+  un difetto nuovo. Gli errori della pagina, NON APERTO ed ERRORE IN VISTA non si dichiarano.
+
+Un limite lo decide il ruolo di direzione, guardando; chi costruisce lo trascrive con il rimando. Chi giudica guarda
+i limiti uno per uno, con le foto: sono decisioni da confermare, non difetti chiusi.
 Gli strumenti non provano la ricarica a metà pagina né il ritorno da un'altra pagina: restano prove del percorso
 (`direzione.md` §6), da scrivere nel progetto.
 
@@ -199,9 +221,13 @@ Le differenze volute si dichiarano in un file (`--ammesse`), una per causa, e re
 
 Chi giudica guarda le dichiarazioni una per una, con le foto: sono affermazioni di chi ha costruito.
 
-**I dispositivi** (`dispositivi-qa.mjs [motore] [filtro]`): le pagine sui quindici dispositivi, con le stesse prove e
-in più le cose ferme a metà della loro entrata (in Firefox una cosa che entra mentre le colonne scorrono può restare
-ferma a metà anche se la sua animazione risulta finita).
+**I dispositivi** (`dispositivi-qa.mjs [motore] [filtro] [dispositivo] [--continua]`): le pagine sui quindici
+dispositivi, con le stesse prove e in più le cose ferme a metà della loro entrata (in Firefox una cosa che entra
+mentre le colonne scorrono può restare ferma a metà anche se la sua animazione risulta finita). Le pagine di un
+dispositivo girano insieme (`lavoratori` nella configurazione, 4 di serie; vale anche per l'esame) e ogni caso è
+scritto appena finisce. `--continua` riprende un giro interrotto o fatto a gruppi: tiene i casi già scritti, con la
+loro ora, e lancia solo quelli mancanti; l'esito finale è quello di tutta la matrice. Vale finché la pagina non è
+cambiata: dopo una modifica si rilancia tutto.
 
 **Ciò che va sopra** (`sopra-qa.mjs [motore]`): su ogni pagina apre una finestra e controlla che le cose fisse non si
 spostino, che la finestra resti accesa (leggendo un pixel del suo margine) e che chiusa la pagina torni com'era. Le cose
@@ -251,6 +277,13 @@ dichiarato non si arrotonda: 6,99:1 non raggiunge 7:1. Se non li dichiara riport
 pagina, da guardare a vista, senza giudicare. Il colore di un testo con filtri, fusioni o riempimento a gradiente si
 stima dai pixel e lo dice; quando non si legge resta «da guardare». Controllare le coppie di token dichiarate non basta: una coppia
 non dichiarata, un inserto o uno stato possono scendere a 1:1 senza che nessun controllo dei token lo veda.
+Una pagina può cambiare mentre la si misura: una scena che va avanti da sola toglie una riga fra la raccolta dei
+testi e le foto, e il colore di un momento contro i pixel di un altro dà un valore falso (un testo bianco su un
+pulsante blu, sparito prima della foto, letto 1,01:1). Dopo le foto ogni testo deve stare ancora dov'era, con lo
+stesso colore: ciò che è cambiato si misura di nuovo, ciò che è sparito non si misura, ciò che non sta mai fermo
+resta «da guardare»; i testi cambiati restano scritti nel risultato. Mentre misura lo strumento ferma le transizioni
+della pagina: con `transition: all` il testo reso trasparente sfumerebbe piano e la seconda foto lo avrebbe ancora.
+Un valore molto basso su un testo che a vista si legge bene va riprodotto e capito, non spiegato a parte.
 
 **I sorgenti** (`controlla-sorgenti.mjs`): valori solo nel file dei token, caratteri presi dai token, nessun
 `font-size` scritto a mano, ogni variabile usata definita, la riga `text-scale` in ogni pagina costruita. I vincoli

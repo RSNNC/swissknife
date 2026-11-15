@@ -174,7 +174,9 @@ copia del passo prima, che può avere già il difetto; le differenze volute si d
    secondo piano, e tutte le larghezze: quelle dei dispositivi e quelle a cui la pagina cambia (`soglie.mjs`), con
    gli strumenti di `prove.md`. Nella configurazione degli strumenti elenca ogni stato che cambia l'impaginazione
    (una scheda, un menu, un errore aperti) con ciò che il gesto apre: a riposo gli strumenti non li vedono. Le
-   differenze volute dalla scelta le dichiara una per una, dicendo quale e perché (`confronta-scelta.mjs`). Non
+   differenze volute dalla scelta le dichiara una per una, dicendo quale e perché (`confronta-scelta.mjs`); ciò che
+   a una misura la direzione ha deciso di non poter dare lo trascrive nei `limiti`, con il rimando alla decisione,
+   così resta a parte dai difetti nuovi. Non
    cambia colori, caratteri, composizione, curve o durate; non toglie e non attenua movimento. Un difetto d'aspetto
    che non è suo da decidere lo scrive, con la foto. Le prove guardano ciò che vede la persona (`presidi.md`) e
    girano tutte sugli stessi file finali, di cui si registrano le impronte.
