@@ -1,7 +1,7 @@
 # Il giudizio: sensazione, estetica, esperienza d'uso e movimento
 
 Una scheda sola, per due lavori: descrivere ogni riferimento visitato (`riferimenti.md`) e giudicare ciò che il
-progetto produce, direzioni e risultato, accanto ai riferimenti (`direzione.md` §5). Le voci sono le stesse, così i
+progetto produce, direzioni e risultato, accanto ai riferimenti (`direzione.md` §5 e §6). Le voci sono le stesse, così i
 due giudizi si confrontano. Le misure tecniche dicono come un sito è fatto; questa scheda dice che effetto fa.
 
 ## Come si giudica
@@ -63,7 +63,9 @@ I modelli che generano interfacce ricadono su pochi stili fissi, descritti dai l
 2026 i più noti sono: fondo crema o avorio con un carattere con le grazie, una parola in corsivo come accento nel
 titolo e un accento mattone o ambra; gradiente viola su bianco o su scuro; Inter, Roboto, Arial o il carattere di
 sistema usati senza una scelta; griglia di schede tutte uguali; etichette numerate 01, 02, 03; etichette in
-monospazio maiuscolo; pulsanti a pillola; palette beige e sabbia o blu ardesia.
+monospazio maiuscolo; pulsanti a pillola; palette beige e sabbia o blu ardesia. Sotto il primo schermo, visti nella
+prima prova di questo metodo: sezioni impilate sullo stesso fondo e separate da fasce vuote; ogni blocco che entra
+con la stessa dissolvenza dal basso; un elenco di requisiti con le spunte.
 
 - **E1** Quali di questi compaiono? **E2** Per ognuno: quale vincitore dello stesso genere lo usa, con la foto?
 
@@ -90,6 +92,39 @@ Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più f
 Chi giudica non è chi ha costruito e guarda prima di leggere qualunque nota. Il giudizio si scrive mentre si guarda,
 in un file del progetto. Se due risposte cambiano scambiando le posizioni, la differenza è troppo piccola per
 deciderla qui: si dichiara e la decide il proprietario.
+
+## La pagina intera
+
+Quando si giudica il percorso nella direzione scelta (`direzione.md` §6) il confronto non si ferma al primo schermo.
+Chi giudica registra da sé l'arrivo, lo scorrimento dell'intera pagina e i gesti alle due misure, guarda la pagina
+intera dopo averla scorsa e mette i tratti sotto il primo schermo accanto a quelli dei riferimenti, nei due versi.
+Oltre alla scheda risponde a queste domande, ognuna con la prova:
+
+- L'idea tiene dal primo schermo al piede, o sotto la pagina torna una vetrina di sezioni impilate?
+- Ogni tratto è vivo per un motivo (D4)? C'è qualcosa di fermo senza motivo, o qualcosa che si muove senza motivo,
+  stanca o ostacola la lettura?
+- Il primo schermo che il proprietario ha scelto è rimasto uguale o è migliorato, da fermo e durante l'arrivo, alle
+  due misure, in cima come dopo aver scorso (`confronta-scelta.mjs`)? Un peggioramento è un problema bloccante.
+- Il percorso di una persona regge: l'arrivo, il gesto principale, la decisione; con la tastiera, al telefono, senza
+  JavaScript, e quando qualcosa non si carica? Che cosa mostra la scena in quel momento?
+- Ciò che un comando promette con il suo simbolo accade?
+- Quali tratti dello stile di default (parte E) compaiono sotto il primo schermo?
+
+## Il secondo sguardo, dopo le correzioni
+
+Lo fa lo stesso giudice, con prove sue: registra di nuovo, e non usa le foto di chi ha corretto. Per ogni problema
+dice lo stato (chiuso, chiuso in parte, aperto, peggiorato) con la stessa prova con cui l'aveva trovato. Poi guarda
+ciò che è stato rifatto come se lo vedesse per la prima volta, cerca i difetti nati dalle correzioni, anche alle
+larghezze di mezzo, rifà le coppie dove il confronto non reggeva e controlla che il primo schermo scelto non sia
+peggiorato. Soltanto dopo legge le note di chi ha corretto: dice dove affermano più di quanto ha visto e dà il suo
+parere sulle scelte lasciate al proprietario. Una correzione non è buona perché è stata fatta.
+
+## Il riassunto per il proprietario
+
+È ciò che il proprietario legge accanto a quello che guarda; `cancello.mjs` lo mette nella pagina. Al massimo una
+trentina di righe, in parole semplici: i problemi per primi con la gravità, poi che cosa funziona, il confronto con i
+riferimenti e che cosa non è stato verificato. Soltanto titoli, elenchi e grassetti. Dopo un secondo sguardo si
+riscrive sulla pagina di adesso, e quello di prima si conserva accanto.
 
 ## Fonti e limiti
 

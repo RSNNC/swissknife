@@ -34,9 +34,9 @@ class DesignRouting(unittest.TestCase):
         groups = {
             "collect": {"sources"},
             "visual": {"visit", "site-analysis", "motion", "visual-qa"},
-            "direction": {"direction"},
+            "direction": {"direction", "path-look"},
             "judge": {"direction-judgment"},
-            "build": {"project", "research-plan", "comparison", "direction-record", "tokens",
+            "build": {"project", "research-plan", "comparison", "direction-record", "path-build", "tokens",
                       "components", "language", "catalog", "technical-qa", "integration"},
             "collect,build": {"history", "history-update"},
             "build,visual": {"assets", "accessibility-performance"},

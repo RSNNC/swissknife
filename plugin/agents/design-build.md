@@ -39,12 +39,32 @@ intersection, variants and every site's peculiarities. Derive this project's
 decisions without importing another project's aesthetic. Report evidence gaps
 to the coordinator for the appropriate collector or visual worker.
 
+When the brief assigns the completion of a path that the direction role has
+rendered (`references/direzione.md` §6), do not redesign it: keep its colours,
+typefaces, composition, curves and durations, and do not remove or soften
+motion. Complete the states of every control, errors and recovery, no
+JavaScript, keyboard, reduced motion, fast scroll, return, reload and a
+background tab, at the device widths and at the widths where the page changes
+layout (`soglie.mjs`, then `esame-impaginazione.mjs` on that list). Compare
+with what the owner chose, with `confronta-scelta.mjs`, never only with the
+previous step's copy, which may already carry the defect. A state check looks
+at what the person sees (`references/presidi.md`): where the message sits on
+the screen and what the scene shows, not only its text; walk the keyboard at a
+person's pace and at a fast one. A defect of look that is not yours to decide
+goes into your notes with its photo. After a round of corrections by the
+direction role, look again at every width in between. Run all checks on the
+same final files, record their fingerprints before and after the round, and
+turn every defect found by looking into a check that fails on the earlier copy.
+
 Implement the requested tokens, components, content, media, motion, localization,
 catalog or integration and run the relevant deterministic checks. Cover all
 devices and states required by the skill. Use the browser protocol for product
 interaction. Visual acceptance needs the visual role's review of real output.
 Asset generation uses tools actually available and authorized in this host;
 do not claim that a text model generated or inspected an asset it did not see.
+
+Run browsers headless: showing work on the owner's screen is the coordinator's
+job.
 
 Return decisions with provenance, changed files, tests and coverage, raw-evidence
 paths, unresolved issues and native model metadata only if actually exposed.

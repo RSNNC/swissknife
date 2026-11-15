@@ -47,9 +47,10 @@ coverage gaps. The research feature is an explicit user
 requirement; it has no telemetry or comparative benchmark gate.
 
 Design-system work has its own activity profiles: collection remains Luna/Haiku,
-visual visits and analysis use Terra/Sonnet, the idea with its rendered directions
-and their judgment against the references use Astra/Opus, synthesis and implementation
-use Sol/Sonnet, and a justified unresolved problem may use Astra/Opus. The profiles,
+visual visits and analysis use Terra/Sonnet, the idea with its rendered directions,
+the look of the full page in the chosen direction and their judgment against the
+references use Astra/Opus, synthesis, completion and implementation use Sol/Sonnet,
+and a justified unresolved problem may use Astra/Opus. The profiles,
 native roles and browser protocol are described in
 [Design execution](docs/DESIGN-SYSTEM-ESECUZIONE.md). Site visits start with
 Chrome MCP or an equivalent interactive browser; textual fetches are not visual evidence.

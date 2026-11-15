@@ -15,7 +15,9 @@ Applicare `esecuzione.md` per preparazione, disponibilità, delega e verifica.
 | Intersezione, varianti, peculiarità e confronto contestuale | `vibe-next:design-build` → `sonnet` (`xhigh`) | Script + giudizio |
 | Confronto storico dopo le schede indipendenti | `vibe-next:research` → `haiku`; `vibe-next:design-build` → `sonnet` (`xhigh`) | Giudizio |
 | Idea, direzioni rese in movimento e scelta del proprietario | `vibe-next:design-direction` → `opus` | Giudizio |
-| Giudizio a coppie di direzioni e percorso accanto ai riferimenti | `vibe-next:design-judge` → `opus` | Giudizio |
+| Giudizio a coppie di direzioni e percorso accanto ai riferimenti, e secondo sguardo dopo le correzioni | `vibe-next:design-judge` → `opus` | Giudizio |
+| Aspetto e movimento della pagina intera nella direzione scelta, e le loro correzioni | `vibe-next:design-direction` → `opus` | Giudizio |
+| Completamento del percorso senza ridisegnare: stati, errori, larghezze e prove | `vibe-next:design-build` → `sonnet` (`xhigh`) | Script + giudizio |
 | Decisioni della direzione scelta e controllo del metodo | `vibe-next:design-build` → `sonnet` (`xhigh`) | Script + giudizio |
 | Token semantici, tipografia, colore, forme e composizione | `vibe-next:design-build` → `sonnet` (`xhigh`) | Giudizio |
 | Componenti, varianti, stati, interazioni e movimento | `vibe-next:design-build` → `sonnet` (`xhigh`) | Giudizio |

@@ -77,8 +77,28 @@ Nel checkout, non rilasciato (la versione installata resta la 0.45.0):
   coppie) con le controprove, i ruoli `design-direction` e `design-judge` e il livello di ragionamento per ruolo in
   `routing.json`, negli agenti e nelle tabelle dei due host.
 
-Da fare dopo la prova, se il proprietario approva il risultato a vista: allineare il resto della skill al nuovo
-ordine (`SKILL.md` ciclo, `metodo.md`, `prove.md`, `controlla-direzione.mjs`), la fase delle prestazioni con i suoi
-strumenti, la base sul colore, i token per l'applicazione, le valutazioni, la verifica dei ruoli su Codex; poi il
-rilascio, con autorizzazione. Restano nel metodo attuale, e si rivedono con esso, le parti che trattano
-l'accessibilità come attività a sé (`routing.json`, `references/presidi.md`, `references/progetto.md`).
+## Stato al 15 novembre 2026
+
+La prova del nuovo metodo su un progetto vero ha superato il cancello: il proprietario ha scelto una delle tre
+direzioni rese («questo sì che è un ottimo lavoro»), la pagina intera in quella direzione è stata resa, completata,
+giudicata, corretta e mostrata, e ha chiesto un secondo giro di correzioni e di portare nella skill ciò che la prova
+ha insegnato. Nel checkout, non rilasciato:
+
+- **Il percorso** (`references/direzione.md` §6). Sotto il primo schermo la direzione resa era ferma: l'aspetto e il
+  movimento della pagina intera li decide rendendoli il ruolo di direzione, il ruolo di costruzione completa senza
+  ridisegnare, il giudice guarda la pagina intera e la riguarda dopo un giro di correzioni, poi decide il
+  proprietario. Ruoli, attività (`path-look`, `path-build`) e tabelle dei due host seguono.
+- **Ciò che il proprietario ha scelto è il termine di confronto.** Un difetto bloccante (la barra spostata di 235 px)
+  era sfuggito perché chi costruiva confrontava con la copia del passo prima: `confronta-scelta.mjs`.
+- **Le prove guardano ciò che vede la persona** e un comando non esce dall'ordine di Tab per un tempo
+  (`references/presidi.md`); le larghezze di mezzo si provano tutte (`soglie.mjs`); l'esame dell'impaginazione vede
+  un testo coperto da una scatola che non lo contiene (COPERTO). Sulla pagina della prova gli strumenti che la skill
+  aveva già, e che gli incarichi non facevano usare, hanno trovato difetti che nessuno aveva visto.
+- **La pagina per chi decide** la compone `cancello.mjs`; il riassunto del giudice ha una forma (`giudizio.md`).
+- Il ciclo di `SKILL.md` e `metodo.md` segue il nuovo ordine; i bisogni che un progetto dichiara per le sue persone
+  sono trattati come esperienza d'uso (`presidi.md`).
+
+Da fare: la fase delle prestazioni, da scrivere dopo averla provata sul risultato approvato (con l'attività
+`accessibility-performance` di `routing.json`, da ridefinire lì); il controllo del cancello in
+`controlla-direzione.mjs`, quando una prova arriverà a scrivere `direzione.json`; la base sul colore; i token per
+l'applicazione; le valutazioni; la verifica dei ruoli su Codex; poi il rilascio, con autorizzazione.

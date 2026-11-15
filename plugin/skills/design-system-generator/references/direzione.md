@@ -1,4 +1,4 @@
-# La direzione: un'idea, tre direzioni rese, la scelta del proprietario
+# La direzione: un'idea, tre direzioni rese, la scelta del proprietario, il percorso
 
 Una direzione decisa a parole produce un modello generico, con valori sicuri e nessun momento che resti in mente,
 oppure un collage di tratti presi da siti diversi. L'aspetto si decide guardandolo: più direzioni vere, in movimento,
@@ -129,13 +129,13 @@ chi coordina la accoglie fra le `regole` o la respinge. Gli identificatori non s
    punti corretti e controlla che le direzioni siano rimaste diverse fra loro. Una correzione suggerita a più
    autori nello stesso modo (la stessa tinta, la stessa composizione) le fa convergere: a ognuno la sua.
 2. **La scelta.** Mostra al proprietario le tre direzioni: il video e la pagina viva di ognuna, la sua idea in una
-   frase e il riassunto del giudizio, i problemi per primi. Sceglie una direzione, oppure le respinge tutte. Finché
-   non ha scelto non si congelano token, non si estendono regole, non si lancia la matrice delle prove.
+   frase e il riassunto del giudizio, i problemi per primi. `cancello.mjs` compone questa pagina e la serve; la apre
+   sullo schermo soltanto chi coordina. Sceglie una direzione, oppure le respinge tutte. Finché non ha scelto non si
+   congelano token, non si estendono regole, non si lancia la matrice delle prove.
 3. **Se le respinge.** Si rifà il §2 a partire da ciò che ha detto. Dopo due giri respinti si propone il ripiego:
    partire dal riferimento più forte dello stesso tipo e adattarlo al progetto, dichiarandolo.
-4. **Il percorso.** Nella direzione scelta si costruisce un percorso completo di una persona: contenuti reali, stati,
-   errori e recupero, movimento e reazioni, su telefono e computer. Si giudica di nuovo come al punto 1 e si mostra
-   al proprietario prima di estendere il lavoro alle altre superfici.
+4. **Il percorso.** La direzione scelta diventa un percorso completo di una persona, giudicato e mostrato al
+   proprietario, prima di estendere il lavoro alle altre superfici: §6.
 
 Si attende quando il proprietario può rispondere durante la sessione. Se ha delegato espressamente anche questa
 scelta (non basta «decidi tu» sulle singole scelte), o se la sessione non ha un utente che possa rispondere, si
@@ -144,3 +144,44 @@ proprietario e perché. Una direzione respinta qui costa tre primi schermi, non 
 
 Un aspetto curato rende tollerabili i difetti piccoli, non gli ostacoli al compito: la qualità visiva non compensa
 un difetto d'uso. E un risultato corretto ma senza un momento che resti in mente non ha superato il cancello.
+
+## 6. Il percorso: dalla direzione scelta alla pagina intera
+
+Il proprietario ha scelto un primo schermo. Sotto, la pagina non è ancora decisa: una direzione resa lascia lì
+soltanto l'inizio di ciò che segue, e chi lo completa senza deciderlo torna alle sezioni impilate e ferme dello stile
+di default. Il percorso (contenuti reali, stati, errori e recupero, movimento e reazioni, su telefono e computer) è
+quindi un lavoro in quattro tempi, con ruoli diversi (`esecuzione.md`).
+
+**Ciò che è stato scelto resta fermo.** La cartella della direzione scelta non si modifica più: è il termine di
+confronto di ogni passo successivo, e il lavoro continua su una copia. Nel primo schermo si correggono soltanto i
+difetti già noti, dalle note di chi l'ha reso e dal giudizio; tutto il resto resta uguale o migliora, e un
+peggioramento è un problema bloccante. `confronta-scelta.mjs` lo misura a ogni passo contro la scelta, non contro la
+copia del passo prima, che può avere già il difetto; le differenze volute si dichiarano con il motivo.
+
+1. **Il ruolo di direzione rende la pagina intera.** Decidere l'aspetto di ciò che sta sotto il primo schermo è
+   lavoro di direzione. L'idea continua fino al piede: lo stesso mondo, lo stesso linguaggio di movimento, e in ogni
+   tratto qualcosa che accade perché serve a capire, a provare o a decidere (`giudizio.md`, parte D). Ogni contenuto
+   ha il suo posto dentro l'idea e nessuno è una scheda uguale alle altre messa in fila; fra un tratto e l'altro c'è
+   un cambio di scena, non una fascia vuota. Prima si guarda che cosa fanno i riferimenti sotto il primo schermo,
+   nelle loro sequenze di scorrimento, prendendo un tratto alla volta. Chi rende registra arrivo, scorrimento e gesti
+   alle due misure (`sequenza.mjs`), mette la pagina accanto agli scorrimenti dei tre riferimenti più forti e scrive
+   il piano: per ogni tratto che cosa è dentro l'idea, che cosa si muove e a che scopo, la fonte o la motivazione; poi
+   l'elenco di ciò che lascia da completare.
+2. **Il ruolo di costruzione completa, senza ridisegnare.** Gli stati di ogni comando, gli errori e il recupero,
+   senza JavaScript, la tastiera, il movimento ridotto, lo scorrimento veloce, il ritorno, la ricarica e la scheda in
+   secondo piano, e tutte le larghezze: quelle dei dispositivi e quelle a cui la pagina cambia (`soglie.mjs`), con
+   gli strumenti di `prove.md`. Non cambia colori, caratteri, composizione, curve o durate; non toglie e non attenua
+   movimento. Un difetto d'aspetto che non è suo da decidere lo scrive, con la foto. Le prove guardano ciò che vede
+   la persona (`presidi.md`) e girano tutte sugli stessi file finali, di cui si registrano le impronte.
+3. **Il giudizio.** Chi non ha reso né costruito la pagina la giudica come al §5, ma intera (`giudizio.md`, «La
+   pagina intera»): guarda prima di leggere le note, la mette accanto ai riferimenti anche sotto il primo schermo e
+   fa da sé il percorso di una persona.
+4. **Un giro di correzioni, poi il proprietario.** I problemi bloccanti e importanti si correggono una volta. Quelli
+   d'aspetto e di movimento li corregge il ruolo di direzione, rendendoli; poi il ruolo di costruzione completa e
+   rilancia tutte le prove, perché una correzione guardata a due misure rompe le larghezze di mezzo. Il giudice
+   riguarda (`giudizio.md`, «Il secondo sguardo»). Poi si mostra al proprietario la pagina viva, con i video dello
+   scorrimento, dell'arrivo e di un gesto e con il riassunto del giudice, i problemi rimasti per primi
+   (`cancello.mjs`). Se il proprietario chiede altre correzioni, si rifà lo stesso giro.
+
+Finché il proprietario non ha approvato l'aspetto del percorso il lavoro non si estende alle altre superfici, e nulla
+si toglie o si attenua per i dispositivi lenti: le prestazioni si curano dopo, sul risultato approvato.

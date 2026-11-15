@@ -50,22 +50,24 @@ I requisiti funzionali (movimento ridotto, senza JavaScript, tastiera, testo gra
 mai ragioni per escludere una peculiarità. Dove le evidenze non bastano all'ambizione, una scelta progettuale
 dichiarata è legittima: la variante osservata più prudente non è la scelta di riserva.
 
-Ogni caratteristica comune e ogni peculiarità deve avere una destinazione tracciabile: regola, token,
-componente, composizione, effetto, variante o superficie. Per ognuna registra persona e compito, fonte e
-osservazione, trasferimento, eventuale adattamento, verifica. Non copiare automaticamente l'intero sito.
+I tratti comuni del genere sono la base e si adottano in modo che si riconoscano. Ogni peculiarità è candidata e
+riceve una decisione dopo essere stata provata resa: resta se rafforza l'insieme, e «provata, indebolisce l'insieme»,
+con la prova, è un motivo valido. Ogni decisione è tracciabile: destinazione (regola, token, componente,
+composizione, effetto, variante o superficie), persona e compito, fonte e osservazione, eventuale adattamento,
+verifica. Da un riferimento si prende un tratto alla volta, non l'intero sito.
 
 Se due peculiarità sono incompatibili nello stesso contesto, esplicita il conflitto: confronta alternative
 o distribuiscile in varianti pertinenti. Non fonderle in una media. Una caratteristica non pertinente resta
 nella matrice con ragione dell'esclusione, mai scompare dal riepilogo. La rarità non è una ragione per escluderla.
 
-Quando restano scelte sostanziali aperte, confronta direzioni diverse sugli stessi contenuti e compiti reali:
-struttura, densità, gerarchia, tipografia, immagini, colore, forme, movimento e tono. Cambiare la sola palette
-non dimostra una direzione diversa. Valuta adeguatezza e riconoscibilità usando le evidenze del progetto.
-Non introdurre alternative artificiali quando i vincoli e le decisioni autorizzate hanno già risolto la scelta.
-Se l'utente chiede di decidere senza alternative, la scelta resta ricostruibile: insieme dei candidati ed
+L'aspetto si decide guardando (`direzione.md` §2 e §5): tre direzioni diverse sugli stessi contenuti reali, ognuna
+resa come primo schermo vero, in movimento, con il prodotto al lavoro. Cambiare la sola palette non fa una direzione
+diversa. Chi non le ha rese le giudica a coppie con i riferimenti più forti (`giudizio.md`); il proprietario le
+guarda e ne sceglie una, o le respinge. Un sistema esistente con decisioni autorizzate non riapre ciò che è già
+deciso. Se l'utente chiede di decidere senza alternative, la scelta resta ricostruibile: insieme dei candidati ed
 eliminazione che lascia un solo valore (`direzione.md` §4).
 
-Registra criteri, regole e decisioni in `direzione.json` e controllali con
+Dopo la scelta registra criteri, regole e decisioni della direzione scelta in `direzione.json` e controllali con
 `node <skill>/scripts/controlla-direzione.mjs direzione.json --confronto confronto.json`: ambizione con destinazioni,
 esclusioni motivate da compito, vincolo o conflitto, ripieghi dei requisiti funzionali, copertura completa del
 confronto, regole citate esistenti. Un controllo superato riguarda il metodo, non la qualità del risultato.
@@ -77,12 +79,15 @@ e componenti riusabili; la forma concreta dei token e dell'implementazione dipen
 Componenti, composizioni, contenuti, media, icone e movimento si sviluppano insieme, in tutti gli stati pertinenti.
 Il codice di un altro progetto non è il punto di partenza implicito.
 
-Dopo la direzione realizza un percorso completo con contenuti, stati, movimento e recupero reali: è il cancello
-di `direzione.md` §5. Il ruolo visivo lo rivede per qualità e riconoscibilità, non solo per i difetti misurabili;
-poi lo mostri all'utente e attendi l'approvazione della direzione. Prima di quell'approvazione non estendere le
-regole alle altre superfici, non congelare i token e non lanciare la matrice completa delle prove: correggere
-una direzione su un percorso costa poco, su un catalogo intero costa il lavoro di giorni. Questa revisione
-anticipa, senza sostituirla, la copertura visiva dell'intero risultato.
+Nella direzione scelta realizza prima un percorso completo, con contenuti, stati, movimento e recupero reali
+(`direzione.md` §6). L'aspetto e il movimento della pagina intera li decide rendendoli il ruolo di direzione; il
+ruolo di costruzione completa stati, errori, larghezze e prove senza ridisegnare; chi non ha reso né costruito la
+giudica intera, accanto ai riferimenti; si corregge una volta e la si mostra al proprietario. Ciò che il proprietario
+ha scelto resta il termine di confronto di ogni passo. Prima della sua approvazione non estendere le regole alle
+altre superfici, non congelare i token e non lanciare la matrice completa delle prove: correggere una direzione su
+un percorso costa poco, su un catalogo intero costa il lavoro di giorni. Le prestazioni sui dispositivi lenti si
+curano dopo l'approvazione dell'aspetto, sul risultato approvato. Questa revisione anticipa, senza sostituirla, la
+copertura visiva dell'intero risultato.
 
 Segui `catalogo.md`: ogni elemento ha regola, fonte, prova viva, stati, varianti, movimento, comportamento sui
 dispositivi e verifica. Le anteprime rappresentano compiti veri di ogni persona. Il catalogo usa il sistema
@@ -93,11 +98,12 @@ stesso e mostra anche la ricerca, il confronto completo e le decisioni.
 Segui le combinazioni di `prove.md`: **tutte** le voci di `scripts/dispositivi.mjs` al 100% nei tre motori;
 testo grande e zoom sulle tre misure previste. Includi gesti interrotti, riaperture, movimento ridotto,
 tastiera, tocco dove disponibile, lingue e direzioni pertinenti, senza moltiplicare automaticamente ogni fattore.
+Aggiungi le larghezze a cui la pagina cambia impaginazione (`soglie.mjs`): i difetti nascono lì e nel mezzo.
 Il catalogo mostra le simulazioni vive di tutti i dispositivi, i numeri dai log e i limiti: nessuna sostituzione
 con tre dimensioni rappresentative. Un caso non eseguibile resta visibile come non verificato, con motivo.
 
-Guarda schermate e sequenze a grandezza utile. Tre passate: qualità e riconoscibilità con le domande di
-`direzione.md` §5, composizione, contenuti. La revisione visiva è una fase obbligatoria con copertura dichiarata:
+Guarda schermate e sequenze a grandezza utile. Tre passate: qualità e riconoscibilità con la scheda di
+`giudizio.md`, composizione, contenuti. La revisione visiva è una fase obbligatoria con copertura dichiarata:
 ogni stato richiesto almeno una volta nei motori su cui il prodotto gira davvero, a gruppi abbastanza piccoli da
 restare sotto i limiti di lettura delle immagini dell'host, con i risultati scritti su file mentre si procede.
 Una matrice automatica senza fallimenti non dimostra composizione, gerarchia né il contrasto del testo reso:

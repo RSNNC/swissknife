@@ -16,6 +16,14 @@ Le scelte visive del progetto si documentano nel suo catalogo con fonte, campo d
 - Navigazione, moduli, pannelli, spazi vuoti e densità si giudicano rispetto ai compiti. Non è prescritto un
   menu in una riga, un modulo in una finestra, un solo bordo allineato o un contenuto centrato e grande.
 - Verifica errori, attese, vuoti, ripresa e ritorno. Non inventare tempi, percentuali o conferme.
+- Una prova di stato guarda ciò che vede la persona, non il testo nel documento. Un messaggio di errore sta per
+  intero nello schermo senza scorrere, vicino al comando che l'ha causato; la scena intorno non mostra un esito che
+  non c'è stato; il fuoco non cade nel vuoto quando un comando sparisce. Una prova che legge soltanto il testo del
+  messaggio passa anche quando il messaggio è fuori dallo schermo.
+- Un comando resta raggiungibile per tutto il tempo: non esce dall'ordine di Tab mentre una scena gira per tornarci
+  a scena finita. Lo deve trovare chi avanza piano (un interruttore, lo sguardo) e chi avanza in fretta: il giro di
+  tastiera si prova a due ritmi, quello di una persona, più lento della più lunga entrata, e uno rapido. Il fuoco che
+  entra in un tratto non ancora rivelato lo rivela.
 
 ## Testo, lingue e dispositivi
 
@@ -50,14 +58,17 @@ Le scelte visive del progetto si documentano nel suo catalogo con fonte, campo d
 - Tendine native e personalizzate sono scelte del progetto. Se personalizzate, prova tastiera, scelta, chiusura,
   sincronizzazione e sovrapposizioni. Non vietare quelle native senza un vincolo esplicito.
 
-## Sorgenti, prestazioni e accessibilità
+## Sorgenti, prestazioni e bisogni delle persone
 
 - Mantieni una fonte autorevole dei valori e componenti condivisi. I vincoli estetici espliciti sono configurabili,
   mai attivati dal nome di un progetto. Una pagina non deve ridefinire casualmente i componenti del sistema.
 - Misura caricamento, risposta, lavoro a riposo e fluidità nel contesto dei dispositivi. Distingui costo del sito
   dal costo della registrazione. I budget vengono dai requisiti del progetto, non da numeri ereditati.
-- Registra requisiti di accessibilità e obblighi applicabili. Verifica tastiera, focus, nomi accessibili,
-  movimento ridotto e testo grande. Non assumere che l'accessibilità vada rimandata a una modalità separata.
+- Registra i bisogni che il progetto dichiara per le sue persone (chi non usa il mouse, chi ingrandisce il testo,
+  chi riduce il movimento) e gli obblighi che dichiara di avere: sono dati del progetto e fanno parte della sua
+  esperienza d'uso. Si verificano come uso: tastiera, fuoco che si vede, nomi dei comandi, movimento ridotto, testo
+  grande. La skill non li impone, non li toglie e non li rimanda a una modalità separata; una norma non è un
+  obiettivo né un motivo per escludere o attenuare (`direzione.md`).
 - Prova Chromium, Firefox e WebKit. Una simulazione browser non certifica un'app nativa o un dispositivo reale.
 
 ## Trappole tecniche da verificare quando pertinenti

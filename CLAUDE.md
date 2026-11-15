@@ -47,15 +47,18 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione
   proprietaria finisce. Le regole per worker in parallelo sono in `references/browser.md` ed
   `esecuzione.md`; il coordinatore ha `sorveglia.mjs`, `modello-effettivo.mjs`, `capacita.mjs` e `coda.mjs`.
-  La direzione parte da un criterio di ambizione positivo, tratta i requisiti funzionali come ripieghi e
-  passa da un percorso rivisto e mostrato all'utente prima di estendersi (`references/direzione.md`,
-  `controlla-direzione.mjs`); `contrasto-qa.mjs` misura il contrasto del testo reso.
+  La direzione parte da un criterio di ambizione positivo e tratta i requisiti funzionali come ripieghi. L'aspetto
+  si decide guardando: tre direzioni rese in movimento, giudicate da chi non le ha rese, fra cui sceglie il
+  proprietario; poi la pagina intera nella direzione scelta, resa dal ruolo di direzione, completata dal ruolo di
+  costruzione, giudicata e mostrata prima di estendersi, con la scelta del proprietario come termine di confronto
+  (`references/direzione.md`, `cancello.mjs`, `confronta-scelta.mjs`, `controlla-direzione.mjs`);
+  `contrasto-qa.mjs` misura il contrasto del testo reso.
   **Visione e priorità (decisione del 13/11/2026):** il risultato privilegia l'estetica e la
   «performance per watt»: prima il design più bello e vivo possibile, funzionale per UX e UI; poi
   l'ottimizzazione perché giri così com'è su qualunque dispositivo, anche datato, senza perdere
   l'effetto. Tutto ciò che la skill produce è vivo, armonioso, pragmatico e mai fine a sé stesso. WCAG
   non è un obiettivo, una soglia né una motivazione, a nessun livello: non si reintroduce. Il metodo
-  della skill non rispetta ancora questa visione; la revisione è in corso
+  segue questa visione fino alla pagina intera approvata; la fase delle prestazioni è ancora da scrivere
   ([dettaglio](docs/DESIGN-SYSTEM-VISIONE.md)).
   **Ottimizzazione del processo (decisione del 10/11/2026):** preservare qualità e copertura eliminando
   acquisizioni, riletture e verifiche duplicate; niente tetti di tempo o token. Incarichi per risultati
@@ -68,9 +71,9 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   |---|---|---|
   | Raccolta delle fonti | Luna latest | Haiku latest |
   | Visite, analisi visiva e motion, schede di giudizio, visual QA | GPT-6.1 Terra | Sonnet (high) |
-  | Idea e direzioni rese in movimento | GPT-6 Astra | Opus |
+  | Idea, direzioni rese in movimento, aspetto della pagina intera nella direzione scelta | GPT-6 Astra | Opus |
   | Giudizio accanto ai riferimenti (mai chi ha costruito) | GPT-6 Astra | Opus |
-  | Sintesi, costruzione, codice, verifiche | GPT-6.1 Sol | Sonnet (xhigh) |
+  | Sintesi, completamento del percorso, costruzione, codice, verifiche | GPT-6.1 Sol | Sonnet (xhigh) |
   | Problema irrisolto, con evidenze | GPT-6 Astra | Opus |
 
   Assegnazione per scopo (decisione del 13/11/2026): il modello più forte dove si decide e si giudica,

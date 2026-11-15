@@ -113,8 +113,17 @@ Le combinazioni richieste sono distinte, non un unico prodotto cartesiano:
 (`progetto.md`): le prove e la revisione visiva partono da quelli, così i difetti che contano emergono per primi.
 Gli altri motori restano nella matrice di consegna; cambia l'ordine, non la copertura. Dichiara l'ordine nel piano.
 
-**Prima della direzione approvata, niente matrice completa.** Durante il cancello di `direzione.md` §5 bastano le
-prove del percorso in esame; la matrice completa parte quando la direzione è approvata e le regole sono estese.
+**Le larghezze di mezzo.** I difetti d'impaginazione nascono alle soglie delle regole e fra una soglia e l'altra, e
+l'elenco dei dispositivi non cade per forza su ognuna. `node scripts/soglie.mjs <indirizzo | cartella del sito>`
+legge dalle regole `@media` e `@container` le larghezze a cui la pagina cambia e stampa le misure da provare: ogni
+soglia e il pixel prima, il mezzo di ogni intervallo, gli estremi. L'elenco va com'è a `esame-impaginazione.mjs` e
+alle foto; le soglie d'altezza sono elencate a parte, per gli schermi bassi. Si rifà dopo ogni correzione
+dell'aspetto: una correzione guardata a due misure rompe quelle di mezzo.
+
+**Prima della direzione approvata, niente matrice completa.** Durante il cancello e il percorso (`direzione.md` §5 e
+§6) bastano le prove del percorso in esame, nel motore del prodotto: l'esame dell'impaginazione sui dispositivi e
+sulle soglie, gli stati e gli errori, la tastiera, senza JavaScript, il movimento ridotto, e `confronta-scelta.mjs`
+contro la direzione scelta. La matrice completa parte quando il percorso è approvato e le regole sono estese.
 
 Non estendere automaticamente tutti i modi del testo grande ai quindici dispositivi, né tutti gli stati a ogni
 combinazione di lingua, input e preferenza. Questo non esonera da una combinazione richiesta dal progetto o
@@ -135,6 +144,9 @@ Cerca in tutta la pagina, non solo nella parte in vista:
 - A CAPO NEL MEZZO: un orario, un numero con l'unità, un giorno con il mese, una percentuale, «mini-app» spezzati;
 - ESCE: un testo esce dalla sua scheda (la cosa più vicina con un fondo o un bordo);
 - SOPRA / TASTI SOPRA: testi o tasti uno sopra l'altro nella stessa zona;
+- COPERTO: un testo che una scatola che non lo contiene copre, anche solo in parte (una finestra tirata su sopra la
+  nota accanto). Guarda che cosa sta in cima in tre punti di ogni riga; non vede ciò che copre senza ricevere il
+  puntatore (`pointer-events: none`) né un fondo dipinto da `::before` o `::after`;
 - UNA PAROLA PER RIGA: una frase di almeno sei parole ridotta a una parola per riga;
 - STRETTO: un testo che va a capo in un contenitore più stretto di circa 12 caratteri del suo carattere (un menu
   troppo stretto non trabocca e non taglia, ma spezza le parole: nessun altro controllo lo vede). La soglia si
@@ -143,6 +155,13 @@ Cerca in tutta la pagina, non solo nella parte in vista:
   finestra, un contenitore più stretto del minimo deciso o la prima azione più in basso del limite deciso. Serve a
   vedere il telefono allargato sul computer quando la direzione ha deciso altro;
 - NON SEGUE IL TESTO DEL SISTEMA (modo `sistema`): la radice non cresce.
+
+**Il confronto con la scelta** (`confronta-scelta.mjs <scelta> <adesso> <uscita>`): la stessa schermata nella direzione
+che il proprietario ha scelto e nella pagina di adesso. Dice che cosa si è spostato, ha cambiato misura, carattere o
+colore, manca o è in più, e la quota di pixel diversi, con le due foto e la foto delle differenze. Ciò che si muove di
+continuo non si confronta e viene elencato; le differenze volute si dichiarano in un file con il motivo (`--ammesse`)
+e restano scritte. Serve a ogni passo dopo la scelta (`direzione.md` §6): un confronto con la copia del passo prima
+non vede un difetto che quella copia ha già.
 
 **I dispositivi** (`dispositivi-qa.mjs [motore] [filtro]`): le pagine sui quindici dispositivi, con le stesse prove e
 in più le cose ferme a metà della loro entrata (in Firefox una cosa che entra mentre le colonne scorrono può restare
@@ -245,6 +264,11 @@ della consegna verifica l'integrazione finale completa secondo la matrice richie
 i risultati superati non dimostrano il comportamento corrente. Il riuso e i suoi limiti sono in
 `lavoro-incrementale.md`.
 
+Una prova vale per i file su cui è girata. Alla consegna di un percorso o di un giro di correzioni tutte le prove
+girano sugli stessi file finali: se ne registrano le impronte prima e dopo il giro, e una prova più vecchia
+dell'ultima modifica si rifà. Un difetto trovato guardando, che le prove non vedevano, diventa una prova: rossa
+sulla copia di prima, verde dopo.
+
 ## 6. Le foto, la revisione visiva e la finestra vera
 
 Una matrice senza fallimenti non dimostra che il risultato funzioni a vista: non vede composizione, gerarchia, menu
@@ -252,7 +276,7 @@ stretti che non traboccano o il contrasto del testo davvero reso. La revisione v
 con copertura dichiarata: ogni stato richiesto almeno una volta nei motori su cui il prodotto gira, prima i
 difetti bloccanti. Si fa a gruppi abbastanza piccoli da restare sotto i limiti di lettura delle immagini dell'host
 (una lettura vuota o rifiutata è una lacuna da rifare, non un'immagine guardata) e i risultati si scrivono su file
-mentre si procede, con gravità e prova. La parte di qualità usa le domande di `direzione.md` §5.
+mentre si procede, con gravità e prova. La parte di qualità usa la scheda di `giudizio.md`.
 
 - **Le foto si guardano a grandezza vera.** Per una pagina lunga si taglia in pezzi da guardare uno per uno; per
   confrontare si mettono affiancate (prima e dopo, tre motori, telefono e computer). Le miniature servono solo da
@@ -264,6 +288,10 @@ mentre si procede, con gravità e prova. La parte di qualità usa le domande di 
   angolo arrotondato. Con la controprova (l'elemento scurito apposta deve risultare scuro).
 - **La finestra vera** (`mostra.mjs`): Chromium con la finestra sullo schermo di chi guarda, una per il computer e una
   per il telefono, così vede quello che vedi tu e lo prova con le mani. Si chiude da sola dopo tre ore.
+- **La pagina per chi decide** (`cancello.mjs <cancello.json> [--servi] [--apri]`): le cose da guardare, tre direzioni o
+  il percorso, ognuna con l'idea in una frase, la pagina viva e i video con un fotogramma fermo, e il riassunto del
+  giudice in fondo. Dice ciò che manca (un video senza fotogramma, il giudizio, la pagina viva). La serve su questa
+  macchina; la apre sullo schermo soltanto chi coordina.
 
 ## 7. Come si riferiscono i risultati
 

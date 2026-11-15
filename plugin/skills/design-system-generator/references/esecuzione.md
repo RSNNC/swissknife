@@ -38,7 +38,9 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
   Frontmatter e hook applicano gli alias della tabella; il frontmatter fissa anche il livello di ragionamento.
 - **Chi decide, chi giudica, chi esegue.** Il modello più forte sta dove si decide l'idea e dove si giudica, che
   sono poco volume e pesano su tutto; il modello economico con più ragionamento sta dove si visita e si costruisce.
-  Chi giudica non è mai chi ha reso o costruito ciò che giudica.
+  Chi giudica non è mai chi ha reso o costruito ciò che giudica. L'aspetto e il movimento, anche della pagina intera
+  nella direzione scelta e delle sue correzioni, li decide rendendoli il ruolo di direzione; il ruolo di costruzione
+  completa stati, errori, larghezze e prove senza ridisegnare (`direzione.md` §6).
   I tool MCP disponibili sono ereditati, con i limiti dell'host. Per visite interattive usa agenti in primo
   piano quando l'host limita i tool MCP in background.
 - Un ruolo/modello o un browser mancante si dichiara come impedimento per la relativa attività. Non delegare
@@ -63,6 +65,17 @@ non un pomeriggio.
   passo, ultimo comando, problemi aperti. I risultati di una revisione (difetti, giudizi, copertura) si scrivono
   su file mentre si trovano, non solo nella risposta finale: un worker che cade non deve portarli con sé.
 - **Chi subentra** parte da brief e `progresso.md`, poi verifica sui file prodotti, senza rifare ciò che è valido.
+- **Per un giro di correzioni si riprende lo stesso worker**, se l'host lo permette: chi ha reso o giudicato una
+  pagina conserva ciò che ha visto. Se non è più raggiungibile, chi subentra parte dal brief, da `progresso.md` e
+  dai file, e l'incarico lo dice.
+- **Dopo un riavvio della macchina** i worker della sessione precedente non si riprendono, e i server locali e ciò
+  che stava in `/tmp` (le librerie dei motori) non ci sono più. Si riaccende il server, si rifà `prepara-motori.sh`
+  se servono Firefox e WebKit, e si rilancia dal `progresso.md` di ogni worker. Gli orari che un worker scrive nel
+  progresso sono stime: per l'ordine dei fatti valgono le date dei file.
+- **Mostra il lavoro soltanto chi coordina.** Gli strumenti di questa skill partono senza finestra. Un worker non
+  apre finestre sullo schermo dell'utente con `mostra.mjs`, con `cancello.mjs --apri` o con un browser lanciato da
+  sé; dove la sessione vede lo schermo vero dell'utente l'incarico dice come evitarlo (su Linux: i comandi con un
+  browser senza `DISPLAY` e `WAYLAND_DISPLAY`). Le visite con il browser interattivo dell'host seguono `browser.md`.
 
 Sono file espliciti dell'incarico, non una memoria o un passaggio automatico globale.
 
