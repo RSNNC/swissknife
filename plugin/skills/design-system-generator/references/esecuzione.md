@@ -84,7 +84,10 @@ Sono file espliciti dell'incarico, non una memoria o un passaggio automatico glo
 
 Ogni incarico contiene: ID dell'attività, scopo, regole del progetto, percorso della skill, fonti già raccolte,
 prove originali pertinenti, percorsi dei risultati, file di cui il worker è responsabile e condizioni di
-completezza. Gli altri worker possono essere attivi: non devono annullarne le modifiche. Parallelizza solo
+completezza. **Ciò che il progetto chiede non si riassume nell'incarico: si rimanda al documento, con il paragrafo.**
+Chi coordina, riassumendo, perde righe e cambia il senso di altre senza accorgersene, e chi lavora non può sapere
+che cosa manca (12/11/2026: un'ipotesi mai confermata passata per requisito; 15/11/2026: «escluso, da spiegare»
+diventato «non c'è»). Nell'incarico stanno lo scopo, i confini e ciò che è nuovo rispetto al documento. Gli altri worker possono essere attivi: non devono annullarne le modifiche. Parallelizza solo
 lavori indipendenti, con sessioni browser separate o turni espliciti; due schede non bastano se il tool
 mantiene una sola scheda selezionata globale.
 

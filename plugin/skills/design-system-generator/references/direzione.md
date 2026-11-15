@@ -156,7 +156,8 @@ un difetto d'uso. E un risultato corretto ma senza un momento che resti in mente
 Il proprietario ha scelto un primo schermo. Sotto, la pagina non è ancora decisa: una direzione resa lascia lì
 soltanto l'inizio di ciò che segue, e chi lo completa senza deciderlo torna alle sezioni impilate e ferme dello stile
 di default. Il percorso (contenuti reali, stati, errori e recupero, movimento e reazioni, su telefono e computer) è
-quindi un lavoro in quattro tempi, con ruoli diversi (`esecuzione.md`).
+quindi un lavoro in quattro tempi, con ruoli diversi (`esecuzione.md`), preceduto dall'elenco di ciò che la pagina
+deve dire (punto 0).
 
 **Ciò che è stato scelto resta fermo.** La cartella della direzione scelta non si modifica più: è il termine di
 confronto di ogni passo successivo, e il lavoro continua su una copia. Nel primo schermo si correggono soltanto i
@@ -164,6 +165,17 @@ difetti già noti, dalle note di chi l'ha reso e dal giudizio; tutto il resto re
 peggioramento è un problema bloccante. `confronta-scelta.mjs` lo misura a ogni passo contro la scelta, non contro la
 copia del passo prima, che può avere già il difetto; le differenze volute si dichiarano con il motivo.
 
+0. **Prima, che cosa dice la pagina.** Chi rende la pagina parte dal documento di progetto (`progetto.md`), non da un
+   suo riassunto, e ne trascrive in un elenco (`CONTENUTI.md` nella cartella del percorso), una riga per voce: ogni
+   funzione e ogni risultato per la persona, ciò che il prodotto non è, ogni cosa esclusa che il progetto vuole
+   spiegata e non nascosta, lo stato vero. Accanto a ogni riga, il tratto della pagina in cui sta, con le parole;
+   oppure «lasciata fuori», con chi l'ha deciso e perché. Una voce che il documento vuole spiegata non si lascia fuori
+   da soli. Una voce su cui il documento è vecchio, incerto o in contrasto con il prodotto com'è oggi si chiede al
+   proprietario prima di rendere: una pagina non inventa una funzione e non ne tace una. L'elenco arriva al
+   proprietario insieme alla pagina (punto 4): è il solo momento in cui può dire «qui manca una parte» prima che
+   tutto sia costruito e provato (15/11/2026: una parte che il progetto voleva spiegata era diventata, nel riassunto
+   di chi coordinava, un divieto di una riga; la pagina non ne parlava, tre sguardi del giudice non potevano
+   accorgersene, e l'ha trovata il proprietario guardando la pagina finita).
 1. **Il ruolo di direzione rende la pagina intera.** Decidere l'aspetto di ciò che sta sotto il primo schermo è
    lavoro di direzione. L'idea continua fino al piede: lo stesso mondo, lo stesso linguaggio di movimento, e in ogni
    tratto qualcosa che accade perché serve a capire, a provare o a decidere (`giudizio.md`, parte D). Ogni contenuto
@@ -191,7 +203,8 @@ copia del passo prima, che può avere già il difetto; le differenze volute si d
    d'aspetto e di movimento li corregge il ruolo di direzione, rendendoli; poi il ruolo di costruzione completa e
    rilancia tutte le prove, perché una correzione guardata a due misure rompe le larghezze di mezzo. Il giudice
    riguarda (`giudizio.md`, «Il secondo sguardo»). Poi si mostra al proprietario la pagina viva, con i video dello
-   scorrimento, dell'arrivo e di un gesto e con il riassunto del giudice, i problemi rimasti per primi
+   scorrimento, dell'arrivo e di un gesto, con il riassunto del giudice, i problemi rimasti per primi, e con
+   l'elenco di ciò che la pagina dice e di ciò che lascia fuori (punto 0), detto in chiaro
    (`cancello.mjs`). Se il proprietario chiede altre correzioni, si rifà lo stesso giro.
 
 Finché il proprietario non ha approvato l'aspetto del percorso il lavoro non si estende alle altre superfici, e nulla

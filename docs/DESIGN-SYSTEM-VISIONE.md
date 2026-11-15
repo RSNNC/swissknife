@@ -107,8 +107,19 @@ ha insegnato. Nel checkout, non rilasciato:
   un difetto nuovo. Il contrasto si misura su una pagina ferma: ciò che cambia fra la raccolta e le foto si rimisura.
   Un rosso che compare una volta su venti si riproduce in serie: era un difetto della pagina, non dello strumento.
 - **La pagina per chi decide** la compone `cancello.mjs`; il riassunto del giudice ha una forma (`giudizio.md`).
+- **Che cosa dice la pagina** (dal 15/11, dopo che al proprietario è mancata una parte a pagina finita): prima di
+  rendere la pagina intera chi rende trascrive dal documento di progetto l'elenco di ciò che la pagina dice e di ciò
+  che lascia fuori, con chi l'ha deciso; il giudice lo controlla sul documento, non sull'incarico; il proprietario
+  lo vede insieme alla pagina. Gli incarichi rimandano al documento di progetto e non lo riassumono
+  (`direzione.md` §6, `giudizio.md`, `esecuzione.md`).
+- **Suono e video** (dal 15/11): i motori preparati dalla skill portano i decodificatori e `motori-test.mjs` lo
+  controprova; dove non c'è un'uscita audio la finestra aperta a chi decide è muta, lo strumento lo dice, e una
+  pagina che ha suono va fatta ascoltare prima di chiedere una scelta (`prove.md`, `direzione.md` §5).
 - Il ciclo di `SKILL.md` e `metodo.md` segue il nuovo ordine; i bisogni che un progetto dichiara per le sue persone
   sono trattati come esperienza d'uso (`presidi.md`).
+
+Da decidere con il proprietario: mostrare l'elenco dei contenuti dentro la pagina del cancello (oggi lo accompagna
+chi coordina) e un server audio a vuoto per provare il suono vero in Firefox senza finestra.
 
 Da fare: la fase delle prestazioni, da scrivere dopo averla provata sul risultato approvato (con l'attività
 `accessibility-performance` di `routing.json`, da ridefinire lì); il controllo del cancello in

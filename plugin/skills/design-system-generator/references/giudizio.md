@@ -109,6 +109,11 @@ Oltre alla scheda risponde a queste domande, ognuna con la prova:
 - Il percorso di una persona regge: l'arrivo, il gesto principale, la decisione; con la tastiera, al telefono, senza
   JavaScript, e quando qualcosa non si carica? Che cosa mostra la scena in quel momento?
 - Ciò che un comando promette con il suo simbolo accade?
+- La pagina dice ciò che il progetto deve dire? Chi giudica legge il documento di progetto, non l'incarico di chi ha
+  reso, e cerca sulla pagina ogni funzione, ciò che il prodotto non è e ogni cosa esclusa che il progetto vuole
+  spiegata; poi confronta con l'elenco di chi ha reso (`CONTENUTI.md`). Una voce che manca senza una decisione
+  scritta del proprietario è un problema importante, anche se la pagina è bella; una funzione che il progetto non ha
+  è bloccante.
 - Quali tratti dello stile di default (parte E) compaiono sotto il primo schermo?
 
 ## Il secondo sguardo, dopo le correzioni
