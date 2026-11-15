@@ -115,6 +115,10 @@ ha insegnato. Nel checkout, non rilasciato:
   Resta il presidio del 13/11: è un modo di scrivere, non un sistema deciso prima dell'aspetto. **Non ancora
   provato sul campo**: nella prova le direzioni erano già rese; il sistema della pagina scelta si sta ricavando a
   posteriori, e la prossima prova dirà se scrivere sui token rallenta o appiattisce le direzioni.
+- **Quanto costa un giro** (decisione del proprietario del 15/11): la pagina arriva al proprietario appena non
+  resta nulla di bloccante o importante e i difetti minori gli arrivano come scelte; dopo una correzione si rifanno
+  le prove che la riguardano e la matrice completa gira una volta sola; dopo il giro finale i file stanno fermi; un
+  incarico in corso non si allarga e uno che non consegna si chiude su ciò che c'è (`direzione.md` §6).
 - **Che cosa dice la pagina** (dal 15/11, dopo che al proprietario è mancata una parte a pagina finita): prima di
   rendere la pagina intera chi rende trascrive dal documento di progetto l'elenco di ciò che la pagina dice e di ciò
   che lascia fuori, con chi l'ha deciso; il giudice lo controlla sul documento, non sull'incarico; il proprietario

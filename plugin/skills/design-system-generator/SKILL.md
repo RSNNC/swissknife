@@ -85,7 +85,8 @@ Gli script affiancano la visita con misure e prove; i blocchi persistenti e le p
    il ruolo di costruzione completa stati, errori, larghezze e prove senza ridisegnare, il giudice la guarda intera,
    si corregge una volta e la si mostra al proprietario. La pagina è costruita sopra i token e i componenti della
    direzione scelta e il catalogo cresce con lei: al proprietario arrivano insieme la pagina e il suo sistema
-   (`controlla-sorgenti.mjs` verde a ogni consegna). Ciò che ha scelto resta il termine di confronto di ogni
+   (`controlla-sorgenti.mjs` verde a ogni consegna). Dopo una correzione si rifanno le prove che la riguardano; la
+   matrice completa gira una volta sola; i difetti minori arrivano al proprietario come scelte. Ciò che ha scelto resta il termine di confronto di ogni
    passo (`confronta-scelta.mjs`). Le prestazioni sui dispositivi lenti si curano dopo che ha approvato l'aspetto,
    senza togliere nulla dell'effetto.
 8. Poi registra le decisioni della direzione scelta in `direzione.json`: ogni caratteristica comune e ogni

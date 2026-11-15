@@ -228,11 +228,28 @@ stessa fonte. Dopo l'approvazione il sistema si estende ad altre pagine e superf
    fa da sé il percorso di una persona.
 4. **Un giro di correzioni, poi il proprietario.** I problemi bloccanti e importanti si correggono una volta. Quelli
    d'aspetto e di movimento li corregge il ruolo di direzione, rendendoli; poi il ruolo di costruzione completa e
-   rilancia tutte le prove, perché una correzione guardata a due misure rompe le larghezze di mezzo. Il giudice
-   riguarda (`giudizio.md`, «Il secondo sguardo»). Poi si mostra al proprietario la pagina viva, con i video dello
+   rifà le prove che la correzione riguarda (`lavoro-incrementale.md`, «Correzioni e integrazione»): ciò che è
+   stato toccato e i suoi usi, le larghezze di mezzo di quel tratto (una correzione guardata a due misure le
+   rompe) e il confronto del primo schermo con la scelta. Il giudice riguarda ciò che è cambiato (`giudizio.md`,
+   «Il secondo sguardo»). Poi si mostra al proprietario la pagina viva, con i video dello
    scorrimento, dell'arrivo e di un gesto, con il riassunto del giudice, i problemi rimasti per primi, con
    l'elenco di ciò che la pagina dice e di ciò che lascia fuori (punto 0), detto in chiaro, e con il suo sistema
    (file dei token, componenti, catalogo) (`cancello.mjs`). Se il proprietario chiede altre correzioni, si rifà lo stesso giro.
+
+**Quanto costa un giro** (decisione del 15/11/2026, dopo un giro durato più di cinque ore per poche righe di stile,
+con il proprietario in attesa):
+- **La pagina arriva al proprietario appena non resta niente di bloccante o di importante.** I difetti minori gli
+  arrivano come scelte, con la foto e con ciò che costerebbe correggerli: non si apre un altro giro per inseguirli
+  se non lo chiede lui.
+- **Le prove seguono la correzione.** Dopo una correzione si rifanno le prove che la riguardano; dove l'impatto non
+  si sa dimostrare si allarga. La matrice completa dei dispositivi e dei motori gira una volta sola, sulla pagina
+  che il proprietario ha visto, prima di estendere il sistema o di consegnare: non a ogni giro.
+- **Dopo il giro finale i file stanno fermi.** Se chi costruisce deve toccarli ancora, rifà le prove per dipendenza
+  e scrive nella consegna che cosa è provato sui file di prima e che cosa su quelli di adesso; non ricomincia.
+- **Un incarico in corso non si allarga.** Chi coordina non aggiunge matrici o motori a un incarico già partito:
+  ciò che manca diventa un incarico a parte, dopo la consegna, se serve ancora.
+- **Un incarico che non consegna si chiude.** Se dopo il tempo di un giro normale non c'è una consegna, chi coordina
+  guarda che cosa è su disco e fa chiudere su quello, con il non verificato scritto: non aspetta.
 
 Finché il proprietario non ha approvato l'aspetto del percorso il lavoro non si estende alle altre superfici, e nulla
 si toglie o si attenua per i dispositivi lenti: le prestazioni si curano dopo, sul risultato approvato.
