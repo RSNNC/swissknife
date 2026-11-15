@@ -170,7 +170,11 @@ export function esame({escludi = '', zone = '', minimoCaratteri = 12, composizio
     /(?<![\p{L}-])\p{L}{1,4}-\p{L}{2,}(?![\p{L}-])/gu,
   ];
   if (document.documentElement.scrollWidth > W + 1) d.lato = `${document.documentElement.scrollWidth}/${W}`;
-  const scatola = el => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0) return p; } return null; };
+  // la scheda di un testo: la cosa più vicina con un fondo o un bordo. Il fondo può essere un colore o un'immagine (un
+  // riquadro dipinto con una sfumatura ha il colore di fondo trasparente: senza guardare l'immagine la scheda risultava
+  // quella più fuori, e un'etichetta che usciva dal suo riquadro non usciva da niente)
+  const dipinto = s => s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none';
+  const scatola = el => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (dipinto(s) || parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0) return p; } return null; };
   const testi = [], nodi = [];
   const tw = document.createTreeWalker(document.querySelector('dialog[open]:modal') || document.body, NodeFilter.SHOW_TEXT);
   while (tw.nextNode()) {
@@ -211,7 +215,7 @@ export function esame({escludi = '', zone = '', minimoCaratteri = 12, composizio
     if (!scorreDiLato(el) && (q.right > W + 1 || q.left < -1)) d.fuori.push(`${lab} ${Math.round(q.left)}→${Math.round(q.right)}`);
     // senza sfondo né bordo suoi conta il contenuto, non la scatola: un link che allarga apposta l'area del tocco
     // (margine negativo e padding uguale) ha il testo in colonna
-    const proprio = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderLeftWidth) > 0 || parseFloat(s.borderRightWidth) > 0;
+    const proprio = dipinto(s) || parseFloat(s.borderLeftWidth) > 0 || parseFloat(s.borderRightWidth) > 0;
     const sx = proprio ? q.left : q.left + parseFloat(s.paddingLeft), dx = proprio ? q.right : q.right - parseFloat(s.paddingRight);
     const b = scatola(el); if (b && !scorreDiLato(el)) { const c = b.getBoundingClientRect(); if (dx > c.right + 2 || sx < c.left - 2) d.esce.push(`${lab} da ${nome(b)}`); }
   }

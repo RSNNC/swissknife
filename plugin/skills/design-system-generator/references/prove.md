@@ -142,7 +142,8 @@ Cerca in tutta la pagina, non solo nella parte in vista:
 - TAGLIATO / TAGLIATO SOTTO: un testo nascosto dal suo contenitore (non con i puntini voluti);
 - SPEZZATA: una parola va a capo a metà senza trattino;
 - A CAPO NEL MEZZO: un orario, un numero con l'unità, un giorno con il mese, una percentuale, «mini-app» spezzati;
-- ESCE: un testo esce dalla sua scheda (la cosa più vicina con un fondo o un bordo);
+- ESCE: un testo, o un'etichetta con il suo fondo, esce dalla sua scheda (la cosa più vicina con un bordo o un
+  fondo, di colore o dipinto con un'immagine o una sfumatura);
 - SOPRA / TASTI SOPRA: testi o tasti uno sopra l'altro nella stessa zona;
 - COPERTO: un testo che una scatola che non lo contiene copre, anche solo in parte (una finestra tirata su sopra la
   nota accanto). Guarda che cosa sta in cima in tre punti di ogni riga; non vede ciò che copre senza ricevere il

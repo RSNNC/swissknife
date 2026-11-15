@@ -71,6 +71,14 @@ try {
       assert.match(cp.stdout, /si · 1440×900 · testo 100%:[\s\S]*COPERTO p «Le frasi che dici restano qui, p» sotto div\.finestra/, cp.stdout + cp.stderr);
       assert.match(cp.stdout, /no · 1440×900 · testo 100%: pulito/, cp.stdout);
     });
+    // ---------- ESCE: la scheda dipinta con una sfumatura ----------
+    const riquadri = largo => `<main><div class="chiamata" style="display:flex;gap:8px;width:330px;padding:6px;background:#210510"><div class="riquadro" style="position:relative;width:152px;height:90px;background-image:linear-gradient(160deg,#3a0816,#5a1028)"><span class="nome" style="position:absolute;left:6px;top:6px;width:${largo}px;white-space:nowrap;background:rgba(20,2,8,.52);color:#fff;font-size:12px">Tu · microfono</span></div><div class="riquadro" style="position:relative;width:152px;height:90px;background-image:linear-gradient(160deg,#5a1028,#7a1838)"><span class="nome" style="position:absolute;left:6px;top:6px;background:rgba(20,2,8,.52);color:#fff;font-size:12px">Paola</span></div></div></main>`;
+    pagina('esce-si.html', '', riquadri(153)); pagina('esce-no.html', '', riquadri(120));
+    const es = lancia('esame-impaginazione.mjs', [{nome: 'si', url: 'esce-si.html'}, {nome: 'no', url: 'esce-no.html'}], [m, 'normale', '', '1440x900']);
+    prova(`${m}: ESCE vede l'etichetta che esce da un riquadro dipinto con una sfumatura (senza colore di fondo) e tace se ci sta`, () => {
+      assert.match(es.stdout, /si · 1440×900 · testo 100%: \n  ESCE span\.nome «Tu · microfono» da div\.riquadro/, es.stdout + es.stderr);
+      assert.match(es.stdout, /no · 1440×900 · testo 100%: pulito/, es.stdout);
+    });
     // ---------- IN VISTA: ciò che un gesto apre ----------
     const scheda = (stile, extra = '') => `<main><h1>Ascolta</h1><button id="apri" onclick="document.getElementById('scheda').hidden = false">Ascolta Giulia</button><div style="height:${'ALTO'}px"></div>` +
       `<div id="scheda" hidden style="${stile}"><p style="margin:0">Giulia · Marco · Chiudi</p></div>${extra}<div style="height:900px"></div></main>`;
