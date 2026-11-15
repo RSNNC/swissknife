@@ -171,7 +171,17 @@ copia del passo prima, che può avere già il difetto; le differenze volute si d
    spiegata e non nascosta, lo stato vero. Accanto a ogni riga, il tratto della pagina in cui sta, con le parole;
    oppure «lasciata fuori», con chi l'ha deciso e perché. Una voce che il documento vuole spiegata non si lascia fuori
    da soli. Una voce su cui il documento è vecchio, incerto o in contrasto con il prodotto com'è oggi si chiede al
-   proprietario prima di rendere: una pagina non inventa una funzione e non ne tace una. L'elenco arriva al
+   proprietario prima di rendere: una pagina non inventa una funzione e non ne tace una. Tre precisazioni, dalla
+   prima volta che il passo è stato fatto (su una pagina già costruita: 65 voci, 15 perse, 8 da chiedere):
+   - *quale pagina*: il documento parla di tutto il sito. Ogni riga dice se riguarda questa pagina o un'altra; una
+     voce di una pagina ancora da fare resta nell'elenco come «rimandata a» quella pagina, così non si perde quando
+     la si farà;
+   - *il prodotto di oggi* si guarda dove sta scritto che cosa fa (la sua presentazione, la storia dei cambiamenti)
+     e, se si può, aprendolo: dove il documento è più vecchio del prodotto lo si scrive accanto alla riga;
+   - *ciò che il proprietario ha deciso dopo* vale quanto il documento, se è scritto con la data e le sue parole
+     dove chi lavora può leggerlo: chi coordina lo aggiunge al documento di progetto, non lo lascia negli incarichi
+     (`esecuzione.md`). Partire dal documento non cancella quelle decisioni.
+   L'elenco arriva al giudice con la pagina (`giudizio.md`, «La pagina intera») e al
    proprietario insieme alla pagina (punto 4): è il solo momento in cui può dire «qui manca una parte» prima che
    tutto sia costruito e provato (15/11/2026: una parte che il progetto voleva spiegata era diventata, nel riassunto
    di chi coordinava, un divieto di una riga; la pagina non ne parlava, tre sguardi del giudice non potevano

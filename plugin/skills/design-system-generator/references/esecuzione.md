@@ -87,7 +87,9 @@ prove originali pertinenti, percorsi dei risultati, file di cui il worker è res
 completezza. **Ciò che il progetto chiede non si riassume nell'incarico: si rimanda al documento, con il paragrafo.**
 Chi coordina, riassumendo, perde righe e cambia il senso di altre senza accorgersene, e chi lavora non può sapere
 che cosa manca (12/11/2026: un'ipotesi mai confermata passata per requisito; 15/11/2026: «escluso, da spiegare»
-diventato «non c'è»). Nell'incarico stanno lo scopo, i confini e ciò che è nuovo rispetto al documento. Gli altri worker possono essere attivi: non devono annullarne le modifiche. Parallelizza solo
+diventato «non c'è»). Nell'incarico stanno lo scopo, i confini e ciò che è nuovo rispetto al documento. Una
+decisione che il proprietario prende a lavoro avviato si aggiunge al documento di progetto, con la data e le sue
+parole, e gli incarichi rimandano lì: lasciata in un incarico, il worker successivo non la trova. Gli altri worker possono essere attivi: non devono annullarne le modifiche. Parallelizza solo
 lavori indipendenti, con sessioni browser separate o turni espliciti; due schede non bastano se il tool
 mantiene una sola scheda selezionata globale.
 
