@@ -60,11 +60,11 @@ prova('dentro una scatola che ha cambiato misura per scelta il testo va a capo a
   assert.equal(d.filter(x => x.dentro === 'p.didascalia').length, 3);
 });
 prova('un testo diviso in due elementi con le stesse parole, nello stesso posto, è la stessa cosa; riunito, anche', () => {
-  const intero = [testo('span «Tu · microfono «Kalliope»»', 'Tu · microfono «Kalliope»', 719, 271, 184, {h: 26})];
-  const diviso = [testo('span «Tu»', 'Tu', 719, 271, 184, {h: 26}), testo('span «· microfono «Kalliope»»', '· microfono «Kalliope»', 745, 276, 147, {h: 16})];
+  const intero = [testo('span «Tu · microfono «Esempio»»', 'Tu · microfono «Esempio»', 719, 271, 184, {h: 26})];
+  const diviso = [testo('span «Tu»', 'Tu', 719, 271, 184, {h: 26}), testo('span «· microfono «Esempio»»', '· microfono «Esempio»', 745, 276, 147, {h: 16})];
   const note = [];
   assert.deepEqual(confronta(intero, diviso, {note}), []);
-  assert.match(note[0], /ora in 2 elementi con le stesse parole \(span «Tu» · span «· microfono «Kalliope»»\)/);
+  assert.match(note[0], /ora in 2 elementi con le stesse parole \(span «Tu» · span «· microfono «Esempio»»\)/);
   assert.deepEqual(confronta(diviso, intero), []);
 });
 prova('diviso e spostato, o diviso con una parte di un altro colore: la differenza è trovata; parole diverse restano mancante e in più', () => {
@@ -85,7 +85,7 @@ a{color:#fff} h1{margin:80px;font-size:56px} .onde{width:60px;height:60px;margin
 <h1>In riunione, alla pari.</h1><div class="onde"></div>${extra}</body></html>`); };
   pagina('scelta', ''); pagina('uguale', ''); pagina('buco', 'padding-right:315px'); pagina('nota', '', '<p style="margin:24px 80px">Una nota in più</p>');
   const etichetta = dentro => `<p style="margin:24px 80px"><span class="etichetta" style="display:inline-block;padding:4px 10px;border-radius:12px;background:#210510">${dentro}</span></p>`;
-  pagina('intera', '', etichetta('Tu · microfono «Kalliope»')); pagina('divisa', '', etichetta('Tu<span> · microfono «Kalliope»</span>')); pagina('tinta', '', etichetta('Tu<span style="color:#f9a"> · microfono «Kalliope»</span>'));
+  pagina('intera', '', etichetta('Tu · microfono «Esempio»')); pagina('divisa', '', etichetta('Tu<span> · microfono «Esempio»</span>')); pagina('tinta', '', etichetta('Tu<span style="color:#f9a"> · microfono «Esempio»</span>'));
   const lancia = (adesso, uscita, ...args) => spawnSync(process.execPath, [resolve(qui, 'confronta-scelta.mjs'), join(root, 'scelta'), join(root, adesso), join(root, uscita), '--misure', '1440x900', '--attesa', '300', ...args], {encoding: 'utf8', timeout: 240000, env: process.env});
   const u = lancia('uguale', 'u');
   prova('pagina uguale: passa, le foto ci sono, e ciò che si muove di continuo è elencato e non confrontato', () => {
@@ -106,8 +106,8 @@ a{color:#fff} h1{margin:80px;font-size:56px} .onde{width:60px;height:60px;margin
   const lanciaDa = (scelta, adesso, uscita, ...args) => spawnSync(process.execPath, [resolve(qui, 'confronta-scelta.mjs'), join(root, scelta), join(root, adesso), join(root, uscita), '--misure', '1440x900', '--attesa', '300', ...args], {encoding: 'utf8', timeout: 240000, env: process.env});
   const dv = lanciaDa('intera', 'divisa', 'dv'), tn = lanciaDa('intera', 'tinta', 'tn');
   prova('un\'etichetta divisa in due elementi con lo stesso aspetto è uguale, e resta scritto che è stata confrontata intera; con una parte di un altro colore no', () => {
-    assert.equal(dv.status, 0, dv.stdout + dv.stderr); assert.match(dv.stdout, /CONFRONTO 1440×900: uguale/); assert.match(dv.stdout, /stessa cosa: span «Tu · microfono «Kalliope»»: ora in 2 elementi/);
-    assert.equal(tn.status, 1, tn.stdout + tn.stderr); assert.match(tn.stdout, /COLORE span «· microfono «Kalliope»»/);
+    assert.equal(dv.status, 0, dv.stdout + dv.stderr); assert.match(dv.stdout, /CONFRONTO 1440×900: uguale/); assert.match(dv.stdout, /stessa cosa: span «Tu · microfono «Esempio»»: ora in 2 elementi/);
+    assert.equal(tn.status, 1, tn.stdout + tn.stderr); assert.match(tn.stdout, /COLORE span «· microfono «Esempio»»/);
   });
   const vecchia = join(root, 'vecchia.json'); writeFileSync(vecchia, JSON.stringify([{chi: 'Una nota in più', perche: 'senza dire quale differenza'}]));
   const inutile = join(root, 'inutile.json'); writeFileSync(inutile, JSON.stringify([{chi: 'Una nota in più', che: ['IN PIÙ', 'COLORE'], perche: 'nota aggiunta su richiesta'}, {chi: 'Aiuto', che: 'SPOSTATO', perche: 'non più vera'}]));
