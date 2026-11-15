@@ -17,6 +17,7 @@
 //                     le ore di --ore; stampa l'indirizzo della pagina. Da lanciare in background da chi coordina.
 //   --su <indirizzo>  la cartella è già servita a quell'indirizzo (un server acceso prima): non ne avvia un altro
 //   --apri            apre anche una finestra di Chromium sullo schermo di chi decide; il suono parte solo a un suo gesto.
+//                     Dove non c'è un'uscita audio (un container) la finestra è muta: lo strumento lo dice prima di aprirla.
 //                     Si chiude con la finestra o dopo tre ore. Solo chi coordina mostra: un worker non apre finestre.
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve, sep} from 'node:path';
@@ -133,7 +134,8 @@ if (principale) {
       setTimeout(() => { server.close(); process.exit(0); }, ore * 3600 * 1000);
     }
     if (opz.apri) {
-      const {avvia} = await import('./lib/comune.mjs');
+      const {avvia, uscitaAudio} = await import('./lib/comune.mjs');
+      if (!uscitaAudio()) console.log('  DA SAPERE qui non c\'è un\'uscita audio (né una scheda audio né un server PulseAudio o PipeWire): la finestra sarà muta. Se la pagina ha suono, chi decide non lo sentirà da questa finestra: va detto, e il suono va fatto ascoltare in un altro modo prima di chiedere una scelta');
       const b = await avvia('chromium', {finestra: true, args: ['--autoplay-policy=user-gesture-required']});
       const ctx = await b.newContext({viewport: null, locale: 'it-IT'}), p = await ctx.newPage();
       await p.goto(indirizzo); console.log(`CANCELLO aperto sullo schermo: si chiude con la finestra, al massimo fra tre ore${server ? '; il server resta acceso' : ''}`);

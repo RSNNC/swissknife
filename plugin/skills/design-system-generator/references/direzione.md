@@ -132,7 +132,11 @@ chi coordina la accoglie fra le `regole` o la respinge. Gli identificatori non s
    autori nello stesso modo (la stessa tinta, la stessa composizione) le fa convergere: a ognuno la sua.
 2. **La scelta.** Mostra al proprietario le tre direzioni: il video e la pagina viva di ognuna, la sua idea in una
    frase e il riassunto del giudizio, i problemi per primi. `cancello.mjs` compone questa pagina e la serve; la apre
-   sullo schermo soltanto chi coordina. Sceglie una direzione, oppure le respinge tutte. Finché non ha scelto non si
+   sullo schermo soltanto chi coordina. **Se la pagina ha suono, il proprietario deve poterlo sentire prima di
+   scegliere:** dove non c'è un'uscita audio (un container) la finestra aperta è muta e lo strumento lo dice; chi
+   coordina lo dice al proprietario e gli dà un modo per ascoltare (l'indirizzo aperto nel suo browser), e i video
+   registrati non hanno l'audio. Una scelta fatta senza sentire una pagina che parla è una scelta a metà.
+   Sceglie una direzione, oppure le respinge tutte. Finché non ha scelto non si
    congelano token, non si estendono regole, non si lancia la matrice delle prove.
 3. **Se le respinge.** Si rifà il §2 a partire da ciò che ha detto. Dopo due giri respinti si propone il ripiego:
    partire dal riferimento più forte dello stesso tipo e adattarlo al progetto, dichiarandolo.

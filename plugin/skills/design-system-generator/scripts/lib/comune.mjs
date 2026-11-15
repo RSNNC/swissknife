@@ -71,6 +71,15 @@ export async function avvia(motore = 'chromium', {px = 16, finestra = false, arg
   }
   return pw.chromium.launch({headless: !finestra, ...(process.env.CFT ? {executablePath: process.env.CFT} : {}), args: [...(finestra ? ['--ozone-platform=wayland'] : []), ...args]});
 }
+// C'è dove far uscire il suono? Su Linux: una scheda audio (/dev/snd) o un server PulseAudio o PipeWire raggiungibile.
+// In un container senza niente di questo una finestra aperta sullo schermo di chi decide è muta (Chromium e WebKit
+// suonano su un'uscita finta e non lo dicono; Firefox dà errore): chi mostra una pagina che parla deve saperlo prima
+// (15/11/2026: una pagina fatta di voce mostrata più volte in una finestra muta). Sugli altri sistemi non si sa: sì.
+export function uscitaAudio({env = process.env, esiste = existsSync, piattaforma = process.platform} = {}) {
+  if (piattaforma !== 'linux') return true;
+  const giro = env.XDG_RUNTIME_DIR || '';
+  return Boolean(env.PULSE_SERVER) || esiste('/dev/snd') || (giro !== '' && (esiste(`${giro}/pulse/native`) || esiste(`${giro}/pipewire-0`)));
+}
 // Un browser che si rinnova ogni «ogni» pagine (riciclo nella configurazione del progetto, 50 se non è scritto): in una
 // matrice lunga lo stesso Firefox senza finestra è arrivato a 5,3 GB in quattro minuti (10/11/2026), mentre Chromium e
 // WebKit restavano a qualche centinaio di MB. Si rinnova soltanto fra un contesto e l'altro, mai con pagine aperte.

@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {componi, testo} from './cancello.mjs';
+import {uscitaAudio} from './lib/comune.mjs';
 
 let n = 0;
 const prova = async (nome, fatto) => { await fatto(); n++; console.log(`ok  ${nome}`); };
@@ -95,5 +96,15 @@ try {
   });
   const e = spawnSync(process.execPath, [resolve(qui, 'cancello.mjs'), join(root, 'non-esiste.json')], {encoding: 'utf8', timeout: 60000});
   await prova('una descrizione che non c\'è è rifiutata', () => { assert.equal(e.status, 2); assert.match(e.stderr, /cancello: /); });
+  await prova('la finestra muta è detta prima: senza scheda audio né server audio non c\'è uscita; con uno dei due sì; fuori da Linux non si sa e non si avvisa', () => {
+    const niente = () => false, solo = quale => f => f === quale;
+    assert.equal(uscitaAudio({env: {}, esiste: niente, piattaforma: 'linux'}), false);
+    assert.equal(uscitaAudio({env: {XDG_RUNTIME_DIR: '/tmp/xdg'}, esiste: niente, piattaforma: 'linux'}), false);
+    assert.equal(uscitaAudio({env: {}, esiste: solo('/dev/snd'), piattaforma: 'linux'}), true);
+    assert.equal(uscitaAudio({env: {XDG_RUNTIME_DIR: '/run/user/1000'}, esiste: solo('/run/user/1000/pulse/native'), piattaforma: 'linux'}), true);
+    assert.equal(uscitaAudio({env: {XDG_RUNTIME_DIR: '/run/user/1000'}, esiste: solo('/run/user/1000/pipewire-0'), piattaforma: 'linux'}), true);
+    assert.equal(uscitaAudio({env: {PULSE_SERVER: 'tcp:127.0.0.1:4713'}, esiste: niente, piattaforma: 'linux'}), true);
+    assert.equal(uscitaAudio({env: {}, esiste: niente, piattaforma: 'darwin'}), true);
+  });
   console.log(`${n} controprove del cancello passate`);
 } finally { rmSync(root, {recursive: true, force: true}); }

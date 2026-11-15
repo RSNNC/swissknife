@@ -11,7 +11,7 @@
 // Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/motori-test.mjs [chromium,firefox,webkit]
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {avvia} from './lib/comune.mjs';
+import {avvia, uscitaAudio} from './lib/comune.mjs';
 
 if (!process.env.PLAYWRIGHT) { console.log('PLAYWRIGHT non indicato: prove nel browser saltate'); process.exit(0); }
 const motori = (process.argv[2] || 'chromium,firefox,webkit').split(',');
@@ -108,4 +108,5 @@ try {
     } finally { await bv.close().catch(() => {}); }
   }
   console.log(`${n} controprove dei motori passate${detti ? `; ${detti} motore senza uscita audio, detto sopra` : ''}`);
+  if (!uscitaAudio()) console.log('DA SAPERE su questa macchina non c\'è un\'uscita audio: Chromium e WebKit suonano su un\'uscita finta, e una finestra aperta sullo schermo è muta');
 } finally { server.close(); }

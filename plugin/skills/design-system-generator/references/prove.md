@@ -81,7 +81,12 @@ motori sono pronti anche per il suono e il video: va lanciato dopo ogni preparaz
   registro `MOZ_LOG=cubeb:5`), ogni elemento audio non muto dà `playing` e subito `error`, codice 3, messaggio
   «OnMediaSinkAudioError»: il file è stato letto e decodificato (durata giusta, `readyState` 4), manca dove farlo
   uscire. Non è un difetto della pagina, e la pagina mostrerà il suo stato d'errore: non va corretta né dichiarata
-  come limite del progetto. La preferenza `media.cubeb.force_null_context` non basta (provata: lo stesso errore).
+  come limite del progetto. Non c'è un'uscita finta da accendere: la preferenza `media.cubeb.force_null_context`
+  simula proprio il guasto (provata: lo stesso errore), cubeb su Linux non ha un backend nullo, e un `pcm` nullo di
+  ALSA non viene nemmeno provato (questo Firefox cerca solo PulseAudio). Firefox usa l'orologio di sistema solo per
+  un elemento muto o senza traccia audio. La strada documentata è un server PulseAudio dell'utente con un'uscita
+  nulla e `PULSE_SERVER` per il browser (è ciò che fanno le prove di Firefox in Docker, bug 1928019): la skill non
+  lo avvia, perché sarebbe un demone da governare; dove serve lo decide il progetto.
   Chromium senza finestra suona su un'uscita finta, WebKit anche; un video muto o senza traccia audio parte nei tre
   motori. Quando `motori-test.mjs` dice che un motore non ha l'uscita audio, gli stati in cui il suono deve partire
   si provano lì con un suono finto dichiarato (i tempi veri, nessun file) e si scrive fra le cose non verificate
@@ -386,7 +391,9 @@ mentre si procede, con gravità e prova. La parte di qualità usa la scheda di `
 - **La pagina per chi decide** (`cancello.mjs <cancello.json> [--servi [porta] | --su <indirizzo>] [--apri]`): le cose da guardare, tre direzioni o
   il percorso, ognuna con l'idea in una frase, la pagina viva e i video con un fotogramma fermo, e il riassunto del
   giudice in fondo. Dice ciò che manca (un video senza fotogramma, il giudizio, la pagina viva). La serve su questa
-  macchina; la apre sullo schermo soltanto chi coordina.
+  macchina; la apre sullo schermo soltanto chi coordina. Prima di aprire dice se la finestra sarà muta (nessuna
+  scheda audio né server audio, `uscitaAudio()` di `lib/comune.mjs`): una pagina che suona va allora fatta
+  ascoltare in un altro modo, e detto a chi decide (`direzione.md` §5).
 
 ## 7. Come si riferiscono i risultati
 
