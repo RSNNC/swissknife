@@ -99,6 +99,13 @@ ha insegnato. Nel checkout, non rilasciato:
   l'esame non vedeva una scheda finita sotto il bordo su uno schermo basso né uscita di lato a 320 px. Una
   differenza voluta rispetto alla scelta si dichiara dicendo quale: una posizione dichiarata copriva anche un
   colore cambiato per sbaglio. Il ritratto di un'altra interfaccia si dichiara, e resta da guardare.
+- **Dal terzo giro di correzioni.** Ciò che un gesto apre si dichiara con la scena in cui si vede il suo effetto,
+  non solo con il comando: una prova che guarda il comando passava mentre la bolla con le parole finiva sotto la
+  barra. Con gli stati elencati così gli strumenti hanno trovato sette difetti che le prove sul comando non vedevano.
+  Una scheda dipinta con una sfumatura è una scheda. Uno stato può non esistere a una misura, e lo dice. Un limite
+  che la direzione ha deciso (sul telefono girato non ci sta tutto) si dichiara e resta a parte, così non nasconde
+  un difetto nuovo. Il contrasto si misura su una pagina ferma: ciò che cambia fra la raccolta e le foto si rimisura.
+  Un rosso che compare una volta su venti si riproduce in serie: era un difetto della pagina, non dello strumento.
 - **La pagina per chi decide** la compone `cancello.mjs`; il riassunto del giudice ha una forma (`giudizio.md`).
 - Il ciclo di `SKILL.md` e `metodo.md` segue il nuovo ordine; i bisogni che un progetto dichiara per le sue persone
   sono trattati come esperienza d'uso (`presidi.md`).

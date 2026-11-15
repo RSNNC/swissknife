@@ -88,6 +88,11 @@ Le scelte visive del progetto si documentano nel suo catalogo con fonte, campo d
 - Non ricostruire gli asset mentre li stai verificando. Una copia di WebKit incompatibile con Playwright può
   restare ferma: verifica versione e attività, non aspettare indefinitamente.
 - Per leggere un pixel scegli un punto interno certamente appartenente all'elemento, non un angolo arrotondato.
+- Una segnalazione che compare una volta su venti non si scarta come capriccio dello strumento: si riproduce in
+  serie, anche con più pagine aperte insieme, finché si sa da dove viene. Una misura presa mentre una transizione
+  parte, o prima che arrivino i caratteri, cambia da un giro all'altro, ed è un difetto della pagina.
+- Una misura confronta cose dello stesso momento. Se la pagina va avanti da sola fra una lettura e la foto, il
+  valore è falso: controlla che ciò che hai letto stia ancora dov'era prima di credere al numero.
 
 ## Come aggiornare i presidi
 
