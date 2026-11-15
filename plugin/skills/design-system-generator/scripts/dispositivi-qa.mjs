@@ -23,8 +23,14 @@ for (const d of DISPOSITIVI.filter(x => !filtroDisp || x.nome.toLowerCase().incl
   const ctx = await (await b.browser()).newContext({viewport: {width: d.w, height: d.h}, locale: c.lingua, ...tocco(motore, d.w < 900)});
   for (const pg of filtra(c.pagine, filtro)) {
     const err = []; const p = pagina(await ctx.newPage(), err); casi++; b.conta();
-    try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await p.waitForTimeout(300); await assesta(p); }
+    let assente = false;
+    try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) assente = (await pg.dopo(p)) === false; await p.waitForTimeout(300); await assesta(p); }
     catch (e) { err.push(e.message.split('\n')[0]); }
+    // uno stato che su questo dispositivo non esiste: «dopo» restituisce false; resta scritto, non è un caso provato
+    if (assente && !err.length) {
+      Object.assign(risultati.find(r => r.dispositivo.nome === d.nome && r.pagina === pg.nome), {stato: 'non_applicabile', motivo: 'Lo stato non esiste a questa misura'});
+      salva(); casi--; console.log(`--  ${pg.nome} · ${d.nome} ${d.w}×${d.h}: lo stato non c'è a questa misura`); await p.close(); continue;
+    }
     const vista = pg.inVista ? await p.evaluate(fuoriVista, pg.inVista).catch(e => ['ERRORE IN VISTA ' + e.message.split('\n')[0]]) : [];
     const r = await p.evaluate(esame, {escludi: c.escludi, zone: c.zone, minimoCaratteri: c.strettoCaratteri, composizione: c.composizione}).catch(e => ({errore: e.message}));
     await p.screenshot({path: `${out}/${pg.nome.replace(/[^\w-]/g, '_')}-${d.w}x${d.h}.png`}).catch(() => {});

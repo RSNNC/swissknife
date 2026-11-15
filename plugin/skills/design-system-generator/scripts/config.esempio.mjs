@@ -23,7 +23,8 @@ export default {
   pagine: [
     {nome: 'home', url: '/'},
     {nome: 'prezzi', url: '/prezzi'},
-    // {nome: 'home-menu', url: '/', dopo: async p => { await p.click('[aria-label="Menu"]'); await p.waitForTimeout(400); }, inVista: 'nav [role="menu"]'},
+    // uno stato che esiste solo a certe misure: «dopo» restituisce false dove non c'è, e lì la voce è saltata
+    // {nome: 'home-menu', url: '/', dopo: async p => { if (!await p.isVisible('[aria-label="Menu"]')) return false; await p.click('[aria-label="Menu"]'); await p.waitForTimeout(400); }, inVista: 'nav [role="menu"]'},
     // {nome: 'home-errore', url: '/', dopo: async p => { await p.click('#invia'); await p.waitForTimeout(400); }, inVista: '[role="alert"]'},
   ],
 

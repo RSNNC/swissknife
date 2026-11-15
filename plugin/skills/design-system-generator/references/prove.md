@@ -170,6 +170,8 @@ lì dov'è:
 
 Poi fa l'esame della pagina in quello stato. Le misure sono le stesse della pagina a riposo, schermi bassi e stretti
 compresi: una scheda che a 1440×900 sta nello schermo, a 1366×640 finisce sotto il bordo e a 320 px esce di lato.
+Uno stato che a certe misure non esiste (il menu dove la barra mostra le voci) lo dice `dopo` restituendo `false`:
+lì la voce è saltata e resta scritto.
 Gli strumenti non provano la ricarica a metà pagina né il ritorno da un'altra pagina: restano prove del percorso
 (`direzione.md` §6), da scrivere nel progetto.
 

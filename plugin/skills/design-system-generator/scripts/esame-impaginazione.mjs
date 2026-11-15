@@ -5,7 +5,8 @@
 // circa 12 caratteri (STRETTO).
 // Una pagina della configurazione può essere uno stato: «dopo» fa il gesto che lo apre (una scheda, un errore, un menu) e
 // «inVista» dice che cosa il gesto ha aperto: dev'essere tutto nello schermo e in cima, lì dove il gesto lo lascia
-// (FUORI VISTA, COPERTO DOPO IL GESTO, NON APERTO); poi l'esame guarda la pagina in quello stato.
+// (FUORI VISTA, COPERTO DOPO IL GESTO, NON APERTO); poi l'esame guarda la pagina in quello stato. Se a una misura lo
+// stato non esiste (il menu dove la barra mostra le voci) «dopo» restituisce false e la misura è saltata, scritta.
 // Modi: normale (testo al 100%) · carattere (il carattere del browser al 125, 150, 200%) · zoom (la pagina ingrandita
 // al 125, 150, 200%: lo schermo ha meno px CSS) · sistema (il testo del telefono, che la pagina segue con
 // <meta name="text-scale" content="scale">: serve Chrome 146+, CFT=percorso di Chrome for Testing) · tutti.
@@ -41,8 +42,11 @@ for (const caso of CASI) {
       const err = []; const p = pagina(await ctx.newPage(), err); browser[chiave].conta();
       if (!ff && !wk && caso.tipo === 'carattere') { const s = await ctx.newCDPSession(p); await s.send('Page.setFontSizes', {fontSizes: fontiCarattere(caso.percento)}); }
       if (caso.tipo === 'sistema') { const s = await ctx.newCDPSession(p); await s.send('Emulation.setEmulatedOSTextScale', {scale: caso.k}); }
-      try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await assesta(p); }
+      let assente = false;
+      try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) assente = (await pg.dopo(p)) === false; await assesta(p); }
       catch (e) { err.push(e.message.split('\n')[0]); }
+      // uno stato che a questa misura non esiste (il menu dove la barra mostra le voci): «dopo» restituisce false
+      if (assente && !err.length) { console.log(`${pg.nome} · ${w0}×${h0} · ${caso.nome}: lo stato non c'è a questa misura`); await p.close(); continue; }
       // ciò che il gesto di «dopo» ha aperto si guarda dov'è rimasto, prima dell'esame che scorre la pagina
       const vista = pg.inVista ? await p.evaluate(fuoriVista, pg.inVista).catch(e => ['ERRORE IN VISTA ' + e.message.split('\n')[0]]) : [];
       const r = await p.evaluate(esame, {escludi: c.escludi, zone: c.zone, minimoCaratteri: c.strettoCaratteri, composizione: c.composizione}).catch(e => ({errore: e.message}));
