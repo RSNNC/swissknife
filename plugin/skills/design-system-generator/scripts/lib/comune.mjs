@@ -280,12 +280,14 @@ export function fermi() {
 
 // Ciò che un gesto apre si deve vedere dove il gesto lo lascia, senza scorrere (una scheda, un messaggio d'errore, un
 // menu): l'esame guarda la pagina intera e non se ne accorge, perché una cosa sotto il bordo dello schermo in una pagina
-// che scorre è normale. Una pagina con «dopo» dichiara in «inVista» il selettore di ciò che il gesto ha aperto: ognuno
-// dev'essere tutto nello schermo (uno più alto dello schermo deve cominciarci) e in cima, non sotto una barra.
+// che scorre è normale. Una pagina con «dopo» dichiara in «inVista» il selettore di ciò che il gesto ha aperto e della
+// scena in cui si vede il suo effetto (la scheda dei comandi e la bolla in cui si accendono le parole: guardando solo
+// la scheda, la pagina che scorre per mostrarla può mandare la bolla sotto la barra). Ognuno dev'essere tutto nello
+// schermo (uno più alto dello schermo deve cominciarci) e in cima, non sotto una barra.
 // Gira nella pagina, subito dopo il gesto e prima dell'esame, che scorre.
 export const ETICHETTE_VISTA = ['FUORI VISTA', 'COPERTO DOPO IL GESTO', 'NON APERTO', 'ERRORE IN VISTA'];
 export function fuoriVista(selettore) {
-  const nome = el => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : ''}`;
+  const nome = el => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : el.textContent.trim() ? ` «${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 24)}»` : ''}`;
   const aperti = [...document.querySelectorAll(selettore)].filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
   if (!aperti.length) return [`NON APERTO ${selettore}: dopo il gesto non c'è niente da vedere`];
   const righe = [];

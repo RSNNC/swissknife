@@ -20,8 +20,9 @@ Le scelte visive del progetto si documentano nel suo catalogo con fonte, campo d
   intero nello schermo senza scorrere, vicino al comando che l'ha causato; la scena intorno non mostra un esito che
   non c'è stato; il fuoco non cade nel vuoto quando un comando sparisce. Una prova che legge soltanto il testo del
   messaggio passa anche quando il messaggio è fuori dallo schermo. Vale per tutto ciò che un gesto apre (una scheda,
-  un menu): si vede lì dove il gesto lo lascia, anche sugli schermi bassi e stretti. `esame-impaginazione.mjs` lo
-  guarda negli stati elencati con `inVista` (`prove.md` §3).
+  un menu) e per la scena in cui si vede il suo effetto: restano in vista insieme, lì dove il gesto li lascia, anche
+  sugli schermi bassi e stretti. Una prova che misura solo il comando passa mentre la scena è coperta.
+  `esame-impaginazione.mjs` lo guarda negli stati elencati con `inVista` (`prove.md` §3).
 - Un comando resta raggiungibile per tutto il tempo: non esce dall'ordine di Tab mentre una scena gira per tornarci
   a scena finita. Lo deve trovare chi avanza piano (un interruttore, lo sguardo) e chi avanza in fretta: il giro di
   tastiera si prova a due ritmi, quello di una persona, più lento della più lunga entrata, e uno rapido. Il fuoco che

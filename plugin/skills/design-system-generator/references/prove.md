@@ -159,7 +159,10 @@ Cerca in tutta la pagina, non solo nella parte in vista:
 **Gli stati sono pagine.** L'esame e i dispositivi guardano ciò che la configurazione elenca: con la sola pagina a
 riposo non vedono una scheda aperta, un menu, un messaggio d'errore. Ogni stato che cambia l'impaginazione è una voce
 in più di `pagine` sulla stessa pagina: `dopo` fa il gesto e aspetta che sia finito, `inVista` è il selettore di ciò
-che il gesto ha aperto. Subito dopo il gesto, prima di scorrere, lo strumento guarda che quella cosa si veda lì dov'è:
+che il gesto ha aperto e della scena in cui si vede il suo effetto (la scheda dei comandi e la bolla in cui si
+accendono le parole). Una prova che guarda solo il comando passa mentre la pagina, scorrendo per mostrarlo, manda la
+scena sotto la barra. Subito dopo il gesto, prima di scorrere, lo strumento guarda che ognuna di quelle cose si veda
+lì dov'è:
 - FUORI VISTA: esce dallo schermo, di lato o sotto il bordo (una cosa più alta dello schermo deve cominciarci);
 - COPERTO DOPO IL GESTO: è nello schermo ma sotto un'altra cosa (una barra fissa);
 - NON APERTO: il gesto non ha aperto niente.

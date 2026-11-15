@@ -16,7 +16,8 @@ export default {
   // fino in fondo perché entri ciò che entra quando si vede, scegliere una scena).
   // Ogni stato che cambia l'impaginazione è una voce in più sulla stessa pagina: un menu o una scheda aperti, un
   // messaggio d'errore, un comando che ha risposto. «dopo» fa il gesto e aspetta che sia finito; «inVista» è il
-  // selettore di ciò che il gesto ha aperto, che deve vedersi lì dov'è, senza scorrere e non sotto una barra
+  // selettore di ciò che il gesto ha aperto e della scena in cui si vede il suo effetto (i comandi e la bolla che
+  // parla, non solo i comandi): devono vedersi lì dove sono, senza scorrere e non sotto una barra
   // (esame-impaginazione.mjs e dispositivi-qa.mjs: FUORI VISTA, COPERTO DOPO IL GESTO). Senza queste voci gli strumenti
   // guardano solo la pagina a riposo.
   pagine: [
