@@ -1,4 +1,5 @@
-// Controprove dei controlli visivi nel browser: STRETTO (esame-impaginazione.mjs) e il contrasto reso (contrasto-qa.mjs),
+// Controprove dei controlli visivi nel browser: STRETTO, COMPOSIZIONE e COPERTO (esame-impaginazione.mjs) e il contrasto reso
+// (contrasto-qa.mjs),
 // nei tre motori che si avviano. Ogni controllo deve trovare il difetto messo apposta e tacere sulla pagina pulita.
 // Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/qa-test.mjs [chromium,firefox,webkit]
 import assert from 'node:assert/strict';
@@ -58,6 +59,17 @@ try {
     prova(`${m}: COMPOSIZIONE solo con le decisioni del progetto e solo dalla larghezza dichiarata`, () => {
       assert.match(k1.stdout, /colonna · 1440×900[^\n]*\n(?:  .*\n)*?  COMPOSIZIONE main largo 450px su 1440/); assert.match(k1.stdout, /COMPOSIZIONE main \.azione comincia a \d+px/);
       assert.match(k1.stdout, /colonna · 390×844 · testo 100%: pulito/); assert.doesNotMatch(k0.stdout, /COMPOSIZIONE/);
+    });
+    // ---------- COPERTO ----------
+    const nota = extra => `<main style="position:relative"><p style="width:300px;margin:0">Le frasi che dici restano qui, per ripeterle quando serve di nuovo in riunione.</p>${extra}<div style="height:1400px"></div></main>`;
+    pagina('coperto-si.html', '', nota('<div class="finestra" style="position:relative;width:260px;height:120px;background:#333;margin:-30px 0 0 120px"></div>'));
+    pagina('coperto-no.html', '', nota('<div class="finestra" style="position:relative;width:260px;height:120px;background:#333;margin:8px 0 0 120px"></div>' +
+      '<div class="velo-vuoto" style="position:absolute;inset:0"></div><div class="velo-leggero" style="position:absolute;inset:0;background:rgba(0,0,0,.3)"></div>' +
+      '<div class="barra-fissa" style="position:fixed;left:0;right:0;top:300px;height:300px;background:#222"></div>'));
+    const cp = lancia('esame-impaginazione.mjs', [{nome: 'si', url: 'coperto-si.html'}, {nome: 'no', url: 'coperto-no.html'}], [m, 'normale', '', '1440x900']);
+    prova(`${m}: COPERTO trova la nota sotto la finestra tirata su e tace su veli trasparenti, veli leggeri e barre fisse`, () => {
+      assert.match(cp.stdout, /si · 1440×900 · testo 100%:[\s\S]*COPERTO p «Le frasi che dici restano qui, p» sotto div\.finestra/, cp.stdout + cp.stderr);
+      assert.match(cp.stdout, /no · 1440×900 · testo 100%: pulito/, cp.stdout);
     });
     const leggi = () => JSON.parse(readFileSync(join(root, 'qa', 'contrasto', m, 'risultati.json'), 'utf8'));
     const c0 = lancia('contrasto-qa.mjs', [{nome: 'contrasto', url: 'contrasto.html'}], [m, '', '1024x768']);

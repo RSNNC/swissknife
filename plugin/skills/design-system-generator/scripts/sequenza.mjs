@@ -24,11 +24,11 @@
 // tempo reale: se succede lo strumento lo dice (OROLOGIO) e i tempi letti da quei media non valgono.
 // Il rallentamento riguarda il processore della pagina, non la scheda grafica, la memoria o il calore: una pagina
 // pesante da disegnare su un dispositivo vero va peggio che qui, e il dispositivo vero resta la prova che decide.
-import http from 'node:http';
-import {createReadStream, existsSync, mkdirSync, renameSync, rmSync, statSync, writeFileSync} from 'node:fs';
-import {extname, join, resolve, sep} from 'node:path';
+import {mkdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
+import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {avvia, chiudiConsenso} from './lib/comune.mjs';
+import {origine as apri} from './lib/servi.mjs';
 
 const BANDIERE = ['senza-video', 'ridotto', 'consenso', 'fluidita'], opz = {}, posizionali = [];
 for (let i = 2; i < process.argv.length; i++) {
@@ -48,35 +48,9 @@ if (gesto && !/^(scorri|premi:.+|punta:.+)$/.test(gesto)) { console.error(`Gesto
 const uscita = resolve(uscitaArg), dirFotogrammi = join(uscita, 'fotogrammi');
 mkdirSync(dirFotogrammi, {recursive: true});
 
-// ---------- una cartella si serve da sé ----------
-const TIPI = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif',
-  '.mp3': 'audio/mpeg', '.opus': 'audio/ogg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime',
-  '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf', '.riv': 'application/octet-stream', '.wasm': 'application/wasm'};
-function servi(radice) {
-  const s = http.createServer((req, res) => {
-    let f = resolve(join(radice, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-    if (f !== radice && !f.startsWith(radice + sep)) { res.writeHead(403).end(); return; }
-    if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
-    if (!existsSync(f)) { res.writeHead(404).end(); return; }
-    const dim = statSync(f).size, tipo = TIPI[extname(f).toLowerCase()] || 'application/octet-stream';
-    // audio e video chiedono pezzi del file: senza le risposte parziali non si possono riprendere né far scorrere
-    const r = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
-    if (r) {
-      const da = r[1] ? +r[1] : 0, a = r[2] ? Math.min(+r[2], dim - 1) : dim - 1;
-      res.writeHead(206, {'content-type': tipo, 'content-range': `bytes ${da}-${a}/${dim}`, 'accept-ranges': 'bytes', 'content-length': a - da + 1});
-      createReadStream(f, {start: da, end: a}).pipe(res);
-    } else { res.writeHead(200, {'content-type': tipo, 'accept-ranges': 'bytes', 'content-length': dim}); createReadStream(f).pipe(res); }
-  });
-  return new Promise(ok => s.listen(0, '127.0.0.1', () => ok(s)));
-}
+// ---------- una cartella si serve da sé (lib/servi.mjs) ----------
 let server = null, indirizzo = origine;
-if (!/^[a-z]+:\/\//i.test(origine)) {
-  const radice = resolve(origine);
-  if (!existsSync(radice) || !statSync(radice).isDirectory()) { console.error(`Non è un indirizzo né una cartella: ${origine}`); process.exit(2); }
-  server = await servi(radice);
-  indirizzo = `http://127.0.0.1:${server.address().port}/${opz.pagina || 'index.html'}`;
-}
+try { ({indirizzo, server} = await apri(origine, opz.pagina || 'index.html')); } catch (e) { console.error(e.message); process.exit(2); }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const virgola = n => String(n).replace('.', ',');
@@ -142,10 +116,12 @@ for (const [w, h] of MISURE) {
       if (fluidita) segno = await p.evaluate(() => performance.now());
       if (gesto === 'scorri') {
         // scorrimento a velocità costante dall'inizio alla fine della pagina, per tutta la durata della sequenza; «instant»
-        // perché con scroll-behavior: smooth nella pagina le chiamate a ogni fotogramma si annullano e la pagina non si muove
-        t0 = Date.now();
+        // perché con scroll-behavior: smooth nella pagina le chiamate a ogni fotogramma si annullano e la pagina non si muove.
+        // L'orologio della sequenza parte quando la pagina ha già cominciato: se partisse prima, a macchina carica
+        // l'ultimo fotogramma coglierebbe la pagina un attimo prima del fondo
         await p.evaluate(ms => { const d = document.documentElement.scrollHeight - innerHeight, s = performance.now();
           const passo = () => { const q = Math.min(1, (performance.now() - s) / ms); scrollTo({top: d * q, behavior: 'instant'}); if (q < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }, Math.max(ISTANTI.at(-1) * 1000, 1));
+        t0 = Date.now();
       } else {
         const selettore = gesto.slice(gesto.indexOf(':') + 1);
         if (gesto.startsWith('premi:')) await p.click(selettore, {timeout: 5000}); else await p.hover(selettore, {timeout: 5000});

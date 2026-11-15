@@ -122,10 +122,15 @@ export const assesta = p => p.evaluate(() => document.fonts.ready.then(() => new
 export const cartella = (c, nome) => { const d = `${c.cartella}/${nome}`; mkdirSync(d, {recursive: true}); return d; };
 
 // ---------- L'esame dell'impaginazione (gira nella pagina: niente riferimenti fuori dalla funzione) ----------
-export const ETICHETTE = {fuori: 'FUORI', tagliati: 'TAGLIATO', sotto: 'TAGLIATO SOTTO', spezzate: 'SPEZZATA', insieme: 'A CAPO NEL MEZZO', esce: 'ESCE', sopra: 'SOPRA', tasti: 'TASTI SOPRA', parola: 'UNA PAROLA PER RIGA', stretti: 'STRETTO', composizione: 'COMPOSIZIONE'};
+export const ETICHETTE = {fuori: 'FUORI', tagliati: 'TAGLIATO', sotto: 'TAGLIATO SOTTO', spezzate: 'SPEZZATA', insieme: 'A CAPO NEL MEZZO', esce: 'ESCE', sopra: 'SOPRA', tasti: 'TASTI SOPRA', parola: 'UNA PAROLA PER RIGA', stretti: 'STRETTO', coperti: 'COPERTO', composizione: 'COMPOSIZIONE'};
 // STRETTO: un testo che va a capo in un contenitore più stretto di circa 12 caratteri del suo carattere (un menu di 60 px
 // con le parole spezzate una o due lettere per riga non trabocca e non taglia: nessun altro controllo lo vede).
 // minimoCaratteri si cambia con «strettoCaratteri» nella configurazione del progetto.
+// COPERTO: un testo che una scatola che non lo contiene copre, anche solo in parte (una finestra tirata su con un margine
+// negativo sopra la nota accanto): non esce, non è tagliato dal suo contenitore e non sta sopra un altro testo, quindi
+// nessun altro controllo lo vede. Si chiede al browser che cosa sta in cima in tre punti di ogni riga, con la riga
+// portata a metà schermo (elementFromPoint vede solo ciò che è nello schermo). Limiti: non vede ciò che copre senza
+// ricevere il puntatore (pointer-events: none) né un fondo dipinto da ::before o ::after; un velo trasparente non conta.
 // COMPOSIZIONE: solo le decisioni dichiarate dal progetto in «composizione» (nessuna soglia di serie): da una certa
 // larghezza della finestra, la larghezza minima di un contenitore e quanto in basso può stare la prima azione.
 export function esame({escludi = '', zone = '', minimoCaratteri = 12, composizione = []} = {}) {
@@ -142,7 +147,7 @@ export function esame({escludi = '', zone = '', minimoCaratteri = 12, composizio
   const fisso = el => { for (let p = el; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p).position; if (s === 'fixed' || s === 'sticky') return p; } return null; };
   const W = innerWidth, sy = scrollY;
   const R = q => ({l: q.left, r: q.right, t: q.top + sy, b: q.bottom + sy, w: q.width, h: q.height});
-  const d = {lato: '', fuori: [], tagliati: [], sotto: [], spezzate: [], insieme: [], esce: [], sopra: [], tasti: [], parola: [], stretti: [], composizione: []};
+  const d = {lato: '', fuori: [], tagliati: [], sotto: [], spezzate: [], insieme: [], esce: [], sopra: [], tasti: [], parola: [], stretti: [], coperti: [], composizione: []};
   for (const k of composizione || []) {
     if (innerWidth < (k.daLarghezza || 0)) continue;
     if (k.contenuto && k.larghezzaMinima) { const el = document.querySelector(k.contenuto); const w = el ? Math.round(el.getBoundingClientRect().width) : null; if (w === null) d.composizione.push(`${k.contenuto} non c'è`); else if (w < k.larghezzaMinima) d.composizione.push(`${k.contenuto} largo ${w}px su ${innerWidth}: il progetto ha deciso almeno ${k.larghezzaMinima}px da ${k.daLarghezza || 0}px`); }
@@ -166,11 +171,11 @@ export function esame({escludi = '', zone = '', minimoCaratteri = 12, composizio
   ];
   if (document.documentElement.scrollWidth > W + 1) d.lato = `${document.documentElement.scrollWidth}/${W}`;
   const scatola = el => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0) return p; } return null; };
-  const testi = [];
+  const testi = [], nodi = [];
   const tw = document.createTreeWalker(document.querySelector('dialog[open]:modal') || document.body, NodeFilter.SHOW_TEXT);
   while (tw.nextNode()) {
     const n = tw.currentNode, el = n.parentElement; if (!n.textContent.trim() || escluso(el) || !vis(el)) continue;
-    const r = document.createRange(); r.selectNodeContents(n);
+    const r = document.createRange(); r.selectNodeContents(n); nodi.push([r, el]);
     // il rettangolo di un testo è alto quanto il carattere; con l'interlinea stretta si misura la riga
     const lh = parseFloat(getComputedStyle(el).lineHeight);
     for (const q0 of r.getClientRects()) { let q = q0.width > 1 && q0.height > 1 && visibile(el, q0); if (q && lh < q.height) { const k = (q.height - lh) / 2; q = {...q, top: q.top + k, bottom: q.bottom - k, height: lh}; } if (q) testi.push({el, q: R(q), t: n.textContent.trim().slice(0, 24), zona: el.closest(ZONE), fisso: fisso(el)}); }
@@ -226,6 +231,30 @@ export function esame({escludi = '', zone = '', minimoCaratteri = 12, composizio
     const x = Math.min(a.q.r, c.q.r) - Math.max(a.q.l, c.q.l), y = Math.min(a.q.b, c.q.b) - Math.max(a.q.t, c.q.t);
     if (x > 3 && y > 3) d.tasti.push(`${nome(a.e)} «${corto(a.e) || a.e.getAttribute('aria-label') || ''}» × ${nome(c.e)} «${corto(c.e) || c.e.getAttribute('aria-label') || ''}»`);
   }
+  // COPERTO: per ultimo, perché sposta lo scorrimento (poi lo rimette com'era)
+  const alfa = c => { if (c === 'transparent') return 0; const m = c.match(/\/\s*([\d.]+)(%?)\s*\)$/); if (m) return +m[1] / (m[2] ? 100 : 1); const p = c.match(/^rgba\(([^)]+)\)$/); return p ? +p[1].split(',')[3] : 1; };
+  const dipinge = e => { const s = getComputedStyle(e); return alfa(s.backgroundColor) > .5 || s.backgroundImage !== 'none' || /^(IMG|VIDEO|CANVAS|IFRAME|OBJECT)$/.test(e.tagName); };
+  const SALTA = ['[data-qa-salta]', escludi].filter(Boolean).join(', '), sy0 = scrollY, visti = new Set();
+  for (const [r, el] of nodi) {
+    if (getComputedStyle(el).pointerEvents === 'none') continue;
+    const quante = r.getClientRects().length;
+    for (let i = 0; i < quante; i++) {
+      let q = r.getClientRects()[i]; if (!q || q.width < 2 || q.height < 2 || !visibile(el, q)) continue;
+      scrollBy({top: q.top + q.height / 2 - innerHeight / 2, behavior: 'instant'});
+      q = r.getClientRects()[i]; if (!q) continue;
+      const y = q.top + q.height / 2; if (y < 0 || y >= innerHeight) continue;
+      for (const k of [.08, .5, .92]) {
+        const x = q.left + q.width * k; if (x < 0 || x >= innerWidth) continue;
+        const cima = document.elementFromPoint(x, y);
+        if (!cima || cima === el || el.contains(cima) || cima.contains(el) || cima.closest(ZONE) !== el.closest(ZONE) || cima.closest(SALTA)) continue;
+        let copre = null; for (let e = cima; e && !e.contains(el); e = e.parentElement) if (vis(e) && dipinge(e)) { copre = e; break; }
+        if (!copre || fisso(copre) !== fisso(el)) continue;
+        const chiave = `${nome(el)} «${corto(el)}» sotto ${nome(copre)}`; if (!visti.has(chiave)) { visti.add(chiave); d.coperti.push(chiave); }
+        break;
+      }
+    }
+  }
+  scrollTo({top: sy0, behavior: 'instant'});
   for (const k of Object.keys(d)) if (Array.isArray(d[k])) d[k] = [...new Set(d[k])];
   return d;
 }

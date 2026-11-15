@@ -46,6 +46,9 @@ jobs:
           node plugin/skills/design-system-generator/scripts/piano-test.mjs
           node plugin/skills/design-system-generator/scripts/storico-test.mjs
           node plugin/skills/design-system-generator/scripts/posti-test.mjs
+          node plugin/skills/design-system-generator/scripts/soglie-test.mjs
+          node plugin/skills/design-system-generator/scripts/scelta-test.mjs
+          node plugin/skills/design-system-generator/scripts/cancello-test.mjs
           git diff --exit-code
 
   release:
