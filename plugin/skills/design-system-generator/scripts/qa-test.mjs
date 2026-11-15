@@ -63,7 +63,9 @@ try {
     });
     // ---------- COPERTO ----------
     const nota = extra => `<main style="position:relative"><p style="width:300px;margin:0">Le frasi che dici restano qui, per ripeterle quando serve di nuovo in riunione.</p>${extra}<div style="height:1400px"></div></main>`;
-    pagina('coperto-si.html', '', nota('<div class="finestra" style="position:relative;width:260px;height:120px;background:#333;margin:-30px 0 0 120px"></div>'));
+    // la finestra parte dal bordo sinistro del testo: così copre l'ultima riga in ogni motore, qualunque carattere scelga (con il margine
+    // a 120 px in Firefox e WebKit il testo andava su tre righe e l'ultima, corta, restava accanto alla finestra: niente era coperto)
+    pagina('coperto-si.html', '', nota('<div class="finestra" style="position:relative;width:260px;height:120px;background:#333;margin:-30px 0 0 0"></div>'));
     pagina('coperto-no.html', '', nota('<div class="finestra" style="position:relative;width:260px;height:120px;background:#333;margin:8px 0 0 120px"></div>' +
       '<div class="velo-vuoto" style="position:absolute;inset:0"></div><div class="velo-leggero" style="position:absolute;inset:0;background:rgba(0,0,0,.3)"></div>' +
       '<div class="barra-fissa" style="position:fixed;left:0;right:0;top:300px;height:300px;background:#222"></div>'));
