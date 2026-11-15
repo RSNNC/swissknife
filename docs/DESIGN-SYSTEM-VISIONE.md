@@ -94,6 +94,11 @@ ha insegnato. Nel checkout, non rilasciato:
   (`references/presidi.md`); le larghezze di mezzo si provano tutte (`soglie.mjs`); l'esame dell'impaginazione vede
   un testo coperto da una scatola che non lo contiene (COPERTO). Sulla pagina della prova gli strumenti che la skill
   aveva già, e che gli incarichi non facevano usare, hanno trovato difetti che nessuno aveva visto.
+- **Dal secondo giro di correzioni.** Uno stato aperto (una scheda, un menu, un errore) è una pagina della
+  configurazione degli strumenti, e ciò che il gesto apre deve vedersi dove il gesto lo lascia: a riposo
+  l'esame non vedeva una scheda finita sotto il bordo su uno schermo basso né uscita di lato a 320 px. Una
+  differenza voluta rispetto alla scelta si dichiara dicendo quale: una posizione dichiarata copriva anche un
+  colore cambiato per sbaglio. Il ritratto di un'altra interfaccia si dichiara, e resta da guardare.
 - **La pagina per chi decide** la compone `cancello.mjs`; il riassunto del giudice ha una forma (`giudizio.md`).
 - Il ciclo di `SKILL.md` e `metodo.md` segue il nuovo ordine; i bisogni che un progetto dichiara per le sue persone
   sono trattati come esperienza d'uso (`presidi.md`).
