@@ -70,7 +70,10 @@ non un pomeriggio.
   dai file, e l'incarico lo dice.
 - **Dopo un riavvio della macchina** i worker della sessione precedente non si riprendono, e i server locali e ciò
   che stava in `/tmp` (le librerie dei motori) non ci sono più. Si riaccende il server, si rifà `prepara-motori.sh`
-  se servono Firefox e WebKit, e si rilancia dal `progresso.md` di ogni worker. Gli orari che un worker scrive nel
+  per Firefox e WebKit e si lancia `motori-test.mjs`, poi si rilancia dal `progresso.md` di ogni worker. Un motore
+  che non parte è saltato con un messaggio, non fallito: senza questo passo le prove girano in silenzio nel solo
+  Chromium (15/11/2026: un giorno intero, e una controprova che dipendeva dal motore non era mai stata lanciata
+  negli altri due). Gli orari che un worker scrive nel
   progresso sono stime: per l'ordine dei fatti valgono le date dei file.
 - **Mostra il lavoro soltanto chi coordina.** Gli strumenti di questa skill partono senza finestra. Un worker non
   apre finestre sullo schermo dell'utente con `mostra.mjs`, con `cancello.mjs --apri` o con un browser lanciato da

@@ -55,14 +55,37 @@ bash scripts/prepara-motori.sh webkit    # librerie in /tmp/metodo-motori/wk + c
 5. la copia deve essere la versione di WebKit che vuole il Playwright del progetto (`webkit.executablePath()`), non la
    più nuova nella cache: con un'altra versione il browser parte, ma `setContent` e `goto` non finiscono mai e nessun
    errore lo dice. Per questo lo script si lancia dalla cartella del progetto (o con `PLAYWRIGHT=`), scrive da dove ha
-   copiato in `COPIATO-DA`, e `lib/comune.mjs` si ferma con un messaggio se il Playwright vuole un'altra versione.
-`/tmp` si svuota al riavvio: in quel caso si rifà.
+   copiato in `COPIATO-DA`, e `lib/comune.mjs` si ferma con un messaggio se il Playwright vuole un'altra versione;
+6. con le librerie vengono i decodificatori di suono e video: per WebKit i plugin di GStreamer
+   (`gstreamer1.0-plugins-base`, `-good`, `-libav`; Debian collega `libblas.so.3` e `liblapack.so.3` solo
+   all'installazione, e senza quei due collegamenti il plugin libav non si carica: lo script li crea), per Firefox
+   `libavcodec61`. GStreamer scrive l'elenco dei suoi plugin nella cartella dei motori (`GST_REGISTRY_1_0`, lo mette
+   `lib/comune.mjs`), non in `~/.cache`; l'elenco ricorda anche i plugin scartati, quindi lo script lo toglie ogni
+   volta che aggiunge librerie.
+`/tmp` si svuota al riavvio: in quel caso si rifà. `node scripts/motori-test.mjs` dice in mezzo minuto se i tre
+motori sono pronti anche per il suono e il video: va lanciato dopo ogni preparazione, prima delle matrici.
 
 **Le differenze fra i motori da sapere.**
 - Firefox non ha CDP: per osservare il movimento a riposo si usano `document.getAnimations()` e il conto dei fotogrammi;
   per il carattere più grande si usano le preferenze (`font.size.variable.x-western`).
 - WebKit non ha un modo per cambiare il carattere predefinito: per lui conta lo zoom.
 - `isMobile` vale solo in Chromium; il tocco (`hasTouch`) in Chromium e WebKit.
+- **Il suono e il video.** Un motore a cui manca un decodificatore non lo dice: la pagina sembra rotta. Con le sole
+  librerie di GStreamer e senza i plugin WebKit moriva al primo elemento audio («Target page, context or browser has
+  been closed»), e un mp4 (H.264 con AAC) non partiva né in WebKit né in Firefox (`NotSupportedError`,
+  `NS_ERROR_DOM_MEDIA_METADATA_ERR`), mentre il webm sì: è successo il 15/11/2026 con la prima pagina che parla, e
+  per un giorno gli stati con la voce erano stati provati solo in Chromium. Da allora `prepara-motori.sh` porta i
+  decodificatori e `motori-test.mjs` lo controprova (un wav, un mp4 e un webm generati sul momento, nei tre motori).
+  Resta una differenza che lo script non può togliere: **Firefox senza finestra ha bisogno di un'uscita audio vera**
+  (PulseAudio o ALSA). Dove non c'è (un container, una macchina senza scheda audio: «libpulse not found» nel
+  registro `MOZ_LOG=cubeb:5`), ogni elemento audio non muto dà `playing` e subito `error`, codice 3, messaggio
+  «OnMediaSinkAudioError»: il file è stato letto e decodificato (durata giusta, `readyState` 4), manca dove farlo
+  uscire. Non è un difetto della pagina, e la pagina mostrerà il suo stato d'errore: non va corretta né dichiarata
+  come limite del progetto. La preferenza `media.cubeb.force_null_context` non basta (provata: lo stesso errore).
+  Chromium senza finestra suona su un'uscita finta, WebKit anche; un video muto o senza traccia audio parte nei tre
+  motori. Quando `motori-test.mjs` dice che un motore non ha l'uscita audio, gli stati in cui il suono deve partire
+  si provano lì con un suono finto dichiarato (i tempi veri, nessun file) e si scrive fra le cose non verificate
+  «la voce vera in Firefox»; il suono vero si guarda in Chromium e in WebKit.
 - In WebKit ogni foto di Playwright mette un foglio di stile nella pagina: con una CSP senza `'unsafe-inline'` la
   console dice «Refused to apply a stylesheet…», anche con `caret: 'initial'`. È lo strumento, non il sito (provato il
   31/10/2026 su una pagina con la sola CSP: una violazione per foto in WebKit, zero in Chromium e Firefox; zero senza

@@ -64,7 +64,10 @@ export async function avvia(motore = 'chromium', {px = 16, finestra = false, arg
       console.error(`La copia di WebKit in ${dirname(WK_BROWSER)} viene da ${readFileSync(da, 'utf8').trim()}, ma questo Playwright vuole ${vuole}.\nRifai bash prepara-motori.sh webkit dalla cartella del progetto.`);
       process.exit(2);
     }
-    return pw.webkit.launch({headless: !finestra, ...(pronto ? {executablePath: WK_BROWSER, env: {...process.env, XDG_DATA_DIRS: `${WK_LIB}/usr/share:/usr/share`, __EGL_VENDOR_LIBRARY_DIRS: `${WK_LIB}/usr/share/glvnd/egl_vendor.d`, LIBGL_DRIVERS_PATH: `${WK_LIB}/usr/lib/x86_64-linux-gnu/dri`, LIBGL_ALWAYS_SOFTWARE: '1'}} : {})});
+    // GStreamer (audio e video di WebKit) trova i suoi plugin accanto alla libreria scompattata; l'elenco dei plugin lo
+    // scrive nella cartella dei motori e non in ~/.cache/gstreamer-1.0, che è del sistema di chi lavora. Senza i plugin
+    // (prepara-motori.sh di prima del 15/11/2026) WebKit moriva al primo elemento audio della pagina.
+    return pw.webkit.launch({headless: !finestra, ...(pronto ? {executablePath: WK_BROWSER, env: {...process.env, XDG_DATA_DIRS: `${WK_LIB}/usr/share:/usr/share`, __EGL_VENDOR_LIBRARY_DIRS: `${WK_LIB}/usr/share/glvnd/egl_vendor.d`, LIBGL_DRIVERS_PATH: `${WK_LIB}/usr/lib/x86_64-linux-gnu/dri`, LIBGL_ALWAYS_SOFTWARE: '1', GST_REGISTRY_1_0: process.env.GST_REGISTRY_1_0 || resolve(WK_LIB, '..', 'registro-gst.bin')}} : {})});
   }
   return pw.chromium.launch({headless: !finestra, ...(process.env.CFT ? {executablePath: process.env.CFT} : {}), args: [...(finestra ? ['--ozone-platform=wayland'] : []), ...args]});
 }
