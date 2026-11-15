@@ -14,15 +14,25 @@ export default {
 
   // Le pagine da provare. Basta l'indirizzo; con «dopo» si fa qualcosa prima di guardare (aprire un pannello, scorrere
   // fino in fondo perché entri ciò che entra quando si vede, scegliere una scena).
+  // Ogni stato che cambia l'impaginazione è una voce in più sulla stessa pagina: un menu o una scheda aperti, un
+  // messaggio d'errore, un comando che ha risposto. «dopo» fa il gesto e aspetta che sia finito; «inVista» è il
+  // selettore di ciò che il gesto ha aperto, che deve vedersi lì dov'è, senza scorrere e non sotto una barra
+  // (esame-impaginazione.mjs e dispositivi-qa.mjs: FUORI VISTA, COPERTO DOPO IL GESTO). Senza queste voci gli strumenti
+  // guardano solo la pagina a riposo.
   pagine: [
     {nome: 'home', url: '/'},
     {nome: 'prezzi', url: '/prezzi'},
-    // {nome: 'home-menu', url: '/', dopo: async p => { await p.click('[aria-label="Menu"]'); await p.waitForTimeout(400); }},
+    // {nome: 'home-menu', url: '/', dopo: async p => { await p.click('[aria-label="Menu"]'); await p.waitForTimeout(400); }, inVista: 'nav [role="menu"]'},
+    // {nome: 'home-errore', url: '/', dopo: async p => { await p.click('#invia'); await p.waitForTimeout(400); }, inVista: '[role="alert"]'},
   ],
 
   // Ciò che l'esame non deve guardare perché è piccolo, tagliato o fuori apposta (miniature, righe che scorrono di lato,
   // un'anteprima del messaggio troncata). Si può anche mettere data-qa-salta sull'elemento.
   escludi: '',
+
+  // I ritratti di un'altra interfaccia dentro la pagina (la finestra di un'app ricostruita, uno schermo d'esempio): ciò
+  // che contengono sembra un pulsante e non lo è per forza. pulsanti-finti-qa.mjs lo elenca a parte, da guardare.
+  // ricostruzioni: '.finestra-ricostruita',
 
   // Le zone che possono coprirsi apposta (un pannello che sale sopra il contenuto): due testi in zone diverse non
   // contano come «uno sopra l'altro». header, footer, nav, aside, main e le finestre aperte ci sono già.

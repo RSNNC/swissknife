@@ -71,6 +71,30 @@ try {
       assert.match(cp.stdout, /si · 1440×900 · testo 100%:[\s\S]*COPERTO p «Le frasi che dici restano qui, p» sotto div\.finestra/, cp.stdout + cp.stderr);
       assert.match(cp.stdout, /no · 1440×900 · testo 100%: pulito/, cp.stdout);
     });
+    // ---------- IN VISTA: ciò che un gesto apre ----------
+    const scheda = (stile, extra = '') => `<main><h1>Ascolta</h1><button id="apri" onclick="document.getElementById('scheda').hidden = false">Ascolta Giulia</button><div style="height:${'ALTO'}px"></div>` +
+      `<div id="scheda" hidden style="${stile}"><p style="margin:0">Giulia · Marco · Chiudi</p></div>${extra}<div style="height:900px"></div></main>`;
+    pagina('vista-sotto.html', '', scheda('width:300px;height:120px;background:#ddd').replace('ALTO', '400'));
+    pagina('vista-dentro.html', '', scheda('width:300px;height:120px;background:#ddd').replace('ALTO', '40'));
+    pagina('vista-barra.html', '', scheda('width:300px;height:120px;background:#ddd', '<div class="barra" style="position:fixed;left:0;right:0;top:0;height:200px;background:#222"></div>').replace('ALTO', '40'));
+    pagina('vista-lato.html', '', scheda('width:1300px;height:120px;background:#ddd;position:absolute;left:0').replace('ALTO', '40'));
+    const apri = `async p => { await p.click('#apri', {force: true}); await p.waitForTimeout(100); }`;
+    const stati = [['sotto', apri], ['dentro', apri], ['barra', `async p => { await p.evaluate(() => { document.getElementById('scheda').hidden = false; }); }`], ['lato', apri], ['chiusa', `async p => {}`]]
+      .map(([nome, dopo]) => `{nome: '${nome}', url: 'vista-${nome === 'chiusa' ? 'dentro' : nome}.html', dopo: ${dopo}, inVista: '#scheda'}`).join(', ');
+    const conStati = (strumento, args) => { writeFileSync(join(root, 'config.mjs'), `export default {base: ${JSON.stringify(pathToFileURL(root + '/').href)}, pagine: [${stati}, {nome: 'riposo', url: 'vista-sotto.html'}], attesa: 50, cartella: ${JSON.stringify(join(root, 'qa'))}}`);
+      return spawnSync(process.execPath, [resolve(qui, strumento), ...args], {encoding: 'utf8', cwd: root, timeout: 240000, env: {...process.env, METODO_CONFIG: join(root, 'config.mjs')}}); };
+    const vs = conStati('esame-impaginazione.mjs', [m, 'normale', '', '1024x600']);
+    prova(`${m}: ciò che un gesto apre sotto il bordo, fuori di lato o sotto una barra è trovato; nello schermo passa; a riposo non si guarda`, () => {
+      assert.match(vs.stdout, /sotto · 1024×600 · testo 100%: \n  FUORI VISTA div#scheda: \d+ px sotto \(schermo 1024×600\)/, vs.stdout + vs.stderr);
+      assert.match(vs.stdout, /dentro · 1024×600 · testo 100%: pulito/, vs.stdout);
+      assert.match(vs.stdout, /barra · 1024×600 · testo 100%: \n  COPERTO DOPO IL GESTO div#scheda: sopra c'è div\.barra/, vs.stdout);
+      assert.match(vs.stdout, /lato · 1024×600 · testo 100%: \n(?:  .*\n)*?  FUORI VISTA div#scheda: \d+ px a destra/, vs.stdout);
+      assert.match(vs.stdout, /chiusa · 1024×600 · testo 100%: \n  NON APERTO #scheda/, vs.stdout);
+      assert.match(vs.stdout, /riposo · 1024×600 · testo 100%: pulito/, vs.stdout);
+      assert.match(vs.stdout, /FUORI VISTA: 2/); assert.equal(vs.status, 1);
+    });
+    const vd = conStati('dispositivi-qa.mjs', [m, 'sotto', 'girato']);
+    prova(`${m}: anche sui dispositivi lo stato aperto è guardato dove il gesto lo lascia`, () => assert.match(vd.stdout, /NO  sotto · [^\n]*\n  FUORI VISTA div#scheda/, vd.stdout + vd.stderr));
     const leggi = () => JSON.parse(readFileSync(join(root, 'qa', 'contrasto', m, 'risultati.json'), 'utf8'));
     const c0 = lancia('contrasto-qa.mjs', [{nome: 'contrasto', url: 'contrasto.html'}], [m, '', '1024x768']);
     const r0 = leggi();

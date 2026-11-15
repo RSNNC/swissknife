@@ -119,7 +119,7 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `controlla-piano.mjs` | Controllo su richiesta di requisiti scoperti, casi duplicati e risultati superati; non genera matrici né esegue prove (`references/lavoro-incrementale.md`) |
 | `misura-vincitori.mjs`, `fogli-foto.mjs`, `strisce-copie.mjs` | Misure e foto comparabili; non sostituiscono l'analisi del percorso né quella del motion design |
 | `storico.mjs` | Tendenze per edizione; descrittive, non prescrizioni per i progetti |
-| `esame-impaginazione.mjs`, `dispositivi-qa.mjs` | Layout, testo, zoom, contenitori troppo stretti, testi coperti da una scatola che non li contiene e composizione decisa dal progetto; l'elenco completo dei dispositivi è in `dispositivi.mjs` |
+| `esame-impaginazione.mjs`, `dispositivi-qa.mjs` | Layout, testo, zoom, contenitori troppo stretti, testi coperti da una scatola che non li contiene e composizione decisa dal progetto; ogni stato elencato nella configurazione (una scheda, un menu, un errore aperti) e se ciò che il gesto apre resta in vista; l'elenco completo dei dispositivi è in `dispositivi.mjs` |
 | `soglie.mjs` | Le larghezze a cui la pagina cambia impaginazione (`@media`, `@container`) e le misure da provare: ogni soglia, il pixel prima e il mezzo di ogni intervallo; non vede i cambi decisi da uno script |
 | `contrasto-qa.mjs` | Contrasto del testo come è reso, contro i pixel che ha dietro, in ogni tema |
 | `sopra-qa.mjs`, `gesti-meta.mjs`, `transizioni-qa.mjs` | Sovrapposizioni, stato a metà gesto e transizioni cancellate |
@@ -129,7 +129,7 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `foto.mjs`, `mostra.mjs` | Foto e finestre reali per la revisione |
 | `sequenza.mjs` | I primi secondi di una pagina o un gesto: foglio di fotogrammi per chi giudica, video per chi decide; i tempi sono quelli della macchina. Con `--lento` la stessa sequenza a processore rallentato; con `--fluidita` i fotogrammi disegnati al secondo, il tempo a scatti e che cosa lo causa |
 | `affianca.mjs` | Due foto affiancate alla stessa larghezza, in due fogli con le posizioni scambiate, per il giudizio a coppie |
-| `confronta-scelta.mjs` | La stessa schermata nella direzione scelta dal proprietario e nella pagina di adesso: che cosa si è spostato, è cambiato, manca o è in più, e i pixel diversi; le differenze volute si dichiarano |
+| `confronta-scelta.mjs` | La stessa schermata nella direzione scelta dal proprietario e nella pagina di adesso: che cosa si è spostato, è cambiato, manca o è in più, e i pixel diversi; ogni differenza voluta si dichiara dicendo quale è e perché |
 | `cancello.mjs` | La pagina per chi decide: per ogni direzione o per il percorso l'idea, la pagina viva, i video con un fotogramma fermo e il riassunto del giudice; la serve su questa macchina e, per chi coordina, la apre sullo schermo |
 | `prepara-motori.sh`, `risolvi-deb.py`, `lib/comune.mjs`, `lib/servi.mjs` | Preparazione e funzioni comuni dei browser; il server locale di una cartella |
 | `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `soglie-test.mjs`, `scelta-test.mjs`, `cancello-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs` | Regressioni e controprove degli strumenti |

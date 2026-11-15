@@ -1,8 +1,9 @@
 // Le pagine del progetto sui quindici dispositivi (dispositivi.mjs), pieghevoli compresi, con il testo al 100%:
 // l'esame dell'impaginazione più le cose ferme a metà della loro entrata, gli errori della pagina e una foto ciascuna.
+// Una pagina con «dopo» e «inVista» è uno stato: ciò che il gesto apre dev'essere nello schermo e in cima (esame-impaginazione.mjs).
 // Uso (dalla cartella del progetto, con metodo.config.mjs):
 //   node scripts/dispositivi-qa.mjs [chromium|firefox|webkit] [parte del nome della pagina] [parte del nome del dispositivo]
-import {config, url, filtra, riciclabile, tocco, pagina, cartella, esame, fermi, ETICHETTE, assesta} from './lib/comune.mjs';
+import {config, url, filtra, riciclabile, tocco, pagina, cartella, esame, fuoriVista, fermi, ETICHETTE, assesta} from './lib/comune.mjs';
 import {DISPOSITIVI} from './dispositivi.mjs';
 import {writeFileSync} from 'node:fs';
 const c = await config();
@@ -24,10 +25,11 @@ for (const d of DISPOSITIVI.filter(x => !filtroDisp || x.nome.toLowerCase().incl
     const err = []; const p = pagina(await ctx.newPage(), err); casi++; b.conta();
     try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await p.waitForTimeout(300); await assesta(p); }
     catch (e) { err.push(e.message.split('\n')[0]); }
+    const vista = pg.inVista ? await p.evaluate(fuoriVista, pg.inVista).catch(e => ['ERRORE IN VISTA ' + e.message.split('\n')[0]]) : [];
     const r = await p.evaluate(esame, {escludi: c.escludi, zone: c.zone, minimoCaratteri: c.strettoCaratteri, composizione: c.composizione}).catch(e => ({errore: e.message}));
     await p.screenshot({path: `${out}/${pg.nome.replace(/[^\w-]/g, '_')}-${d.w}x${d.h}.png`}).catch(() => {});
     const f = await p.evaluate(fermi).catch(() => []);
-    const righe = [...err.map(x => 'ERRORE ' + x), ...(r.errore ? ['ERRORE ESAME ' + r.errore] : []), ...(r.lato ? ['SCORRE DI LATO ' + r.lato] : []),
+    const righe = [...err.map(x => 'ERRORE ' + x), ...(r.errore ? ['ERRORE ESAME ' + r.errore] : []), ...(r.lato ? ['SCORRE DI LATO ' + r.lato] : []), ...vista,
       ...Object.entries(ETICHETTE).flatMap(([k, e]) => (r[k] || []).slice(0, 5).map(x => `${e} ${x}`)), ...f.map(x => 'FERMO A METÀ ' + x)];
     difetti += righe.length;
     Object.assign(risultati.find(r => r.dispositivo.nome === d.nome && r.pagina === pg.nome),

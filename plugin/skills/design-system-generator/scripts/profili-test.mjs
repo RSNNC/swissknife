@@ -49,6 +49,12 @@ try {
     prova('pulsanti finti: trova la scritta con l\'aspetto dei pulsanti veri del progetto (pieni, senza bordo)', () => { const r = finti('finti-si.html', 'progetto'); assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Continua/); });
     prova('pulsanti finti: niente da dire se la scritta non ha quell\'aspetto', () => { const r = finti('finti-no.html', 'progetto'); assert.equal(r.status, 0, r.stdout + r.stderr); });
     prova('pulsanti finti: la capsula con il bordo non è un pulsante in un progetto che fa i pulsanti pieni', () => { const r = finti('finti-capsula.html', 'progetto'); assert.equal(r.status, 0, r.stdout + r.stderr); });
+    pagina('finti-ritratto.html', `<button style="${pieno}">Salva</button><figure class="ritratto"><span style="${pieno};display:inline-block">Microfono del computer</span><figcaption>Ricostruzione di un'altra app</figcaption></figure><p><span style="${pieno};display:inline-block">Continua</span></p>`);
+    prova('pulsanti finti: dentro una ricostruzione dichiarata la scritta è elencata a parte e non conta; fuori conta ancora; senza dichiarazione contano tutte e due', () => {
+      const r = lancia('pulsanti-finti-qa.mjs', {base, pagine: [{nome: 'ritratto', url: 'finti-ritratto.html'}], attesa: 50, ricostruzioni: '.ritratto'});
+      assert.equal(r.status, 1, r.stdout + r.stderr); assert.match(r.stdout, /Dentro una ricostruzione dichiarata \(\.ritratto\)[^\n]*\n  ritratto 1440: span\. «Microfono del computer»/); assert.match(r.stdout, /\n2 scritte sembrano pulsanti/); assert.doesNotMatch(r.stdout.split('ritratto:')[0].split('\n').filter(x => !x.startsWith('  ')).join('\n'), /Microfono/);
+      const s = finti('finti-ritratto.html'); assert.match(s.stdout, /\n4 scritte sembrano pulsanti/, s.stdout);
+    });
     pagina('senza-pulsanti.html', `<span style="${capsula}">Stato</span>`);
     prova('pulsanti finti: senza esempi dichiara la lacuna e non inventa uno stile', () => { const r = finti('senza-pulsanti.html'); assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /copertura incompleta/); assert.doesNotMatch(r.stdout, /1 scritte/); });
     // ---------- sopra-qa: il generale sempre, lo spegnersi solo se dichiarato ----------

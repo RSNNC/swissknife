@@ -3,6 +3,9 @@
 // spezzate a metà, cose che devono stare intere e vanno a capo nel mezzo, testi che escono dalla loro scheda, testi o
 // tasti uno sopra l'altro, frasi ridotte a una parola per riga, testi che vanno a capo in contenitori più stretti di
 // circa 12 caratteri (STRETTO).
+// Una pagina della configurazione può essere uno stato: «dopo» fa il gesto che lo apre (una scheda, un errore, un menu) e
+// «inVista» dice che cosa il gesto ha aperto: dev'essere tutto nello schermo e in cima, lì dove il gesto lo lascia
+// (FUORI VISTA, COPERTO DOPO IL GESTO, NON APERTO); poi l'esame guarda la pagina in quello stato.
 // Modi: normale (testo al 100%) · carattere (il carattere del browser al 125, 150, 200%) · zoom (la pagina ingrandita
 // al 125, 150, 200%: lo schermo ha meno px CSS) · sistema (il testo del telefono, che la pagina segue con
 // <meta name="text-scale" content="scale">: serve Chrome 146+, CFT=percorso di Chrome for Testing) · tutti.
@@ -10,7 +13,7 @@
 // La foto «pagina intera» di Playwright rimette il carattere a 16 px: le foto sono schermata per schermata.
 // Uso (dalla cartella del progetto, con metodo.config.mjs):
 //   node scripts/esame-impaginazione.mjs [chromium|firefox|webkit] [normale|carattere|zoom|sistema|tutti] [parte del nome della pagina] [misure 360x760,...]
-import {config, url, filtra, riciclabile, tocco, pagina, cartella, esame, ETICHETTE, assesta, PERCENTUALI_TESTO, fontiCarattere, vistaZoom} from './lib/comune.mjs';
+import {config, url, filtra, riciclabile, tocco, pagina, cartella, esame, fuoriVista, ETICHETTE, ETICHETTE_VISTA, assesta, PERCENTUALI_TESTO, fontiCarattere, vistaZoom} from './lib/comune.mjs';
 const c = await config();
 const [motore = 'chromium', modo = 'tutti', filtro = '', misureArg = ''] = process.argv.slice(2);
 const ff = motore === 'firefox', wk = motore === 'webkit';
@@ -40,9 +43,12 @@ for (const caso of CASI) {
       if (caso.tipo === 'sistema') { const s = await ctx.newCDPSession(p); await s.send('Emulation.setEmulatedOSTextScale', {scale: caso.k}); }
       try { await p.goto(url(c, pg), {waitUntil: 'networkidle'}); await p.waitForTimeout(pg.attesa ?? c.attesa); if (pg.dopo) await pg.dopo(p); await assesta(p); }
       catch (e) { err.push(e.message.split('\n')[0]); }
+      // ciò che il gesto di «dopo» ha aperto si guarda dov'è rimasto, prima dell'esame che scorre la pagina
+      const vista = pg.inVista ? await p.evaluate(fuoriVista, pg.inVista).catch(e => ['ERRORE IN VISTA ' + e.message.split('\n')[0]]) : [];
       const r = await p.evaluate(esame, {escludi: c.escludi, zone: c.zone, minimoCaratteri: c.strettoCaratteri, composizione: c.composizione}).catch(e => ({errore: e.message}));
       await p.screenshot({path: `${out}/${pg.nome.replace(/[^\w-]/g, '_')}-${w0}x${h0}-${caso.tipo}${caso.tipo === 'zoom' ? caso.z * 100 : caso.tipo === 'sistema' ? caso.k * 100 : caso.px}.png`}).catch(() => {});
-      const righe = [...err.map(x => 'ERRORE ' + x), ...(r.errore ? ['ERRORE ESAME ' + r.errore] : []), ...(r.lato ? ['SCORRE DI LATO ' + r.lato] : [])];
+      const righe = [...err.map(x => 'ERRORE ' + x), ...(r.errore ? ['ERRORE ESAME ' + r.errore] : []), ...(r.lato ? ['SCORRE DI LATO ' + r.lato] : []), ...vista];
+      for (const x of vista) { const e = ETICHETTE_VISTA.find(e => x.startsWith(e)); conto[e] = (conto[e] || 0) + 1; }
       // Chrome arrotonda la scala del sistema a pochi gradini (125% → circa 131%)
       if (caso.tipo === 'sistema') { const rem = await p.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize)); if (Math.abs(rem / (16 * caso.k) - 1) > .1) righe.push(`NON SEGUE IL TESTO DEL SISTEMA: la radice è ${rem}px invece di circa ${16 * caso.k}px (manca <meta name="text-scale" content="scale">?)`); }
       for (const [k, e] of Object.entries(ETICHETTE)) for (const x of (r[k] || []).slice(0, 5)) { righe.push(`${e} ${x}`); conto[e] = (conto[e] || 0) + 1; }

@@ -172,9 +172,12 @@ copia del passo prima, che può avere già il difetto; le differenze volute si d
 2. **Il ruolo di costruzione completa, senza ridisegnare.** Gli stati di ogni comando, gli errori e il recupero,
    senza JavaScript, la tastiera, il movimento ridotto, lo scorrimento veloce, il ritorno, la ricarica e la scheda in
    secondo piano, e tutte le larghezze: quelle dei dispositivi e quelle a cui la pagina cambia (`soglie.mjs`), con
-   gli strumenti di `prove.md`. Non cambia colori, caratteri, composizione, curve o durate; non toglie e non attenua
-   movimento. Un difetto d'aspetto che non è suo da decidere lo scrive, con la foto. Le prove guardano ciò che vede
-   la persona (`presidi.md`) e girano tutte sugli stessi file finali, di cui si registrano le impronte.
+   gli strumenti di `prove.md`. Nella configurazione degli strumenti elenca ogni stato che cambia l'impaginazione
+   (una scheda, un menu, un errore aperti) con ciò che il gesto apre: a riposo gli strumenti non li vedono. Le
+   differenze volute dalla scelta le dichiara una per una, dicendo quale e perché (`confronta-scelta.mjs`). Non
+   cambia colori, caratteri, composizione, curve o durate; non toglie e non attenua movimento. Un difetto d'aspetto
+   che non è suo da decidere lo scrive, con la foto. Le prove guardano ciò che vede la persona (`presidi.md`) e
+   girano tutte sugli stessi file finali, di cui si registrano le impronte.
 3. **Il giudizio.** Chi non ha reso né costruito la pagina la giudica come al §5, ma intera (`giudizio.md`, «La
    pagina intera»): guarda prima di leggere le note, la mette accanto ai riferimenti anche sotto il primo schermo e
    fa da sé il percorso di una persona.

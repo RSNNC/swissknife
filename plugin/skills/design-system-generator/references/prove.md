@@ -156,12 +156,42 @@ Cerca in tutta la pagina, non solo nella parte in vista:
   vedere il telefono allargato sul computer quando la direzione ha deciso altro;
 - NON SEGUE IL TESTO DEL SISTEMA (modo `sistema`): la radice non cresce.
 
+**Gli stati sono pagine.** L'esame e i dispositivi guardano ciò che la configurazione elenca: con la sola pagina a
+riposo non vedono una scheda aperta, un menu, un messaggio d'errore. Ogni stato che cambia l'impaginazione è una voce
+in più di `pagine` sulla stessa pagina: `dopo` fa il gesto e aspetta che sia finito, `inVista` è il selettore di ciò
+che il gesto ha aperto. Subito dopo il gesto, prima di scorrere, lo strumento guarda che quella cosa si veda lì dov'è:
+- FUORI VISTA: esce dallo schermo, di lato o sotto il bordo (una cosa più alta dello schermo deve cominciarci);
+- COPERTO DOPO IL GESTO: è nello schermo ma sotto un'altra cosa (una barra fissa);
+- NON APERTO: il gesto non ha aperto niente.
+
+Poi fa l'esame della pagina in quello stato. Le misure sono le stesse della pagina a riposo, schermi bassi e stretti
+compresi: una scheda che a 1440×900 sta nello schermo, a 1366×640 finisce sotto il bordo e a 320 px esce di lato.
+Gli strumenti non provano la ricarica a metà pagina né il ritorno da un'altra pagina: restano prove del percorso
+(`direzione.md` §6), da scrivere nel progetto.
+
 **Il confronto con la scelta** (`confronta-scelta.mjs <scelta> <adesso> <uscita>`): la stessa schermata nella direzione
 che il proprietario ha scelto e nella pagina di adesso. Dice che cosa si è spostato, ha cambiato misura, carattere o
 colore, manca o è in più, e la quota di pixel diversi, con le due foto e la foto delle differenze. Ciò che si muove di
-continuo non si confronta e viene elencato; le differenze volute si dichiarano in un file con il motivo (`--ammesse`)
-e restano scritte. Serve a ogni passo dopo la scelta (`direzione.md` §6): un confronto con la copia del passo prima
-non vede un difetto che quella copia ha già.
+continuo non si confronta e viene elencato. Serve a ogni passo dopo la scelta (`direzione.md` §6): un confronto con
+la copia del passo prima non vede un difetto che quella copia ha già.
+
+Le differenze volute si dichiarano in un file (`--ammesse`), una per causa, e restano scritte nel risultato:
+
+```json
+[{"chi": "p «Ricostruzione", "che": ["SPOSTATO", "MISURA"], "perche": "la didascalia sta sotto la colonna sinistra"}]
+```
+
+- `che` è obbligatorio e dice quale differenza è voluta (SPOSTATO, MISURA, CARATTERE, COLORE, FONDO, ANGOLI, MANCA,
+  IN PIÙ): una posizione dichiarata non copre un colore cambiato per sbaglio.
+- Ciò che sta dentro una cosa dichiarata la segue senza altre voci: se si sposta quanto lei, o se lei ha cambiato
+  misura per scelta e il suo testo va a capo altrove. Un colore o un carattere cambiati al suo interno restano
+  differenze. Ciò che scende perché sta sotto di lei, fuori dalla sua scatola, si dichiara a parte.
+- Un testo diviso in più elementi con le stesse parole (o più elementi riuniti in uno) è confrontato intero: stesso
+  posto e stesso aspetto, nessuna differenza; resta scritto come «stessa cosa».
+- Una dichiarazione che a nessuna misura è servita viene segnalata (DICHIARAZIONE NON USATA): va tolta, perché
+  coprirebbe un difetto nuovo.
+
+Chi giudica guarda le dichiarazioni una per una, con le foto: sono affermazioni di chi ha costruito.
 
 **I dispositivi** (`dispositivi-qa.mjs [motore] [filtro]`): le pagine sui quindici dispositivi, con le stesse prove e
 in più le cose ferme a metà della loro entrata (in Firefox una cosa che entra mentre le colonne scorrono può restare
@@ -180,7 +210,10 @@ esempio solo `filter`) e guarda se sotto ricompare una transizione dell'elemento
 **I pulsanti finti** (`pulsanti-finti-qa.mjs`): ricava l'aspetto dai pulsanti veri della pagina (bordo, angoli, fondo)
 e cerca le scritte con lo stesso aspetto che non si toccano e non contengono niente da toccare. Se la pagina non ha
 pulsanti da cui imparare, dichiara la lacuna e richiede revisione visiva; non applica uno stile di riserva. I tondi (iniziali,
-numeri) non contano.
+numeri) non contano. Il ritratto di un'altra interfaccia dentro la pagina (la finestra di un'app ricostruita, uno
+schermo d'esempio) contiene per forza cose che sembrano pulsanti: il progetto lo dichiara in `ricostruzioni` (un
+selettore) e ciò che contiene è elencato a parte, senza contare come conflitto. Resta da guardare che alla persona
+si presenti come un ritratto (una cornice, una didascalia) e che dentro niente si aspetti di essere premuto.
 
 **Le tendine** (`tendine-qa.mjs`): ogni tendina del sistema (role=combobox) si apre con la scelta segnata, sceglie con
 freccia e Invio, resta in pari con il select vero, si chiude con Esc. Con `tendine: 'sistema'`

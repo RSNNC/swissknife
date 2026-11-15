@@ -278,6 +278,33 @@ export function fermi() {
   return [...new Set(out)].slice(0, 6);
 }
 
+// Ciò che un gesto apre si deve vedere dove il gesto lo lascia, senza scorrere (una scheda, un messaggio d'errore, un
+// menu): l'esame guarda la pagina intera e non se ne accorge, perché una cosa sotto il bordo dello schermo in una pagina
+// che scorre è normale. Una pagina con «dopo» dichiara in «inVista» il selettore di ciò che il gesto ha aperto: ognuno
+// dev'essere tutto nello schermo (uno più alto dello schermo deve cominciarci) e in cima, non sotto una barra.
+// Gira nella pagina, subito dopo il gesto e prima dell'esame, che scorre.
+export const ETICHETTE_VISTA = ['FUORI VISTA', 'COPERTO DOPO IL GESTO', 'NON APERTO', 'ERRORE IN VISTA'];
+export function fuoriVista(selettore) {
+  const nome = el => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : ''}`;
+  const aperti = [...document.querySelectorAll(selettore)].filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+  if (!aperti.length) return [`NON APERTO ${selettore}: dopo il gesto non c'è niente da vedere`];
+  const righe = [];
+  for (const el of aperti) {
+    const q = el.getBoundingClientRect(), fuori = [], px = n => `${Math.round(n)} px`;
+    if (q.left < -1) fuori.push(`${px(-q.left)} a sinistra`);
+    if (q.right > innerWidth + 1) fuori.push(`${px(q.right - innerWidth)} a destra`);
+    if (q.top < -1) fuori.push(`${px(-q.top)} sopra`);
+    if (q.top >= innerHeight - 1) fuori.push('tutto sotto il bordo');
+    else if (q.height <= innerHeight && q.bottom > innerHeight + 1) fuori.push(`${px(q.bottom - innerHeight)} sotto`);
+    if (fuori.length) { righe.push(`FUORI VISTA ${nome(el)}: ${fuori.join(', ')} (schermo ${innerWidth}×${innerHeight})`); continue; }
+    // in cima: in cinque punti chi riceve il puntatore è lui, una cosa sua o un suo contenitore (agli angoli tondi)
+    const giu = Math.min(q.bottom, innerHeight) - q.top;
+    const sopra = [[.08, .08], [.92, .08], [.5, .5], [.08, .92], [.92, .92]].map(([fx, fy]) => document.elementFromPoint(q.left + q.width * fx, q.top + giu * fy)).find(t => t && t !== el && !el.contains(t) && !t.contains(el));
+    if (sopra) righe.push(`COPERTO DOPO IL GESTO ${nome(el)}: sopra c'è ${nome(sopra)}`);
+  }
+  return righe;
+}
+
 // Scorre la pagina fino in fondo e torna su: ciò che entra quando si vede (storie, numeri che salgono) entra
 export async function scorriTutta(p) {
   await p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); });
