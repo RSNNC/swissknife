@@ -73,7 +73,8 @@ Gli script affiancano la visita con misure e prove; i blocchi persistenti e le p
 5. Scrivi l'idea e il criterio di ambizione: che cosa questo prodotto fa o mostra che nessun riferimento mostra, per
    chi e dove (`references/direzione.md`). I tratti comuni del genere sono la base e si adottano in modo che si
    riconoscano; ogni peculiarità è candidata e resta se, provata resa, rafforza l'insieme. Prepara tre direzioni
-   diverse e rendile: il primo schermo vero, in movimento, con il prodotto al lavoro. Movimento ridotto, senza
+   diverse e rendile: il primo schermo vero, in movimento, con il prodotto al lavoro, ognuna scritta sui suoi token
+   e sui suoi componenti (nessuna base in comune, niente congelato). Movimento ridotto, senza
    JavaScript, tastiera e testo grande chiedono un ripiego, non escludono. Le scelte non dimostrate si dichiarano
    come progettuali; dove l'ambizione lo chiede, inventare è legittimo.
 6. Il cancello: chi non ha reso le direzioni le giudica a coppie con i riferimenti più forti
@@ -82,14 +83,16 @@ Gli script affiancano la visita con misure e prove; i blocchi persistenti e le p
    delle prove.
 7. Il percorso (`references/direzione.md` §6): nella direzione scelta il ruolo di direzione rende la pagina intera,
    il ruolo di costruzione completa stati, errori, larghezze e prove senza ridisegnare, il giudice la guarda intera,
-   si corregge una volta e la si mostra al proprietario. Ciò che ha scelto resta il termine di confronto di ogni
+   si corregge una volta e la si mostra al proprietario. La pagina è costruita sopra i token e i componenti della
+   direzione scelta e il catalogo cresce con lei: al proprietario arrivano insieme la pagina e il suo sistema
+   (`controlla-sorgenti.mjs` verde a ogni consegna). Ciò che ha scelto resta il termine di confronto di ogni
    passo (`confronta-scelta.mjs`). Le prestazioni sui dispositivi lenti si curano dopo che ha approvato l'aspetto,
    senza togliere nulla dell'effetto.
 8. Poi registra le decisioni della direzione scelta in `direzione.json`: ogni caratteristica comune e ogni
    peculiarità ha una decisione con la sua prova, e un'esclusione ha una motivazione di compito, vincolo o conflitto;
-   `controlla-direzione.mjs` verifica il metodo. Amplia token, componenti, composizioni, contenuti, icone, effetti e
-   animazioni. Il catalogo cresce insieme e mostra ogni elemento vivo, con stati, varianti e regole, senza uno stile
-   parallelo.
+   `controlla-direzione.mjs` verifica il metodo. Estendi il sistema, che esiste dal passo 5, alle altre pagine e
+   superfici: token, componenti, composizioni, contenuti, icone, effetti e animazioni. Il catalogo cresce insieme e
+   mostra ogni elemento vivo, con stati, varianti e regole, senza uno stile parallelo.
 9. Deriva le combinazioni delle prove da `references/prove.md`, partendo dai motori su cui il prodotto gira e con
    il parallelo misurato da `capacita.mjs` in una coda sola (`coda.mjs`): tutti i dispositivi al 100% nei tre motori;
    testo grande e zoom sulle misure lì previste, con le capacità effettive dei motori. Gli altri controlli seguono

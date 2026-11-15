@@ -53,6 +53,12 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   costruzione, giudicata e mostrata prima di estendersi, con la scelta del proprietario come termine di confronto
   (`references/direzione.md`, `cancello.mjs`, `confronta-scelta.mjs`, `controlla-direzione.mjs`);
   `contrasto-qa.mjs` misura il contrasto del testo reso.
+  **Il sistema nasce con la direzione (decisione del 15/11/2026):** ogni direzione è scritta sui suoi token e
+  componenti, senza una base in comune e senza congelare nulla prima della scelta; la pagina intera è costruita
+  sopra quelli della direzione scelta e il catalogo cresce con lei. Al proprietario arrivano insieme la pagina e il
+  suo sistema (file dei token, componenti, catalogo); il sistema non si ricava a posteriori da una pagina finita.
+  Prima di rendere la pagina si elenca dal documento di progetto ciò che dice e ciò che lascia fuori, e gli
+  incarichi rimandano a quel documento senza riassumerlo.
   **Visione e priorità (decisione del 13/11/2026):** il risultato privilegia l'estetica e la
   «performance per watt»: prima il design più bello e vivo possibile, funzionale per UX e UI; poi
   l'ottimizzazione perché giri così com'è su qualunque dispositivo, anche datato, senza perdere

@@ -109,6 +109,9 @@ Oltre alla scheda risponde a queste domande, ognuna con la prova:
 - Il percorso di una persona regge: l'arrivo, il gesto principale, la decisione; con la tastiera, al telefono, senza
   JavaScript, e quando qualcosa non si carica? Che cosa mostra la scena in quel momento?
 - Ciò che un comando promette con il suo simbolo accade?
+- Il sistema c'è? Con la pagina devono esserci il file dei token, i componenti e il catalogo di ciò che la pagina
+  mostra, dalla stessa fonte (`controlla-sorgenti.mjs` verde; il catalogo aperto e provato). Una pagina con i valori
+  scritti a mano nel suo foglio di stile non è consegnabile, anche se è bella: è un problema importante.
 - La pagina dice ciò che il progetto deve dire? Chi giudica legge il documento di progetto, non l'incarico di chi ha
   reso, e cerca sulla pagina ogni funzione, ciò che il prodotto non è e ogni cosa esclusa che il progetto vuole
   spiegata; poi confronta con l'elenco di chi ha reso (`CONTENUTI.md`). Una voce che manca senza una decisione

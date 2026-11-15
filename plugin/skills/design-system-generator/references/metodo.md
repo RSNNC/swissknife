@@ -85,7 +85,10 @@ ruolo di costruzione completa stati, errori, larghezze e prove senza ridisegnare
 giudica intera, accanto ai riferimenti; si corregge una volta e la si mostra al proprietario. Ciò che il proprietario
 ha scelto resta il termine di confronto di ogni passo. Prima della sua approvazione non estendere le regole alle
 altre superfici, non congelare i token e non lanciare la matrice completa delle prove: correggere una direzione su
-un percorso costa poco, su un catalogo intero costa il lavoro di giorni. Le prestazioni sui dispositivi lenti si
+un percorso costa poco, su un catalogo intero costa il lavoro di giorni. Token e componenti però esistono dal primo
+schermo reso (`direzione.md` §2 e §6): ogni direzione è scritta sui suoi, la pagina intera è costruita sopra quelli
+della direzione scelta e il catalogo cresce con lei. Si congela e si estende dopo l'approvazione; non si ricava il
+sistema da una pagina finita. Le prestazioni sui dispositivi lenti si
 curano dopo l'approvazione dell'aspetto, sul risultato approvato. Questa revisione anticipa, senza sostituirla, la
 copertura visiva dell'intero risultato.
 

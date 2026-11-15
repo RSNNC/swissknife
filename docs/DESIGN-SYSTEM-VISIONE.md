@@ -107,6 +107,14 @@ ha insegnato. Nel checkout, non rilasciato:
   un difetto nuovo. Il contrasto si misura su una pagina ferma: ciò che cambia fra la raccolta e le foto si rimisura.
   Un rosso che compare una volta su venti si riproduce in serie: era un difetto della pagina, non dello strumento.
 - **La pagina per chi decide** la compone `cancello.mjs`; il riassunto del giudice ha una forma (`giudizio.md`).
+- **Il sistema nasce con la direzione** (decisione del proprietario del 15/11): alla consegna della pagina intera
+  il file del design system non esisteva, perché il metodo lo metteva dopo la pagina, e i valori stavano scritti a
+  mano nel foglio di stile (125 colori, 28 grandezze di testo, 49 durate). Ora ogni direzione è scritta sui suoi
+  token e componenti, la pagina è costruita sopra quelli della direzione scelta, il catalogo cresce con lei, e il
+  giudice controlla che il sistema ci sia (`direzione.md` §2, §5, §6; `giudizio.md`; `SKILL.md` passi 5, 7 e 8).
+  Resta il presidio del 13/11: è un modo di scrivere, non un sistema deciso prima dell'aspetto. **Non ancora
+  provato sul campo**: nella prova le direzioni erano già rese; il sistema della pagina scelta si sta ricavando a
+  posteriori, e la prossima prova dirà se scrivere sui token rallenta o appiattisce le direzioni.
 - **Che cosa dice la pagina** (dal 15/11, dopo che al proprietario è mancata una parte a pagina finita): prima di
   rendere la pagina intera chi rende trascrive dal documento di progetto l'elenco di ciò che la pagina dice e di ciò
   che lascia fuori, con chi l'ha deciso; il giudice lo controlla sul documento, non sull'incarico; il proprietario

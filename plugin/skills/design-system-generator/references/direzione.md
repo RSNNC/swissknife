@@ -53,7 +53,15 @@ Ogni direzione si **rende**, non si descrive:
 - **in movimento**: ciò che accade all'arrivo e almeno un gesto. Il linguaggio del movimento (che cosa si muove, in
   che ordine, con quali curve e durate) si decide insieme all'impaginazione, non dopo (`movimento.md`);
 - con il prodotto mostrato al lavoro, dove la pagina lo presenta;
-- con le prove: `sequenza.mjs` dà il foglio di fotogrammi per chi giudica e il video per chi decide.
+- con le prove: `sequenza.mjs` dà il foglio di fotogrammi per chi giudica e il video per chi decide;
+- **scritta sul suo sistema fin dalla prima riga** (decisione del 15/11/2026). I valori della direzione (colori e
+  materiali, caratteri e scala del testo, spazi, raggi, ombre, tempi e curve) stanno in un solo file dei token, con
+  nomi per ruolo; i pezzi che tornano (un pulsante, una scheda, una bolla) hanno un nome e una regola sola. È un
+  modo di scrivere, non un sistema deciso prima dell'aspetto: ogni direzione ha i suoi token, le tre non hanno una
+  base in comune, niente è congelato, e non si completa ciò che lo schermo non usa. Un valore che serve entra dal
+  file dei token (`controlla-sorgenti.mjs`). Il sistema è ciò che il proprietario porta via: se nasce dopo, va
+  ricavato da una pagina finita (15/11/2026: una pagina resa e completata con i valori nel foglio di stile aveva
+  alla consegna 125 colori, 28 grandezze di testo e 49 durate scritti a mano, e nessun file dei token).
 
 Chi rende una direzione la guarda accanto ai riferimenti prima di consegnarla e corregge ciò che stona. Le direzioni
 non si fondono: scelta una, non si recuperano pezzi delle altre, salvo richiesta del proprietario.
@@ -137,7 +145,8 @@ chi coordina la accoglie fra le `regole` o la respinge. Gli identificatori non s
    coordina lo dice al proprietario e gli dà un modo per ascoltare (l'indirizzo aperto nel suo browser), e i video
    registrati non hanno l'audio. Una scelta fatta senza sentire una pagina che parla è una scelta a metà.
    Sceglie una direzione, oppure le respinge tutte. Finché non ha scelto non si
-   congelano token, non si estendono regole, non si lancia la matrice delle prove.
+   congelano token, non si estendono regole, non si lancia la matrice delle prove. Con la scelta, il file dei token
+   e i componenti della direzione scelta diventano la fonte del sistema: da lì in poi si aggiunge, non si riscrive.
 3. **Se le respinge.** Si rifà il §2 a partire da ciò che ha detto. Dopo due giri respinti si propone il ripiego:
    partire dal riferimento più forte dello stesso tipo e adattarlo al progetto, dichiarandolo.
 4. **Il percorso.** La direzione scelta diventa un percorso completo di una persona, giudicato e mostrato al
@@ -164,6 +173,13 @@ confronto di ogni passo successivo, e il lavoro continua su una copia. Nel primo
 difetti già noti, dalle note di chi l'ha reso e dal giudizio; tutto il resto resta uguale o migliora, e un
 peggioramento è un problema bloccante. `confronta-scelta.mjs` lo misura a ogni passo contro la scelta, non contro la
 copia del passo prima, che può avere già il difetto; le differenze volute si dichiarano con il motivo.
+
+**Il sistema cresce con la pagina.** La pagina intera si rende e si completa sopra i token e i componenti della
+direzione scelta. Un valore nuovo entra dal file dei token con il suo ruolo; un pezzo nuovo che torna diventa un
+componente; il catalogo vivo cresce tratto per tratto e mostra ciò che la pagina usa, con stati e varianti
+(`catalogo.md`). `controlla-sorgenti.mjs` è verde a ogni consegna, del ruolo di direzione come di quello di
+costruzione. Al proprietario, con la pagina, arriva il suo sistema: file dei token, componenti e catalogo, dalla
+stessa fonte. Dopo l'approvazione il sistema si estende ad altre pagine e superfici; non si ricava dalla pagina.
 
 0. **Prima, che cosa dice la pagina.** Chi rende la pagina parte dal documento di progetto (`progetto.md`), non da un
    suo riassunto, e ne trascrive in un elenco (`CONTENUTI.md` nella cartella del percorso), una riga per voce: ogni
@@ -203,7 +219,8 @@ copia del passo prima, che può avere già il difetto; le differenze volute si d
    differenze volute dalla scelta le dichiara una per una, dicendo quale e perché (`confronta-scelta.mjs`); ciò che
    a una misura la direzione ha deciso di non poter dare lo trascrive nei `limiti`, con il rimando alla decisione,
    così resta a parte dai difetti nuovi. Non
-   cambia colori, caratteri, composizione, curve o durate; non toglie e non attenua movimento. Un difetto d'aspetto
+   cambia colori, caratteri, composizione, curve o durate; non toglie e non attenua movimento; non scrive valori
+   fuori dal file dei token, e ciò che aggiunge (uno stato, un errore) lo porta nel catalogo. Un difetto d'aspetto
    che non è suo da decidere lo scrive, con la foto. Le prove guardano ciò che vede la persona (`presidi.md`) e
    girano tutte sugli stessi file finali, di cui si registrano le impronte.
 3. **Il giudizio.** Chi non ha reso né costruito la pagina la giudica come al §5, ma intera (`giudizio.md`, «La
@@ -213,9 +230,9 @@ copia del passo prima, che può avere già il difetto; le differenze volute si d
    d'aspetto e di movimento li corregge il ruolo di direzione, rendendoli; poi il ruolo di costruzione completa e
    rilancia tutte le prove, perché una correzione guardata a due misure rompe le larghezze di mezzo. Il giudice
    riguarda (`giudizio.md`, «Il secondo sguardo»). Poi si mostra al proprietario la pagina viva, con i video dello
-   scorrimento, dell'arrivo e di un gesto, con il riassunto del giudice, i problemi rimasti per primi, e con
-   l'elenco di ciò che la pagina dice e di ciò che lascia fuori (punto 0), detto in chiaro
-   (`cancello.mjs`). Se il proprietario chiede altre correzioni, si rifà lo stesso giro.
+   scorrimento, dell'arrivo e di un gesto, con il riassunto del giudice, i problemi rimasti per primi, con
+   l'elenco di ciò che la pagina dice e di ciò che lascia fuori (punto 0), detto in chiaro, e con il suo sistema
+   (file dei token, componenti, catalogo) (`cancello.mjs`). Se il proprietario chiede altre correzioni, si rifà lo stesso giro.
 
 Finché il proprietario non ha approvato l'aspetto del percorso il lavoro non si estende alle altre superfici, e nulla
 si toglie o si attenua per i dispositivi lenti: le prestazioni si curano dopo, sul risultato approvato.
