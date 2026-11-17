@@ -28,9 +28,10 @@ sintesi e costruzione Sol/Sonnet, escalation motivata Astra/Opus. Delega soltant
 necessarie, attendi le evidenze e registra eventuali ruoli/modelli indisponibili senza sostituzioni silenziose.
 Se sei già un worker incaricato di una fase, eseguila direttamente senza applicare di nuovo la delega del coordinatore.
 
-Per visitare i riferimenti usa prima **Chrome MCP o un browser interattivo equivalente**, secondo
-`references/browser.md`. Un fetch testuale o una pagina bloccata nell'automazione non sono una visita.
-Gli script affiancano la visita con misure e prove; i blocchi persistenti e le parti non osservabili si dichiarano.
+I riferimenti si visitano con **Chrome MCP sul Chrome della skill** (`scripts/chrome.mjs`), secondo
+`references/browser.md`: prima delle visite chi coordina controlla e accende il browser. Un fetch testuale, una
+pagina bloccata o Playwright senza finestra non sono una visita. Gli script affiancano la visita con misure e prove;
+i blocchi persistenti e le parti non osservabili si dichiarano.
 
 ## Due modi d'uso
 
@@ -45,7 +46,7 @@ Gli script affiancano la visita con misure e prove; i blocchi persistenti e le p
 | Lavoro | Riferimento |
 |---|---|
 | Delega per attività e profilo dell'host | `references/esecuzione.md`, `routing.json` |
-| Chrome MCP, browser equivalente e blocchi di visualizzazione | `references/browser.md` |
+| Il Chrome della skill, Chrome MCP, suono e blocchi di visualizzazione | `references/browser.md` |
 | Requisiti tecnici e completezza, prima di costruire | `references/presidi.md` |
 | Progetto, persone, percorsi e vincoli | `references/progetto.md` |
 | Fasi del lavoro e passaggio dalle evidenze alle scelte | `references/metodo.md` |
@@ -114,7 +115,8 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 
 | Strumenti | Scopo e limite |
 |---|---|
-| `passo.mjs` | Browser persistente, un gesto alla volta, foto e registrazione del movimento; `--fotogrammi` per sequenze; posti con segno e ammessi secondo le risorse della macchina (`browser.md`) |
+| `chrome.mjs` | Il Chrome della skill per le visite con Chrome MCP: `stato`, `prepara` (installa ciò che manca), `avvia` (schermo e audio virtuali dove mancano), `ferma`, `suono` (registra ciò che la pagina sta suonando e dice il livello); `mcp` è il server che il plugin registra per Claude Code e Codex, e fa partire Chrome MCP solo al primo uso |
+| `passo.mjs` | Misure e acquisizioni in una sessione Playwright sua (non è la visita), un gesto alla volta, foto e registrazione del movimento; `--fotogrammi` per sequenze; posti con segno e ammessi secondo le risorse della macchina (`browser.md`) |
 | `sorveglia.mjs`, `modello-effettivo.mjs` | Per il coordinatore: risorse, posti abbandonati, worker fermi e pause del sistema durante il lavoro in parallelo; modello effettivo e consumi dei worker dai metadati dell'host |
 | `capacita.mjs`, `coda.mjs` | Costo misurato di un browser per motore; una coda sola per le matrici lunghe, ammessa secondo le risorse, con cartella nuova per corsa, piano, stima e ripresa |
 | `misura-movimento.mjs`, `lib/movimento.mjs` | Misure CSS, WAAPI, GSAP e mutazioni osservabili; arrivo, scroll e hover sono ricognizione, non visita completa |
@@ -135,8 +137,8 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `affianca.mjs` | Due foto affiancate alla stessa larghezza, in due fogli con le posizioni scambiate, per il giudizio a coppie |
 | `confronta-scelta.mjs` | La stessa schermata nella direzione scelta dal proprietario e nella pagina di adesso: che cosa si è spostato, è cambiato, manca o è in più, e i pixel diversi; ogni differenza voluta si dichiara dicendo quale è e perché |
 | `cancello.mjs` | La pagina per chi decide: per ogni direzione o per il percorso l'idea, la pagina viva, i video con un fotogramma fermo e il riassunto del giudice; la serve su questa macchina e, per chi coordina, la apre sullo schermo |
-| `prepara-motori.sh`, `risolvi-deb.py`, `lib/comune.mjs`, `lib/servi.mjs` | Preparazione e funzioni comuni dei browser; il server locale di una cartella |
-| `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `soglie-test.mjs`, `scelta-test.mjs`, `cancello-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs`, `motori-test.mjs` | Regressioni e controprove degli strumenti; l'ultimo dice se i tre motori preparati sanno far suonare un suono e partire un video |
+| `prepara-motori.sh`, `risolvi-deb.py`, `lib/comune.mjs`, `lib/servi.mjs` | Preparazione e funzioni comuni dei browser (con l'uscita audio virtuale del Chrome della skill, se è accesa); il server locale di una cartella |
+| `chrome-test.mjs`, `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `soglie-test.mjs`, `scelta-test.mjs`, `cancello-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs`, `motori-test.mjs` | Regressioni e controprove degli strumenti; l'ultimo dice se i tre motori preparati sanno far suonare un suono e partire un video |
 
 Le analisi e il catalogo si salvano nel progetto. I dati di un progetto non si scrivono nelle istruzioni di questa
 skill; nello storico si aggiornano solo osservazioni verificabili dei riferimenti, con limiti e provenienza.

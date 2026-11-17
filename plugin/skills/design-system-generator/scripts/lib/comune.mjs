@@ -3,6 +3,7 @@
 // pagina. Nessuna dipendenza nuova: Playwright si prende dal progetto o da dove dice la variabile PLAYWRIGHT.
 import {createRequire} from 'node:module';
 import {existsSync, mkdirSync, readFileSync} from 'node:fs';
+import {homedir} from 'node:os';
 import {dirname, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -52,7 +53,7 @@ const WK_BROWSER = process.env.WK_BROWSER || `${MOTORI}/wk/browser/pw_run.sh`;
 export async function avvia(motore = 'chromium', {px = 16, finestra = false, args = []} = {}) {
   const pw = await playwright();
   if (motore === 'firefox') {
-    const env = existsSync(FF_LIB) ? {...process.env, LD_LIBRARY_PATH: `${FF_LIB}/usr/lib/x86_64-linux-gnu`, XDG_DATA_DIRS: `${FF_LIB}/usr/share:/usr/share`} : process.env;
+    const env = existsSync(FF_LIB) ? {...conAudio(), LD_LIBRARY_PATH: `${FF_LIB}/usr/lib/x86_64-linux-gnu`, XDG_DATA_DIRS: `${FF_LIB}/usr/share:/usr/share`} : conAudio();
     return pw.firefox.launch({headless: !finestra, env, firefoxUserPrefs: {'font.size.variable.x-western': px, 'font.size.monospace.x-western': Math.round(13 * px / 16), 'font.size.variable.ar': px, 'font.size.variable.x-cyrillic': px}});
   }
   if (motore === 'webkit') {
@@ -67,10 +68,27 @@ export async function avvia(motore = 'chromium', {px = 16, finestra = false, arg
     // GStreamer (audio e video di WebKit) trova i suoi plugin accanto alla libreria scompattata; l'elenco dei plugin lo
     // scrive nella cartella dei motori e non in ~/.cache/gstreamer-1.0, che è del sistema di chi lavora. Senza i plugin
     // (prepara-motori.sh di prima del 15/11/2026) WebKit moriva al primo elemento audio della pagina.
-    return pw.webkit.launch({headless: !finestra, ...(pronto ? {executablePath: WK_BROWSER, env: {...process.env, XDG_DATA_DIRS: `${WK_LIB}/usr/share:/usr/share`, __EGL_VENDOR_LIBRARY_DIRS: `${WK_LIB}/usr/share/glvnd/egl_vendor.d`, LIBGL_DRIVERS_PATH: `${WK_LIB}/usr/lib/x86_64-linux-gnu/dri`, LIBGL_ALWAYS_SOFTWARE: '1', GST_REGISTRY_1_0: process.env.GST_REGISTRY_1_0 || resolve(WK_LIB, '..', 'registro-gst.bin')}} : {})});
+    return pw.webkit.launch({headless: !finestra, ...(pronto ? {executablePath: WK_BROWSER, env: {...conAudio(), XDG_DATA_DIRS: `${WK_LIB}/usr/share:/usr/share`, __EGL_VENDOR_LIBRARY_DIRS: `${WK_LIB}/usr/share/glvnd/egl_vendor.d`, LIBGL_DRIVERS_PATH: `${WK_LIB}/usr/lib/x86_64-linux-gnu/dri`, LIBGL_ALWAYS_SOFTWARE: '1', GST_REGISTRY_1_0: process.env.GST_REGISTRY_1_0 || resolve(WK_LIB, '..', 'registro-gst.bin')}} : {env: conAudio()})});
   }
-  return pw.chromium.launch({headless: !finestra, ...(process.env.CFT ? {executablePath: process.env.CFT} : {}), args: [...(finestra ? ['--ozone-platform=wayland'] : []), ...args]});
+  return pw.chromium.launch({headless: !finestra, env: conAudio(), ...(process.env.CFT ? {executablePath: process.env.CFT} : {}), args: [...(finestra ? ['--ozone-platform=wayland'] : []), ...args]});
 }
+// L'uscita audio virtuale accesa da «chrome.mjs avvia» (PulseAudio con un'uscita nulla): non si sente, ma il suono scorre
+// a tempo vero. Senza un'uscita Chromium e WebKit suonano su una finta che corre centinaia di volte più veloce (16/11/2026:
+// un brano di tre minuti finiva in mezzo secondo e il giudice ha segnato un difetto che non c'era) e Firefox dà errore.
+// Gli strumenti la passano ai browser che avviano quando non c'è un'uscita vera. Non conta come uscita per chi deve
+// sentire (uscitaAudio): da lì non esce niente.
+export function audioDellaSkill({env = process.env, esiste = existsSync, leggi = f => readFileSync(f, 'utf8')} = {}) {
+  try {
+    const s = JSON.parse(leggi(resolve(env.VIBE_CHROME_DIR || resolve(homedir(), '.cache', 'vibe-next', 'chrome'), 'stato.json')));
+    const presa = s.audio?.tipo === 'virtuale' ? /^unix:(.+)$/.exec(s.audio.server || '')?.[1] : null;
+    return presa && esiste(presa) ? s.audio.server : null;
+  } catch { return null; }
+}
+export const conAudio = (env = process.env, opzioni = {}) => {
+  if (uscitaAudio({env, ...opzioni})) return env;
+  const a = audioDellaSkill({env, ...opzioni});
+  return a ? {...env, PULSE_SERVER: a} : env;
+};
 // C'è dove far uscire il suono? Su Linux: una scheda audio (/dev/snd) o un server PulseAudio o PipeWire raggiungibile.
 // In un container senza niente di questo una finestra aperta sullo schermo di chi decide è muta (Chromium e WebKit
 // suonano su un'uscita finta e non lo dicono; Firefox dà errore): chi mostra una pagina che parla deve saperlo prima

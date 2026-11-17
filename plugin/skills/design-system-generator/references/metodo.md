@@ -1,7 +1,7 @@
 # Dal progetto al sistema
 
 Applica `esecuzione.md` per delegare le attività al ruolo nativo del tuo host. La raccolta delle fonti e la
-visita/analisi visiva hanno ruoli distinti. Per i riferimenti usa il browser interattivo di `browser.md`.
+visita/analisi visiva hanno ruoli distinti. Per i riferimenti usa Chrome MCP sul Chrome della skill, secondo `browser.md`.
 Dalla prima attività tieni `STATO.md` nel progetto (`esecuzione.md`): fasi fatte, in corso e da fare, tempi e
 consumi misurati, tempo perso e perché, stima di ciò che resta. L'utente deve poter vedere a che punto è il lavoro
 senza chiederlo.

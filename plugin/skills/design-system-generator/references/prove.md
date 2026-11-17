@@ -85,12 +85,15 @@ motori sono pronti anche per il suono e il video: va lanciato dopo ogni preparaz
   simula proprio il guasto (provata: lo stesso errore), cubeb su Linux non ha un backend nullo, e un `pcm` nullo di
   ALSA non viene nemmeno provato (questo Firefox cerca solo PulseAudio). Firefox usa l'orologio di sistema solo per
   un elemento muto o senza traccia audio. La strada documentata è un server PulseAudio dell'utente con un'uscita
-  nulla e `PULSE_SERVER` per il browser (è ciò che fanno le prove di Firefox in Docker, bug 1928019): la skill non
-  lo avvia, perché sarebbe un demone da governare; dove serve lo decide il progetto.
-  Chromium senza finestra suona su un'uscita finta, WebKit anche; un video muto o senza traccia audio parte nei tre
-  motori. Quando `motori-test.mjs` dice che un motore non ha l'uscita audio, gli stati in cui il suono deve partire
-  si provano lì con un suono finto dichiarato (i tempi veri, nessun file) e si scrive fra le cose non verificate
-  «la voce vera in Firefox»; il suono vero si guarda in Chromium e in WebKit.
+  nulla e `PULSE_SERVER` per il browser (è ciò che fanno le prove di Firefox in Docker, bug 1928019). Dal 17/11/2026
+  lo accende `chrome.mjs avvia` dove manca un'uscita (`browser.md`), e `lib/comune.mjs` lo passa ai browser degli
+  strumenti: Firefox suona, e il suono scorre a tempo vero, dopo circa due secondi di avvio.
+  **Senza quell'uscita i tempi del suono in Chromium e in WebKit sono falsi:** suonano su un'uscita finta che corre
+  centinaia di volte più veloce (un brano di tre minuti finisce in un secondo). Il 16/11/2026 un giudice ha segnato
+  come bloccante «la canzone non parte», che era questo. Prima di provare gli stati del suono si accende il Chrome
+  della skill; dove non si può, gli stati in cui il suono deve partire si provano con un suono finto dichiarato (i
+  tempi veri, nessun file) e il suono vero va fra le cose non verificate. Un video muto o senza traccia audio parte nei
+  tre motori. L'uscita virtuale non si sente: «chi decide l'ha sentito» resta da fare con il proprietario.
 - In WebKit ogni foto di Playwright mette un foglio di stile nella pagina: con una CSP senza `'unsafe-inline'` la
   console dice «Refused to apply a stylesheet…», anche con `caret: 'initial'`. È lo strumento, non il sito (provato il
   31/10/2026 su una pagina con la sola CSP: una violazione per foto in WebKit, zero in Chromium e Firefox; zero senza

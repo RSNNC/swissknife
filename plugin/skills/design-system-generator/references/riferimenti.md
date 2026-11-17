@@ -62,13 +62,12 @@ decide il gesto dopo. Il percorso principale fino in fondo (fino al passo prima 
 comprare, iscriversi o lasciare dati veri). Poi le strade laterali: menu, indietro, ricominciare, cosa succede se
 sbagli, cosa c'è al passaggio del mouse, la versione da telefono.
 
-**Lo strumento principale è Chrome MCP o un browser interattivo equivalente**, secondo `browser.md`.
-Scopri i tool disponibili e osserva il sito renderizzato a ogni gesto. Il worker visivo del profilo in
-`esecuzione.md` conduce la visita; Luna/Haiku raccolgono fonti e metadati dei premi.
+**Lo strumento della visita è Chrome MCP sul Chrome della skill**, secondo `browser.md`: si osserva il sito reso
+a ogni gesto. Il worker visivo del profilo in `esecuzione.md` conduce la visita; Luna/Haiku raccolgono fonti e
+metadati dei premi.
 
-**`scripts/passo.mjs` affianca le misure e le acquisizioni**, oppure offre un browser con finestra quando non
-c'è un MCP equivalente disponibile. Resta aperto fra un comando e l'altro, così il gesto dopo si
-decide guardando la foto di quello prima. Si prende un posto
+**`scripts/passo.mjs` affianca le misure e le acquisizioni**, senza finestra e in una sessione sua: non sostituisce
+la visita. Resta aperto fra un comando e l'altro, così il gesto dopo si decide guardando la foto di quello prima. Si prende un posto
 (`prendi leggero|finestra <chi>`, che stampa il posto con il suo segno, es. `l3:9f2c1a7e`, da usare in ogni comando),
 si avvia (`avvia desktop|mobile <cartella>`, con `--ridotto`, `--scuro`, `--colori-forzati`, `--carattere=200`,
 `--zoom=200` per le varianti), poi `vai`, `clic`, `clic-testo`, `muovi` (il passaggio del mouse), `tieni`, `scorri`,
@@ -80,12 +79,13 @@ succede: si guarda fotogramma per fotogramma che cosa esce, che cosa entra, che 
 disegnato dentro un canvas (il 3D) non è nel DOM: lo dicono solo i fotogrammi.
 
 **Se il sito ferma lo strumento** (una verifica anti-bot, «Just a moment…», «Verify you are human»), applica
-`browser.md`: prova il browser interattivo normale e registra l'esito. Un blocco persistente resta una lacuna;
+`browser.md`: registra l'esito sul Chrome della skill. Un blocco persistente resta una lacuna;
 non dichiarare una visita riuscita o assenza di caratteristiche. Lo stesso vale per chi raccoglie le fonti
 come testo: una pagina bloccata o disegnata da JavaScript non è una pagina senza contenuto.
 
-**I siti in 3D** (WebGL) si guardano con il browser con la finestra e la grafica in software
-(`--enable-unsafe-swiftshader`), lentamente; al massimo due insieme sulla stessa macchina.
+**I siti in 3D** (WebGL), su una macchina senza scheda grafica, girano nel Chrome della skill con la grafica in
+software, lentamente: il movimento in scena si dichiara come non osservato o stimato. Al massimo due insieme sulla
+stessa macchina.
 
 **Le app** si percorrono quando si può; altrimenti dalle schermate ufficiali dello store
 (`itunes.apple.com/lookup?id=…` → `screenshotUrls`), dalla scheda del premio, dall'eventuale video: si ricostruisce il
@@ -101,7 +101,7 @@ procedi a turni. Chi coordina controlla schede e copertura.
 
 ### Cosa si scrive per ogni riferimento
 
-1. **Scheda**: nome, categoria, indirizzo, modo (finestra o no, computer o telefono), cosa non si è visto e perché.
+1. **Scheda**: nome, categoria, indirizzo, strumento (Chrome MCP sul Chrome della skill, con schermo, audio e grafica come li stampa `chrome.mjs stato`; le misure con `passo.mjs`), computer o telefono, cosa non si è visto e perché.
 2. **Premio**: anno, categoria e riconoscimento; motivazione ufficiale con fonte se pubblicata, altrimenti
    «motivazione individuale non disponibile». Criteri della categoria e interpretazione nostra restano distinti.
 3. **Chi lo usa e per fare cosa.**

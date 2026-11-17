@@ -11,7 +11,7 @@
 // Uso: PLAYWRIGHT=/percorso/node_modules/playwright/index.mjs node scripts/motori-test.mjs [chromium,firefox,webkit]
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {avvia, uscitaAudio} from './lib/comune.mjs';
+import {audioDellaSkill, avvia, uscitaAudio} from './lib/comune.mjs';
 
 if (!process.env.PLAYWRIGHT) { console.log('PLAYWRIGHT non indicato: prove nel browser saltate'); process.exit(0); }
 const motori = (process.argv[2] || 'chromium,firefox,webkit').split(',');
@@ -108,5 +108,7 @@ try {
     } finally { await bv.close().catch(() => {}); }
   }
   console.log(`${n} controprove dei motori passate${detti ? `; ${detti} motore senza uscita audio, detto sopra` : ''}`);
-  if (!uscitaAudio()) console.log('DA SAPERE su questa macchina non c\'è un\'uscita audio: Chromium e WebKit suonano su un\'uscita finta, e una finestra aperta sullo schermo è muta');
+  if (!uscitaAudio()) console.log(audioDellaSkill()
+    ? 'DA SAPERE su questa macchina non c\'è un\'uscita audio che si senta: i browser suonano sull\'uscita virtuale del Chrome della skill (tempi veri, ma non esce niente), e una finestra aperta sullo schermo è muta'
+    : 'DA SAPERE su questa macchina non c\'è un\'uscita audio: Chromium e WebKit suonano su un\'uscita finta che corre centinaia di volte più veloce (i tempi del suono sono falsi), Firefox dà errore, e una finestra aperta sullo schermo è muta. Accendi il Chrome della skill (node scripts/chrome.mjs avvia): i browser degli strumenti useranno la sua uscita virtuale');
 } finally { server.close(); }

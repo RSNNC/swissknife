@@ -1,72 +1,118 @@
-# Visitare i siti con un browser interattivo
+# Visitare i siti con il Chrome della skill
 
-Per i siti di riferimento usa prima **Chrome MCP, Chrome DevTools MCP, Claude in Chrome o un equivalente
-interattivo** disponibile nell'host. Deve poter mostrare la pagina renderizzata, eseguire i gesti e produrre
-screenshot. Scopri i nomi reali dei tool: non presumere che un particolare server MCP sia installato.
-Una richiesta HTTP, un estrattore di testo, lo snippet di ricerca o il solo DOM non sono una visita visiva.
+Le visite ai riferimenti si fanno con **Chrome MCP sul Chrome della skill**. Il Chrome della skill è un Google Chrome
+normale, con un profilo suo, acceso da `scripts/chrome.mjs`, con uno schermo e un'uscita audio virtuali dove mancano.
+Chrome MCP è Chrome DevTools MCP, che il plugin registra per Claude Code e per Codex (server `chrome`).
 
-## Procedura
+Perché proprio così (17/11/2026, provato sui siti):
+- Playwright senza finestra si presenta come «HeadlessChrome» e con l'automazione dichiarata (`navigator.webdriver`);
+  una pagina pubblica di prova lo segnala in cinque punti.
+- Anche il Chrome avviato da Chrome MCP dichiara l'automazione.
+- Il Chrome della skill, acceso normalmente e solo collegato, si presenta come un Chrome qualunque: resta segnata solo
+  la grafica in software, dove la macchina non ha una scheda grafica.
+- Senza uscita audio un brano di tre minuti finisce in un secondo.
 
-1. Apri il sito pubblico con il browser interattivo e attendi il rendering. Registra URL iniziale e finale,
-   strumento, viewport/dispositivo, data e stato di accesso. Guarda una schermata a dimensione utile.
-2. Procedi un gesto alla volta: osserva il risultato e scegli il successivo. Percorri navigazione, contenuti,
-   stati, errori raggiungibili senza inviare dati reali, hover/focus, scroll e varianti pertinenti. Salva le prove
-   e l'inventario richiesti da `riferimenti.md` e `movimento.md`, non solo la home.
-3. Se una lettura testuale o un browser headless restituisce una pagina vuota, un errore o una verifica anti-bot,
-   riprova nel browser interattivo normale prima di dichiarare il sito non visitabile. Non dedurre assenza di
-   contenuti, animazioni o caratteristiche da quel fallimento. Non assumere che tutti o la maggior parte dei
-   siti abbiano lo stesso blocco: annota il comportamento effettivamente osservato.
-4. Chrome MCP resta uno strumento di automazione: non garantisce che il sito lo accetti. Se resta una richiesta
-   di login, CAPTCHA o accesso negato, registra schermata e limite; l'eventuale passaggio manuale si lascia
-   all'utente secondo le possibilità dell'host. Non dichiarare una visita riuscita né introdurre aggiramenti
-   dei controlli di accesso. Puoi studiare materiale ufficiale pubblico alternativo, indicandolo come fonte
-   indiretta, non come visita del sito.
-5. Se nessun browser interattivo MCP/nativo è disponibile, dichiaralo. Un browser con finestra equivalente,
-   anche `passo.mjs` in modalità `finestra`, può documentare una visita reale quando renderizza e permette di
-   osservare i gesti. Se mancano queste capacità, la parte visiva resta non verificata.
+Una richiesta HTTP, un estrattore di testo, lo snippet di ricerca o il solo DOM non sono una visita visiva. Non lo è
+più nemmeno Playwright senza finestra: resta per le misure (sotto).
+
+## Prima delle visite: chi coordina
+
+1. `node <skill>/scripts/chrome.mjs stato`. Dice che cosa c'è e che cosa manca: `MANCA` blocca le visite, `manca` no
+   (va detto come limite). Se manca qualcosa, dillo al proprietario e, con il suo sì, lancia
+   `node <skill>/scripts/chrome.mjs prepara`.
+   - Su Linux con apt installa Google Chrome dal pacchetto ufficiale (che aggiunge il repository di Google per gli
+     aggiornamenti), Xvfb, PulseAudio e ffmpeg, con sudo senza password.
+   - Se sudo chiede la password, stampa i comandi: li lancia il proprietario (in Claude Code con `!` davanti).
+   - Chrome MCP lo installa nella cartella della skill, senza sudo; senza, si scarica con npx al primo uso.
+2. `node <skill>/scripts/chrome.mjs avvia`. Su Linux lo schermo di partenza è virtuale, così le finestre dei worker
+   non si aprono sullo schermo del proprietario; `--schermo=mio` le mette su quello della sessione, se il proprietario
+   vuole guardare. Se il Chrome della skill è già acceso non ne apre un secondo. Un riavvio della macchina o del
+   container lo spegne: si rifà `avvia`. `ferma` spegne ciò che `avvia` ha acceso.
+3. Controlla che la sessione abbia gli strumenti di Chrome MCP: in Claude Code `mcp__plugin_vibe-next_chrome__*`
+   (server `plugin:vibe-next:chrome`), in Codex quelli del server `chrome`. Se mancano, il server non si è collegato:
+   Claude lo tiene per guasto circa un quarto d'ora; in una sessione interattiva si riconnette da `/mcp`, altrimenti
+   serve una sessione nuova. Non si ripiega su Playwright: si dice al proprietario.
+4. Scrivi in `STATO.md` versione di Chrome, schermo, audio e grafica come li stampa `stato`. Con la grafica in software
+   le scene 3D si muovono a pochi fotogrammi al secondo: è un limite della visita, come un sito bloccato.
+
+Chrome MCP non manda statistiche d'uso né indirizzi al servizio CrUX di Google. Scrive file (foto, video, tracce)
+solo nella cartella del progetto e in quella temporanea. La porta di controllo di Chrome ascolta solo su 127.0.0.1;
+un container che condivide la rete con il computer la rende raggiungibile anche dai programmi di quel computer.
+
+## Procedura del worker
+
+1. Apri ogni pagina con `new_page` e `isolatedContext` uguale al tuo nome: una finestra tua, con cookie e memoria tuoi.
+   Usa sempre il `pageId` che ricevi. `list_pages` mostra anche le pagine degli altri worker e delle altre sessioni:
+   non selezionarle, non chiuderle, non fotografarle. Alla fine chiudi le tue con `close_page`.
+2. Attendi il rendering e registra URL iniziale e finale, strumento, misura o dispositivo, data e stato di accesso.
+   Guarda una schermata a dimensione utile: `take_screenshot` con `filePath` nella cartella del progetto (Chrome MCP
+   rifiuta le altre), `fullPage` per la pagina intera.
+3. Procedi un gesto alla volta: osserva il risultato e scegli il successivo. I comandi in vista e i loro `uid` vengono
+   da `take_snapshot`; i gesti sono `click`, `hover`, `fill`, `type_text`, `press_key`, `drag`. Si scorre con
+   `press_key` (PageDown) o con `evaluate_script` (`window.scrollBy`). Telefono e tablet con `emulate` e `viewport`
+   (per esempio `390x844x3,mobile,touch`); tema scuro, colori forzati e movimento ridotto con `emulate`
+   (`colorScheme`, `forcedColors`, `prefersReducedMotion`). Ogni chiamata a `emulate` sostituisce tutte le emulazioni
+   precedenti: passa insieme quelle che vuoi tenere.
+   Percorri navigazione, contenuti, stati, errori raggiungibili senza inviare dati reali, passaggio del mouse, focus,
+   scorrimento e varianti pertinenti. Salva le prove e l'inventario richiesti da `riferimenti.md` e `movimento.md`, non
+   solo la home.
+4. **Movimento.** `screencast_start` prima del gesto e `screencast_stop` dopo danno un mp4 della coreografia; i
+   fotogrammi si estraggono con `ffmpeg -i <video>.mp4 -vf fps=12 <cartella>/f-%03d.png` e si guardano uno per uno.
+   Proprietà, keyframe e tempi dal runtime con `evaluate_script` (per esempio `document.getAnimations()` con
+   `effect.getKeyframes()` e `effect.getTiming()`); tracce con `performance_start_trace`.
+5. **Suono.** Il Chrome della skill suona sull'uscita audio virtuale a tempo vero, dopo circa due secondi di avvio.
+   Mentre la pagina suona, `node <skill>/scripts/chrome.mjs suono <cartella>/<nome>.wav --secondi=N` registra e dice il
+   livello: «SILENZIO» vuol dire che in quei secondi non suonava niente. L'uscita virtuale non si sente: ciò che si
+   giudica a orecchio resta da far ascoltare al proprietario.
+6. Se la pagina resta vuota, dà un errore o una verifica anti-bot, non dedurre assenza di contenuti, animazioni o
+   caratteristiche, e non assumere che altri siti abbiano lo stesso blocco: annota il comportamento osservato. Chrome
+   MCP resta uno strumento di automazione e non garantisce che il sito lo accetti. Se restano login, CAPTCHA o accesso
+   negato, registra schermata e limite. L'eventuale passaggio manuale si lascia all'utente secondo le possibilità
+   dell'host. Non dichiarare una visita riuscita né introdurre aggiramenti dei controlli di accesso. Puoi studiare
+   materiale ufficiale pubblico alternativo, indicandolo come fonte indiretta, non come visita del sito.
+7. Se nella tua sessione non ci sono gli strumenti di Chrome MCP, o il Chrome della skill non risponde («Could not
+   connect to Chrome»), fermati e dillo a chi coordina: non ripiegare su Playwright o su `passo.mjs`.
 
 Non aprire profili privati, recuperare credenziali o riutilizzare sessioni non autorizzate per superare un blocco.
 Non inviare moduli, acquistare o creare account durante una semplice analisi dei riferimenti.
 
 ## Misure, sequenze e sessioni
 
-Gli script Playwright restano utili per misure e verifiche ripetibili, soprattutto sul prodotto locale. Non
-devono sostituire la visita del riferimento con un'acquisizione che non ha mostrato il contenuto reale.
-`passo.mjs` salva foto, misure e fotogrammi; il browser MCP può usare screenshot, registrazione, tracing o
-ispezione del runtime quando effettivamente disponibili. Non attribuire al tool capacità che non espone.
+Gli script Playwright restano utili per misure e verifiche ripetibili, soprattutto sul prodotto locale. Su un
+riferimento sono una sessione diversa dalla visita, senza finestra: si dichiara, si verifica che mostri gli stessi
+contenuti e stati, e non sostituisce la visita. Quando il Chrome della skill ha acceso l'uscita audio virtuale, anche
+i browser degli script suonano a tempo vero (`lib/comune.mjs`).
 
-Per il motion conserva sequenze durante il gesto e, quando accessibili, proprietà, keyframe e timing dal
-runtime. Due sole immagini prima/dopo non documentano la coreografia. Se lo strumento non acquisisce una
-sequenza o i parametri, dichiara il limite e integra con uno strumento disponibile: non stimare un easing
-esatto né dichiarare registrato un movimento solo perché hai letto il DOM. Per canvas/WebGL/video conserva
-fotogrammi o registrazione e separa stime visive da misure. Software rendering e registrazione possono
-alterare fluidità e tempi; non attribuire quell'overhead al sito senza verificarlo.
+Per il motion conserva sequenze durante il gesto e, quando accessibili, proprietà, keyframe e timing dal runtime.
+Due sole immagini prima/dopo non documentano la coreografia. Se lo strumento non acquisisce una sequenza o i
+parametri, dichiara il limite e integra con uno strumento disponibile: non stimare un easing esatto né dichiarare
+registrato un movimento solo perché hai letto il DOM. Per canvas/WebGL/video conserva fotogrammi o registrazione e
+separa stime visive da misure. Software rendering e registrazione possono alterare fluidità e tempi; non attribuire
+quell'overhead al sito senza verificarlo.
 
-Ogni worker possiede una sessione browser isolata. Se il server condivide la selezione della pagina o il
-profilo, serializza le visite e passa esplicitamente il controllo; worker paralleli non devono navigare,
-chiudere o fotografare la pagina di un altro. Non chiudere le schede personali dell'utente.
+## Le risorse della macchina e i posti di `passo.mjs`
 
-## I posti di `passo.mjs` e le risorse della macchina
+Ogni browser costa fino a ~250 processi/thread e ~700 MB; ogni finestra di un worker nel Chrome della skill costa
+quanto un browser leggero. In un container con un limite dei processi, superarlo fa cadere anche l'host con tutti i
+worker (8/11/2026: otto visite in parallelo, più script con browser propri, hanno portato il container a 2048 processi
+su 2048 e Claude Code è caduto con «Aborted (core dumped)»). I siti 3D resi in software usano più processori di una
+pagina normale (16/11/2026: cinque visite insieme hanno portato il carico a 45 su 12 processori). Quindi:
 
-Ogni browser costa fino a ~250 processi/thread e ~700 MB. In un container con un limite dei processi, superarlo
-fa cadere anche l'host con tutti i worker (8/11/2026: otto visite in parallelo, più script con browser propri, hanno
-portato il container a 2048 processi su 2048 e Claude Code è caduto con «Aborted (core dumped)»). Quindi:
-
-- **Un browser per worker, quello del posto.** `prendi` decide se la macchina regge un altro browser e, se no,
-  aspetta dicendo perché; il numero dei posti non è una capacità. Mentre hai un posto non lanciare altri browser
-  (script Playwright con `launch`, un secondo posto, `misura-*.mjs`): movimento ridotto, tema scuro, colori forzati,
-  testo e zoom si chiedono ad `avvia` (`--ridotto`, `--scuro`, `--colori-forzati`, `--carattere=200`, `--zoom=200`,
-  con la definizione di `prove.md`); le letture nella pagina si fanno con `valuta "<espressione>"`.
-- **Il posto è tuo solo con il suo segno.** Usa in ogni comando il posto come lo stampa `prendi` (`l3:9f2c1a7e`), mai
-  un posto scritto a mano o rimasto in uno script da un turno precedente: un comando con il segno sbagliato viene
-  rifiutato e ti dice di chi è il posto. Alla fine `libera`, sempre. Rifare `avvia` sulla stessa cartella continua la
-  numerazione delle foto: per ricominciare non si cancella niente.
+- **Quanti worker visitano insieme** lo decide la macchina, non il numero dei riferimenti: prima di lanciarli guarda
+  `node <skill>/scripts/passo.mjs stato` e lancia al più i posti che dice, meno se i riferimenti sono in 3D.
+- **Un browser per worker.** Chi visita con Chrome MCP non lancia altri browser durante la visita (script Playwright con
+  `launch`, `misura-*.mjs`, un posto di `passo.mjs`): le misure si fanno prima o dopo.
+- **Il posto di `passo.mjs` è tuo solo con il suo segno.** Usa in ogni comando il posto come lo stampa `prendi`
+  (`l3:9f2c1a7e`), mai un posto scritto a mano o rimasto in uno script da un turno precedente: un comando con il segno
+  sbagliato viene rifiutato e ti dice di chi è il posto. Mentre hai un posto, movimento ridotto, tema scuro, colori
+  forzati, testo e zoom si chiedono ad `avvia` (`--ridotto`, `--scuro`, `--colori-forzati`, `--carattere=200`,
+  `--zoom=200`, con la definizione di `prove.md`); le letture nella pagina si fanno con `valuta "<espressione>"`. Alla
+  fine `libera`, sempre. Rifare `avvia` sulla stessa cartella continua la numerazione delle foto: per ricominciare non
+  si cancella niente.
 - **Gli avvisi dell'uscita sono limiti della prova.** `⚠ LENTO` (WebGL in software sotto i 10 fotogrammi al secondo:
   le scene si muovono appena; servono una GPU o la macchina dell'utente, come per un sito bloccato), `⚠ OROLOGIO`
   (tempi del video o della pagina non attendibili), `⚠ MACCHINA SOVRACCARICA` (durate e ritardi sono anche della
   macchina), `⚠ PROCESSI`/`⚠ MEMORIA` (non aprire altro; libera ciò che hai finito). Riportali nella scheda.
-- **Verifica anti-bot su un posto leggero**: prima di dichiarare il blocco prova un posto `finestra` (con la finestra),
-  senza aggirare la verifica.
 - **Dopo un crash** (o per vedere chi tiene che cosa): `node passo.mjs stato`, poi `node passo.mjs pulisci` libera i
   posti abbandonati. Ogni posto si chiude da solo quando finisce la sessione che lo ha preso o resta fermo 25 minuti.
 

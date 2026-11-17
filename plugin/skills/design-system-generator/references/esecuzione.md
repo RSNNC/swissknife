@@ -41,8 +41,9 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
   Chi giudica non è mai chi ha reso o costruito ciò che giudica. L'aspetto e il movimento, anche della pagina intera
   nella direzione scelta e delle sue correzioni, li decide rendendoli il ruolo di direzione; il ruolo di costruzione
   completa stati, errori, larghezze e prove senza ridisegnare (`direzione.md` §6).
-  I tool MCP disponibili sono ereditati, con i limiti dell'host. Per visite interattive usa agenti in primo
-  piano quando l'host limita i tool MCP in background.
+  I worker ereditano gli strumenti MCP della sessione: provato il 17/11/2026 con Chrome MCP, i ruoli visivi di Claude
+  Code (anche in background) e di Codex li usano. Il plugin registra Chrome MCP come server `chrome` e in Codex ne
+  approva gli strumenti; il Chrome a cui si collega lo accende chi coordina (`browser.md`).
 - Un ruolo/modello o un browser mancante si dichiara come impedimento per la relativa attività. Non delegare
   in silenzio al modello principale, a un'altra famiglia o a un altro provider. Le attività indipendenti
   possono continuare. Gli strumenti e le autorizzazioni dell'host restano validi.
@@ -78,7 +79,8 @@ non un pomeriggio.
 - **Mostra il lavoro soltanto chi coordina.** Gli strumenti di questa skill partono senza finestra. Un worker non
   apre finestre sullo schermo dell'utente con `mostra.mjs`, con `cancello.mjs --apri` o con un browser lanciato da
   sé; dove la sessione vede lo schermo vero dell'utente l'incarico dice come evitarlo (su Linux: i comandi con un
-  browser senza `DISPLAY` e `WAYLAND_DISPLAY`). Le visite con il browser interattivo dell'host seguono `browser.md`.
+  browser senza `DISPLAY` e `WAYLAND_DISPLAY`). Le visite con Chrome MCP seguono `browser.md`: il Chrome della skill
+  parte sullo schermo virtuale, a meno che il proprietario non chieda di vederlo.
 
 Sono file espliciti dell'incarico, non una memoria o un passaggio automatico globale.
 

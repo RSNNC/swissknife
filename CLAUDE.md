@@ -43,7 +43,12 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   Agnostico rispetto a marchi, stili e soluzioni di altri progetti: nessuna estetica ereditata, neppure
   come opzione ([dettaglio](docs/DESIGN-SYSTEM-AGNOSTICO.md)). Ogni sito di riferimento si analizza da
   solo (21 dimensioni, peculiarità, motion in dettaglio); il catalogo copre tutti i dispositivi previsti.
-  Le visite usano prima Chrome MCP o un browser interattivo equivalente; `passo.mjs` dà posti con
+  **Le visite si fanno con Chrome MCP sul Chrome della skill** (decisione del 16/11/2026: «la skill deve prevedere
+  l'installazione di chrome-mcp», altrimenti l'analisi dei siti è fallace). `chrome.mjs` installa ciò che manca e
+  accende un Google Chrome normale, con profilo suo, schermo e uscita audio virtuali dove mancano; il plugin registra
+  Chrome DevTools MCP (`plugin/.mcp.json`, lo stesso file per Claude Code e Codex), che parte solo al primo uso.
+  Playwright senza finestra non vale come visita: si presenta come automazione e senza uscita audio i suoni finiscono
+  subito. `passo.mjs` resta per le misure e dà posti con
   segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione
   proprietaria finisce. Le regole per worker in parallelo sono in `references/browser.md` ed
   `esecuzione.md`; il coordinatore ha `sorveglia.mjs`, `modello-effettivo.mjs`, `capacita.mjs` e `coda.mjs`.
@@ -101,7 +106,7 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
 - **Git**: solo su richiesta, con `python3 tools/git-status.py [--fetch]`.
 
 Esclusi per decisione dell'utente (13/10/2026): telemetria ed esportazioni verso GitHub (non
-reintrodurre raccolta di eventi), memoria o passaggi di consegne automatici, auto-pull dei repository
+reintrodurre raccolta di eventi; anche Chrome MCP parte con statistiche d'uso e CrUX spenti), memoria o passaggi di consegne automatici, auto-pull dei repository
 dei progetti. I componenti rimossi o archiviati (rilevatori, model-router, planner/executor, stale-edit,
 vecchio done-gate) stanno in `docs/archive/components-2026-10-13/`, fuori dal plugin.
 

@@ -44,8 +44,9 @@ shader, curve fisiche o stato interno di una libreria quando hai soltanto un vid
 
 ## Raccogliere le evidenze
 
-La visita parte da Chrome MCP o un equivalente interattivo, secondo `browser.md`, con il ruolo visivo del
-profilo in `esecuzione.md`. Usa sequenze, registrazioni e ispezione del runtime realmente offerte dal tool.
+La visita si fa con Chrome MCP sul Chrome della skill, secondo `browser.md`, con il ruolo visivo del
+profilo in `esecuzione.md`: video del gesto (`screencast_start`/`screencast_stop`) e fotogrammi estratti con ffmpeg,
+proprietà e keyframe dal runtime (`evaluate_script`), tracce (`performance_start_trace`).
 Gli strumenti seguenti integrano le acquisizioni; se non operano sulla stessa sessione, registra la nuova
 sessione e verifica che mostri gli stessi contenuti e stati. Un blocco dell'automazione non misura il sito.
 

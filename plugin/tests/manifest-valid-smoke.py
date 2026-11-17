@@ -15,7 +15,8 @@ Checks, all hard requirements:
   - plugin/hooks/hooks.json parses; every hook entry has type=command
     and a command path that exists and is executable once
     ${CLAUDE_PLUGIN_ROOT} is resolved to the plugin root;
-  - every agents/*.md has frontmatter with name and description.
+  - every agents/*.md has frontmatter with name and description;
+  - .mcp.json declares the design skill's Chrome MCP server for both hosts.
 """
 import json
 import os
@@ -63,6 +64,27 @@ try:
                       ok_type and ok_exec, cmd)
 except Exception as e:
     check("hooks.json parses", False, str(e))
+
+# 2b. .mcp.json: the Chrome MCP server for the design skill. The same entry must work in Claude Code (which substitutes
+# ${CLAUDE_PLUGIN_ROOT}) and in Codex (which does not, and starts the server from the plugin root through "cwd"):
+# verified live on 2026-11-17. Codex reads the approval mode from here too.
+mcp_path = os.path.join(PLUGIN_ROOT, ".mcp.json")
+try:
+    mcp = json.load(open(mcp_path))
+    check(".mcp.json parses", True)
+    servers = mcp.get("mcpServers") or {}
+    check(".mcp.json declares only the chrome server", set(servers) == {"chrome"}, str(sorted(servers)))
+    chrome = servers.get("chrome") or {}
+    script = "skills/design-system-generator/scripts/chrome.mjs"
+    line = " ".join(chrome.get("args") or [])
+    check("chrome server runs the skill's chrome.mjs mcp", chrome.get("command") == "sh" and script in line and line.rstrip().endswith(" mcp"), line)
+    check("chrome server finds the script with or without ${CLAUDE_PLUGIN_ROOT}", "${CLAUDE_PLUGIN_ROOT}" in line and "R=." in line and chrome.get("cwd") == ".")
+    check("chrome.mjs exists", os.path.isfile(os.path.join(PLUGIN_ROOT, script)))
+    check("Codex approves the chrome tools without prompting", chrome.get("default_tools_approval_mode") == "approve")
+    check("Codex forwards the skill's Chrome variables",
+          {"VIBE_CHROME_DIR", "VIBE_CHROME_PORTA"} <= set(chrome.get("env_vars") or []))
+except Exception as e:
+    check(".mcp.json parses", False, str(e))
 
 # 3. agent frontmatter
 agents_dir = os.path.join(PLUGIN_ROOT, "agents")
