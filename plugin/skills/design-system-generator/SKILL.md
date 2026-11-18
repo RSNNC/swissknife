@@ -122,6 +122,7 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `misura-movimento.mjs`, `lib/movimento.mjs` | Misure CSS, WAAPI, GSAP e mutazioni osservabili; arrivo, scroll e hover sono ricognizione, non visita completa |
 | `confronta-riferimenti.mjs` | Intersezione esatta, varianti e peculiarità con denominatori e provenienza, senza cancellare i dettagli; `--controlla` per chi compila le osservazioni |
 | `controlla-direzione.mjs` | Metodo della direzione: ambizione positiva, esclusioni motivate, ripieghi, concorrenti, regole, copertura del confronto; non giudica la qualità visiva |
+| `build.mjs` | Riuso locale di una build deterministica quando contratto, input e output sono verificabili. Configurazione ed esempi in `references/lavoro-incrementale.md` |
 | `controlla-piano.mjs` | Controllo su richiesta di requisiti scoperti, casi duplicati e risultati superati; non genera matrici né esegue prove (`references/lavoro-incrementale.md`) |
 | `misura-vincitori.mjs`, `fogli-foto.mjs`, `strisce-copie.mjs` | Misure e foto comparabili; non sostituiscono l'analisi del percorso né quella del motion design |
 | `storico.mjs` | Tendenze per edizione; descrittive, non prescrizioni per i progetti |
@@ -132,7 +133,7 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `pulsanti-finti-qa.mjs`, `tendine-qa.mjs`, `link-spenti-qa.mjs` | Coerenza con i comandi effettivi del progetto e riconoscibilità |
 | `alfabeti-qa.mjs`, `controlla-lingue.mjs` | Copertura dei caratteri e integrità delle traduzioni |
 | `controlla-sorgenti.mjs` | Fonte unica dei valori e vincoli dichiarati dal progetto |
-| `foto.mjs`, `mostra.mjs` | Foto e finestre reali per la revisione |
+| `foto.mjs`, `mostra.mjs` | Foto e finestre reali per la revisione. Con `foto.mjs --matrice` si provano le lingue, le scritture e le larghezze configurate nel progetto (vedi `references/prove.md`) |
 | `sequenza.mjs` | I primi secondi di una pagina o un gesto: foglio di fotogrammi per chi giudica, video per chi decide; i tempi sono quelli della macchina. Con `--lento` la stessa sequenza a processore rallentato; con `--fluidita` i fotogrammi disegnati al secondo, il tempo a scatti e che cosa lo causa |
 | `affianca.mjs` | Due foto affiancate alla stessa larghezza, in due fogli con le posizioni scambiate, per il giudizio a coppie |
 | `confronta-scelta.mjs` | La stessa schermata nella direzione scelta dal proprietario e nella pagina di adesso: che cosa si è spostato, è cambiato, manca o è in più, e i pixel diversi; ogni differenza voluta si dichiara dicendo quale è e perché |

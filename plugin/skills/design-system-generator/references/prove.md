@@ -374,6 +374,50 @@ sulla copia di prima, verde dopo.
 
 ## 6. Le foto, la revisione visiva e la finestra vera
 
+`foto.mjs chromium [filtro] [misure|dispositivi]` conserva percorsi e nomi storici e lo stesso contesto fra
+le pagine di una misura. Per acquisire più lingue e larghezze senza helper di progetto duplicati usa
+`foto.mjs chromium [filtro] --matrice`, con una matrice esplicita in `metodo.config.mjs`:
+
+```js
+foto: {
+  misure: ['326x326', '390x844', '1440x900'], // oppure 'dispositivi'; nessuna misura implicita
+  varianti: [
+    {id: 'it', lingua: 'it-IT'},
+    {id: 'ar', lingua: 'ar', direzione: 'rtl', url: pg => `/ar${pg.url}`},
+    {id: 'en', lingua: 'en-GB', dopo: async (p, pg) => {
+      await p.getByRole('button', {name: 'English', exact: true}).click();
+      await p.locator('html[lang="en"]').waitFor();
+    }},
+  ],
+}
+```
+
+`url(pg)` restituisce la route di quella pagina nella variante; può scegliere route diverse per nome pagina.
+Senza `url` si apre la route normale. `dopo(p, pg)` cambia lingua con un gesto reale e ne attende l'effetto;
+poi si esegue il normale `pg.dopo` per aprire lo stato. La sola impostazione del locale del browser non
+dimostra che il sito abbia cambiato lingua: la matrice confronta `html[lang]` con `Intl.Locale`: stessa
+lingua, script richiesto esplicitamente dimostrato e nessuna regione esplicita discordante. Un marcatore
+generico `it` è accettato per `it-IT`; `en-US` non vale per `en-GB` e `zh` o `zh-Hans` non valgono per `zh-Hant`.
+Controlla anche, se dichiarata, la direzione resa. Per applicazioni senza quel marcatore o varianti che richiedono
+un controllo più preciso, `verifica: async (p, pg) => { ... }` sostituisce il controllo della lingua:
+deve lanciare un errore o restituire `false` se testo, locale o stato sono sbagliati. La direzione dichiarata
+resta controllata. Non viene forzato `dir` per far passare una variante RTL.
+
+Ogni caso della matrice usa un contesto isolato; la preparazione necessaria va nella variante o nella pagina.
+Nomi di pagine che collidono dopo normalizzazione, id di variante duplicati e misure duplicate sono errori.
+Ogni corsa scrive una cartella nuova sotto `foto/<motore>/corsa-*`, con sottocartelle per variante e un
+`risultati.json` aggiornato dopo ogni caso: pagina, variante, locale, viewport, lingua/direzione osservate,
+URL finale, foto relative ed errori. I nomi delle foto includono misura e numero di schermata. Un errore di
+route, gesto, lingua o acquisizione fallisce quel caso e il comando restituisce codice 1, continuando gli
+altri casi; `pg.dopo` che restituisce `false` registra una non applicabilità esplicita. Si scorre l'altezza
+iniziale e, se i contenuti caricati allo scorrimento la cambiano, si ripassa sull'altezza aggiornata. Una
+pagina che cambia ancora è incompleta e fallisce, senza presentare una copertura parziale come completa.
+Una pagina finita viene acquisita per tutta l'altezza, senza un tetto implicito al numero di schermate;
+si scatta schermata per schermata e si verifica che l'altezza non sia cambiata anche alla fine.
+L'eventuale terzo argomento di misure prevale sulla configurazione: è un filtro di sviluppo dichiarato,
+non una prova della matrice intera. `foto-test.mjs` verifica il comando con Chromium, RTL, route, gesti,
+narrow, errori e compatibilità; le immagini prodotte richiedono comunque revisione visiva.
+
 Una matrice senza fallimenti non dimostra che il risultato funzioni a vista: non vede composizione, gerarchia, menu
 stretti che non traboccano o il contrasto del testo davvero reso. La revisione visiva è quindi una fase obbligatoria,
 con copertura dichiarata: ogni stato richiesto almeno una volta nei motori su cui il prodotto gira, prima i

@@ -34,14 +34,13 @@ worker stuck with no signal to the coordinator. Do not delete files or folders:
 write to a new folder instead; if a deletion is unavoidable, use a literal path
 or `"${VAR:?}"`. Do not run `kill`, `pkill`, `sudo` or other commands that ask
 for confirmation, and never use `pgrep -f`/`pkill -f` with a pattern that also
-appears in your own command line. Do not start background jobs (`nohup`, `&`,
-background shell options) or end your turn waiting for a monitor or a
-notification: it may never wake you. Run long jobs in the foreground under
-`timeout`, split into resumable chunks shorter than 9 minutes. Never read or
-edit a file that a command from the same batch of tool calls is still
-writing: wait for that command's result first. Write each test or measurement
-run into a new folder named after the run instead of cleaning old output, and
-wait for a command's exit code or a done file, never for `pgrep`.
+appears in your own command line. Start commands in the foreground. If the
+host detaches a running command, keep its task ID. In Claude Code collect its
+completion notification. In Codex wait on the original session. Do not relaunch it or loop through sleep, tail
+or status checks. If another agent must take over, give it the ID and result
+path. Read outputs after completion and check the terminal status, including
+failures. Write each test or measurement run into a new folder named after
+the run instead of cleaning old output.
 
 Keep `progresso.md` in your assigned area up to date after each finished unit
 (done, in progress, next step, last command, open problems). When reviewing

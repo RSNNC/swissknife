@@ -82,6 +82,90 @@ Un controllo che cambia DOM, stili, dati o stato deve avere un ambiente isolato 
 prima del controllo successivo. Controprove e gesti che mutano lo stato non contaminano le altre verifiche.
 Gli script esistenti restano eseguibili separatamente: il piano non presume che condividano già una fixture.
 
+## Build condivisa fra incarichi
+
+Prima di una build controlla se il progetto ha già una cache nativa: per esempio Nx o Turborepo. Preferiscila
+quando una prova reale dimostra che il task dichiara tutti gli input (anche dipendenze, runtime e ambiente),
+conserva/ripristina tutti gli output e invalida dopo una modifica fatta da un altro worker. La sola presenza
+di una cache, un messaggio «hit» o l'identità del commit non bastano. Riferimenti del contratto:
+[input Nx](https://nx.dev/docs/kb/configure-inputs), [output Nx](https://nx.dev/docs/kb/configure-outputs),
+[cache Turborepo](https://turborepo.dev/docs/crafting-your-repository/caching).
+Non sovrapporre una seconda cache a una nativa già verificata. Per un server di sviluppo mantieni l'istanza
+condivisa e usa la ricompilazione nativa; una richiesta di foto non comporta una build di produzione.
+
+Quando manca un riuso nativo verificato, `scripts/build.mjs` evita di rieseguire il comando solo con un
+contratto esplicito del progetto. Chi coordina lo prepara una volta; **tutti i worker usano lo stesso file,
+radice, output e cartella di stato**, anche quando il proprio incarico ha modificato solo un file. Nessuno
+decide dal proprio diff o da «non ho cambiato nulla»: la ricevuta considera i file correnti di tutti.
+Prima di usarlo verifica un'esecuzione reale invariata, una modifica sorgente e un output guastato, con gli
+artefatti effettivi del progetto. La ricevuta non prova la qualità o la completezza delle verifiche sulla UI.
+
+Esempio di `build.config.json` nella radice del progetto (argv, senza shell):
+
+```json
+{
+  "versione": 1,
+  "radice": ".",
+  "comando": ["npm", "run", "build"],
+  "output": ["dist"],
+  "stato": ".vibe-build",
+  "dipendenzeEsterne": [],
+  "inputCompleti": false,
+  "outputCompleti": false,
+  "ambienteCompleto": false
+}
+```
+
+```bash
+node <skill>/scripts/build.mjs /percorso/progetto/build.config.json
+node <skill>/scripts/build-test.mjs
+```
+
+I tre flag partono falsi: il comando gira normalmente, senza saltare la build. Portali a `true` soltanto
+dopo aver verificato il contratto concreto. `inputCompleti` significa che ogni input è nella radice o in
+`dipendenzeEsterne`, compresi i tool invocati indirettamente, le loro dipendenze e i dati locali. Lo script
+non deduce il grafo di `npm run`. Non esclude automaticamente `.git`, `node_modules`, lockfile, configurazioni,
+file nascosti o file non tracciati. Segue e fotografa i target reali dei link di input, anche esterni;
+link circolari, rotti, collegati a stato/output o file speciali impediscono il riuso. Le dipendenze esterne
+sono percorsi di file o directory, relativi alla radice o assoluti; anche il contratto e l'eseguibile risolto
+sono sempre input. Non elencare solo i file modificati dal proprio incarico.
+
+`outputCompleti` dichiara directory/file che contengono **tutti e soli** gli artefatti generati: non possono
+contenere sorgenti, contratto o stato. Il comando non deve leggere i vecchi output o la cartella di stato
+per determinare il nuovo risultato. Directory vuote sono ammesse; output assenti, link di output, file
+alterati o mancanti invalidano la ricevuta. Non vengono ripristinati: si esegue nuovamente la build.
+Non dichiarare come output un'intera cartella che contiene input per rendere più veloce l'impronta.
+
+`ambienteCompleto` richiede una build deterministica rispetto agli input dichiarati e all'ambiente effettivo.
+Tutte le variabili ereditate vengono incluse nell'hash, senza salvarne nomi o valori nella ricevuta; anche
+comando, radice, piattaforma, architettura, Node e implementazione del wrapper partecipano all'identità.
+Questo non scopre una risposta di rete, un database, l'ora, casualità, un servizio, tool globali indiretti,
+file di sistema, metadati come la data dei file o cache lette dal compilatore. Se incidono e non sono rappresentabili con file immutabili
+fotografati, lascia un flag falso ed esegui sempre; non inventare una chiave stabile. Una cache del compilatore
+scritta sotto la radice ma fuori dagli output rende conservativamente non riutilizzabile quella corsa.
+
+Il wrapper calcola impronte SHA-256 di contenuto, percorsi, tipi e permessi prima e dopo il comando, e
+osserva le directory di input durante l'esecuzione. Una modifica, anche ripristinata nel frattempo, una
+nuova directory o un errore dell'osservatore impediscono di registrare una ricevuta valida. Usa questo
+riuso soltanto su filesystem locali con notifiche affidabili, verificati nel progetto: mount remoti,
+notifiche non affidabili o mutazioni esterne non osservabili richiedono i flag falsi. Ogni verifica ha
+un istante: dopo un riuso e prima di acquisire prove il coordinatore deve mantenere stabile la build e
+fermare le scritture dei worker, come per qualsiasi build. Il lock serializza i comandi che usano lo
+stesso stato; non blocca gli editor e non rende il filesystem transazionale.
+
+La ricevuta precedente è invalidata **prima** di lanciare il comando. Un fallimento restituisce il suo
+codice. Chi arriva durante una build attende sullo stesso lock fino al rilascio e ricontrolla la ricevuta.
+Il wrapper e il compilatore condividono il descrittore: se il wrapper cade, la build già avviata mantiene il lock
+fino alla propria uscita. Il sistema operativo rilascia il lock senza intervento sui file di stato. Il progetto
+deve usare un filesystem che supporta `flock` e avere il comando `flock` o Python 3 con `fcntl`.
+Tutti i comandi che scrivono gli stessi output devono passare dallo stesso stato.
+
+L'ultima riga JSON distingue `eseguita`, `riusata`, `fallita`, con durata e, se eseguito, tempo del comando.
+Conserva questi risultati nel progetto quando misuri il processo. Il wrapper legge e osserva tutto il grafo
+dichiarato: per build minuscole può costare più del comando stesso. Confronta il tempo totale su copertura
+equivalente, non il solo numero di build evitate; se non conviene, usa il comando nativo. Non è una cache
+remota, un task runner, una nuova gerarchia di piani né una ragione per ridurre la matrice delle prove.
+
 ## Correzioni e integrazione
 
 Collega le modifiche agli usi e alle dipendenze interessate: un token condiviso può invalidare molte scene,

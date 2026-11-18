@@ -24,6 +24,14 @@ def hook(runtime, data):
 
 
 class PromptRouting(unittest.TestCase):
+    def test_fresh_codex_workers_receive_explicit_fork_policy(self):
+        for runtime in ("claude", "codex"):
+            contexts = [routing_context(runtime)]
+            for prompt in ("Fai una ricerca sul web", "Rifai il layout", "Fai una ricerca e rifai il layout"):
+                contexts.append(hook(runtime, {"prompt": prompt}))
+            for context in contexts:
+                self.assertEqual(context.count('fork_turns: "none"'), int(runtime == "codex"))
+
     def test_clarification_variants_in_both_languages_load_previous_reply_guidance(self):
         for runtime in ["claude", "codex"]:
             for prompt in ["Non ho capito", "non mi è chiaro", "non ci arrivo", "spiegami",

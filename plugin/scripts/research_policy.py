@@ -14,6 +14,13 @@ CLAUDE_ROLE = "vibe-next:research"
 CODEX_ROLE = "vibe_research"
 
 
+def fresh_context(runtime):
+    if runtime == "codex":
+        return (' For new workers pass fork_turns: "none" when spawn_agent exposes it. '
+                'Provide a self-contained brief and use the model configured for the role.')
+    return ""
+
+
 def design_routing_context(runtime):
     roles = profile(runtime)["roles"]
     assignments = "; ".join(f"{key}: '{roles[key]['agent_type']}' ({roles[key]['model']})"
@@ -30,6 +37,7 @@ def design_routing_context(runtime):
         "unresolved problem, not a routine stage. Use Chrome MCP or an equivalent interactive browser "
         "first for site visits; a blocked fetch is not a visit. Report unavailable roles/models/tools "
         "without silent substitution. Workers perform their brief directly and never spawn agents."
+        + fresh_context(runtime)
     )
 
 
@@ -87,6 +95,7 @@ def prompt_context(data, runtime):
             "Give workers distinct queries and share already-extracted URLs to avoid "
             "duplicate reads without dropping URL coverage. "
             f"If you are already '{role}', gather directly without spawning agents."
+            + (fresh_context(runtime) if not signals["design"] else "")
         )
         if signals["wide"]:
             parts.append(

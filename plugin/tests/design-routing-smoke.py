@@ -50,6 +50,11 @@ class DesignRouting(unittest.TestCase):
                         plan = route(runtime, activity)
                         self.assertEqual([d["role"] for d in plan["delegations"]], roles.split(","))
                         self.assertNotIn("review", roles)
+                        for worker in plan["delegations"]:
+                            if runtime == "codex":
+                                self.assertEqual(worker["fork_turns"], "none")
+                            else:
+                                self.assertNotIn("fork_turns", worker)
 
     def test_native_dispatch_uses_the_agreed_models_and_tools(self):
         for runtime, tool, expected in (

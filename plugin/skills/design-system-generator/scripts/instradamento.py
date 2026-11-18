@@ -32,6 +32,9 @@ def route(runtime, activity, *, escalation_reason=None):
     result = {"runtime": runtime, "activity": task["id"], "tool": host["tool"],
               "scripts": task.get("scripts", False),
               "delegations": [{"role": role, **host["roles"][role]} for role in task["roles"]]}
+    if runtime == "codex":
+        for delegation in result["delegations"]:
+            delegation["fork_turns"] = "none"
     if task.get("escalation"):
         result["escalation_reason"] = escalation_reason.strip()
     return result

@@ -52,7 +52,9 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
 
 In Codex usa `spawn_agent` con `agent_type` della tabella; in Claude usa `Agent` con `subagent_type` e l'alias
 `model` previsto. I ruoli configurati determinano il modello: non presumere che una frase nel prompt lo cambi.
-Passa un incarico autosufficiente e, quando il tool lo permette, evita di ereditare l'intera conversazione.
+Per un nuovo incarico passa un brief autosufficiente. In Codex specifica `fork_turns: "none"`
+se presente nello schema di `spawn_agent`. Ometti gli override di modello e ragionamento: li stabilisce il ruolo.
+Se lo schema non espone il controllo del contesto, segnala che l’isolamento non è verificato.
 I subagenti lavorano direttamente senza creare altri agenti.
 
 Dimensiona l’incarico per un artefatto verificabile e le sue dipendenze, non per un timer: per esempio una scheda
@@ -65,7 +67,12 @@ non un pomeriggio.
 - **Il worker tiene `progresso.md` nella sua area** e lo aggiorna a ogni unità finita: fatto, in corso, prossimo
   passo, ultimo comando, problemi aperti. I risultati di una revisione (difetti, giudizi, copertura) si scrivono
   su file mentre si trovano, non solo nella risposta finale: un worker che cade non deve portarli con sé.
-- **Chi subentra** parte da brief e `progresso.md`, poi verifica sui file prodotti, senza rifare ciò che è valido.
+- **Una nuova unità può partire con un worker nuovo** quando il risultato precedente è verificabile sui file.
+  Nel punto di consegna riporta anche i tentativi falliti, il contesto in cui sono avvenuti, le discrepanze
+  tra le fonti e ciò che resta da provare, con i collegamenti agli originali. Chi subentra verifica che questi
+  limiti arrivino al risultato. Se manca una prova o una decisione è ancora aperta, prosegui con chi l’ha vista.
+  Una sola unità di confronto non giustifica una rotazione sistematica. Quando confronti due modalità, separa
+  token di input in cache e fuori cache e valuta la qualità degli elaborati sulle stesse fonti.
 - **Per un giro di correzioni si riprende lo stesso worker**, se l'host lo permette: chi ha reso o giudicato una
   pagina conserva ciò che ha visto. Se non è più raggiungibile, chi subentra parte dal brief, da `progresso.md` e
   dai file, e l'incarico lo dice.
@@ -115,6 +122,13 @@ inclusa. Libera il posto del worker prima di passare a questi strumenti.
 Una richiesta di permesso dell'host aperta da un worker (per esempio prima di cancellare file) può arrivare solo
 all'utente: il worker resta fermo e al coordinatore non arriva niente. Nell'incarico vale quindi la disciplina dei
 ruoli: niente cancellazioni né comandi che chiedono conferma, niente lavori in background che il worker poi aspetta.
+Avvia il comando in primo piano. Se Claude Code lo sposta in background, conserva l’ID e raccogli la
+notifica di completamento. In Codex attendi sulla sessione restituita dal comando. Se l’attesa dell’host
+scade, riagganciati alla stessa sessione. Evita cicli di `sleep`, `tail` e chiamate di stato.
+Chi prende in carico un processo ancora vivo riceve ID e percorso del risultato. Prima di leggere gli
+artefatti verifica l’esito terminale, anche in caso di errore. Per una coda leggi il riepilogo delle prove:
+il file `FATTO` indica soltanto che la coda è terminata.
+
 Durante il lavoro in parallelo fai girare la sorveglianza con lo strumento di monitoraggio dell'host (in Claude Code:
 Monitor), una riga per evento:
 
