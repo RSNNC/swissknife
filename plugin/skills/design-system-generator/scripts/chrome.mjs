@@ -16,13 +16,15 @@
 //                                                   Codex dalla configurazione del plugin; non si lancia a mano)
 //   node chrome.mjs copia                           per chi mantiene il plugin: riscrive lib/chrome-mcp.json dal server vero
 //
-// Variabili: VIBE_CHROME_DIR (cartella di profilo e stato, di solito ~/.cache/vibe-next/chrome), VIBE_CHROME_PORTA
-// (9339), VIBE_CHROME (il Chrome da usare, se non è al posto solito).
+// Variabili: VIBE_CHROME_DIR (cartella di profilo e stato), VIBE_CHROME_PORTA
+// (automatica nei container, altrimenti 9339), VIBE_CHROME (il Chrome da usare, se non è al posto solito).
 import {spawn, spawnSync} from 'node:child_process';
 import {closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, writeFileSync} from 'node:fs';
-import {homedir, tmpdir} from 'node:os';
+import {tmpdir} from 'node:os';
 import {delimiter, dirname, join, resolve, sep} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {apriLock} from './lib/registro.mjs';
+import {baseChrome, cacheChrome, inContainer, portaChrome, reteChrome} from './lib/ambiente.mjs';
 import {uscitaAudio} from './lib/comune.mjs';
 
 // La versione di Chrome MCP è fissata: cambia con una versione del plugin, dopo averla provata.
@@ -33,10 +35,10 @@ export const SINK = 'vibe_next';
 const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 export const cartelle = (env = process.env) => {
-  const base = resolve(env.VIBE_CHROME_DIR || join(homedir(), '.cache', 'vibe-next', 'chrome'));
-  return {base, profilo: join(base, 'profilo'), giro: join(base, 'audio'), stato: join(base, 'stato.json'), registro: join(base, 'registro'), mcp: join(base, 'mcp')};
+  const base = baseChrome(env);
+  return {base, profilo: join(base, 'profilo'), giro: join(base, 'audio'), stato: join(base, 'stato.json'), registro: join(base, 'registro'), mcp: join(env.VIBE_CHROME_DIR ? base : cacheChrome, 'mcp')};
 };
-export const porta = (env = process.env) => Number(env.VIBE_CHROME_PORTA) || PORTA;
+export const porta = portaChrome;
 
 export function trova(nome, {env = process.env, esiste = existsSync} = {}) {
   for (const d of (env.PATH || '').split(delimiter)) if (d && esiste(join(d, nome))) return join(d, nome);
@@ -94,6 +96,11 @@ export function serverMcp({cartella, versione = MCP_VERSIONE, esiste = existsSyn
 const leggiStato = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return {}; } };
 const vivo = pid => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch { return false; } };
 const riga = pid => { try { return readFileSync(`/proc/${pid}/cmdline`, 'utf8').replace(/\0/g, ' '); } catch { return ''; } };
+function delProfilo(pid, profilo) {
+  if (!pid) return false;
+  try { return readFileSync(`/proc/${pid}/cmdline`, 'utf8').split('\0').includes('--user-data-dir=' + profilo); }
+  catch { return false; }
+}
 const aspetta = ms => new Promise(r => setTimeout(r, ms));
 async function versioneAccesa(p) {
   try { const r = await fetch(`http://127.0.0.1:${p}/json/version`, {signal: AbortSignal.timeout(1500)}); return r.ok ? await r.json() : null; } catch { return null; }
@@ -105,7 +112,7 @@ export async function stato({env = process.env} = {}) {
   const c = cartelle(env), p = porta(env), s = leggiStato(c.stato), linux = process.platform === 'linux';
   const chrome = trovaChrome({env});
   const acceso = await versioneAccesa(p);
-  const nostro = Boolean(acceso && s.chrome && vivo(s.chrome.pid) && riga(s.chrome.pid).includes(c.profilo));
+  const nostro = Boolean(acceso && s.porta === p && delProfilo(s.chrome?.pid, c.profilo));
   const mcp = serverMcp({cartella: c.mcp});
   return {
     chrome: chrome ? {eseguibile: chrome, versione: versioneChrome(chrome)} : null,
@@ -162,7 +169,7 @@ export function pacchettiMancanti(st) {
 
 async function prepara() {
   const st = await stato(), c = cartelle();
-  mkdirSync(c.base, {recursive: true});
+  mkdirSync(c.base, {recursive: true, mode: 0o700});
   let esito = 0;
   if (process.platform === 'linux') {
     const apt = trova('apt-get');
@@ -229,11 +236,16 @@ async function accendiXvfb(xvfb, registro) {
 
 async function avvia(args) {
   const c = cartelle(), p = porta(), s = leggiStato(c.stato);
-  mkdirSync(c.registro, {recursive: true});
+  mkdirSync(c.base, {recursive: true, mode: 0o700});
+  mkdirSync(c.registro, {recursive: true, mode: 0o700});
   const gia = await versioneAccesa(p);
   if (gia) {
-    if (s.chrome && vivo(s.chrome.pid) && riga(s.chrome.pid).includes(c.profilo)) { console.log(`Già acceso: ${gia.Browser} sulla porta ${p} (schermo ${s.schermo?.tipo}, audio ${s.audio?.tipo})`); return 0; }
-    console.log(`La porta ${p} è già di un altro programma (${gia.Browser || 'sconosciuto'}): non è il Chrome della skill. Scegli un'altra porta con VIBE_CHROME_PORTA, la stessa per tutte le sessioni`);
+    if (s.porta === p && delProfilo(s.chrome?.pid, c.profilo)) { console.log(`Già acceso: ${gia.Browser} sulla porta ${p} (schermo ${s.schermo?.tipo}, audio ${s.audio?.tipo})`); return 0; }
+    console.log(`La porta ${p} è già di un altro programma (${gia.Browser || 'sconosciuto'}): non è il Chrome della skill. Scegli con VIBE_CHROME_PORTA una porta libera per le sessioni di questo browser`);
+    return 2;
+  }
+  if (s.porta && s.porta !== p && delProfilo(s.chrome?.pid, c.profilo)) {
+    console.log(`Il profilo è già aperto sulla porta ${s.porta}. Usa quella porta oppure spegni prima il Chrome di questo profilo.`);
     return 2;
   }
   const chrome = trovaChrome();
@@ -288,7 +300,7 @@ async function avvia(args) {
 
 async function ferma() {
   const c = cartelle(), s = leggiStato(c.stato), fatti = [];
-  if (s.chrome && vivo(s.chrome.pid) && riga(s.chrome.pid).includes(c.profilo)) {
+  if (s.chrome && vivo(s.chrome.pid) && delProfilo(s.chrome.pid, c.profilo)) {
     process.kill(s.chrome.pid, 'SIGTERM'); fatti.push('Chrome');
     for (let i = 0; i < 50 && vivo(s.chrome.pid); i++) await aspetta(100);
   }
@@ -358,7 +370,7 @@ export function leggiCopia(file = FILE_COPIA, versione = MCP_VERSIONE) {
   } catch { return null; }
 }
 
-export function intermediario({entrata, uscita, avviaServer, copia = null, esci = () => {}}) {
+export function intermediario({entrata, uscita, avviaServer, copia = null, verifica, esci = () => {}}) {
   let figlio = null, collegato = false, inizio = null, livello = null, attesa = [];
   const manda = m => uscita.write(JSON.stringify(m) + '\n');
   const alServer = m => figlio.stdin.write(JSON.stringify(m) + '\n');
@@ -379,6 +391,10 @@ export function intermediario({entrata, uscita, avviaServer, copia = null, esci 
     else svuota();
   }
   righe(entrata, m => {
+    if (m.method === 'tools/call' && verifica && !verifica()) {
+      return manda({jsonrpc: '2.0', id: m.id, result: {isError: true,
+        content: [{type: 'text', text: 'Il Chrome di questo container è spento o la porta appartiene a un altro browser. Controlla chrome.mjs stato e avvia il Chrome della skill.'}]}});
+    }
     if (collegato) return alServer(m);
     if (figlio) return void attesa.push(m);
     if (!copia) { attesa.push(m); return avvia(false); }
@@ -421,7 +437,11 @@ function mcp(args) {
   const traccia = process.env.VIBE_CHROME_TRACCIA, nota = (verso, d) => { if (traccia) try { writeFileSync(traccia, `${new Date().toISOString()} ${verso} ${String(d).trim()}\n`, {flag: 'a'}); } catch {} };
   if (traccia) process.stdin.on('data', d => nota('←', d));
   const uscita = traccia ? {write: d => { nota('→', d); return process.stdout.write(d); }} : process.stdout;
-  const i = intermediario({entrata: process.stdin, uscita, avviaServer, copia: leggiCopia(), esci: codice => process.exit(codice)});
+  const verifica = inContainer ? () => {
+    const s = leggiStato(c.stato);
+    return s.porta === porta() && delProfilo(s.chrome?.pid, c.profilo);
+  } : null;
+  const i = intermediario({entrata: process.stdin, uscita, avviaServer, verifica, copia: leggiCopia(), esci: codice => process.exit(codice)});
   for (const seg of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(seg, () => { i.figlio()?.kill(seg); process.exit(0); });
   return new Promise(() => {});
 }
@@ -462,5 +482,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     prepara, avvia: () => avvia(args), ferma, suono: () => suono(args), mcp: () => mcp(args), copia,
   }[cmd];
   if (!fai) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 20).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(2); }
-  process.exitCode = await fai();
+  if (cmd === 'avvia' || cmd === 'ferma') {
+    const fd = apriLock('.chrome-' + reteChrome().replace(/[^a-z0-9-]/gi, ''), 60);
+    try { process.exitCode = await fai(); } finally { closeSync(fd); }
+  } else process.exitCode = await fai();
 }

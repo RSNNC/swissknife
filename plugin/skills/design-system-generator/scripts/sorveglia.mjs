@@ -27,6 +27,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {occupazione} from './lib/registro.mjs';
 import {limiti} from './lib/posti.mjs';
 
 const args = process.argv.slice(2);
@@ -120,6 +121,8 @@ function giro() {
     }
   }
   if (unaVolta || ora - ultimoStato >= 600000) {
+    const condivisi = occupazione();
+    console.log(`posti della macchina: ${condivisi.length ? condivisi.map(p => p.tipo + ' «' + p.chi + '» (' + p.progetto + ')').join(', ') : 'nessuno'}; PSI CPU ${l.pressione.cpu ?? '?'}%, memoria ${l.pressione.memoria ?? '?'}%, swap ${l.pressione.swapMB ?? '?'} MB`);
     const posti = abbandonati();
     for (const r of posti) if (!visti.has(r) || unaVolta) { console.log(`POSTO ABBANDONATO: ${r.trim()} (node passo.mjs pulisci)`); visti.add(r); }
     console.log(`stato: ${risorse(l)}; worker al lavoro: ${alLavoro.length ? alLavoro.join(', ') : 'nessuno'}`);

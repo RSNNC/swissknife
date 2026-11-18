@@ -8,6 +8,7 @@ import path from 'node:path';
 // Un posto aperto costa fino a ~250 processi/thread e ~700 MB su un sito pesante (misurati l'8/11/2026: 150-250 thread
 // per browser su siti veri, 5,2 GB per una decina di browser). Il limite dei processi del container conta i thread.
 export const COSTO = {thread: 250, memoriaMB: 700};
+export const QUOTA_CPU = 0.85;
 export const QUOTA_PROCESSI = 0.8;   // i posti non portano la macchina oltre l'80% del limite dei processi
 export const MEMORIA_MINIMA_MB = 1536; // e lasciano sempre almeno 1,5 GB liberi a tutto il resto
 
@@ -30,19 +31,43 @@ export function limiti({radice = '/sys/fs/cgroup', proc = '/proc', env = process
   const livelli = []; // dal cgroup del processo fino alla radice
   const base = v2 !== undefined ? radice : v1 !== undefined ? `${radice}/pids` : null;
   if (base) for (let p = (v2 ?? v1) || '/'; ; p = path.posix.dirname(p)) { livelli.push(path.posix.join(base, p)); if (p === '/' || p === '.' || p === '') break; }
-  let processi = null;
-  for (const d of livelli) {
+  const vincoli = livelli.flatMap(d => {
+    let st;
+    try { st = fs.statSync(d, {bigint: true}); } catch { return []; }
+    const id = String(st.dev) + ':' + String(st.ino);
     const max = numero(leggi(`${d}/pids.max`)), attuali = numero(leggi(`${d}/pids.current`));
-    if (max && Number.isFinite(attuali) && (!processi || max - attuali < processi.max - processi.attuali)) processi = {max, attuali};
+    const memoria = numero(leggi(`${d}/memory.max`)), usata = numero(leggi(`${d}/memory.current`));
+    const [quota, periodo] = (leggi(`${d}/cpu.max`) || '').trim().split(/\s+/).map(Number);
+    return [{id, processi: max && Number.isFinite(attuali) ? {max, attuali} : null,
+      liberaMB: memoria && Number.isFinite(usata) ? Math.round((memoria - usata) / 1048576) : null,
+      cpu: quota > 0 && periodo > 0 ? quota / periodo : null}];
+  });
+  const ambiti = vincoli.map(v => v.id);
+  const meminfo = leggi(`${proc}/meminfo`) || '';
+  const mi = meminfo.match(/MemAvailable:\s+(\d+)/);
+  const liberaHostMB = Math.round(mi ? +mi[1] / 1024 : os.freemem() / 1048576);
+  const liberaMB = Math.min(liberaHostMB, ...vincoli.map(v => v.liberaMB ?? Infinity));
+  let processi = null;
+  for (const v of vincoli) {
+    const p = v.processi;
+    if (p && (!processi || p.max - p.attuali < processi.max - processi.attuali)) processi = p;
   }
-  if (env.PASSO_LIMITE_PROCESSI) processi = {max: Number(env.PASSO_LIMITE_PROCESSI), attuali: processi?.attuali ?? threadTotali(proc)};
-  let liberaMB = Math.round(os.freemem() / 1048576);
-  const mi = leggi(`${proc}/meminfo`)?.match(/MemAvailable:\s+(\d+)/); if (mi) liberaMB = Math.round(+mi[1] / 1024);
-  if (v2 !== undefined) for (const d of livelli) {
-    const max = numero(leggi(`${d}/memory.max`)), usata = numero(leggi(`${d}/memory.current`));
-    if (max && Number.isFinite(usata)) liberaMB = Math.min(liberaMB, Math.round((max - usata) / 1048576));
+  if (env.PASSO_LIMITE_PROCESSI) {
+    processi = {max: Number(env.PASSO_LIMITE_PROCESSI), attuali: processi?.attuali ?? threadTotali(proc)};
+    vincoli.push({processi, id: ambiti[0]});
   }
-  return {processi, liberaMB, carico: os.loadavg()[0], cpu: os.cpus().length || 1};
+  const psi = (file, tipo) => {
+    const riga = leggi(file)?.split('\n').find(x => x.startsWith(tipo + ' '));
+    return numero(riga?.match(/avg10=([\d.]+)/)?.[1]);
+  };
+  const vmstat = leggi(`${proc}/vmstat`) || '';
+  const pswpout = numero(vmstat.match(/^pswpout (\d+)/m)?.[1]);
+  const zswpout = numero(vmstat.match(/^zswpout (\d+)/m)?.[1]);
+  const totale = numero(meminfo.match(/SwapTotal:\s+(\d+)/)?.[1]), libera = numero(meminfo.match(/SwapFree:\s+(\d+)/)?.[1]);
+  const pressione = {cpu: psi(`${proc}/pressure/cpu`, 'some'), memoria: psi(`${proc}/pressure/memory`, 'full'),
+    swapMB: totale === null || libera === null ? null : Math.round((totale - libera) / 1024),
+    swapOut: pswpout === null && zswpout === null ? null : (pswpout || 0) + (zswpout || 0)};
+  return {processi, liberaMB, liberaHostMB, ambiti, vincoli, pressione, carico: os.loadavg()[0], cpu: os.cpus().length || 1};
 }
 
 // Tutti i thread visibili (dove non c'è un cgroup che li conti): la somma di /proc/*/stat
@@ -69,16 +94,24 @@ export function consumo(gruppi, proc = '/proc') {
 // La decisione, pura. Ogni posto già preso tiene prenotato ciò che gli manca per arrivare al costo pieno (un posto appena
 // preso non ha ancora il browser: senza la prenotazione otto worker che controllano insieme passerebbero tutti).
 export function decidi({limiti: l, posti = [], costo = COSTO, quota = QUOTA_PROCESSI, memoriaMinimaMB = MEMORIA_MINIMA_MB}) {
-  const prenotatiThread = posti.reduce((a, p) => a + Math.max(0, costo.thread - (p.thread || 0)), 0) + costo.thread;
-  const prenotatiMB = posti.reduce((a, p) => a + Math.max(0, costo.memoriaMB - (p.rssMB || 0)), 0) + costo.memoriaMB;
+  const riservati = (ambito, risorsa, usata) => posti.reduce((somma, p) => {
+    if (ambito && p.ambiti && !p.ambiti.includes(ambito)) return somma;
+    return somma + Math.max(0, (p.costo || costo)[risorsa] - (p[usata] || 0));
+  }, costo[risorsa]);
   const motivi = [];
-  let processi = null;
-  if (l.processi) {
-    const previsti = l.processi.attuali + prenotatiThread, tetto = Math.floor(l.processi.max * quota);
-    processi = {attuali: l.processi.attuali, previsti, tetto, max: l.processi.max};
-    if (previsti > tetto) motivi.push(`processi: ${l.processi.attuali}/${l.processi.max}, con questo posto si arriverebbe a circa ${previsti} (tetto ${tetto})`);
+  let processi = null, memoriaDopoMB = (l.liberaHostMB ?? l.liberaMB) - riservati(null, 'memoriaMB', 'rssMB');
+  for (const v of l.vincoli || [{processi: l.processi}]) {
+    if (Number.isFinite(v.liberaMB)) memoriaDopoMB = Math.min(memoriaDopoMB, v.liberaMB - riservati(v.id, 'memoriaMB', 'rssMB'));
+    if (v.processi) {
+      const {attuali, max} = v.processi;
+      const tetto = Math.floor(max * quota), previsti = attuali + riservati(v.id, 'thread', 'thread');
+      if (!processi || tetto - previsti < processi.tetto - processi.previsti) processi = {attuali, previsti, tetto, max};
+    }
   }
-  const memoriaDopoMB = l.liberaMB - prenotatiMB;
+  if (processi && processi.previsti > processi.tetto) {
+    const {attuali, max, previsti, tetto} = processi;
+    motivi.push(`processi: ${attuali}/${max}, con questo posto si arriverebbe a circa ${previsti} (tetto ${tetto})`);
+  }
   if (memoriaDopoMB < memoriaMinimaMB) motivi.push(`memoria: ${l.liberaMB} MB liberi, con questo posto ne resterebbero circa ${memoriaDopoMB} (minimo ${memoriaMinimaMB})`);
   return {ammesso: !motivi.length, motivi, processi, memoriaDopoMB};
 }

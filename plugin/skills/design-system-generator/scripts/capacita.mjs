@@ -4,21 +4,26 @@
 // non da una stima: uno solo lascia ferma la macchina, troppi la fanno cadere.
 //
 //   node capacita.mjs                          la macchina adesso e l'ultima misura salvata
+//   node capacita.mjs prendi chrome|build <incarico>  → segno oppure codice 3 (attesa)
+//   node capacita.mjs libera <segno>
 //   node capacita.mjs --misura [url] [--pagine=3] [--motori=chromium,firefox,webkit] [--file=metodo-capacita.json]
 //
 // La misura apre un browser alla volta, carica la pagina --pagine volte in contesti nuovi (con una foto ciascuna) e
 // conta i thread, la memoria (PSS) e il tempo di processore dei processi nuovi. I processori misurati qui sono quelli
 // di un caricamento: un lavoro di prova che lavora senza pause ne usa di più, e coda.mjs lo impara dai lavori veri. Senza url usa una pagina locale con
 // testo, immagini e un'animazione. Il risultato si scrive nel progetto (metodo-capacita.json) e lo legge coda.mjs.
+import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
-import {limiti, consumo, elencoPid, statoProcesso, QUOTA_PROCESSI, MEMORIA_MINIMA_MB, COSTO} from './lib/posti.mjs';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {BATTITO_MS, occupazione, prenota, rilascia, rinnova} from './lib/registro.mjs';
+import {portaChrome, reteChrome} from './lib/ambiente.mjs';
+import {proprietario, vivo, limiti, consumo, elencoPid, statoProcesso, QUOTA_CPU, QUOTA_PROCESSI, MEMORIA_MINIMA_MB, COSTO} from './lib/posti.mjs';
 
 const leggi = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
 export const FILE = 'metodo-capacita.json';
-export const QUOTA_CPU = 0.85; // i lavori non portano i processori oltre l'85%: il resto serve all'host e ai worker
+export {QUOTA_CPU};
 
 // I processori utilizzabili: il minore fra quelli visibili, quelli del cgroup (cpu.max = quota periodo) e l'affinità
 export function processori({radice = '/sys/fs/cgroup', proc = '/proc'} = {}) {
@@ -84,8 +89,36 @@ export function leggiMisura(file = FILE) { try { return JSON.parse(fs.readFileSy
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const args = process.argv.slice(2), opz = k => args.find(a => a.startsWith(`--${k}=`))?.split('=').slice(1).join('=');
+  if (args[0] === '--custodisci') {
+    const [id, padrone] = [args[1], JSON.parse(args[2])];
+    while (vivo(padrone) && rinnova(id)) await new Promise(r => setTimeout(r, BATTITO_MS));
+    rilascia(id);
+    process.exit(0);
+  }
+  if (args[0] === 'libera' || args[0] === 'rinnova') {
+    if (args[0] === 'libera') rilascia(args[1]);
+    else if (!rinnova(args[1])) { console.error('Posto scaduto o liberato'); process.exit(3); }
+    process.exit(0);
+  }
+  if (args[0] === 'prendi') {
+    const [, tipo, chi] = args;
+    if (!['chrome', 'build'].includes(tipo) || !chi) { console.error('Uso: capacita.mjs prendi chrome|build <incarico>'); process.exit(2); }
+    const r = prenota({tipo, chi, solo: tipo === 'chrome' && args.includes('--solo'), chrome: tipo === 'chrome' ? reteChrome() + ':' + portaChrome() : undefined});
+    if (!r.id) { console.error('ATTESA: ' + r.motivi.join('; ')); process.exit(3); }
+    const padrone = proprietario();
+    if (padrone) {
+      const figlio = spawn(process.execPath, [fileURLToPath(import.meta.url), '--custodisci', r.id, JSON.stringify(padrone)],
+        {detached: true, stdio: 'ignore'});
+      figlio.unref();
+    } else console.error('Sessione proprietaria non identificata: rinnova il posto almeno ogni 30 s con «capacita.mjs rinnova <segno>».');
+    console.log(r.id);
+    process.exit(0);
+  }
   const file = opz('file') || FILE, cpu = processori(), l = limiti();
   console.log(`macchina: ${cpu} processori utilizzabili, carico ${l.carico.toFixed(1)}, memoria libera ${l.liberaMB} MB, processi ${l.processi ? `${l.processi.attuali}/${l.processi.max}` : 'senza limite noto'}`);
+  const p = l.pressione;
+  console.log(`PSI ultimi 10 s: CPU ${p.cpu ?? '?'}%, memoria ${p.memoria ?? '?'}%; swap occupato ${p.swapMB ?? '?'} MB`);
+  for (const posto of occupazione()) console.log(`  ${posto.tipo}: ${posto.chi} (${posto.progetto})`);
   if (!args.includes('--misura')) {
     const m = leggiMisura(file);
     if (!m) { console.log(`nessuna misura in ${file}: node capacita.mjs --misura (dalla cartella del progetto, con Playwright)`); process.exit(0); }

@@ -24,7 +24,8 @@ import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {limiti, decidi, consumo, proprietario, vivo, elencoPid, COSTO} from './lib/posti.mjs';
+import {BATTITO_MS, prenota, rilascia, rinnova} from './lib/registro.mjs';
+import {consumo, proprietario, vivo, elencoPid, COSTO} from './lib/posti.mjs';
 import {processori, tempoProcessore, leggiMisura, QUOTA_CPU, FILE as FILE_CAPACITA} from './capacita.mjs';
 
 const leggi = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
@@ -118,14 +119,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     for (const j of inCorso.values()) for (const g of new Set([j.figlio.pid, ...(j.gruppi || [])])) try { process.kill(-g, segnale); } catch {}
   };
   for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => ferma(`ricevuto ${s}`));
-  const avvia = l => {
+  const avvia = (l, posto) => {
     const log = fs.openSync(path.join(dir, `${l.id}.log`), 'w');
     const figlio = spawn(l.comando[0], l.comando.slice(1), {cwd: path.resolve(path.dirname(path.resolve(file)), l.cwd || '.'), env: {...process.env, ...(l.env || {})}, stdio: ['ignore', log, log], detached: true});
-    const j = {l, figlio, avvio: Date.now(), visti: new Map(), cpu: 0, gruppi: []};
+    const j = {l, figlio, posto, battito: Date.now(), avvio: Date.now(), visti: new Map(), cpu: 0, gruppi: []};
     inCorso.set(l.id, j); ultimoAvvio = Date.now();
     figlio.on('error', e => fs.writeSync(log, `\nnon avviato: ${e.message}\n`));
     figlio.on('close', (codice, segnale) => {
-      fs.closeSync(log); inCorso.delete(l.id);
+      fs.closeSync(log); inCorso.delete(l.id); rilascia(posto);
       const durata_s = Math.round((Date.now() - j.avvio) / 100) / 10, interrotto = Boolean(fermata && segnale);
       const e = {id: l.id, motore: l.motore ?? null, codice, segnale, durata_s, processori: durata_s ? Math.round(j.cpu / durata_s * 100) / 100 : null, inizio: new Date(j.avvio).toISOString(), fine: new Date().toISOString(), ...(interrotto ? {interrotto: true} : {})};
       fs.writeFileSync(path.join(dir, `${l.id}.esito.json`), JSON.stringify(e) + '\n');
@@ -136,6 +137,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     });
   };
   const coda = [...daFare];
+  let inAttesa = false;
   while (coda.length || inCorso.size) {
     await sleep(1000);
     const ora = Date.now(), t = tempoProcessore();
@@ -146,6 +148,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
       for (const [p, i] of d) j.visti.set(p, i.cpu); // un processo finito conserva l'ultimo tempo visto
       j.cpu = [...j.visti.values()].reduce((a, b) => a + b, 0);
       j.gruppi = [...new Set([...d.values()].map(i => i.pgid))];
+      if (ora - j.battito >= BATTITO_MS) {
+        if (!rinnova(j.posto, consumo(j.gruppi))) ferma('prenotazione scaduta');
+        j.battito = ora;
+      }
     }
     if (padrone && !vivo(padrone)) ferma(`la sessione che ha lanciato la coda (${padrone.nome}, pid ${padrone.pid}) è finita`);
     if (!fermata && ora - inizio > entroMs && coda.length) { console.log(`ENTRO: passati ${Math.round(entroMs / 60000)} minuti, non ammetto altri lavori; aspetto i ${inCorso.size} in corso.`); coda.length = 0; }
@@ -160,11 +166,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const inCorsoStesso = [...inCorso.values()].filter(j => (j.l.motore || '-') === (l.motore || '-') && ora - j.avvio >= 5000).map(j => j.cpu / ((ora - j.avvio) / 1000));
     const previsto = imparato[l.motore || '-']?.length ? media(imparato[l.motore || '-']) : inCorsoStesso.length ? media(inCorsoStesso) : 1;
     // i lavori appena partiti non hanno ancora il loro browser: decidi prenota per ciascuno ciò che gli manca al costo pieno
-    const d = decidi({limiti: limiti(), posti: [...inCorso.values()].filter(j => j.l.motore).map(j => consumo(j.gruppi || [])), costo: costoMotore(l.motore)});
-    const cpuOk = usati + previsto <= cpu * QUOTA_CPU;
-    if (inCorso.size && (!d.ammesso || !cpuOk)) continue;
-    if (!inCorso.size && !d.ammesso) console.log(`ATTENZIONE: risorse sotto la soglia (${d.motivi.join('; ')}), avvio comunque un lavoro solo per non restare fermi.`);
-    coda.splice(coda.indexOf(l), 1); avvia(l);
+    if (inCorso.size && usati + previsto > cpu * QUOTA_CPU) continue;
+    const posto = prenota({tipo: 'coda', chi: l.id, costo: {...costoMotore(l.motore), processori: previsto}});
+    if (!posto.id) {
+      const motivo = posto.motivi.join('; ');
+      if (!inAttesa) console.log(`ATTESA ${l.id}: ${motivo}`);
+      inAttesa = true; continue;
+    }
+    inAttesa = false;
+    coda.splice(coda.indexOf(l), 1);
+    try { avvia(l, posto.id); } catch (e) { rilascia(posto.id); throw e; }
   }
   const falliti = esiti.filter(e => e.codice !== 0), completa = !fermata && esiti.length + fatti.size === lavori.length;
   const trascorso = (Date.now() - inizio) / 1000;

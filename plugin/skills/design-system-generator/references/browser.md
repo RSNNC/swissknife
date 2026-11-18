@@ -28,6 +28,9 @@ più nemmeno Playwright senza finestra: resta per le misure (sotto).
    non si aprono sullo schermo del proprietario; `--schermo=mio` le mette su quello della sessione, se il proprietario
    vuole guardare. Se il Chrome della skill è già acceso non ne apre un secondo. Un riavvio della macchina o del
    container lo spegne: si rifà `avvia`. `ferma` spegne ciò che `avvia` ha acceso.
+   Nei container Linux il profilo, lo stato e l'audio vivono nel loro spazio temporaneo; la porta
+   mostrata da `stato` distingue i browser anche quando condividono la rete. Il pacchetto MCP
+   installato nella home resta condiviso.
 3. Controlla che la sessione abbia gli strumenti di Chrome MCP: in Claude Code `mcp__plugin_vibe-next_chrome__*`
    (server `plugin:vibe-next:chrome`), in Codex quelli del server `chrome`. Se mancano, il server non si è collegato:
    Claude lo tiene per guasto circa un quarto d'ora; in una sessione interattiva si riconnette da `/mcp`, altrimenti
@@ -98,8 +101,10 @@ worker (8/11/2026: otto visite in parallelo, più script con browser propri, han
 su 2048 e Claude Code è caduto con «Aborted (core dumped)»). I siti 3D resi in software usano più processori di una
 pagina normale (16/11/2026: cinque visite insieme hanno portato il carico a 45 su 12 processori). Quindi:
 
-- **Quanti worker visitano insieme** lo decide la macchina, non il numero dei riferimenti: prima di lanciarli guarda
-  `node <skill>/scripts/passo.mjs stato` e lancia al più i posti che dice, meno se i riferimenti sono in 3D.
+- **Al massimo due worker sullo stesso Chrome.** Prima di ogni lancio chi coordina prende il posto
+  con `capacita.mjs prendi chrome <incarico>` e lo libera a fine visita (procedura in `esecuzione.md`).
+  Aggiungi `--solo` per riservare il browser a una sola visita e misurare i fotogrammi di una coreografia. Se una registrazione
+  perde passaggi, ripeti il gesto da solo e conserva la sequenza completa.
 - **Un browser per worker.** Chi visita con Chrome MCP non lancia altri browser durante la visita (script Playwright con
   `launch`, `misura-*.mjs`, un posto di `passo.mjs`): le misure si fanno prima o dopo.
 - **Il posto di `passo.mjs` è tuo solo con il suo segno.** Usa in ogni comando il posto come lo stampa `prendi`

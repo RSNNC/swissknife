@@ -41,7 +41,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {playwright, fontiCarattere, vistaZoom, PERCENTUALI_TESTO} from './lib/comune.mjs';
 import {registra, leggi, raggruppa} from './lib/movimento.mjs';
-import {limiti, consumo, decidi, postiAncora, prossimoNumero, proprietario, vivo, statoProcesso, elencoPid} from './lib/posti.mjs';
+import {BATTITO_MS, disponibili, prenota, rilascia, rinnova} from './lib/registro.mjs';
+import {limiti, consumo, prossimoNumero, proprietario, vivo, statoProcesso, elencoPid} from './lib/posti.mjs';
 
 const BASE = process.env.METODO_POSTI || '/tmp/metodo-posti';
 const POSTI = {finestra: ['f1', 'f2'], leggero: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8']};
@@ -88,6 +89,7 @@ async function fermaServizio(s, subito = false) {
 async function liberaPosto(posto, s, subito = false) {
   await fermaServizio(s, subito); uccidiProfilo(posto);
   fs.rmSync(dir(posto), {recursive: true, force: true});
+  if (s?.prenotazione) rilascia(s.prenotazione);
 }
 // Perché un posto è abbandonato (null se non lo è)
 function abbandonato(posto, s) {
@@ -124,12 +126,15 @@ async function prendi(tipo, chi) {
       for (const p of TUTTI) if (fs.existsSync(dir(p))) { const s = leggiStato(p), m = abbandonato(p, s); if (m) { await liberaPosto(p, s, true); console.error(`(ripreso ${p}: ${m})`); } }
       const liberi = lista.filter(p => !fs.existsSync(dir(p)));
       if (!liberi.length) return {attesa: `nessun posto «${tipo}» libero`};
-      const presi = TUTTI.filter(p => fs.existsSync(dir(p))).map(p => consumoPosto(leggiStato(p)));
-      const d = decidi({limiti: limiti(), posti: presi});
-      if (!d.ammesso) return {attesa: `la macchina non regge un altro browser (${d.motivi.join('; ')})`};
+      const locali = TUTTI.map(leggiStato).filter(s => s && !s.prenotazione).map(consumoPosto);
+      const r = prenota({tipo: 'passo', chi, locali});
+      if (!r.id) return {attesa: `la macchina non regge un altro browser (${r.motivi.join('; ')})`};
       const posto = liberi[0], segno = crypto.randomBytes(4).toString('hex');
-      fs.mkdirSync(dir(posto), {mode: 0o700});
-      scriviStato(posto, {chi, segno, preso: ora(), ultimo: ora(), proprietario: proprietario()});
+      try {
+        fs.mkdirSync(dir(posto), {mode: 0o700});
+        scriviStato(posto, {chi, segno, prenotazione: r.id, preso: ora(), ultimo: ora(), proprietario: proprietario()});
+        spawn(process.execPath, [QUESTO, '--custodisci', posto, r.id], {detached: true, stdio: 'ignore'}).unref();
+      } catch (e) { rilascia(r.id); throw e; }
       return {posto, segno};
     });
     if (esito.posto) {
@@ -147,14 +152,14 @@ function stato() {
   const l = limiti(), righe = [], presi = [];
   for (const p of TUTTI) {
     if (!fs.existsSync(dir(p))) continue;
-    const s = leggiStato(p), c = consumoPosto(s); presi.push(c);
+    const s = leggiStato(p), c = consumoPosto(s); if (!s?.prenotazione) presi.push(c);
     const m = abbandonato(p, s);
     righe.push(`${p}  ${s ? `«${s.chi}» dalle ${orario(s.preso)}, ultimo comando ${orario(s.ultimo)}` : 'senza stato'}` +
       `${s?.servizio ? (vivo(s.servizio) ? '' : ', servizio fermo') : ', non avviato'}${s?.proprietario ? (vivo(s.proprietario) ? '' : ', sessione finita') : ''}` +
       `; ${c.processi} processi, ${c.thread} thread, ${c.rssMB} MB${s?.cartella ? `; foto in ${s.cartella}` : ''}${m ? `  ← ABBANDONATO: ${m}` : ''}`);
   }
   const macchina = `${l.processi ? `processi ${l.processi.attuali}/${l.processi.max}` : 'limite dei processi non noto'}, memoria libera ${l.liberaMB} MB, carico ${l.carico.toFixed(1)} su ${l.cpu} CPU`;
-  console.log(`macchina: ${macchina}\n${righe.length ? righe.join('\n') : 'nessun posto preso'}\nposti che si possono ancora prendere adesso: ${postiAncora({limiti: l, posti: presi})}`);
+  console.log(`macchina: ${macchina}\n${righe.length ? righe.join('\n') : 'nessun posto preso'}\nposti che si possono ancora prendere adesso: ${disponibili(l, presi, TUTTI.length - righe.length)}`);
 }
 
 async function pulisci(tutti) {
@@ -470,7 +475,24 @@ async function descrivi(page) {
 
 // ---------- La riga di comando ----------
 const argv = process.argv.slice(2);
-if (argv[0] === '--servizio') { await servizio(argv[1]); }
+if (argv[0] === '--custodisci') {
+  const [, posto, id] = argv;
+  for (;;) {
+    const s = leggiStato(posto);
+    if (s?.prenotazione !== id) break;
+    // Il servizio conosce anche i gesti lunghi ancora in corso e gestisce la propria inattività.
+    if (!vivo(s.servizio) && abbandonato(posto, s)) break;
+    if (!rinnova(id, consumoPosto(s))) {
+      await conLucchetto(async () => {
+        const attuale = leggiStato(posto);
+        if (attuale?.prenotazione === id) await liberaPosto(posto, attuale, true);
+      });
+      break;
+    }
+    await sleep(BATTITO_MS);
+  }
+  rilascia(id);
+} else if (argv[0] === '--servizio') { await servizio(argv[1]); }
 else {
   const opz = argv.find(a => a.startsWith('--fotogrammi='));
   const fotogrammi = opz ? opz.split('=')[1].split(',').map(Number) : [0, 0];
@@ -482,11 +504,14 @@ else {
   const [posto, segno] = a1.split(':');
   if (!TUTTI.includes(posto)) fuori('posto sconosciuto (f1, f2, l1…l8). Prima: node passo.mjs prendi finestra|leggero <chi>');
   const s = mio(posto, segno);
-  if (a2 === 'avvia') { await avvia(posto, s, resto[0] || 'desktop', resto[1], resto.slice(2)); process.exit(0); }
+  if (a2 === 'avvia') {
+    if (s.prenotazione && !rinnova(s.prenotazione)) fuori('La prenotazione è scaduta: libera il posto e ripeti «prendi»', 3);
+    await avvia(posto, s, resto[0] || 'desktop', resto[1], resto.slice(2)); process.exit(0); }
   if (a2 === 'libera') {
     const r = vivo(s.servizio) ? await chiedi(s, '/libera', {segno}).catch(() => null) : null;
-    for (let i = 0; i < 60 && fs.existsSync(dir(posto)) && leggiStato(posto)?.segno === segno; i++) await sleep(250);
+    for (let i = 0; r && i < 60 && fs.existsSync(dir(posto)) && leggiStato(posto)?.segno === segno; i++) await sleep(250);
     if (leggiStato(posto)?.segno === segno) await liberaPosto(posto, leggiStato(posto));
+    if (s.prenotazione) rilascia(s.prenotazione);
     console.log(r?.uscita || `liberato ${posto}`); process.exit(0);
   }
   if (!s.servizio) fuori(`il posto ${posto} non è avviato: prima «avvia»`);

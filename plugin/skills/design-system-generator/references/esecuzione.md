@@ -97,10 +97,20 @@ mantiene una sola scheda selezionata globale.
 
 ### Worker in parallelo: risorse, permessi e attese
 
-Il numero di worker con un browser lo decide la capacità misurata, non il numero dei riferimenti: prima di lanciare
-le visite guarda `node <skill>/scripts/passo.mjs stato` (posti che la macchina regge adesso). Mentre le visite
-girano non avviare `misura-vincitori.mjs` o `misura-movimento.mjs` (aprono browser propri): falli prima o dopo.
-Le regole per chi visita sono in `browser.md`.
+Prima di assegnare una visita, chi coordina esegue dalla cartella del progetto
+`node <skill>/scripts/capacita.mjs prendi chrome <incarico>`. Per una build o un worker che
+avvia direttamente browser di misura usa `prendi build <incarico>`. Conserva il segno stampato.
+Con codice 3 il lavoro resta in attesa. Riprova quando si libera un posto o scende la pressione.
+Avvia il worker solo dopo la prenotazione. A fine incarico, anche dopo un errore o un lancio fallito,
+esegui `node <skill>/scripts/capacita.mjs libera <segno>`. La prenotazione segue la sessione
+proprietaria. Se il comando segnala che la sessione è irriconoscibile, usa
+`capacita.mjs rinnova <segno>` ogni 30 secondi durante il lavoro.
+
+Ogni Chrome accoglie al massimo due worker attivi, contando anche le altre sessioni sullo stesso
+browser. Per una ripresa che richiede precisione temporale usa `prendi chrome <incarico> --solo` per riservare il browser a quella visita anche fra progetti.
+Distribuisci gli stessi riferimenti su più turni. Esegui le misure Playwright prima o dopo le visite.
+Per un incarico eseguito interamente da `passo.mjs prendi` o da `coda.mjs` la prenotazione è già
+inclusa. Libera il posto del worker prima di passare a questi strumenti.
 
 Una richiesta di permesso dell'host aperta da un worker (per esempio prima di cancellare file) può arrivare solo
 all'utente: il worker resta fermo e al coordinatore non arriva niente. Nell'incarico vale quindi la disciplina dei
@@ -131,7 +141,12 @@ Prima di visite in parallelo o di matrici di prove misura la macchina una volta 
 processi e costo reale di un browser per motore, e indica quanti browser per motore reggono insieme. Il numero
 dei worker o dei lavori paralleli viene da lì, non da una stima: uno solo lascia ferma la macchina, troppi la fanno
 cadere. Le matrici lunghe le esegue `coda.mjs` (`prove.md`), una coda sola che ammette un lavoro alla volta secondo
-le risorse correnti: worker che controllano e poi lanciano ciascuno per conto suo si contendono la stessa risorsa.
+le risorse correnti. I progetti della stessa macchina usano il registro in `~/.cache/vibe-next/posti`.
+Se le home sono separate, configura `VIBE_REGISTRO_POSTI` sullo stesso volume locale per tutti i progetti.
+Un posto senza rinnovo scade dopo 60 secondi. Il registro considera la memoria disponibile, i limiti
+del container, i processori già prenotati e la pressione CPU e memoria. Con swap in uscita e stallo di memoria tiene libero anche il costo in memoria del prossimo lavoro.
+`VIBE_PSI_CPU` e `VIBE_PSI_MEMORIA` impostano le soglie percentuali delle medie a 10 secondi (CPU some e memoria full). I valori iniziali del 2,5% e del 2% vengono dalle prove su una macchina a 12 CPU. Per ritararle, confronta sulla macchina i tempi
+dello stesso comando e il PSI stampato da `capacita.mjs` a ogni aumento di carico.
 
 ### Stato del lavoro e consumi
 

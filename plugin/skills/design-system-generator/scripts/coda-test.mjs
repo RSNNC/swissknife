@@ -12,6 +12,9 @@ let n = 0;
 const prova = async (nome, fn) => { await fn(); console.log(`ok ${++n} ${nome}`); };
 const script = join(dirname(fileURLToPath(import.meta.url)), 'coda.mjs');
 const dir = mkdtempSync(join(tmpdir(), 'vibe-coda-'));
+process.env.VIBE_REGISTRO_POSTI = join(dir, 'registro');
+process.env.VIBE_PSI_CPU = '100';
+process.env.VIBE_PSI_MEMORIA = '100'; // i casi temporizzati della coda isolano il carico esterno; posti-test verifica il PSI
 const nodo = codice => [process.execPath, '-e', codice];
 const scrivi = (nome, lavori) => { writeFileSync(join(dir, nome), JSON.stringify({versione: 1, lavori})); return join(dir, nome); };
 const corri = (...a) => spawnSync(process.execPath, [script, ...a], {encoding: 'utf8', cwd: dir, env: {...process.env, PASSO_PROPRIETARIO: ''}});

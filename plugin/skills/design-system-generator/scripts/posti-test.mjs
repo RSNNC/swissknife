@@ -1,4 +1,7 @@
 // Le prove dei conti dei posti (lib/posti.mjs) su un /proc e un cgroup finti: nessun browser, girano anche in CI.
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {occupazione, prenota, rinnova, rilascia, SCADENZA_MS} from './lib/registro.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -104,6 +107,65 @@ try {
     assert.equal(vivo({pid: 302, avvio: '6002'}, proc), false);
     assert.equal(vivo({pid: 777, avvio: '1'}, proc), false);
     assert.equal(vivo(null, proc), false);
+  });
+  process.env.VIBE_REGISTRO_POSTI = path.join(radice, 'condivisi');
+  process.env.VIBE_PSI_CPU = '2.5';
+  process.env.VIBE_PSI_MEMORIA = '2';
+  const macchina = {cpu: 8, processi: null, liberaMB: 8000, pressione: {cpu: 0, memoria: 0, swapOut: null}, ambiti: ['a']};
+  const visita = {tipo: 'chrome', chi: 'visita', chrome: 'rete:porta'};
+  prova('PSI e swap: mancanti restano sconosciuti, i valori reali si leggono distinti', () => {
+    assert.equal(limiti({proc, radice: cg}).pressione.cpu, null);
+    fs.mkdirSync(path.join(proc, 'pressure'));
+    fs.writeFileSync(path.join(proc, 'pressure/cpu'), 'some avg10=3.25 avg60=1.0 total=100');
+    fs.writeFileSync(path.join(proc, 'pressure/memory'), 'some avg10=20\nfull avg10=0.1 avg60=0.0 total=2');
+    fs.appendFileSync(path.join(proc, 'meminfo'), 'SwapTotal: 10240 kB\nSwapFree: 4096 kB\n');
+    fs.writeFileSync(path.join(proc, 'vmstat'), 'pswpout 23\n');
+    assert.deepEqual(limiti({proc, radice: cg}).pressione, {cpu: 3.25, memoria: 0.1, swapMB: 6, swapOut: 23});
+  });
+  prova('si prenota il costo di ogni lavoro nel suo cgroup e nella memoria di tutta la macchina', () => {
+    const remoti = [{costo: {memoriaMB: 2000, thread: 800}, ambiti: ['b']}];
+    const l = {liberaHostMB: 7000, liberaMB: 3000, vincoli: [{id: 'a', liberaMB: 3000, processi: {max: 1000, attuali: 100}}]};
+    assert.equal(decidi({limiti: l, posti: remoti}).ammesso, true);
+    assert.equal(decidi({limiti: {...l, liberaHostMB: 4000}, posti: remoti}).ammesso, false);
+    assert.equal(decidi({limiti: l, posti: [{...remoti[0], ambiti: ['a']}]}).ammesso, false);
+  });
+  prova('la pressione respinge anche il primo lavoro e ammette al recupero; lo swap solo occupato lascia passare', () => {
+    assert.match(prenota(visita, () => ({...macchina, pressione: {cpu: 3, memoria: 0, swapOut: null}})).motivi.join(), /CPU/);
+    assert.match(prenota(visita, () => ({...macchina, pressione: {cpu: 0, memoria: 3, swapOut: null}})).motivi.join(), /MEMORIA/);
+    const misura = () => ({...macchina, liberaMB: 2600, pressione: {cpu: 0, memoria: 1, swapOut: 200, swapMB: 2000}});
+    const r = prenota(visita, misura); assert.ok(r.id); rilascia(r.id);
+    fs.writeFileSync(path.join(process.env.VIBE_REGISTRO_POSTI, '.swap'), JSON.stringify({ora: Date.now()-8000, pagine: 180}));
+    assert.match(prenota(visita, misura).motivi.join(), /swap in uscita/);
+  });
+  prova('prenotazioni CPU e ripresa esclusiva valgono anche prima che salga il carico', () => {
+    const m = () => ({...macchina, cpu: 2});
+    const r = prenota({...visita, solo: true}, m); assert.ok(r.id);
+    assert.match(prenota(visita, m).motivi.join(), /esclusiva/);
+    assert.match(prenota({tipo: 'build', chi: 'altra build'}, m).motivi.join(), /processori già prenotati/);
+    rilascia(r.id);
+    const v = prenota(visita, m); assert.ok(v.id);
+    assert.match(prenota({...visita, solo: true}, m).motivi.join(), /esclusiva/);
+    rilascia(v.id);
+  });
+  const esegui = promisify(execFile);
+  const modulo = new URL('./lib/registro.mjs', import.meta.url).href;
+  const codice = `import {prenota} from ${JSON.stringify(modulo)}; console.log(JSON.stringify(prenota(${JSON.stringify(visita)}, () => (${JSON.stringify(macchina)}))))`;
+  const esiti = await Promise.all(Array.from({length: 8}, () => esegui(process.execPath, ['--input-type=module', '-e', codice], {cwd: radice})));
+  const ammessi = esiti.map(e => JSON.parse(e.stdout)).filter(e => e.id);
+  prova('otto richieste simultanee ottengono esattamente due posti sullo stesso Chrome', () => {
+    assert.equal(ammessi.length, 2);
+    const altro = prenota({...visita, chrome: 'altra-rete:porta'}, () => macchina); assert.ok(altro.id);
+    assert.equal(occupazione().length, 3); rilascia(altro.id);
+  });
+  prova('un battito scaduto libera il posto; un vecchio segno non può rinnovare o liberare il sostituto', () => {
+    const [a,b] = ammessi.map(r => r.id);
+    const vecchio = new Date(Date.now() - SCADENZA_MS - 1);
+    fs.utimesSync(path.join(process.env.VIBE_REGISTRO_POSTI, a), vecchio, vecchio);
+    assert.equal(rinnova(a), false);
+    const c = prenota(visita, () => macchina); assert.ok(c.id);
+    rilascia(a); assert.equal(rinnova(c.id), true); assert.equal(occupazione().length, 2);
+    rilascia(b); rilascia(c.id); assert.deepEqual(occupazione(), []);
+    assert.throws(() => rilascia('../altro'), /Segno/);
   });
   console.log(`${n} prove dei posti passate`);
 } finally { fs.rmSync(radice, {recursive: true, force: true}); }

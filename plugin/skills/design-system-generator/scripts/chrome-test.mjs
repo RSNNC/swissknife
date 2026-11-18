@@ -108,11 +108,11 @@ function finto() {
   });
   return {f, ricevuti};
 }
-function cliente(copia) {
+function cliente(copia, verifica) {
   const entrata = new PassThrough(), uscita = new PassThrough(), arrivati = [], s = finto();
   let avvii = 0, resto = '';
   uscita.on('data', d => { resto += d; let i; while ((i = resto.indexOf('\n')) >= 0) { arrivati.push(JSON.parse(resto.slice(0, i))); resto = resto.slice(i + 1); } });
-  intermediario({entrata, uscita, copia, avviaServer: () => { avvii++; return s.f; }});
+  intermediario({entrata, uscita, copia, verifica, avviaServer: () => { avvii++; return s.f; }});
   return {manda: m => entrata.write(JSON.stringify({jsonrpc: '2.0', ...m}) + '\n'), arrivati, ricevuti: s.ricevuti, avvii: () => avvii};
 }
 const passa = () => new Promise(r => setTimeout(r, 20));
@@ -146,6 +146,19 @@ await prova('intermediario: alla prima chiamata il server parte, riceve initiali
   assert.ok(!c.arrivati.some(m => String(m.id).startsWith(ID_INIZIO)), 'le risposte alle richieste dell\'intermediario non arrivano al cliente');
   c.manda({id: 5, method: 'tools/call', params: {name: 'list_pages'}}); await passa();
   assert.equal(c.avvii(), 1); assert.equal(c.arrivati.at(-1).id, 5);
+});
+
+await prova('il collegamento rifiuta un browser estraneo e accetta il Chrome avviato successivamente', async () => {
+  let nostro = false;
+  const c = cliente(leggiCopia(), () => nostro);
+  c.manda({id: 0, method: 'initialize', params: {protocolVersion: '2025-11-25', capabilities: {}}});
+  const chiama = id => c.manda({id, method: 'tools/call', params: {name: 'list_pages', arguments: {}}});
+  chiama(1); await passa();
+  assert.equal(c.avvii(), 0); assert.equal(c.arrivati.at(-1).result.isError, true);
+  nostro = true; chiama(2); await passa();
+  assert.equal(c.avvii(), 1); assert.equal(c.arrivati.at(-1).result.fatto, 'tools/call');
+  nostro = false; chiama(3); await passa();
+  assert.equal(c.arrivati.at(-1).result.isError, true);
 });
 
 await prova('intermediario: senza copia tutto passa subito al server, così com\'è', async () => {

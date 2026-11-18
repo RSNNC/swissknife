@@ -1,9 +1,9 @@
 // La base comune degli strumenti del metodo: trovare Playwright, leggere la configurazione del progetto, avviare
 // Chromium, Firefox e WebKit (anche senza permessi di amministratore), e l'esame dell'impaginazione che gira nella
 // pagina. Nessuna dipendenza nuova: Playwright si prende dal progetto o da dove dice la variabile PLAYWRIGHT.
+import {baseChrome} from './ambiente.mjs';
 import {createRequire} from 'node:module';
 import {existsSync, mkdirSync, readFileSync} from 'node:fs';
-import {homedir} from 'node:os';
 import {dirname, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -79,7 +79,7 @@ export async function avvia(motore = 'chromium', {px = 16, finestra = false, arg
 // sentire (uscitaAudio): da lì non esce niente.
 export function audioDellaSkill({env = process.env, esiste = existsSync, leggi = f => readFileSync(f, 'utf8')} = {}) {
   try {
-    const s = JSON.parse(leggi(resolve(env.VIBE_CHROME_DIR || resolve(homedir(), '.cache', 'vibe-next', 'chrome'), 'stato.json')));
+    const s = JSON.parse(leggi(resolve(baseChrome(env), 'stato.json')));
     const presa = s.audio?.tipo === 'virtuale' ? /^unix:(.+)$/.exec(s.audio.server || '')?.[1] : null;
     return presa && esiste(presa) ? s.audio.server : null;
   } catch { return null; }
