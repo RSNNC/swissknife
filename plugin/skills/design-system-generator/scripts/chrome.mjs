@@ -10,15 +10,19 @@
 //   node chrome.mjs stato [--json]                  che cosa c'è, che cosa manca e il comando per averlo
 //   node chrome.mjs prepara                         installa ciò che manca: Linux con apt e sudo; altrove dice i comandi
 //   node chrome.mjs avvia [--schermo=virtuale|mio]  accende schermo, audio e Chrome, se non sono già accesi
-//   node chrome.mjs ferma                           spegne ciò che ha acceso
-//   node chrome.mjs suono <file.wav> [--secondi=10] registra ciò che il Chrome della skill sta suonando e dice il livello
+//   node chrome.mjs ferma [--chrome=N]              spegne ciò che ha acceso (tutti i Chrome, o solo il Chrome N)
+//   node chrome.mjs suono <file.wav> [--secondi=10] [--posto=<nome>]
+//                                                   registra ciò che suona il Chrome del posto (senza: il primo)
 //   node chrome.mjs mcp [--progetto=<cartella>]     il server Chrome MCP collegato a questo Chrome (lo avviano Claude e
 //                                                   Codex dalla configurazione del plugin; non si lancia a mano)
 //   node chrome.mjs schede                          le schede aperte con Chrome MCP, di chi sono e da quanto sono ferme
 //   node chrome.mjs copia                           per chi mantiene il plugin: riscrive lib/chrome-mcp.json dal server vero
 //
-// Variabili: VIBE_CHROME_DIR (cartella di profilo e stato), VIBE_CHROME_PORTA
-// (automatica nei container, altrimenti 9339), VIBE_CHROME (il Chrome da usare, se non è al posto solito).
+// I posti di visita possono avere un Chrome ciascuno (Chrome 2, 3, …, fino a MAX_CHROME in lib/ambiente.mjs): li accende
+// il server Chrome MCP della sessione al primo uso del posto e li spegne quando nessun posto li usa più (accesi a mano con
+// «avvia --chrome=N», senza posti si rispengono dopo un minuto e mezzo). Variabili: VIBE_CHROME_DIR (cartella di profilo e stato), VIBE_CHROME_PORTA (automatica nei
+// container, altrimenti 9339; i Chrome successivi usano le porte seguenti), VIBE_CHROME (il Chrome da usare, se non è
+// al posto solito).
 import {spawn, spawnSync} from 'node:child_process';
 import {closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -26,7 +30,7 @@ import {delimiter, dirname, join, resolve, sep} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {apriLock, cartellaRegistro} from './lib/registro.mjs';
 import {postiChrome, registroSchede, schedeAperte} from './lib/schede.mjs';
-import {baseChrome, cacheChrome, inContainer, portaChrome, reteChrome} from './lib/ambiente.mjs';
+import {MAX_CHROME, baseChrome, cacheChrome, idChrome, idsChrome, inContainer, portaChrome, reteChrome} from './lib/ambiente.mjs';
 import {uscitaAudio} from './lib/comune.mjs';
 
 // La versione di Chrome MCP è fissata: cambia con una versione del plugin, dopo averla provata.
@@ -36,11 +40,14 @@ export const SINK = 'vibe_next';
 // La radice del plugin (scripts → design-system-generator → skills → plugin).
 const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-export const cartelle = (env = process.env) => {
-  const base = baseChrome(env);
-  return {base, profilo: join(base, 'profilo'), giro: join(base, 'audio'), stato: join(base, 'stato.json'), registro: join(base, 'registro'), schede: join(base, 'schede'), mcp: join(env.VIBE_CHROME_DIR ? base : cacheChrome, 'mcp')};
+// k: il Chrome (0 il primo). Profilo e stato sono di ciascuno; audio, registri e schede in comune.
+export const cartelle = (env = process.env, k = 0) => {
+  const base = baseChrome(env), n = k ? `-${k + 1}` : '';
+  return {base, profilo: join(base, 'profilo' + n), giro: join(base, 'audio'), stato: join(base, `stato${n}.json`), registro: join(base, 'registro'), schede: join(base, 'schede'), mcp: join(env.VIBE_CHROME_DIR ? base : cacheChrome, 'mcp')};
 };
 export const porta = portaChrome;
+// L'uscita audio virtuale di ciascun Chrome: con due visite insieme, la registrazione di una non deve contenere l'altra
+export const sinkChrome = k => k ? `${SINK}_${k + 1}` : SINK;
 
 export function trova(nome, {env = process.env, esiste = existsSync} = {}) {
   for (const d of (env.PATH || '').split(delimiter)) if (d && esiste(join(d, nome))) return join(d, nome);
@@ -109,6 +116,18 @@ async function versioneAccesa(p) {
 }
 const versioneChrome = ex => { const r = spawnSync(ex, ['--version'], {encoding: 'utf8'}); return (r.stdout || '').trim() || null; };
 const opzione = (nome, args) => { const a = args.find(x => x.startsWith(`--${nome}=`)); return a ? a.slice(nome.length + 3) : null; };
+// --chrome=N (da 1) → k (da 0)
+function indice(args) {
+  const n = Number(opzione('chrome', args) || 1);
+  if (!Number.isInteger(n) || n < 1 || n > MAX_CHROME) throw new Error(`--chrome va da 1 a ${MAX_CHROME}`);
+  return n - 1;
+}
+// Il Chrome k è acceso, è nostro e risponde sulla sua porta (senza chiederlo alla porta: solo stato e processo)
+export function accesoChrome(k = 0, env = process.env) {
+  const c = cartelle(env, k), s = leggiStato(c.stato);
+  return s.porta === porta(env, k) && delProfilo(s.chrome?.pid, c.profilo);
+}
+const statiChrome = (env = process.env) => Array.from({length: MAX_CHROME}, (_, k) => ({k, s: leggiStato(cartelle(env, k).stato)}));
 
 export async function stato({env = process.env} = {}) {
   const c = cartelle(env), p = porta(env), s = leggiStato(c.stato), linux = process.platform === 'linux';
@@ -123,6 +142,7 @@ export async function stato({env = process.env} = {}) {
     grafica: graficaVera() ? 'vera' : 'software', ffmpeg: trova('ffmpeg', {env}),
     mcp: {versione: MCP_VERSIONE, locale: mcp.comando !== 'npx', npx: Boolean(trova('npx', {env}))},
     acceso: acceso ? {porta: p, browser: acceso.Browser, nostro, dal: nostro ? s.acceso : null, schermo: s.schermo, audio: s.audio} : null,
+    altri: Array.from({length: MAX_CHROME - 1}, (_, i) => i + 1).filter(k => accesoChrome(k, env)).map(k => ({chrome: k + 1, porta: porta(env, k), dal: leggiStato(cartelle(env, k).stato).acceso})),
     porta: p, cartella: c.base,
   };
 }
@@ -153,6 +173,7 @@ function stampaStato(st) {
   console.log(`Chrome MCP ${st.mcp.versione}: ${st.mcp.locale ? 'installato' : st.mcp.npx ? 'si scarica con npx al primo avvio' : 'MANCA npx'}`);
   if (st.acceso) console.log(`Acceso: ${st.acceso.browser} sulla porta ${st.acceso.porta}${st.acceso.nostro ? `, dal ${st.acceso.dal}; schermo ${st.acceso.schermo?.tipo}, audio ${st.acceso.audio?.tipo}` : ' — NON è il Chrome della skill: la porta è di un altro programma (cambiala con VIBE_CHROME_PORTA, per tutti)'}`);
   else console.log(`Acceso: no (porta ${st.porta}) → node chrome.mjs avvia`);
+  for (const a of st.altri || []) console.log(`Acceso anche il Chrome ${a.chrome} per i posti di visita, sulla porta ${a.porta}, dal ${a.dal}`);
   const m = mancanze(st);
   for (const x of m) console.log(`${x.blocca ? 'MANCA' : 'manca'} ${x.cosa} → node chrome.mjs prepara`);
   if (!m.some(x => x.blocca)) console.log(st.acceso?.nostro ? 'PRONTO' : 'PRONTO DA ACCENDERE → node chrome.mjs avvia');
@@ -237,13 +258,13 @@ async function accendiXvfb(xvfb, registro) {
 }
 
 async function avvia(args) {
-  const c = cartelle(), p = porta(), s = leggiStato(c.stato);
+  const k = indice(args), c = cartelle(process.env, k), p = porta(process.env, k), s = leggiStato(c.stato), nome = k ? `il Chrome ${k + 1}` : 'il Chrome della skill';
   mkdirSync(c.base, {recursive: true, mode: 0o700});
   mkdirSync(c.registro, {recursive: true, mode: 0o700});
   const gia = await versioneAccesa(p);
   if (gia) {
     if (s.porta === p && delProfilo(s.chrome?.pid, c.profilo)) { console.log(`Già acceso: ${gia.Browser} sulla porta ${p} (schermo ${s.schermo?.tipo}, audio ${s.audio?.tipo})`); return 0; }
-    console.log(`La porta ${p} è già di un altro programma (${gia.Browser || 'sconosciuto'}): non è il Chrome della skill. Scegli con VIBE_CHROME_PORTA una porta libera per le sessioni di questo browser`);
+    console.log(`La porta ${p} è già di un altro programma (${gia.Browser || 'sconosciuto'}): non è ${nome}. Scegli con VIBE_CHROME_PORTA una porta libera per le sessioni di questo browser`);
     return 2;
   }
   if (s.porta && s.porta !== p && delProfilo(s.chrome?.pid, c.profilo)) {
@@ -252,12 +273,15 @@ async function avvia(args) {
   }
   const chrome = trovaChrome();
   if (!chrome) { console.log('Google Chrome non c\'è → node chrome.mjs prepara'); return 2; }
-  const pi = piano({schermo: opzione('schermo', args) || 'virtuale'});
+  // I Chrome dei posti usano lo schermo del primo; quello virtuale si condivide (un Xvfb solo per tutti)
+  const primo = k ? leggiStato(cartelle(process.env, 0).stato) : null;
+  const pi = piano({schermo: opzione('schermo', args) || (primo?.schermo?.tipo === 'mio' ? 'mio' : 'virtuale')});
   const env = {...process.env}, nuovo = {acceso: new Date().toISOString(), porta: p};
   if (pi.schermo === 'virtuale') {
     const xvfb = trova('Xvfb');
     if (!xvfb) { console.log('Manca Xvfb per lo schermo virtuale → node chrome.mjs prepara (oppure --schermo=mio)'); return 2; }
-    let x = s.schermo?.tipo === 'virtuale' && vivo(s.schermo.pid) && riga(s.schermo.pid).includes('Xvfb') ? s.schermo : null;
+    let x = [s, ...statiChrome().map(x => x.s)].map(st => st.schermo).find(sc => sc?.tipo === 'virtuale' && vivo(sc.pid) && riga(sc.pid).includes('Xvfb')) || null;
+    if (x) x = {numero: x.numero, pid: x.pid};
     if (!x) x = await accendiXvfb(xvfb, join(c.registro, 'xvfb.log'));
     if (!x) { console.log(`Xvfb non è partito: ${join(c.registro, 'xvfb.log')}`); return 2; }
     env.DISPLAY = `:${x.numero}`; delete env.WAYLAND_DISPLAY;
@@ -277,41 +301,57 @@ async function avvia(args) {
       }
       if (!su()) { console.log(`PulseAudio non è partito: ${join(c.registro, 'pulseaudio.log')}`); nuovo.audio = {tipo: 'assente'}; }
       else {
-        const sink = spawnSync(pactl, ['list', 'short', 'sinks'], {env: penv, encoding: 'utf8'}).stdout || '';
-        if (!sink.split('\n').some(l => l.split('\t')[1] === SINK)) spawnSync(pactl, ['load-module', 'module-null-sink', `sink_name=${SINK}`, `sink_properties=device.description=${SINK}`], {env: penv});
-        spawnSync(pactl, ['set-default-sink', SINK], {env: penv});
-        env.PULSE_SERVER = server;
-        nuovo.audio = {tipo: 'virtuale', server, sink: SINK};
+        // un'uscita nulla per Chrome (PULSE_SINK): un daemon solo, e ognuno registra soltanto il suo
+        const nomeSink = sinkChrome(k), sink = spawnSync(pactl, ['list', 'short', 'sinks'], {env: penv, encoding: 'utf8'}).stdout || '';
+        if (!sink.split('\n').some(l => l.split('\t')[1] === nomeSink)) spawnSync(pactl, ['load-module', 'module-null-sink', `sink_name=${nomeSink}`, `sink_properties=device.description=${nomeSink}`], {env: penv});
+        if (!k) spawnSync(pactl, ['set-default-sink', SINK], {env: penv});
+        env.PULSE_SERVER = server; env.PULSE_SINK = nomeSink;
+        nuovo.audio = {tipo: 'virtuale', server, sink: nomeSink};
       }
     }
   } else nuovo.audio = {tipo: pi.audio};
   const grafica = graficaVera();
-  const log = openSync(join(c.registro, 'chrome.log'), 'a');
+  const log = openSync(join(c.registro, k ? `chrome-${k + 1}.log` : 'chrome.log'), 'a');
   const ch = spawn(chrome, argomentiChrome({profilo: c.profilo, porta: p, grafica}), {detached: true, env, stdio: ['ignore', log, log]});
   ch.unref(); closeSync(log);
   let v = null;
   for (let i = 0; i < 100 && !(v = await versioneAccesa(p)); i++) await aspetta(200);
-  if (!v) { console.log(`Chrome non risponde sulla porta ${p}: ${join(c.registro, 'chrome.log')}`); return 2; }
+  if (!v) { console.log(`Chrome non risponde sulla porta ${p}: ${join(c.registro, k ? `chrome-${k + 1}.log` : 'chrome.log')}`); return 2; }
   nuovo.chrome = {pid: ch.pid, eseguibile: chrome, versione: v.Browser};
   nuovo.grafica = grafica ? 'vera' : 'software';
   writeFileSync(c.stato, JSON.stringify(nuovo, null, 1) + '\n');
-  console.log(`Acceso: ${v.Browser} sulla porta ${p}, profilo ${c.profilo}`);
+  console.log(`Acceso${k ? ` il Chrome ${k + 1}` : ''}: ${v.Browser} sulla porta ${p}, profilo ${c.profilo}`);
   console.log(`Schermo: ${nuovo.schermo.tipo === 'virtuale' ? `virtuale :${nuovo.schermo.numero}` : nuovo.schermo.tipo}; audio: ${nuovo.audio.tipo}; grafica: ${nuovo.grafica === 'vera' ? 'scheda grafica' : 'in software'}`);
   return 0;
 }
 
-async function ferma() {
-  const c = cartelle(), s = leggiStato(c.stato), fatti = [];
-  if (s.chrome && vivo(s.chrome.pid) && delProfilo(s.chrome.pid, c.profilo)) {
-    process.kill(s.chrome.pid, 'SIGTERM'); fatti.push('Chrome');
-    for (let i = 0; i < 50 && vivo(s.chrome.pid); i++) await aspetta(100);
+// Senza --chrome spegne tutti i Chrome della skill, prima quelli dei posti; con --chrome=N solo quello. Lo schermo e
+// l'audio virtuali si spengono quando nessun Chrome acceso li usa più. --se-libero (lo usa il server Chrome MCP):
+// solo se nessun posto attivo usa quel Chrome, controllato qui, dentro il lucchetto in cui si accende.
+async function ferma(args = []) {
+  const uno = opzione('chrome', args) ? indice(args) : null, fatti = [];
+  if (uno !== null && args.includes('--se-libero') && postiChrome(cartellaRegistro(), idChrome(uno)).size) { console.log(`Il Chrome ${uno + 1} ha di nuovo un posto: resta acceso`); return 0; }
+  const ks = uno !== null ? [uno] : Array.from({length: MAX_CHROME}, (_, i) => MAX_CHROME - 1 - i);
+  const schermi = [], audio = [];
+  for (const k of ks) {
+    const c = cartelle(process.env, k), s = leggiStato(c.stato);
+    if (s.chrome && vivo(s.chrome.pid) && delProfilo(s.chrome.pid, c.profilo)) {
+      process.kill(s.chrome.pid, 'SIGTERM'); fatti.push(k ? `Chrome ${k + 1}` : 'Chrome');
+      for (let i = 0; i < 50 && vivo(s.chrome.pid); i++) await aspetta(100);
+    }
+    if (s.schermo?.tipo === 'virtuale') schermi.push(s.schermo);
+    if (s.audio?.tipo === 'virtuale') audio.push(s.audio);
+    if (existsSync(c.stato)) writeFileSync(c.stato, JSON.stringify({spento: new Date().toISOString()}) + '\n');
   }
-  if (s.schermo?.tipo === 'virtuale' && vivo(s.schermo.pid) && riga(s.schermo.pid).includes('Xvfb')) { process.kill(s.schermo.pid, 'SIGTERM'); fatti.push('schermo virtuale'); }
-  if (s.audio?.tipo === 'virtuale' && trova('pulseaudio')) {
-    const r = spawnSync(trova('pulseaudio'), ['--kill'], {env: {...process.env, XDG_RUNTIME_DIR: c.giro, PULSE_SERVER: s.audio.server}});
+  const accesi = statiChrome().filter(({k}) => accesoChrome(k)).map(x => x.s);
+  for (const pid of new Set(schermi.map(x => x.pid))) {
+    if (accesi.some(s => s.schermo?.pid === pid) || !vivo(pid) || !riga(pid).includes('Xvfb')) continue;
+    process.kill(pid, 'SIGTERM'); fatti.push('schermo virtuale');
+  }
+  if (audio.length && !accesi.length && trova('pulseaudio')) {
+    const r = spawnSync(trova('pulseaudio'), ['--kill'], {env: {...process.env, XDG_RUNTIME_DIR: cartelle().giro, PULSE_SERVER: audio[0].server}});
     if (r.status === 0) fatti.push('audio virtuale');
   }
-  if (existsSync(c.stato)) writeFileSync(c.stato, JSON.stringify({spento: new Date().toISOString()}) + '\n');
   console.log(fatti.length ? `Spenti: ${fatti.join(', ')}` : 'Niente da spegnere');
   return 0;
 }
@@ -320,12 +360,21 @@ async function ferma() {
 // pagina non stava suonando (o che il suono è finito).
 async function suono(args) {
   const file = args.find(a => !a.startsWith('--'));
-  if (!file) { console.log('Uso: node chrome.mjs suono <file.wav> [--secondi=10]'); return 2; }
-  const secondi = Number(opzione('secondi', args)) || 10, s = leggiStato(cartelle().stato), ffmpeg = trova('ffmpeg');
+  if (!file) { console.log('Uso: node chrome.mjs suono <file.wav> [--secondi=10] [--posto=<nome>]'); return 2; }
+  // il Chrome del posto (il nome scritto nell'incarico, lo stesso dell'isolatedContext), altrimenti il primo
+  let k = opzione('chrome', args) ? indice(args) : 0;
+  const posto = opzione('posto', args);
+  if (posto) {
+    const id = postiChrome(cartellaRegistro(), idsChrome()).get(posto);
+    if (!id) { console.log(`Nessun posto Chrome attivo si chiama «${posto}»: controlla il nome nell'incarico (capacita.mjs mostra i posti)`); return 2; }
+    k = idsChrome().indexOf(id);
+  }
+  const secondi = Number(opzione('secondi', args)) || 10, s = leggiStato(cartelle(process.env, k).stato), ffmpeg = trova('ffmpeg');
   if (!ffmpeg) { console.log('Manca ffmpeg → node chrome.mjs prepara'); return 2; }
   const env = {...process.env};
   let sorgente;
   if (s.audio?.tipo === 'virtuale') { env.PULSE_SERVER = s.audio.server; sorgente = `${s.audio.sink}.monitor`; }
+  else if (k && !accesoChrome(k)) { console.log(`Il Chrome ${k + 1} è spento: il posto non ha ancora aperto pagine, o si è liberato`); return 2; }
   else if (process.platform === 'linux' && uscitaAudio()) sorgente = '@DEFAULT_MONITOR@';
   else { console.log('Qui la skill non sa da dove registrare il suono (serve PulseAudio o PipeWire: su altri sistemi si registra con gli strumenti del sistema)'); return 2; }
   mkdirSync(dirname(resolve(file)), {recursive: true});
@@ -372,43 +421,148 @@ export function leggiCopia(file = FILE_COPIA, versione = MCP_VERSIONE) {
   } catch { return null; }
 }
 
+// Più Chrome dietro un solo server. La sessione ha un server Chrome MCP solo (plugin/.mcp.json, lo stesso in Claude
+// Code e in Codex), ma ogni posto di visita può avere un Chrome suo, con il suo server Chrome MCP figlio: Chrome MCP
+// 1.13.0 esegue in fila, per tutto il server, evaluate_script, emulate, new_page, close_page e lo screencast, e chi
+// lo mantiene consiglia un server per browser. L'intermediario manda a ogni figlio le chiamate delle sue pagine:
+// - new_page va al Chrome del posto che ha per nome l'isolatedContext (capacita.mjs prendi chrome sceglie il Chrome);
+//   senza posto, al primo Chrome;
+// - le chiamate con pageId al Chrome della pagina, le altre a quello dell'ultima pagina selezionata;
+// - list_pages a tutti, e le risposte si uniscono.
+// I numeri delle pagine dei Chrome dopo il primo diventano k·100000 + numero: unici per la sessione, e quelli del
+// primo restano come li dà Chrome MCP. Nelle risposte si riscrivono negli elenchi delle pagine e nei messaggi di errore.
+export const SALTO = 100000;
+export const idGlobale = (k, locale) => k ? k * SALTO + locale : locale;
+export const idLocale = g => ({k: Math.floor(g / SALTO), locale: g % SALTO});
+export function rinumera(testo, k, errore = false) {
+  if (!k) return testo;
+  let elenco = false;
+  return testo.split('\n').map(r => {
+    if (r.startsWith('## ')) { elenco = r === '## Pages' || r === '## Opened pages'; return r; }
+    if (elenco) return r.replace(/^(\d+): /, (_, n) => `${idGlobale(k, Number(n))}: `);
+    // fuori dagli elenchi, solo negli errori: altrove «page 2» può essere testo del sito
+    return errore || r.startsWith('Error') ? r.replace(/\b(page |Page |pageId: |id=)(\d+)\b(?! of)/g, (_, a, n) => a + idGlobale(k, Number(n))) : r;
+  }).join('\n');
+}
+// L'elenco unito di list_pages: le pagine di tutti i Chrome nella risposta del primo che ha risposto; [selected] resta
+// solo sulla pagina selezionata nel Chrome a cui vanno le chiamate senza pageId.
+export function unisciElenchi(parti, selezionata = 0) {
+  const buone = parti.filter(p => !p.errore);
+  if (!buone.length) return {testo: parti.map(p => p.testo).join('\n'), errore: true};
+  const righe = buone.flatMap(p => {
+    const i = p.testo.indexOf('## Pages\n');
+    if (i < 0) return [];
+    const fine = p.testo.indexOf('\n## ', i + 9);
+    return p.testo.slice(i + 9, fine < 0 ? undefined : fine).split('\n').filter(r => /^\d+: /.test(r)).map(r => p.k === selezionata ? r : r.replace(' [selected]', ''));
+  });
+  const base = buone[0].testo, i = base.indexOf('## Pages\n'), fine = i < 0 ? -1 : base.indexOf('\n## ', i + 9);
+  const sezione = '## Pages\n' + righe.join('\n');
+  let testo = i < 0 ? `${base}\n${sezione}` : base.slice(0, i) + sezione + (fine < 0 ? '' : base.slice(fine));
+  for (const p of parti.filter(x => x.errore)) testo += `\n(Chrome ${p.k + 1} non ha risposto: ${p.testo.split('\n')[0]})`;
+  return {testo, errore: false};
+}
+
 // schede: il registro delle pagine (lib/schede.mjs) e salva(), chiamata quando cambia. L'intermediario legge l'elenco
 // delle pagine dalle risposte e manda lui stesso close_page per le pagine da chiudere (chiudi): le risposte a queste
 // richieste non arrivano al cliente.
+// avviaServer(k) avvia il server Chrome MCP del Chrome k; instrada(contesto) dà il Chrome del posto con quel nome (0 se
+// non c'è); preparaChrome(k), per k > 0, accende quel Chrome e risolve null, oppure il motivo per cui non si accende.
 export const ID_CHIUDI = 'vibe-next-chiudi';
-export function intermediario({entrata, uscita, avviaServer, copia = null, verifica, schede = null, esci = () => {}}) {
-  let figlio = null, collegato = false, inizio = null, livello = null, attesa = [], chiusure = 0;
-  const chiamate = new Set(), inChiusura = new Map();
+export const ID_ELENCO = 'vibe-next-elenco';
+export const ID_DOMANDA = 'vibe-next-domanda';
+export function intermediario({entrata, uscita, avviaServer, copia = null, verifica, schede = null, instrada = () => 0, preparaChrome = null, esci = () => {}}) {
+  let inizio = null, livello = null, chiusure = 0, elenchi = 0, domande = 0, selezionata = 0;
+  const figli = new Map();          // k → {k, proc, collegato, attesa}
+  const inCorso = new Map();        // id di una richiesta del cliente → k
+  const chiamate = new Set(), inChiusura = new Map(), raccolte = new Map(), domandeFigli = new Map();
   const testo = m => (m.result?.content || []).filter(c => c?.type === 'text').map(c => c.text).join('\n');
+  const conTesto = (m, f) => m.result?.content ? {...m, result: {...m.result, content: m.result.content.map(c => c?.type === 'text' ? {...c, text: f(c.text)} : c)}} : m;
   const manda = m => uscita.write(JSON.stringify(m) + '\n');
-  const alServer = m => figlio.stdin.write(JSON.stringify(m) + '\n');
-  const svuota = () => { collegato = true; for (const x of attesa) alServer(x); attesa = []; };
-  function avvia(replica) {
-    figlio = avviaServer();
-    righe(figlio.stdout, m => {
-      if (m.id === ID_INIZIO) {
-        alServer({jsonrpc: '2.0', method: 'notifications/initialized'});
-        if (livello) alServer({jsonrpc: '2.0', id: `${ID_INIZIO}-livello`, method: 'logging/setLevel', params: livello});
-        svuota(); return;
-      }
-      if (m.id === `${ID_INIZIO}-livello`) return;
-      if (typeof m.id === 'string' && m.id.startsWith(ID_CHIUDI)) return void chiusa(m);
-      if (schede && chiamate.delete(m.id) && schede.registro.aggiorna(testo(m))) schede.salva();
-      manda(m);
-    });
-    figlio.on('exit', (codice, segnale) => esci(codice ?? (segnale ? 1 : 0)));
-    if (replica) alServer({jsonrpc: '2.0', id: ID_INIZIO, method: 'initialize', params: inizio});
-    else svuota();
+  const errore = (id, text) => manda({jsonrpc: '2.0', id, result: {isError: true, content: [{type: 'text', text}]}});
+  const idInizio = k => k ? `${ID_INIZIO}-c${k}` : ID_INIZIO;
+  const alFiglio = (f, m) => f.proc.stdin.write(JSON.stringify(m) + '\n');
+  const svuota = f => { f.collegato = true; for (const x of f.attesa) alFiglio(f, x); f.attesa = []; };
+  const segnaSelezione = (t, k) => { if (/^\d+: .* \[selected\]/m.test(t)) selezionata = k; };
+
+  function nuovo(k, replica, primi = []) {
+    const f = {k, proc: null, collegato: false, attesa: [...primi]};
+    figli.set(k, f);
+    const parti = () => {
+      if (figli.get(k) !== f) return;
+      f.proc = avviaServer(k);
+      righe(f.proc.stdout, m => dalFiglio(f, m));
+      f.proc.on('exit', (codice, segnale) => morto(f, codice ?? (segnale ? 1 : 0)));
+      if (replica) alFiglio(f, {jsonrpc: '2.0', id: idInizio(k), method: 'initialize', params: inizio});
+      else svuota(f);
+    };
+    if (k && preparaChrome) preparaChrome(k).then(e => e ? perso(f, e) : parti(), e => perso(f, String(e?.message || e)));
+    else parti();
+    return f;
   }
-  righe(entrata, m => {
-    if (m.method === 'tools/call' && verifica && !verifica()) {
-      return manda({jsonrpc: '2.0', id: m.id, result: {isError: true,
-        content: [{type: 'text', text: 'Il Chrome di questo container è spento o la porta appartiene a un altro browser. Controlla chrome.mjs stato e avvia il Chrome della skill.'}]}});
+  const invia = (k, m) => { const f = figli.get(k) || nuovo(k, true); if (f.collegato) alFiglio(f, m); else f.attesa.push(m); };
+  // Un figlio che non c'è più (server caduto, Chrome che non si accende): chi aspettava una risposta riceve un errore.
+  function perso(f, motivo) {
+    if (figli.get(f.k) !== f) return;
+    figli.delete(f.k);
+    if (schede?.registro.togli(f.k)) schede.salva();
+    if (selezionata === f.k) selezionata = 0;
+    const testoErrore = `Chrome ${f.k + 1}: ${motivo}`;
+    for (const [id, k] of [...inCorso]) if (k === f.k) { inCorso.delete(id); chiamate.delete(id); errore(id, testoErrore); }
+    for (const m of f.attesa) if (typeof m.id === 'string' && m.id.startsWith(ID_ELENCO)) raccolto({id: m.id, result: {isError: true, content: [{type: 'text', text: testoErrore}]}}, f.k);
+    for (const [id, x] of [...raccolte]) if (x.attesi.has(f.k)) raccolto({id: `${ID_ELENCO}-${id}-${f.k}`, result: {isError: true, content: [{type: 'text', text: testoErrore}]}}, f.k);
+    for (const [id, x] of [...inChiusura]) if (x.k === f.k) inChiusura.delete(id);
+  }
+  function morto(f, codice) {
+    if (f.k === 0 && figli.get(0) === f) return esci(codice);
+    perso(f, `il server Chrome MCP è uscito (codice ${codice})`);
+  }
+  function dalFiglio(f, m) {
+    const k = f.k;
+    if (m.id === idInizio(k)) {
+      alFiglio(f, {jsonrpc: '2.0', method: 'notifications/initialized'});
+      if (livello) alFiglio(f, {jsonrpc: '2.0', id: `${idInizio(k)}-livello`, method: 'logging/setLevel', params: livello});
+      return svuota(f);
     }
-    if (m.method === 'tools/call' && schede && m.id !== undefined) { chiamate.add(m.id); schede.registro.usa(m.params?.arguments); }
-    if (collegato) return alServer(m);
-    if (figlio) return void attesa.push(m);
-    if (!copia) { attesa.push(m); return avvia(false); }
+    if (m.id === `${idInizio(k)}-livello`) return;
+    if (typeof m.id === 'string' && m.id.startsWith(ID_CHIUDI)) return void chiusa(m, k);
+    if (typeof m.id === 'string' && m.id.startsWith(ID_ELENCO)) return void raccolto(m, k);
+    if (m.method) {
+      // una richiesta del server al cliente (per esempio roots/list): gli id dei figli dopo il primo si rendono unici
+      if (m.id !== undefined && k) { const id = `${ID_DOMANDA}-${++domande}`; domandeFigli.set(id, {k, id: m.id}); return manda({...m, id}); }
+      return manda(m);
+    }
+    inCorso.delete(m.id);
+    const r = k ? conTesto(m, t => rinumera(t, k, m.result?.isError)) : m, t = testo(r);
+    if (schede && chiamate.delete(m.id) && schede.registro.aggiorna(t, k)) schede.salva();
+    segnaSelezione(t, k);
+    manda(r);
+  }
+  function raccolto(m, k) {
+    const n = Number(/^vibe-next-elenco-(\d+)-/.exec(m.id)?.[1]), x = raccolte.get(n);
+    if (!x || !x.attesi.has(k)) return;
+    const t = rinumera(testo(m), k, m.result?.isError);
+    if (!m.result?.isError && schede?.registro.aggiorna(t, k)) schede.salva();
+    x.parti.push({k, testo: t, errore: Boolean(m.result?.isError)}); x.attesi.delete(k);
+    if (x.attesi.size) return;
+    raccolte.delete(n); inCorso.delete(x.id);
+    const u = unisciElenchi(x.parti.sort((a, b) => a.k - b.k), selezionata);
+    manda({jsonrpc: '2.0', id: x.id, result: {content: [{type: 'text', text: u.testo}], ...(u.errore ? {isError: true} : {})}});
+  }
+  function elenca(m, ks) {
+    const n = ++elenchi;
+    raccolte.set(n, {id: m.id, attesi: new Set(ks), parti: []});
+    inCorso.set(m.id, -1);
+    for (const k of ks) {
+      const x = {jsonrpc: '2.0', id: `${ID_ELENCO}-${n}-${k}`, method: 'tools/call', params: m.params};
+      if (k) invia(k, x); else verso0(x);
+    }
+  }
+  // Il primo Chrome: con la copia, l'intermediario risponde da sé finché non serve il server vero.
+  function verso0(m) {
+    const f = figli.get(0);
+    if (f?.collegato) return alFiglio(f, m);
+    if (f) return void f.attesa.push(m);
+    if (!copia) { if (m.method === 'initialize') inizio = m.params; return void nuovo(0, false, [m]); }
     // Prima dell'inizializzazione il server vero risponde solo a initialize. Claude 2.1.326 manda prima una sonda del
     // protocollo nuovo («server/discover»): il server vero dice «Method not found» e Claude passa a initialize. Si
     // risponde lo stesso, subito, senza svegliarlo (17/11: girata al server, la sonda lo avviava senza
@@ -422,37 +576,75 @@ export function intermediario({entrata, uscita, avviaServer, copia = null, verif
     if (m.method === 'ping') return manda({jsonrpc: '2.0', id: m.id, result: {}});
     if (m.method === 'logging/setLevel') { livello = m.params; return manda({jsonrpc: '2.0', id: m.id, result: {}}); }
     if (m.id === undefined) return;
-    attesa.push(m); avvia(true);
+    nuovo(0, true, [m]);
+  }
+  righe(entrata, m => {
+    if (m.method === undefined && m.id !== undefined) {
+      const d = domandeFigli.get(m.id);
+      if (d) { domandeFigli.delete(m.id); if (figli.get(d.k)?.collegato) alFiglio(figli.get(d.k), {...m, id: d.id}); return; }
+      return verso0(m);
+    }
+    if (m.method === 'initialize') inizio = m.params;
+    if (m.method === 'logging/setLevel') livello = m.params;
+    if (m.method === 'notifications/cancelled') { const k = inCorso.get(m.params?.requestId); if (k > 0) return void (figli.get(k)?.collegato && alFiglio(figli.get(k), m)); }
+    if (m.method === 'notifications/roots/list_changed') for (const [k, f] of figli) if (k && f.collegato) alFiglio(f, m);
+    if (m.method !== 'tools/call') return verso0(m);
+    const nome = m.params?.name, a = m.params?.arguments || {};
+    let k = 0, args = a;
+    if (nome === 'list_pages') {
+      const ks = [...figli.keys()].filter(x => x > 0);
+      if (ks.length) return elenca(m, verifica && !verifica() ? ks : [0, ...ks]);
+    } else if (nome === 'new_page') k = instrada(a.isolatedContext) || 0;
+    else if (Number.isInteger(a.pageId)) { const d = idLocale(a.pageId); k = d.k; if (k) args = {...a, pageId: d.locale}; }
+    else k = figli.has(selezionata) ? selezionata : 0;
+    if (k && !figli.has(k) && nome !== 'new_page') return errore(m.id, `La pagina ${a.pageId} non c'è più: il suo Chrome si è spento (il posto si è liberato, o il browser si è chiuso). Apri una pagina nuova con new_page.`);
+    if (!k && verifica && !verifica()) {
+      return errore(m.id, 'Il Chrome di questo container è spento o la porta appartiene a un altro browser. Controlla chrome.mjs stato e avvia il Chrome della skill.');
+    }
+    if (schede && m.id !== undefined) { chiamate.add(m.id); schede.registro.usa(a); }
+    if (m.id !== undefined) inCorso.set(m.id, k);
+    const x = args === a ? m : {...m, params: {...m.params, arguments: args}};
+    if (k) invia(k, x); else verso0(x);
   });
   // La risposta a una chiusura mandata dall'intermediario. L'ultima pagina aperta Chrome MCP non la chiude: la si porta
   // su about:blank, che non disegna niente.
-  function chiusa(m) {
+  function chiusa(m, k) {
     const p = inChiusura.get(m.id); inChiusura.delete(m.id);
     if (!schede || p === undefined) return;
     if (!m.result?.isError) {
-      if (!schede.registro.aggiorna(testo(m))) p.vuota ? schede.registro.vuota(p.id) : schede.registro.chiusa(p.id);
+      if (!schede.registro.aggiorna(rinumera(testo(m), k), k)) p.vuota ? schede.registro.vuota(p.id) : schede.registro.chiusa(p.id);
       schede.salva(); return;
     }
     if (p.vuota || !/last open page/i.test(testo(m))) return;
-    const id = `${ID_CHIUDI}-${++chiusure}`;
+    const id = `${ID_CHIUDI}-${++chiusure}`, f = figli.get(k);
+    if (!f?.collegato) return;
     inChiusura.set(id, {...p, vuota: true});
-    alServer({jsonrpc: '2.0', id, method: 'tools/call', params: {name: 'navigate_page', arguments: {pageId: p.id, type: 'url', url: 'about:blank'}}});
+    alFiglio(f, {jsonrpc: '2.0', id, method: 'tools/call', params: {name: 'navigate_page', arguments: {pageId: idLocale(p.id).locale, type: 'url', url: 'about:blank'}}});
   }
   function chiudi(pagine) {
-    if (!collegato) return 0;
     let n = 0;
     for (const p of pagine) {
+      const {k, locale} = idLocale(p.id), f = figli.get(k);
+      if (!f?.collegato || p.url === 'about:blank') continue;
       if ([...inChiusura.values()].some(x => x.id === p.id)) continue;
-      if (p.url === 'about:blank') continue;
       const id = `${ID_CHIUDI}-${++chiusure}`;
-      inChiusura.set(id, {id: p.id});
-      alServer({jsonrpc: '2.0', id, method: 'tools/call', params: {name: 'close_page', arguments: {pageId: p.id}}});
+      inChiusura.set(id, {id: p.id, k});
+      alFiglio(f, {jsonrpc: '2.0', id, method: 'tools/call', params: {name: 'close_page', arguments: {pageId: locale}}});
       n++;
     }
     return n;
   }
-  entrata.on('end', () => { if (figlio) figlio.kill('SIGTERM'); esci(0); });
-  return {figlio: () => figlio, chiudi};
+  // Spegne il server del Chrome k: un Chrome che nessun posto usa più, o che si è chiuso (alla prossima pagina si riaccende)
+  function spegni(k, motivo = 'spento perché nessun posto lo usa più') {
+    const f = figli.get(k);
+    if (!k || !f) return false;
+    perso(f, motivo);
+    f.proc?.kill('SIGTERM');
+    return true;
+  }
+  entrata.on('end', () => { for (const f of figli.values()) f.proc?.kill('SIGTERM'); esci(0); });
+  // pronto: il server del Chrome k è partito (il Chrome era acceso quando è partito)
+  return {figlio: (k = 0) => figli.get(k)?.proc || null, chiudi, spegni, attivi: () => [...figli.keys()], pronto: k => Boolean(figli.get(k)?.proc)};
 }
 
 // Il server Chrome MCP per Claude e Codex. Parte senza Chrome acceso e si collega alla prima richiesta (provato il
@@ -466,21 +658,35 @@ export function cartellaProgetto({env = process.env, cwd = process.cwd(), radice
   return cwd;
 }
 
+// Accende il Chrome k (k > 0) per un posto: lo stesso «avvia --chrome=N», in un processo a parte perché qui l'uscita
+// standard è il canale MCP. Risolve null quando il Chrome è acceso, altrimenti il motivo.
+export function accendiPerPosto(k, {env = process.env} = {}) {
+  if (accesoChrome(k, env)) return Promise.resolve(null);
+  return new Promise(ok => {
+    const p = spawn(process.execPath, [fileURLToPath(import.meta.url), 'avvia', `--chrome=${k + 1}`], {env, stdio: ['ignore', 'pipe', 'pipe']});
+    let detto = '';
+    p.stdout.on('data', d => { detto += d; }); p.stderr.on('data', d => { detto += d; });
+    p.on('error', e => ok(`non si accende: ${e.message}`));
+    p.on('exit', () => ok(accesoChrome(k, env) ? null : `non si accende: ${detto.trim().split('\n').pop() || 'nessun messaggio'}`));
+  });
+}
+// Quanto un Chrome dei posti resta acceso senza posti: il coordinatore libera un posto e spesso ne prende subito un
+// altro per il sito successivo; riaccenderlo costa qualche secondo, tenerlo fermo circa un GB.
+export const RIPOSO_MS = 90000;
+
 function mcp(args) {
   const c = cartelle(), progetto = opzione('progetto', args) || cartellaProgetto();
   const s = serverMcp({cartella: c.mcp});
-  const avviaServer = () => spawn(s.comando, [...s.argomenti, ...argomentiMcp({porta: porta(), progetto})],
+  const avviaServer = k => spawn(s.comando, [...s.argomenti, ...argomentiMcp({porta: porta(process.env, k), progetto})],
     {stdio: ['pipe', 'pipe', 'inherit'], env: {...process.env, CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS: '1'}});
   // VIBE_CHROME_TRACCIA=<file>: scrive ogni messaggio che passa, per capire un collegamento che non riesce.
   const traccia = process.env.VIBE_CHROME_TRACCIA, nota = (verso, d) => { if (traccia) try { writeFileSync(traccia, `${new Date().toISOString()} ${verso} ${String(d).trim()}\n`, {flag: 'a'}); } catch {} };
   if (traccia) process.stdin.on('data', d => nota('←', d));
   const uscita = traccia ? {write: d => { nota('→', d); return process.stdout.write(d); }} : process.stdout;
-  const verifica = inContainer ? () => {
-    const s = leggiStato(c.stato);
-    return s.porta === porta() && delProfilo(s.chrome?.pid, c.profilo);
-  } : null;
+  const verifica = inContainer ? () => accesoChrome(0) : null;
   // Le schede di questa sessione: un file per processo in <cartella di Chrome>/schede, letto da sorveglia.mjs e da
-  // «chrome.mjs schede». Ogni 5 s si chiudono le pagine dei posti Chrome liberati (lib/schede.mjs, daChiudere).
+  // «chrome.mjs schede». Ogni 5 s si chiudono le pagine dei posti Chrome liberati (lib/schede.mjs, daChiudere) e si
+  // spengono i Chrome dei posti che nessun posto usa da RIPOSO_MS.
   let sporco = false;
   const registro = registroSchede({usata: () => { sporco = true; }}), fileSchede = join(c.schede, `${process.pid}.json`);
   const scrivi = () => {
@@ -488,27 +694,44 @@ function mcp(args) {
     try { mkdirSync(c.schede, {recursive: true, mode: 0o700}); writeFileSync(fileSchede + '.tmp', JSON.stringify({pid: process.pid, aggiornato: Date.now(), pagine: registro.elenco()})); renameSync(fileSchede + '.tmp', fileSchede); } catch {}
   };
   const schede = {registro, salva: scrivi};
-  const i = intermediario({entrata: process.stdin, uscita, avviaServer, verifica, schede, copia: leggiCopia(), esci: codice => { try { rmSync(fileSchede, {force: true}); } catch {} process.exit(codice); }});
-  const chi = reteChrome() + ':' + porta();
+  const ids = idsChrome();
+  const instrada = contesto => {
+    if (!contesto) return 0;
+    const k = ids.indexOf(postiChrome(cartellaRegistro(), ids).get(contesto));
+    return k > 0 ? k : 0;
+  };
+  const i = intermediario({entrata: process.stdin, uscita, avviaServer, verifica, schede, instrada, preparaChrome: k => accendiPerPosto(k), copia: leggiCopia(),
+    esci: codice => { try { rmSync(fileSchede, {force: true}); } catch {} process.exit(codice); }});
+  const fermi = new Map();
   let giri = 0;
   setInterval(() => {
-    const via = registro.daChiudere(postiChrome(cartellaRegistro(), chi));
+    const attivi = postiChrome(cartellaRegistro(), ids), usati = new Set(attivi.values());
+    const via = registro.daChiudere(attivi);
     if (via.length) i.chiudi(via);
+    for (let k = 1; k < ids.length; k++) {
+      if (i.pronto(k) && !accesoChrome(k)) i.spegni(k, 'il browser si è chiuso; la prossima pagina del posto lo riaccende');
+      if (usati.has(ids[k]) || !(accesoChrome(k) || i.attivi().includes(k))) { fermi.delete(k); continue; }
+      if (!fermi.has(k)) { fermi.set(k, Date.now()); continue; }
+      if (Date.now() - fermi.get(k) < RIPOSO_MS) continue;
+      fermi.delete(k);
+      i.spegni(k);
+      spawn(process.execPath, [fileURLToPath(import.meta.url), 'ferma', `--chrome=${k + 1}`, '--se-libero'], {detached: true, stdio: 'ignore'}).unref();
+    }
     if (++giri % 6 === 0 || sporco) scrivi();
   }, 5000).unref();
-  for (const seg of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(seg, () => { i.figlio()?.kill(seg); try { rmSync(fileSchede, {force: true}); } catch {} process.exit(0); });
+  for (const seg of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(seg, () => { for (const k of i.attivi()) i.figlio(k)?.kill(seg); try { rmSync(fileSchede, {force: true}); } catch {} process.exit(0); });
   return new Promise(() => {});
 }
 
-// Le schede che le sessioni di questo container tengono aperte nel Chrome della skill, con il contesto (il nome che il
-// worker ha dato a new_page), da quanto non le usa nessuno e se il loro posto Chrome è ancora attivo.
+// Le schede che le sessioni di questo container tengono aperte nei Chrome della skill, con il Chrome, il contesto (il
+// nome che il worker ha dato a new_page), da quanto non le usa nessuno e se il loro posto Chrome è ancora attivo.
 function elencaSchede() {
-  const c = cartelle(), attivi = postiChrome(cartellaRegistro(), reteChrome() + ':' + porta()), ora = Date.now();
+  const c = cartelle(), attivi = postiChrome(cartellaRegistro(), idsChrome()), ora = Date.now();
   const tutte = schedeAperte(c.schede);
   if (!tutte.length) { console.log('Nessuna scheda registrata: Chrome MCP non è stato usato in questo container, o le sessioni sono chiuse.'); return 0; }
   for (const p of tutte.sort((a, b) => a.ultimo - b.ultimo)) {
     const ferma = Math.round((ora - p.ultimo) / 60000), posto = p.contesto ? (attivi.has(p.contesto) ? 'posto attivo' : 'nessun posto attivo') : 'contesto comune';
-    console.log(`pagina ${p.id} · ${p.contesto || '—'} · ${posto} · ferma da ${ferma} min · ${p.url}`);
+    console.log(`pagina ${p.id} · Chrome ${(p.chrome || 0) + 1} · ${p.contesto || '—'} · ${posto} · ferma da ${ferma} min · ${p.url}`);
   }
   console.log('Chiudi con close_page di Chrome MCP le pagine dei worker finiti; quelle di un posto si chiudono da sole quando il posto si libera.');
   return 0;
@@ -547,9 +770,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const [cmd, ...args] = process.argv.slice(2);
   const fai = {
     stato: async () => { const st = await stato(); if (args.includes('--json')) console.log(JSON.stringify({...st, mancanze: mancanze(st)}, null, 1)); else stampaStato(st); return mancanze(st).some(x => x.blocca) ? 1 : 0; },
-    prepara, avvia: () => avvia(args), ferma, suono: () => suono(args), mcp: () => mcp(args), copia, schede: () => elencaSchede(),
+    prepara, avvia: () => avvia(args), ferma: () => ferma(args), suono: () => suono(args), mcp: () => mcp(args), copia, schede: () => elencaSchede(),
   }[cmd];
-  if (!fai) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 21).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(2); }
+  if (!fai) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 25).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(2); }
   if (cmd === 'avvia' || cmd === 'ferma') {
     const fd = apriLock('.chrome-' + reteChrome().replace(/[^a-z0-9-]/gi, ''), 60);
     try { process.exitCode = await fai(); } finally { closeSync(fd); }

@@ -2,7 +2,9 @@
 
 Le visite ai riferimenti si fanno con **Chrome MCP sul Chrome della skill**. Il Chrome della skill è un Google Chrome
 normale, con un profilo suo, acceso da `scripts/chrome.mjs`, con uno schermo e un'uscita audio virtuali dove mancano.
-Chrome MCP è Chrome DevTools MCP, che il plugin registra per Claude Code e per Codex (server `chrome`).
+Chrome MCP è Chrome DevTools MCP, che il plugin registra per Claude Code e per Codex (server `chrome`). Dietro quel
+server possono esserci più Chrome della skill: ogni posto di visita ne ha uno suo finché la macchina regge, acceso alla
+prima pagina del posto e spento quando nessun posto lo usa più. Non si installa e non si configura niente in più.
 
 Perché proprio così (17/11/2026, provato sui siti):
 - Playwright senza finestra si presenta come «HeadlessChrome» e con l'automazione dichiarata (`navigator.webdriver`);
@@ -45,8 +47,10 @@ un container che condivide la rete con il computer la rende raggiungibile anche 
 ## Procedura del worker
 
 1. Apri ogni pagina con `new_page` e `isolatedContext` uguale al nome del tuo posto, scritto nell'incarico (è il nome
-   che chi coordina ha dato a `capacita.mjs prendi chrome`): una finestra tua, con cookie e memoria tuoi. Usa sempre il
-   `pageId` che ricevi. `list_pages` mostra anche le pagine degli altri worker e delle altre sessioni: non
+   che chi coordina ha dato a `capacita.mjs prendi chrome`): una finestra tua, con cookie e memoria tuoi, nel Chrome
+   del tuo posto. Senza quel nome la pagina finisce nel Chrome comune, insieme agli altri. Passa a ogni chiamata il
+   `pageId` che ricevi: una chiamata senza va alla pagina selezionata per ultima, che può essere di un altro worker o
+   di un altro Chrome. `list_pages` mostra anche le pagine degli altri worker e delle altre sessioni: non
    selezionarle, non chiuderle, non fotografarle. Chiudi con `close_page` ogni pagina finita, prima di passare al sito
    successivo: una scheda aperta in una finestra sua continua a disegnare e a consumare processore. Quando chi
    coordina libera il posto, le pagine rimaste in quel contesto le chiude Chrome MCP da solo.
@@ -67,8 +71,10 @@ un container che condivide la rete con il computer la rende raggiungibile anche 
    Proprietà, keyframe e tempi dal runtime con `evaluate_script` (per esempio `document.getAnimations()` con
    `effect.getKeyframes()` e `effect.getTiming()`); tracce con `performance_start_trace`.
 5. **Suono.** Il Chrome della skill suona sull'uscita audio virtuale a tempo vero, dopo circa due secondi di avvio.
-   Mentre la pagina suona, `node <skill>/scripts/chrome.mjs suono <cartella>/<nome>.wav --secondi=N` registra e dice il
-   livello: «SILENZIO» vuol dire che in quei secondi non suonava niente. L'uscita virtuale non si sente: ciò che si
+   Mentre la pagina suona, `node <skill>/scripts/chrome.mjs suono <cartella>/<nome>.wav --secondi=N --posto=<nome del
+   posto>` registra e dice il livello: «SILENZIO» vuol dire che in quei secondi non suonava niente. Ogni Chrome suona su
+   un'uscita sua: con `--posto` la registrazione contiene solo il tuo sito, non quello che un altro worker sta
+   visitando nello stesso momento. L'uscita virtuale non si sente: ciò che si
    giudica a orecchio resta da far ascoltare al proprietario.
 6. Se la pagina resta vuota, dà un errore o una verifica anti-bot, non dedurre assenza di contenuti, animazioni o
    caratteristiche, e non assumere che altri siti abbiano lo stesso blocco: annota il comportamento osservato. Chrome
@@ -104,14 +110,18 @@ worker (8/11/2026: otto visite in parallelo, più script con browser propri, han
 su 2048 e Claude Code è caduto con «Aborted (core dumped)»). I siti 3D resi in software usano più processori di una
 pagina normale (16/11/2026: cinque visite insieme hanno portato il carico a 45 su 12 processori). Quindi:
 
-- **Al massimo due worker sullo stesso Chrome.** Prima di ogni lancio chi coordina prende il posto
-  con `capacita.mjs prendi chrome <incarico>` e lo libera a fine visita (procedura in `esecuzione.md`). Con due posti
-  i riferimenti si dividono fra due worker; quelli che restano vanno ai turni successivi. Chrome MCP 1.13.0 esegue
-  in fila, per tutto il server, `evaluate_script`, `emulate`, `select_page`, `new_page`, `close_page` e lo
-  screencast (letto nel suo sorgente il 19/11/2026): mentre un worker misura per mezzo minuto dentro la pagina, l'altro
-  aspetta. Per questo sono due e non di più.
-  Aggiungi `--solo` per riservare il browser a una sola visita e misurare i fotogrammi di una coreografia. Se una registrazione
-  perde passaggi, ripeti il gesto da solo e conserva la sequenza completa.
+- **Un Chrome per worker, finché la macchina regge.** Prima di ogni lancio chi coordina prende il posto con
+  `capacita.mjs prendi chrome <incarico>` e lo libera a fine visita (procedura in `esecuzione.md`). Il posto dice quale
+  Chrome: uno acceso e libero; se non c'è, uno nuovo, se processi e memoria reggono anche un browser in più (circa 180
+  thread e un GB); altrimenti un Chrome con una sola visita. Due worker sullo stesso Chrome si aspettano: Chrome MCP
+  1.13.0 esegue in fila, per tutto il suo server, `evaluate_script`, `emulate`, `select_page`, `new_page`, `close_page`
+  e lo screencast (letto nel suo sorgente il 19/11/2026), e ogni Chrome ha il suo server. Misurato lo stesso giorno,
+  due worker sugli stessi quattro siti: 243 e 226 s sullo stesso Chrome, 202 e 198 con un Chrome ciascuno, 328 uno dopo
+  l'altro. Con un Chrome ciascuno il worker con i siti leggeri finiva come da solo (148 s contro 147), e la pagina 3D
+  dell'altro worker non faceva più crollare i fotogrammi misurati (Cosmos 56-57 al secondo, contro 10 e 46 sullo stesso
+  Chrome e 60 da solo). I processori restano in comune: un 3D reso in software rallenta anche gli altri Chrome.
+  Aggiungi `--solo` per avere un Chrome senza altre visite e misurare i fotogrammi di una coreografia. Se una
+  registrazione perde passaggi, ripeti il gesto da solo e conserva la sequenza completa.
 - **Le schede si chiudono.** Ogni worker apre le sue pagine nel contesto col nome del posto e le chiude a fine sito;
   quelle rimaste si chiudono quando il posto si libera. Il ruolo di ricerca, che non ha posti, usa un contesto
   `ricerca-<argomento>` e chiude le sue pagine prima di rispondere. `node <skill>/scripts/chrome.mjs schede` elenca le

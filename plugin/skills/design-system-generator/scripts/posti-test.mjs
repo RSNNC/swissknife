@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {COSTO, COSTO_SCHEDA, GRAZIA_MS, decidi, prenotato, postiAncora, prossimoNumero, limiti, statoProcesso, consumo, proprietario, vivo} from './lib/posti.mjs';
+import {COSTO, COSTO_CHROME, COSTO_SCHEDA, GRAZIA_MS, decidi, prenotato, postiAncora, prossimoNumero, limiti, statoProcesso, consumo, proprietario, vivo} from './lib/posti.mjs';
 
 let n = 0;
 const prova = (nome, fn) => { fn(); console.log(`ok ${++n} ${nome}`); };
@@ -184,6 +184,26 @@ try {
     rilascia(a); assert.equal(rinnova(c.id), true); assert.equal(occupazione().length, 2);
     rilascia(b); rilascia(c.id); assert.deepEqual(occupazione(), []);
     assert.throws(() => rilascia('../altro'), /Segno/);
+  });
+  prova('più Chrome: prima uno acceso e libero, poi uno da accendere (costa un browser), per ultimo uno con una visita', () => {
+    const c = [{id: 'r:1', acceso: true}, {id: 'r:2', acceso: false}, {id: 'r:3', acceso: false}];
+    const presi = [], prendi = (m = () => macchina, extra = {}) => { const r = prenota({tipo: 'chrome', chi: 'v' + presi.length, chrome: c, costo: COSTO_SCHEDA, ...extra}, m); if (r.id) presi.push(r.id); return r; };
+    assert.equal(prendi().chrome, 'r:1');
+    const secondo = prendi(); assert.equal(secondo.chrome, 'r:2', 'il secondo worker ha un Chrome suo');
+    const voce = JSON.parse(fs.readFileSync(path.join(process.env.VIBE_REGISTRO_POSTI, secondo.id), 'utf8'));
+    assert.deepEqual(voce.costo, {thread: COSTO_SCHEDA.thread + COSTO_CHROME.thread, memoriaMB: COSTO_SCHEDA.memoriaMB + COSTO_CHROME.memoriaMB});
+    // Senza memoria per accendere un altro Chrome (2,9 GB liberi: la riserva, una scheda, ma non un browser) si divide
+    const stretta = () => ({...macchina, liberaMB: 1536 + COSTO_SCHEDA.memoriaMB + 400});
+    for (const id of presi.splice(0)) rilascia(id);
+    assert.equal(prendi(stretta).chrome, 'r:1');
+    assert.equal(prendi(stretta).chrome, 'r:1', 'una visita in più sullo stesso Chrome');
+    assert.match(prendi(stretta).motivi.join(), /due worker stanno già usando questo Chrome|memoria/);
+    for (const id of presi.splice(0)) rilascia(id);
+    const solo = prendi(() => macchina, {solo: true}); assert.equal(solo.chrome, 'r:1');
+    assert.equal(prendi(stretta, {solo: true}).motivi.length > 0, true, 'una ripresa esclusiva non divide un Chrome');
+    assert.equal(prendi().chrome, 'r:2');
+    for (const id of presi.splice(0)) rilascia(id);
+    assert.deepEqual(occupazione(), []);
   });
   prova('chi consuma: i processi sommati per nome e le schede ferme senza posto', () => {
     const chrome = path.join(radice, 'chrome'); fs.mkdirSync(path.join(chrome, 'schede'), {recursive: true});

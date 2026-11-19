@@ -12,6 +12,9 @@ export const COSTO = {thread: 250, memoriaMB: 700};
 // Misurato il 19/11/2026 (Chromium, 1440×900, una scheda per sito su Apple Cash, Cosmos, Bruno Simon, Wikipedia):
 // 6-59 thread e 55-354 MB di PSS in più per scheda.
 export const COSTO_SCHEDA = {thread: 60, memoriaMB: 400};
+// Un Chrome in più per una visita (chrome.mjs, più Chrome): acceso e fermo, misurato il 19/11/2026, circa 170 thread e
+// 0,7-1 GB sommando la memoria dei suoi processi; il suo server Chrome MCP circa 160 MB e una decina di thread.
+export const COSTO_CHROME = {thread: 180, memoriaMB: 950};
 // Un posto che non dice quanto consuma (quelli di capacita.mjs) tiene prenotato il suo costo solo finché il lavoro non
 // può ancora comparire nei contatori: il worker legge l'incarico prima di aprire la scheda o il browser. Dopo, ciò che
 // usa è già nei processi e nella memoria letti dal sistema, e prenotarlo ancora lo conterebbe due volte (19/11/2026: in

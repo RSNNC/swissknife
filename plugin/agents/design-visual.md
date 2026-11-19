@@ -15,8 +15,10 @@ Discover the actual browser tools available in this host; an HTML fetch or a
 search snippet is not a visual visit. Keep one owner per browser session/tab;
 parallel workers must have isolated sessions or take turns. With Chrome MCP,
 open every page with `new_page` and `isolatedContext` set to the slot name
-written in your brief, and close each page with `close_page` when you finish
-that site: an open tab keeps rendering in its own window. Follow the browser
+written in your brief (that name routes your pages to your slot's own Chrome),
+pass the `pageId` you get to every call, record sound with
+`chrome.mjs suono --posto=<slot name>`, and close each page with `close_page`
+when you finish that site: an open tab keeps rendering in its own window. Follow the browser
 protocol for missing tools, failed rendering, access challenges and evidence.
 
 Inspect the actual paths, states, all 21 dimensions and every observed motion

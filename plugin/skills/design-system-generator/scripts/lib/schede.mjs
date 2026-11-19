@@ -5,7 +5,9 @@
 //
 // Chrome MCP 1.13.0 elenca le pagine in testa alle risposte di new_page, close_page, list_pages, select_page e
 // navigate_page: «## Pages», poi una riga per pagina «<id>: <titolo> (<url>) [selected] isolatedContext=<nome>».
-// L'elenco è sempre completo, quindi ogni risposta che lo contiene sostituisce quello che sapevamo.
+// L'elenco è completo per il Chrome che ha risposto, quindi ogni risposta che lo contiene sostituisce quello che
+// sapevamo di quel Chrome. Con più Chrome (chrome.mjs mcp) i numeri delle pagine arrivano già resi unici
+// dall'intermediario, e ogni pagina ricorda il suo Chrome (k, da 0).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -40,14 +42,14 @@ export function registroSchede({ora = Date.now, usata = () => {}} = {}) {
       if (p) { p.ultimo = ora(); usata(); }
     },
     // il risultato di una chiamata: se porta l'elenco delle pagine lo si prende per intero. true se è cambiato qualcosa
-    aggiorna(testo) {
+    aggiorna(testo, chrome = 0) {
       const elenco = leggiPagine(testo);
       if (!elenco) return false;
-      const t = ora(), prima = new Set(pagine.keys());
+      const t = ora(), prima = new Set([...pagine.values()].filter(p => p.chrome === chrome).map(p => p.id));
       let cambiato = false;
       for (const x of elenco) {
         const p = pagine.get(x.id);
-        if (!p) { pagine.set(x.id, {id: x.id, url: x.url, contesto: x.contesto, creato: t, ultimo: t}); cambiato = true; }
+        if (!p) { pagine.set(x.id, {id: x.id, url: x.url, contesto: x.contesto, chrome, creato: t, ultimo: t}); cambiato = true; }
         else if (p.url !== x.url) { p.url = x.url; cambiato = true; }
         if (x.selezionata) selezionata = x.id;
         prima.delete(x.id);
@@ -56,6 +58,8 @@ export function registroSchede({ora = Date.now, usata = () => {}} = {}) {
       return cambiato;
     },
     chiusa(id) { return pagine.delete(id); },
+    // un Chrome spento: le sue pagine non ci sono più
+    togli(chrome) { let n = 0; for (const p of [...pagine.values()]) if (p.chrome === chrome) { pagine.delete(p.id); n++; } return n > 0; },
     vuota(id) { const p = pagine.get(id); if (p) p.url = 'about:blank'; },
     elenco: () => [...pagine.values()].map(p => ({...p})),
     // Le pagine da chiudere: quelle di un contesto che è stato il nome di un posto Chrome attivo e non lo è più.
@@ -69,10 +73,11 @@ export function registroSchede({ora = Date.now, usata = () => {}} = {}) {
   };
 }
 
-// I nomi dei posti Chrome attivi su questo browser nel registro condiviso. Legge senza lucchetto: un file a metà
-// scrittura si salta e si rilegge al giro dopo; un posto senza battito da più di un minuto non conta.
+// I posti Chrome attivi su questi browser nel registro condiviso: nome del posto → Chrome (il suo nome nel registro).
+// chrome è un nome o un elenco di nomi. Legge senza lucchetto: un file a metà scrittura si salta e si rilegge al giro
+// dopo; un posto senza battito da più di un minuto non conta.
 export function postiChrome(cartella, chrome, {ora = Date.now(), scadenza = 60000} = {}) {
-  const nomi = new Set();
+  const nomi = new Map(), nostri = new Set([chrome].flat());
   let voci = [];
   try { voci = fs.readdirSync(cartella); } catch { return nomi; }
   for (const v of voci) {
@@ -81,7 +86,7 @@ export function postiChrome(cartella, chrome, {ora = Date.now(), scadenza = 6000
       const f = path.join(cartella, v);
       if (ora - fs.statSync(f).mtimeMs >= scadenza) continue;
       const p = JSON.parse(fs.readFileSync(f, 'utf8'));
-      if (p.tipo === 'chrome' && p.chrome === chrome && p.chi) nomi.add(p.chi);
+      if (p.tipo === 'chrome' && nostri.has(p.chrome) && p.chi) nomi.set(p.chi, p.chrome);
     } catch {}
   }
   return nomi;

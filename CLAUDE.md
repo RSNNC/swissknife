@@ -47,6 +47,8 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   l'installazione di chrome-mcp», altrimenti l'analisi dei siti è fallace). `chrome.mjs` installa ciò che manca e
   accende un Google Chrome normale, con profilo suo, schermo e uscita audio virtuali dove mancano; il plugin registra
   Chrome DevTools MCP (`plugin/.mcp.json`, lo stesso file per Claude Code e Codex), che parte solo al primo uso.
+  Ogni posto di visita ha un Chrome suo finché la macchina regge, dietro lo stesso server, senza niente da installare
+  in più (decisione del 19/11/2026: «l'importante è che si installi insieme al plugin»).
   Playwright senza finestra non vale come visita: si presenta come automazione e senza uscita audio i suoni finiscono
   subito. `passo.mjs` resta per le misure e dà posti con
   segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione

@@ -107,8 +107,9 @@ mantiene una sola scheda selezionata globale.
 Prima di assegnare una visita, chi coordina esegue dalla cartella del progetto
 `node <skill>/scripts/capacita.mjs prendi chrome <incarico>`. Per una build o un worker che
 avvia direttamente browser di misura usa `prendi build <incarico>`. Conserva il segno stampato e scrivi
-nell'incarico il nome del posto: il worker lo usa come `isolatedContext` di ogni pagina, e quando liberi il posto
-Chrome MCP chiude da solo le pagine rimaste in quel contesto.
+nell'incarico il nome del posto: il worker lo usa come `isolatedContext` di ogni pagina, che così arriva al Chrome del
+posto, e come `--posto` di `chrome.mjs suono`. Quando liberi il posto Chrome MCP chiude da solo le pagine rimaste in
+quel contesto. Dai a ogni posto un nome che nessun altro incarico in corso usa.
 Con codice 3 il lavoro resta in attesa: il messaggio dice perché e, quando la macchina è carica, chi la sta usando
 (i processi del container e le schede del Chrome della skill rimaste aperte senza posto). Se il carico viene da
 schede dimenticate, chiudile; altrimenti riprova quando si libera un posto o scende la pressione.
@@ -117,9 +118,12 @@ esegui `node <skill>/scripts/capacita.mjs libera <segno>`. La prenotazione segue
 proprietaria. Se il comando segnala che la sessione è irriconoscibile, usa
 `capacita.mjs rinnova <segno>` ogni 30 secondi durante il lavoro.
 
-Ogni Chrome accoglie al massimo due worker attivi, contando anche le altre sessioni sullo stesso
-browser. Per una ripresa che richiede precisione temporale usa `prendi chrome <incarico> --solo` per riservare il browser a quella visita anche fra progetti.
-Con due posti dividi i riferimenti fra due worker; quelli che restano vanno ai turni successivi.
+Ogni posto Chrome ha un Chrome suo finché la macchina regge: `prendi` sceglie un Chrome acceso e libero, poi ne fa
+accendere uno nuovo (fino a quattro per container) se processi e memoria reggono anche il browser, e solo dopo mette
+due worker sullo stesso Chrome, mai di più (`references/browser.md` dice perché e con quali misure). Prendi un posto
+per ogni worker di visita che vuoi lanciare, finché `prendi` risponde ATTESA, e dividi i riferimenti fra i worker che
+hanno un posto; quando un posto si libera, i riferimenti rimasti vanno al worker successivo. Per una ripresa che
+richiede precisione temporale usa `prendi chrome <incarico> --solo`: un Chrome senza altre visite, anche fra progetti.
 Esegui le misure Playwright prima o dopo le visite.
 Per un incarico eseguito interamente da `passo.mjs prendi` o da `coda.mjs` la prenotazione è già
 inclusa. Libera il posto del worker prima di passare a questi strumenti.
@@ -164,8 +168,8 @@ le risorse correnti. I progetti della stessa macchina usano il registro in `~/.c
 Se le home sono separate, configura `VIBE_REGISTRO_POSTI` sullo stesso volume locale per tutti i progetti.
 Un posto senza rinnovo scade dopo 60 secondi. Il registro considera la memoria disponibile, i limiti
 del container, i processori già prenotati e la pressione CPU e memoria. Con swap in uscita e stallo di memoria tiene libero anche il costo in memoria del prossimo lavoro.
-Un posto Chrome costa una scheda (60 thread e 400 MB), non un browser: la visita apre una scheda nel Chrome della
-skill, già acceso. Un posto prenota il suo costo finché il lavoro non può comparire nei contatori della macchina:
+Un posto su un Chrome già acceso costa una scheda (60 thread e 400 MB); uno che fa accendere un Chrome in più costa
+anche il browser e il suo server Chrome MCP (180 thread e 950 MB in tutto, misurati il 19/11/2026). Un posto prenota il suo costo finché il lavoro non può comparire nei contatori della macchina:
 chi dice il proprio consumo (`passo.mjs`, `coda.mjs`) prenota ciò che gli manca, gli altri il costo intero per i primi
 5 minuti e poi niente, perché ciò che usano è già nei processi e nella memoria letti dal sistema.
 La pressione (PSI, CPU «some» e memoria «full») ferma un posto solo se supera la soglia sia nella media degli ultimi

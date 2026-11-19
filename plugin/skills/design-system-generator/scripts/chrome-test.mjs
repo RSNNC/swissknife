@@ -8,7 +8,7 @@ import path from 'node:path';
 import {PassThrough} from 'node:stream';
 import {audioDellaSkill, conAudio} from './lib/comune.mjs';
 import {leggiPagine, postiChrome, registroSchede} from './lib/schede.mjs';
-import {ID_INIZIO, MCP_VERSIONE, cartellaProgetto, argomentiChrome, argomentiMcp, intermediario, leggiCopia, mancanze, pacchettiMancanti,
+import {ID_INIZIO, MCP_VERSIONE, SALTO, idGlobale, idLocale, rinumera, unisciElenchi, cartellaProgetto, argomentiChrome, argomentiMcp, intermediario, leggiCopia, mancanze, pacchettiMancanti,
   piano, rispostaInizio, schermoInUso, serverMcp, trovaChrome, FILE_COPIA} from './chrome.mjs';
 
 let n = 0;
@@ -206,7 +206,8 @@ await prova('schede: un posto conta solo se è Chrome, dello stesso browser e co
     scrivi('33333333-3333-4333-8333-333333333333', {tipo: 'build', chi: 'build'});
     scrivi('44444444-4444-4444-8444-444444444444', {tipo: 'chrome', chrome: 'net:1:9', chi: 'scaduto'}, 120000);
     fs.writeFileSync(path.join(d, '55555555-5555-4555-8555-555555555555'), '{a metà');
-    assert.deepEqual([...postiChrome(d, 'net:1:9')], ['visite-sito']);
+    assert.deepEqual([...postiChrome(d, 'net:1:9')], [['visite-sito', 'net:1:9']]);
+    assert.deepEqual([...postiChrome(d, ['net:1:9', 'net:2:9']).keys()].sort(), ['altro-browser', 'visite-sito'], 'con più Chrome, il Chrome di ogni posto');
   } finally { fs.rmSync(d, {recursive: true, force: true}); }
 });
 
@@ -268,6 +269,113 @@ await prova('intermediario: l\'ultima pagina, che non si può chiudere, va su ab
   assert.deepEqual(s.ricevuti.filter(m => m.params?.name === 'navigate_page').map(m => m.params.arguments), [{pageId: 4, type: 'url', url: 'about:blank'}]);
   assert.equal(registro.elenco()[0].url, 'about:blank');
   assert.equal(i.chiudi(registro.daChiudere(new Set())), 0, 'una pagina già vuota non si tocca più');
+});
+
+await prova('più Chrome: i numeri delle pagine dei Chrome dopo il primo si rendono unici negli elenchi e negli errori, mai nel testo dei siti', () => {
+  assert.equal(idGlobale(0, 7), 7); assert.equal(idGlobale(2, 7), 2 * SALTO + 7); assert.deepEqual(idLocale(idGlobale(1, 3)), {k: 1, locale: 3});
+  const t = 'Successfully navigated.\n## Pages\n1: about:blank (about:blank)\n3: Pagina 2 di 5 (https://x/) [selected] isolatedContext=v\n## Snapshot\nuid=1_2 link "page 2"';
+  assert.equal(rinumera(t, 1), t.replace('1: about', '100001: about').replace('3: Pagina', '100003: Pagina'));
+  assert.equal(rinumera(t, 0), t);
+  assert.equal(rinumera('Page 4 is closed.', 1, true), 'Page 100004 is closed.');
+  assert.equal(rinumera('Error: the active performance trace is running on page 2, not on page 3. Pass pageId: 2 to performance_stop_trace', 1),
+    'Error: the active performance trace is running on page 100002, not on page 100003. Pass pageId: 100002 to performance_stop_trace');
+  assert.equal(rinumera('Showing 1-20 of 50 (Page 1 of 3).', 1, true), 'Showing 1-20 of 50 (Page 1 of 3).');
+});
+
+await prova('più Chrome: list_pages unisce gli elenchi, con una sola pagina selezionata', () => {
+  const u = unisciElenchi([{k: 0, testo: '## Pages\n1: a (about:blank) [selected]\n2: r (https://r/) isolatedContext=ricerca'},
+    {k: 1, testo: '## Pages\n100001: b (about:blank)\n100002: v (https://v/) [selected] isolatedContext=visita'}, {k: 2, testo: 'Could not connect', errore: true}], 1);
+  assert.equal(u.errore, false);
+  assert.deepEqual(leggiPagine(u.testo).map(p => [p.id, p.selezionata]), [[1, false], [2, false], [100001, false], [100002, true]]);
+  assert.match(u.testo, /Chrome 3 non ha risposto: Could not connect/);
+});
+
+// Più Chrome finti: uno per k, con i loro numeri di pagina; il Chrome 2 chiede le roots al cliente come Chrome MCP.
+function chromeMultipli(iniziali) {
+  const finti = new Map(), avviati = [];
+  const avviaServer = k => {
+    const pagine = structuredClone(iniziali[k] || [[1, 'about:blank', null, true]]), s = chromeFinto(pagine);
+    s.pagine = pagine; finti.set(k, s); avviati.push(k);
+    if (k) { const scrivi = s.f.stdin.write.bind(s.f.stdin); let chiesto = false;
+      s.f.stdin.write = d => { const r = scrivi(d); if (!chiesto && String(d).includes('notifications/initialized')) { chiesto = true; s.f.stdout.write(JSON.stringify({jsonrpc: '2.0', id: 0, method: 'roots/list'}) + '\n'); } return r; }; }
+    return s.f;
+  };
+  return {finti, avviati, avviaServer};
+}
+function clienteMultiplo({copia = leggiCopia(), instrada, prepara = async () => null, verifica, iniziali = []} = {}) {
+  const entrata = new PassThrough(), uscita = new PassThrough(), arrivati = [], m = chromeMultipli(iniziali), registro = registroSchede(), preparati = [];
+  let resto = '';
+  uscita.on('data', d => { resto += d; let i; while ((i = resto.indexOf('\n')) >= 0) { arrivati.push(JSON.parse(resto.slice(0, i))); resto = resto.slice(i + 1); } });
+  const i = intermediario({entrata, uscita, copia, verifica, avviaServer: m.avviaServer, schede: {registro, salva() {}}, instrada,
+    preparaChrome: k => { preparati.push(k); return prepara(k); }});
+  const manda = x => entrata.write(JSON.stringify({jsonrpc: '2.0', ...x}) + '\n');
+  manda({id: 0, method: 'initialize', params: {protocolVersion: '2025-11-25', capabilities: {roots: {}}, clientInfo: {name: 'claude-code'}}});
+  manda({method: 'notifications/initialized'});
+  const chiama = (id, name, args = {}) => manda({id, method: 'tools/call', params: {name, arguments: args}});
+  const risposta = id => arrivati.find(x => x.id === id);
+  return {i, m, registro, arrivati, preparati, manda, chiama, risposta, testo: id => risposta(id)?.result?.content?.[0]?.text || ''};
+}
+
+await prova('più Chrome: new_page va al Chrome del posto, le chiamate seguono il pageId, le roots tornano al Chrome giusto', async () => {
+  const c = clienteMultiplo({instrada: ctx => ctx === 'visita-a' ? 1 : 0});
+  c.chiama(1, 'new_page', {url: 'https://ricerca/', isolatedContext: 'ricerca-x'});
+  c.chiama(2, 'new_page', {url: 'https://cosmos.so/', isolatedContext: 'visita-a'});
+  await passa();
+  assert.deepEqual(c.m.avviati, [0, 1]); assert.deepEqual(c.preparati, [1], 'il Chrome 2 si accende prima del suo server');
+  assert.equal(c.m.finti.get(1).ricevuti[0].method, 'initialize', 'il server del Chrome 2 riceve l\'inizializzazione del cliente');
+  assert.match(c.testo(2), /^100002: .*\(https:\/\/cosmos\.so\/\) \[selected\] isolatedContext=visita-a$/m);
+  assert.match(c.testo(1), /^2: .*isolatedContext=ricerca-x$/m);
+  const domanda = c.arrivati.find(x => x.method === 'roots/list');
+  assert.ok(domanda && domanda.id !== 0, 'l\'id della richiesta del Chrome 2 non si confonde con quelli del primo');
+  c.manda({id: domanda.id, result: {roots: [{uri: 'file:///progetto'}]}}); await passa();
+  assert.deepEqual(c.m.finti.get(1).ricevuti.find(x => x.result?.roots), {jsonrpc: '2.0', id: 0, result: {roots: [{uri: 'file:///progetto'}]}});
+  c.chiama(3, 'emulate', {pageId: 100002, viewport: '390x844x3,mobile,touch'}); c.chiama(4, 'take_screenshot', {pageId: 2}); await passa();
+  assert.equal(c.m.finti.get(1).ricevuti.find(x => x.id === 3).params.arguments.pageId, 2);
+  assert.equal(c.m.finti.get(0).ricevuti.find(x => x.id === 4).params.arguments.pageId, 2);
+  c.chiama(5, 'list_pages'); await passa();
+  assert.deepEqual(leggiPagine(c.testo(5)).map(p => p.id), [1, 2, 100001, 100002]);
+  assert.deepEqual(c.registro.elenco().map(p => [p.id, p.chrome, p.contesto]), [[1, 0, null], [2, 0, 'ricerca-x'], [100001, 1, null], [100002, 1, 'visita-a']]);
+  c.registro.daChiudere(new Set(['visita-a']));
+  assert.equal(c.i.chiudi(c.registro.daChiudere(new Set())), 1); await passa();
+  assert.deepEqual(c.m.finti.get(1).ricevuti.filter(x => x.params?.name === 'close_page').map(x => x.params.arguments), [{pageId: 2}]);
+  assert.deepEqual(c.registro.elenco().map(p => p.id), [1, 2, 100001]);
+  assert.ok(!c.arrivati.some(x => !x.method && String(x.id).startsWith('vibe-next')), 'le risposte alle richieste dell\'intermediario non arrivano al cliente');
+});
+
+await prova('più Chrome: un Chrome lento non ferma l\'altro', async () => {
+  const c = clienteMultiplo({instrada: ctx => ctx === 'b' ? 1 : 0});
+  c.chiama(1, 'new_page', {url: 'https://a/', isolatedContext: 'a'}); c.chiama(2, 'new_page', {url: 'https://b/', isolatedContext: 'b'}); await passa();
+  const lento = c.m.finti.get(0), scrivi = lento.f.stdout.write.bind(lento.f.stdout);
+  lento.f.stdout.write = d => { setTimeout(() => scrivi(d), 300); return true; };
+  c.chiama(3, 'evaluate_script', {pageId: 2, function: '() => new Promise(r => setTimeout(r, 30000))'});
+  c.chiama(4, 'emulate', {pageId: 100002, viewport: '390x844'});
+  await passa();
+  assert.ok(c.risposta(4) && !c.risposta(3), 'emulate sul Chrome 2 risponde mentre il primo lavora');
+});
+
+await prova('più Chrome: un Chrome che non si accende o un server che cade danno un errore a chi aspetta, e si riprova', async () => {
+  let rifiuta = true;
+  const c = clienteMultiplo({instrada: () => 1, prepara: async () => rifiuta ? 'Google Chrome non c\'è' : null});
+  c.chiama(1, 'new_page', {url: 'https://a/', isolatedContext: 'a'}); await passa();
+  assert.equal(c.risposta(1).result.isError, true); assert.match(c.testo(1), /Chrome 2: Google Chrome non c'è/);
+  rifiuta = false; c.chiama(2, 'new_page', {url: 'https://a/', isolatedContext: 'a'}); await passa();
+  assert.match(c.testo(2), /^100002: /m);
+  const f = c.m.finti.get(1); f.f.stdin.removeAllListeners('data');
+  c.chiama(3, 'evaluate_script', {pageId: 100002, function: '() => 1'}); await passa();
+  assert.equal(c.risposta(3), undefined); f.f.emit('exit', 1, null); await passa();
+  assert.match(c.testo(3), /Chrome 2: il server Chrome MCP è uscito/);
+  c.chiama(4, 'take_screenshot', {pageId: 100002}); await passa();
+  assert.match(c.testo(4), /non c'è più/); assert.deepEqual(c.registro.elenco().map(p => p.id), [], 'le pagine del Chrome caduto si dimenticano');
+});
+
+await prova('più Chrome: spegnere un Chrome senza posti ne toglie server e pagine; il primo resta', async () => {
+  const c = clienteMultiplo({instrada: ctx => ctx === 'b' ? 1 : 0});
+  c.chiama(1, 'new_page', {url: 'https://b/', isolatedContext: 'b'}); await passa();
+  assert.deepEqual(c.i.attivi().sort(), [1]);
+  assert.equal(c.i.spegni(0), false); assert.equal(c.i.spegni(1), true);
+  assert.deepEqual(c.i.attivi(), []); assert.deepEqual(c.registro.elenco(), []);
+  c.chiama(2, 'list_pages'); await passa();
+  assert.deepEqual(c.m.avviati, [1, 0], 'list_pages con il solo primo Chrome va al primo, come prima');
 });
 
 console.log(`\n${n} controprove passate`);

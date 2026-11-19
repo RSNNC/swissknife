@@ -36,7 +36,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {cartellaRegistro, occupazione} from './lib/registro.mjs';
 import {limiti} from './lib/posti.mjs';
 import {postiChrome, schedeAperte} from './lib/schede.mjs';
-import {portaChrome, reteChrome} from './lib/ambiente.mjs';
+import {idsChrome} from './lib/ambiente.mjs';
 import {cartelle as cartelleChrome} from './chrome.mjs';
 
 const args = process.argv.slice(2);
@@ -147,11 +147,11 @@ function giro() {
     letti.set(f, testo);
   }
   let schede = [], attivi = new Set();
-  try { schede = schedeAperte(cartelleChrome().schede); attivi = postiChrome(cartellaRegistro(), reteChrome() + ':' + portaChrome()); } catch {}
+  try { schede = schedeAperte(cartelleChrome().schede); attivi = postiChrome(cartellaRegistro(), idsChrome()); } catch {}
   for (const p of schedeFerme(schede, attivi, ora, schedaFermaMs)) {
     const chiave = `${p.pid}:${p.id}`;
     if (schedeDette.has(chiave) && ora - schedeDette.get(chiave) < 1800000) continue;
-    console.log(`SCHEDA FERMA: pagina ${p.id} (${p.url}, contesto ${p.contesto || 'comune'}) senza uso da ${Math.round((ora - p.ultimo) / 60000)} minuti e senza un posto attivo. Se il worker che l'ha aperta ha finito, chiudila con close_page: continua a disegnare e consuma CPU.`);
+    console.log(`SCHEDA FERMA: pagina ${p.id} (${p.url}, Chrome ${(p.chrome || 0) + 1}, contesto ${p.contesto || 'comune'}) senza uso da ${Math.round((ora - p.ultimo) / 60000)} minuti e senza un posto attivo. Se il worker che l'ha aperta ha finito, chiudila con close_page: continua a disegnare e consuma CPU.`);
     schedeDette.set(chiave, ora);
   }
   if (unaVolta || ora - ultimoStato >= 600000) {

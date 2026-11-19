@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {COSTO, MEMORIA_MINIMA_MB, QUOTA_CPU, decidi, limiti} from './posti.mjs';
+import {COSTO, COSTO_CHROME, MEMORIA_MINIMA_MB, QUOTA_CPU, decidi, limiti} from './posti.mjs';
 
 const base = () => process.env.VIBE_REGISTRO_POSTI || path.join(os.homedir(), '.cache', 'vibe-next', 'posti');
 export const cartellaRegistro = base;
@@ -111,14 +111,42 @@ function ammissione(l, posti, richiesta, swap) {
     motivi.push(`swap in uscita: ${memoriaDopoMB} MB residui, serve un margine di ${costo.memoriaMB} MB oltre la riserva`);
   return {peso, motivi};
 }
+// Un posto di visita quando il container ha più Chrome (candidati, in ordine: Chrome 1, 2, …; acceso = già in funzione).
+// Un worker per Chrome finché la macchina regge (19/11/2026, due worker sugli stessi quattro siti: 243 e 226 s sullo
+// stesso Chrome, 202 e 198 con un Chrome ciascuno; il worker con i siti leggeri finiva in 148 s come da solo, e una
+// pagina 3D dell'altro worker non faceva più crollare i fotogrammi misurati). Quindi, nell'ordine: un Chrome acceso
+// senza visite, che costa una scheda; uno da accendere, che costa un browser e una scheda; per ultimo un Chrome con una
+// sola visita, come prima: insieme vanno più piano, ma prima che a turni (328 s).
+function ammissioneChrome(l, posti, richiesta, swap) {
+  const {candidati, solo, costo} = richiesta;
+  const visite = id => posti.filter(p => p.tipo === 'chrome' && p.chrome === id);
+  const liberi = candidati.filter(c => !visite(c.id).length);
+  const conChrome = Object.fromEntries(Object.keys(costo).map(r => [r, costo[r] + (COSTO_CHROME[r] || 0)]));
+  const prove = [...liberi.filter(c => c.acceso).map(c => [c, costo]), ...liberi.filter(c => !c.acceso).slice(0, 1).map(c => [c, conChrome]),
+    ...(solo ? [] : candidati.filter(c => visite(c.id).length === 1).map(c => [c, costo]))];
+  let primo = null;
+  for (const [c, k] of prove) {
+    const r = ammissione(l, posti, {...richiesta, chrome: c.id, costo: k}, swap);
+    if (!r.motivi.length) return {...r, chrome: c.id, costo: k};
+    primo ||= r;
+  }
+  return primo || {peso: 1, motivi: [solo ? 'ogni Chrome ha già una visita' : 'ogni Chrome ha già due visite']};
+}
+// chrome: il nome di un Chrome, oppure l'elenco dei candidati [{id, acceso}] fra cui scegliere (ammissioneChrome).
 export function prenota({tipo, chi, chrome, solo = false, costo = COSTO, locali = [], forza = false}, misura = limiti) {
   return conLock(() => {
-    const l = misura(), richiesta = {tipo, chi, chrome, solo, costo};
-    const {peso, motivi} = ammissione(l, [...attivi(), ...locali], {...richiesta, forza}, swapRecente(l.pressione.swapOut));
+    const l = misura(), posti = [...attivi(), ...locali], swap = swapRecente(l.pressione.swapOut);
+    let richiesta = {tipo, chi, chrome, solo, costo};
+    let esito;
+    if (Array.isArray(chrome)) {
+      esito = ammissioneChrome(l, posti, {tipo, chi, solo, costo, candidati: chrome}, swap);
+      richiesta = {...richiesta, chrome: esito.chrome, costo: esito.costo || costo};
+    } else esito = ammissione(l, posti, {...richiesta, forza}, swap);
+    const {peso, motivi} = esito;
     if (motivi.length) return {motivi};
     const id = randomUUID();
     scrivi(filePosto(id), {...richiesta, progetto: process.cwd(), peso, ambiti: l.ambiti, preso: Date.now()});
-    return {id, motivi};
+    return {id, motivi, chrome: richiesta.chrome};
   });
 }
 // La stessa decisione di «prendi», senza occupare posti. Il tetto è il numero di browser locali liberi.

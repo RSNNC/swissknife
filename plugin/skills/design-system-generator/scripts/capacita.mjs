@@ -18,9 +18,9 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {BATTITO_MS, SOGLIE_PSI, cartellaRegistro, occupazione, prenota, rilascia, rinnova} from './lib/registro.mjs';
-import {portaChrome, reteChrome} from './lib/ambiente.mjs';
+import {idsChrome} from './lib/ambiente.mjs';
 import {postiChrome, schedeAperte} from './lib/schede.mjs';
-import {cartelle} from './chrome.mjs';
+import {accesoChrome, cartelle} from './chrome.mjs';
 import {proprietario, vivo, limiti, consumo, elencoPid, statoProcesso, QUOTA_CPU, QUOTA_PROCESSI, MEMORIA_MINIMA_MB, COSTO, COSTO_SCHEDA} from './lib/posti.mjs';
 
 const leggi = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
@@ -99,7 +99,7 @@ export function chiConsuma({ps = () => spawnSync('ps', ['-eo', 'pcpu,rss,etime,c
   }
   const primi = [...gruppi].filter(([, g]) => g.cpu >= 20).sort((a, b) => b[1].cpu - a[1].cpu).slice(0, 5);
   if (primi.length) righe.push('i processi di questo container che usano più CPU (media dall\'avvio): ' + primi.map(([nome, g]) => `${nome} ${Math.round(g.cpu)}%${g.n > 1 ? ` in ${g.n} processi` : ''} (${Math.round(g.mb)} MB)`).join(', '));
-  const schede = schedeAperte(cartelle().schede), attivi = postiChrome(cartellaRegistro(), reteChrome() + ':' + portaChrome()), ora = Date.now();
+  const schede = schedeAperte(cartelle().schede), attivi = postiChrome(cartellaRegistro(), idsChrome()), ora = Date.now();
   const ferme = schede.filter(x => x.url !== 'about:blank' && !(x.contesto && attivi.has(x.contesto)) && ora - x.ultimo > 10 * 60000);
   if (schede.length) righe.push(`schede aperte nel Chrome della skill: ${schede.length}, di cui ${ferme.length} senza un posto attivo e ferme da più di 10 minuti (node chrome.mjs schede; chiudile con close_page se il loro worker ha finito)`);
   return righe;
@@ -123,7 +123,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   if (args[0] === 'prendi') {
     const [, tipo, chi] = args;
     if (!['chrome', 'build'].includes(tipo) || !chi) { console.error('Uso: capacita.mjs prendi chrome|build <incarico>'); process.exit(2); }
-    const r = prenota({tipo, chi, solo: tipo === 'chrome' && args.includes('--solo'), chrome: tipo === 'chrome' ? reteChrome() + ':' + portaChrome() : undefined,
+    // un posto Chrome sceglie fra i Chrome del container (lib/registro.mjs, ammissioneChrome): accesi e liberi, poi uno da accendere
+    const candidati = idsChrome().map((id, k) => ({id, acceso: accesoChrome(k)}));
+    const r = prenota({tipo, chi, solo: tipo === 'chrome' && args.includes('--solo'), chrome: tipo === 'chrome' ? candidati : undefined,
       costo: tipo === 'chrome' ? COSTO_SCHEDA : COSTO});
     if (!r.id) {
       console.error('ATTESA: ' + r.motivi.join('; '));
@@ -137,14 +139,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
       figlio.unref();
     } else console.error('Sessione proprietaria non identificata: rinnova il posto almeno ogni 30 s con «capacita.mjs rinnova <segno>».');
     console.log(r.id);
-    if (tipo === 'chrome') console.error(`Nell'incarico: il worker apre le sue schede con new_page e isolatedContext "${chi}". Quando liberi il posto, Chrome MCP le chiude da solo.`);
+    if (tipo === 'chrome') {
+      const k = candidati.findIndex(c => c.id === r.chrome);
+      console.error(`Chrome ${k + 1}${k && !candidati[k].acceso ? ', che Chrome MCP accende alla prima pagina del posto' : ''}. Nell'incarico: il worker apre le sue schede con new_page e isolatedContext "${chi}" (così arrivano a quel Chrome) e registra il suono con chrome.mjs suono --posto=${chi}. Quando liberi il posto, Chrome MCP chiude le sue schede da solo.`);
+    }
     process.exit(0);
   }
   const file = opz('file') || FILE, cpu = processori(), l = limiti();
   console.log(`macchina: ${cpu} processori utilizzabili, carico ${l.carico.toFixed(1)}, memoria libera ${l.liberaMB} MB, processi ${l.processi ? `${l.processi.attuali}/${l.processi.max}` : 'senza limite noto'}`);
   const p = l.pressione;
   console.log(`PSI (10 s / 60 s): CPU ${p.cpu ?? '?'}% / ${p.cpu60 ?? '?'}%, memoria ${p.memoria ?? '?'}% / ${p.memoria60 ?? '?'}% (soglie ${SOGLIE_PSI.cpu}% e ${SOGLIE_PSI.memoria}% su entrambe); swap occupato ${p.swapMB ?? '?'} MB`);
-  for (const posto of occupazione()) console.log(`  ${posto.tipo}: ${posto.chi} (${posto.progetto})`);
+  const ids = idsChrome();
+  for (const posto of occupazione()) console.log(`  ${posto.tipo}: ${posto.chi} (${posto.progetto})${posto.tipo === 'chrome' && ids.includes(posto.chrome) ? `, Chrome ${ids.indexOf(posto.chrome) + 1}` : ''}`);
   if (!args.includes('--misura')) {
     const m = leggiMisura(file);
     if (!m) { console.log(`nessuna misura in ${file}: node capacita.mjs --misura (dalla cartella del progetto, con Playwright)`); process.exit(0); }
