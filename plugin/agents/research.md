@@ -35,6 +35,11 @@ Use the host's available interactive browser tools (Chrome MCP or equivalent)
 when a textual fetch fails or omits rendered content. Tool availability is
 inherited from the host, not restricted to one named browser server. A persistent
 login/CAPTCHA/access block stays a reported gap; never claim a completed read.
+With Chrome MCP, open every page with `new_page` and an `isolatedContext` named
+`ricerca-<topic>`, and close each page with `close_page` as soon as you have
+extracted it; before you reply, `list_pages` must show none of yours. An open
+tab keeps rendering in its own window: forgotten tabs, some of them 3D, once
+stalled every visit on the machine for an hour.
 
 Use the web when the question requires current external information. For every
 unique result URL returned by each search, open the page and extract its data

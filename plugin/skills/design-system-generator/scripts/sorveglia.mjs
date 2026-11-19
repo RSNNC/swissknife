@@ -3,10 +3,12 @@
 // da far girare con lo strumento di monitoraggio dell'host (in Claude Code: Monitor), oppure una volta sola con
 // --una-volta. Non registra niente: stampa e basta.
 //
-//   node sorveglia.mjs [--cartella=<transcript dei worker>]... [--claude] [--codex] [--ogni=20] [--fermo=10] [--pausa=120] [--una-volta]
+//   node sorveglia.mjs [--cartella=<transcript dei worker>]... [--claude] [--codex] [--progresso=<file>]... [--ogni=20]
+//                      [--fermo=10] [--scheda-ferma=15] [--pausa=120] [--una-volta]
 //
-// --ogni secondi fra un giro e l'altro · --fermo minuti senza scrivere prima di FERMO · --pausa secondi minimi di buco
-// fra due giri per dire PAUSA DEL SISTEMA (almeno tre intervalli)
+// --ogni secondi fra un giro e l'altro · --fermo minuti senza scrivere prima di FERMO · --scheda-ferma minuti senza uso
+// prima di SCHEDA FERMA · --pausa secondi minimi di buco fra due giri per dire PAUSA DEL SISTEMA (almeno tre intervalli)
+// --progresso=… il file di avanzamento di un worker (progresso.md); si può ripetere
 //
 // --claude      la cartella subagents/ più recente della sessione di Claude Code di questa cartella di lavoro
 // --codex       i rollout di Codex di oggi
@@ -17,6 +19,10 @@
 //   FERMO             un worker non scrive da --fermo minuti e non ha finito: finito senza dirlo, oppure bloccato su una
 //                     richiesta di permesso che vede solo l'utente (al coordinatore non arriva niente)
 //   POSTO ABBANDONATO un posto di passo.mjs che «pulisci» libererebbe
+//   SCHEDA FERMA      una scheda del Chrome della skill che nessuno strumento usa da --scheda-ferma minuti e che non è di
+//                     un posto Chrome attivo: se il worker che l'ha aperta ha finito, va chiusa (una scheda aperta continua
+//                     a disegnare; 19/11/2026: diciotto schede dimenticate hanno fermato le visite per un'ora)
+//   AVANZAMENTO       le righe nuove o cambiate di un file --progresso: è da lì che si dice al proprietario a che punto è
 //   PAUSA DEL SISTEMA la sorveglianza stessa non ha girato per molto più del suo intervallo: la macchina o il container
 //                     erano sospesi. Si dice una volta, si azzerano i tempi di fermo e si indicano i worker rimasti con
 //                     una richiesta all'API senza risposta (dopo una sospensione non ripartono: vanno rilanciati dal
@@ -27,12 +33,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {occupazione} from './lib/registro.mjs';
+import {cartellaRegistro, occupazione} from './lib/registro.mjs';
 import {limiti} from './lib/posti.mjs';
+import {postiChrome, schedeAperte} from './lib/schede.mjs';
+import {portaChrome, reteChrome} from './lib/ambiente.mjs';
+import {cartelle as cartelleChrome} from './chrome.mjs';
 
 const args = process.argv.slice(2);
 const valore = (k, d) => Number(args.find(a => a.startsWith(`--${k}=`))?.split('=')[1] ?? d);
 const ogni = valore('ogni', 20) * 1000, fermoMs = valore('fermo', 10) * 60000, pausaMinima = valore('pausa', 120) * 1000, unaVolta = args.includes('--una-volta');
+const schedaFermaMs = valore('scheda-ferma', 15) * 60000, progressi = args.filter(a => a.startsWith('--progresso=')).map(a => a.slice(12));
 const PASSO = path.join(path.dirname(fileURLToPath(import.meta.url)), 'passo.mjs');
 
 function cartelle() {
@@ -93,7 +103,18 @@ const nome = f => { try { const m = JSON.parse(fs.readFileSync(f.replace(/\.json
 const abbandonati = () => { try { return execFileSync(process.execPath, [PASSO, 'stato'], {encoding: 'utf8', timeout: 20000}).split('\n').filter(r => r.includes('ABBANDONATO')); } catch { return []; } };
 const risorse = l => `processi ${l.processi ? `${l.processi.attuali}/${l.processi.max}` : 'senza limite noto'}, memoria libera ${l.liberaMB} MB, carico ${l.carico.toFixed(1)} su ${l.cpu} CPU`;
 
+// Le righe di un file di avanzamento che non c'erano al giro prima (una riga cambiata conta come nuova)
+export function righeNuove(prima, ora) {
+  const vecchie = new Set(prima.split('\n'));
+  return ora.split('\n').filter(r => r.trim() && !vecchie.has(r));
+}
+// Le schede da segnalare: non vuote, non di un posto Chrome attivo, senza uso da almeno «ferma» millisecondi
+export function schedeFerme(schede, attivi, ora, ferma) {
+  return schede.filter(p => p.url !== 'about:blank' && !(p.contesto && attivi.has(p.contesto)) && ora - p.ultimo >= ferma);
+}
+
 let dove = [];
+const letti = new Map(), schedeDette = new Map();
 let ultimoAllarme = 0, ultimoStato = 0, ultimoGiro = Date.now(), ripresa = 0; const avvisati = new Map(), visti = new Set();
 // Una sospensione si riconosce dal proprio orologio: un giro arriva molto dopo il suo intervallo
 export const pausa = (ora, prima, intervallo, minima = 120000) => ora - prima > Math.max(3 * intervallo, minima) ? ora - prima : 0;
@@ -120,18 +141,32 @@ function giro() {
       avvisati.set(f, ora);
     }
   }
+  for (const f of progressi) {
+    let testo; try { testo = fs.readFileSync(f, 'utf8'); } catch { continue; }
+    if (letti.has(f)) for (const r of righeNuove(letti.get(f), testo).slice(0, 8)) console.log(`AVANZAMENTO ${path.basename(f)}: ${r.trim().slice(0, 300)}`);
+    letti.set(f, testo);
+  }
+  let schede = [], attivi = new Set();
+  try { schede = schedeAperte(cartelleChrome().schede); attivi = postiChrome(cartellaRegistro(), reteChrome() + ':' + portaChrome()); } catch {}
+  for (const p of schedeFerme(schede, attivi, ora, schedaFermaMs)) {
+    const chiave = `${p.pid}:${p.id}`;
+    if (schedeDette.has(chiave) && ora - schedeDette.get(chiave) < 1800000) continue;
+    console.log(`SCHEDA FERMA: pagina ${p.id} (${p.url}, contesto ${p.contesto || 'comune'}) senza uso da ${Math.round((ora - p.ultimo) / 60000)} minuti e senza un posto attivo. Se il worker che l'ha aperta ha finito, chiudila con close_page: continua a disegnare e consuma CPU.`);
+    schedeDette.set(chiave, ora);
+  }
   if (unaVolta || ora - ultimoStato >= 600000) {
     const condivisi = occupazione();
-    console.log(`posti della macchina: ${condivisi.length ? condivisi.map(p => p.tipo + ' «' + p.chi + '» (' + p.progetto + ')').join(', ') : 'nessuno'}; PSI CPU ${l.pressione.cpu ?? '?'}%, memoria ${l.pressione.memoria ?? '?'}%, swap ${l.pressione.swapMB ?? '?'} MB`);
+    console.log(`posti della macchina: ${condivisi.length ? condivisi.map(p => p.tipo + ' «' + p.chi + '» (' + p.progetto + ')').join(', ') : 'nessuno'}; PSI CPU ${l.pressione.cpu ?? '?'}% (minuto ${l.pressione.cpu60 ?? '?'}%), memoria ${l.pressione.memoria ?? '?'}% (minuto ${l.pressione.memoria60 ?? '?'}%), swap ${l.pressione.swapMB ?? '?'} MB`);
     const posti = abbandonati();
     for (const r of posti) if (!visti.has(r) || unaVolta) { console.log(`POSTO ABBANDONATO: ${r.trim()} (node passo.mjs pulisci)`); visti.add(r); }
-    console.log(`stato: ${risorse(l)}; worker al lavoro: ${alLavoro.length ? alLavoro.join(', ') : 'nessuno'}`);
+    console.log(`stato: ${risorse(l)}; schede aperte nel Chrome della skill: ${schede.length}; worker al lavoro: ${alLavoro.length ? alLavoro.join(', ') : 'nessuno'}`);
     ultimoStato = ora;
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   dove = cartelle();
   if (!dove.length) console.log('(nessuna cartella di transcript: sorveglio solo risorse e posti; usa --claude, --codex o --cartella=…)');
+  if (unaVolta) for (const f of progressi) { try { letti.set(f, ''); } catch {} }
   giro();
   if (!unaVolta) setInterval(giro, ogni);
 }

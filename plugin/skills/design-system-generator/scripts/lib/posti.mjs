@@ -8,6 +8,15 @@ import path from 'node:path';
 // Un posto aperto costa fino a ~250 processi/thread e ~700 MB su un sito pesante (misurati l'8/11/2026: 150-250 thread
 // per browser su siti veri, 5,2 GB per una decina di browser). Il limite dei processi del container conta i thread.
 export const COSTO = {thread: 250, memoriaMB: 700};
+// Una visita con Chrome MCP non accende un browser: apre una scheda nel Chrome della skill, già acceso e già contato.
+// Misurato il 19/11/2026 (Chromium, 1440×900, una scheda per sito su Apple Cash, Cosmos, Bruno Simon, Wikipedia):
+// 6-59 thread e 55-354 MB di PSS in più per scheda.
+export const COSTO_SCHEDA = {thread: 60, memoriaMB: 400};
+// Un posto che non dice quanto consuma (quelli di capacita.mjs) tiene prenotato il suo costo solo finché il lavoro non
+// può ancora comparire nei contatori: il worker legge l'incarico prima di aprire la scheda o il browser. Dopo, ciò che
+// usa è già nei processi e nella memoria letti dal sistema, e prenotarlo ancora lo conterebbe due volte (19/11/2026: in
+// un progetto due posti build e uno Chrome prenotavano 750 thread oltre ai 1419 veri, e la visita è rimasta ferma).
+export const GRAZIA_MS = 5 * 60000;
 export const QUOTA_CPU = 0.85;
 export const QUOTA_PROCESSI = 0.8;   // i posti non portano la macchina oltre l'80% del limite dei processi
 export const MEMORIA_MINIMA_MB = 1536; // e lasciano sempre almeno 1,5 GB liberi a tutto il resto
@@ -56,15 +65,16 @@ export function limiti({radice = '/sys/fs/cgroup', proc = '/proc', env = process
     processi = {max: Number(env.PASSO_LIMITE_PROCESSI), attuali: processi?.attuali ?? threadTotali(proc)};
     vincoli.push({processi, id: ambiti[0]});
   }
-  const psi = (file, tipo) => {
+  const psi = (file, tipo, media = 'avg10') => {
     const riga = leggi(file)?.split('\n').find(x => x.startsWith(tipo + ' '));
-    return numero(riga?.match(/avg10=([\d.]+)/)?.[1]);
+    return numero(riga?.match(new RegExp(media + '=([\\d.]+)'))?.[1]);
   };
   const vmstat = leggi(`${proc}/vmstat`) || '';
   const pswpout = numero(vmstat.match(/^pswpout (\d+)/m)?.[1]);
   const zswpout = numero(vmstat.match(/^zswpout (\d+)/m)?.[1]);
   const totale = numero(meminfo.match(/SwapTotal:\s+(\d+)/)?.[1]), libera = numero(meminfo.match(/SwapFree:\s+(\d+)/)?.[1]);
   const pressione = {cpu: psi(`${proc}/pressure/cpu`, 'some'), memoria: psi(`${proc}/pressure/memory`, 'full'),
+    cpu60: psi(`${proc}/pressure/cpu`, 'some', 'avg60'), memoria60: psi(`${proc}/pressure/memory`, 'full', 'avg60'),
     swapMB: totale === null || libera === null ? null : Math.round((totale - libera) / 1024),
     swapOut: pswpout === null && zswpout === null ? null : (pswpout || 0) + (zswpout || 0)};
   return {processi, liberaMB, liberaHostMB, ambiti, vincoli, pressione, carico: os.loadavg()[0], cpu: os.cpus().length || 1};
@@ -91,12 +101,21 @@ export function consumo(gruppi, proc = '/proc') {
   r.rssMB = Math.round(r.rssMB); return r;
 }
 
-// La decisione, pura. Ogni posto già preso tiene prenotato ciò che gli manca per arrivare al costo pieno (un posto appena
-// preso non ha ancora il browser: senza la prenotazione otto worker che controllano insieme passerebbero tutti).
-export function decidi({limiti: l, posti = [], costo = COSTO, quota = QUOTA_PROCESSI, memoriaMinimaMB = MEMORIA_MINIMA_MB}) {
+// Quanto un posto già preso tiene ancora prenotato di una risorsa. Chi dice il proprio consumo (passo.mjs, coda.mjs)
+// prenota ciò che gli manca per arrivare al costo pieno: un posto appena preso non ha ancora il browser, e senza la
+// prenotazione otto worker che controllano insieme passerebbero tutti. Chi non lo dice prenota il costo intero durante
+// la grazia e poi niente.
+export function prenotato(p, risorsa, usata, {costo = COSTO, ora = Date.now(), grazia = GRAZIA_MS} = {}) {
+  const pieno = (p.costo || costo)[risorsa];
+  if (Number.isFinite(p[usata])) return Math.max(0, pieno - p[usata]);
+  return Number.isFinite(p.preso) && ora - p.preso < grazia ? pieno : 0;
+}
+
+// La decisione, pura: il costo del nuovo lavoro più ciò che i posti già presi tengono prenotato (prenotato).
+export function decidi({limiti: l, posti = [], costo = COSTO, quota = QUOTA_PROCESSI, memoriaMinimaMB = MEMORIA_MINIMA_MB, ora = Date.now()}) {
   const riservati = (ambito, risorsa, usata) => posti.reduce((somma, p) => {
     if (ambito && p.ambiti && !p.ambiti.includes(ambito)) return somma;
-    return somma + Math.max(0, (p.costo || costo)[risorsa] - (p[usata] || 0));
+    return somma + prenotato(p, risorsa, usata, {costo, ora});
   }, costo[risorsa]);
   const motivi = [];
   let processi = null, memoriaDopoMB = (l.liberaHostMB ?? l.liberaMB) - riservati(null, 'memoriaMB', 'rssMB');

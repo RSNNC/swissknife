@@ -14,16 +14,18 @@
 //   node chrome.mjs suono <file.wav> [--secondi=10] registra ciò che il Chrome della skill sta suonando e dice il livello
 //   node chrome.mjs mcp [--progetto=<cartella>]     il server Chrome MCP collegato a questo Chrome (lo avviano Claude e
 //                                                   Codex dalla configurazione del plugin; non si lancia a mano)
+//   node chrome.mjs schede                          le schede aperte con Chrome MCP, di chi sono e da quanto sono ferme
 //   node chrome.mjs copia                           per chi mantiene il plugin: riscrive lib/chrome-mcp.json dal server vero
 //
 // Variabili: VIBE_CHROME_DIR (cartella di profilo e stato), VIBE_CHROME_PORTA
 // (automatica nei container, altrimenti 9339), VIBE_CHROME (il Chrome da usare, se non è al posto solito).
 import {spawn, spawnSync} from 'node:child_process';
-import {closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, writeFileSync} from 'node:fs';
+import {closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {delimiter, dirname, join, resolve, sep} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {apriLock} from './lib/registro.mjs';
+import {apriLock, cartellaRegistro} from './lib/registro.mjs';
+import {postiChrome, registroSchede, schedeAperte} from './lib/schede.mjs';
 import {baseChrome, cacheChrome, inContainer, portaChrome, reteChrome} from './lib/ambiente.mjs';
 import {uscitaAudio} from './lib/comune.mjs';
 
@@ -36,7 +38,7 @@ const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..'
 
 export const cartelle = (env = process.env) => {
   const base = baseChrome(env);
-  return {base, profilo: join(base, 'profilo'), giro: join(base, 'audio'), stato: join(base, 'stato.json'), registro: join(base, 'registro'), mcp: join(env.VIBE_CHROME_DIR ? base : cacheChrome, 'mcp')};
+  return {base, profilo: join(base, 'profilo'), giro: join(base, 'audio'), stato: join(base, 'stato.json'), registro: join(base, 'registro'), schede: join(base, 'schede'), mcp: join(env.VIBE_CHROME_DIR ? base : cacheChrome, 'mcp')};
 };
 export const porta = portaChrome;
 
@@ -370,8 +372,14 @@ export function leggiCopia(file = FILE_COPIA, versione = MCP_VERSIONE) {
   } catch { return null; }
 }
 
-export function intermediario({entrata, uscita, avviaServer, copia = null, verifica, esci = () => {}}) {
-  let figlio = null, collegato = false, inizio = null, livello = null, attesa = [];
+// schede: il registro delle pagine (lib/schede.mjs) e salva(), chiamata quando cambia. L'intermediario legge l'elenco
+// delle pagine dalle risposte e manda lui stesso close_page per le pagine da chiudere (chiudi): le risposte a queste
+// richieste non arrivano al cliente.
+export const ID_CHIUDI = 'vibe-next-chiudi';
+export function intermediario({entrata, uscita, avviaServer, copia = null, verifica, schede = null, esci = () => {}}) {
+  let figlio = null, collegato = false, inizio = null, livello = null, attesa = [], chiusure = 0;
+  const chiamate = new Set(), inChiusura = new Map();
+  const testo = m => (m.result?.content || []).filter(c => c?.type === 'text').map(c => c.text).join('\n');
   const manda = m => uscita.write(JSON.stringify(m) + '\n');
   const alServer = m => figlio.stdin.write(JSON.stringify(m) + '\n');
   const svuota = () => { collegato = true; for (const x of attesa) alServer(x); attesa = []; };
@@ -384,6 +392,8 @@ export function intermediario({entrata, uscita, avviaServer, copia = null, verif
         svuota(); return;
       }
       if (m.id === `${ID_INIZIO}-livello`) return;
+      if (typeof m.id === 'string' && m.id.startsWith(ID_CHIUDI)) return void chiusa(m);
+      if (schede && chiamate.delete(m.id) && schede.registro.aggiorna(testo(m))) schede.salva();
       manda(m);
     });
     figlio.on('exit', (codice, segnale) => esci(codice ?? (segnale ? 1 : 0)));
@@ -395,6 +405,7 @@ export function intermediario({entrata, uscita, avviaServer, copia = null, verif
       return manda({jsonrpc: '2.0', id: m.id, result: {isError: true,
         content: [{type: 'text', text: 'Il Chrome di questo container è spento o la porta appartiene a un altro browser. Controlla chrome.mjs stato e avvia il Chrome della skill.'}]}});
     }
+    if (m.method === 'tools/call' && schede && m.id !== undefined) { chiamate.add(m.id); schede.registro.usa(m.params?.arguments); }
     if (collegato) return alServer(m);
     if (figlio) return void attesa.push(m);
     if (!copia) { attesa.push(m); return avvia(false); }
@@ -413,8 +424,35 @@ export function intermediario({entrata, uscita, avviaServer, copia = null, verif
     if (m.id === undefined) return;
     attesa.push(m); avvia(true);
   });
+  // La risposta a una chiusura mandata dall'intermediario. L'ultima pagina aperta Chrome MCP non la chiude: la si porta
+  // su about:blank, che non disegna niente.
+  function chiusa(m) {
+    const p = inChiusura.get(m.id); inChiusura.delete(m.id);
+    if (!schede || p === undefined) return;
+    if (!m.result?.isError) {
+      if (!schede.registro.aggiorna(testo(m))) p.vuota ? schede.registro.vuota(p.id) : schede.registro.chiusa(p.id);
+      schede.salva(); return;
+    }
+    if (p.vuota || !/last open page/i.test(testo(m))) return;
+    const id = `${ID_CHIUDI}-${++chiusure}`;
+    inChiusura.set(id, {...p, vuota: true});
+    alServer({jsonrpc: '2.0', id, method: 'tools/call', params: {name: 'navigate_page', arguments: {pageId: p.id, type: 'url', url: 'about:blank'}}});
+  }
+  function chiudi(pagine) {
+    if (!collegato) return 0;
+    let n = 0;
+    for (const p of pagine) {
+      if ([...inChiusura.values()].some(x => x.id === p.id)) continue;
+      if (p.url === 'about:blank') continue;
+      const id = `${ID_CHIUDI}-${++chiusure}`;
+      inChiusura.set(id, {id: p.id});
+      alServer({jsonrpc: '2.0', id, method: 'tools/call', params: {name: 'close_page', arguments: {pageId: p.id}}});
+      n++;
+    }
+    return n;
+  }
   entrata.on('end', () => { if (figlio) figlio.kill('SIGTERM'); esci(0); });
-  return {figlio: () => figlio};
+  return {figlio: () => figlio, chiudi};
 }
 
 // Il server Chrome MCP per Claude e Codex. Parte senza Chrome acceso e si collega alla prima richiesta (provato il
@@ -441,9 +479,39 @@ function mcp(args) {
     const s = leggiStato(c.stato);
     return s.porta === porta() && delProfilo(s.chrome?.pid, c.profilo);
   } : null;
-  const i = intermediario({entrata: process.stdin, uscita, avviaServer, verifica, copia: leggiCopia(), esci: codice => process.exit(codice)});
-  for (const seg of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(seg, () => { i.figlio()?.kill(seg); process.exit(0); });
+  // Le schede di questa sessione: un file per processo in <cartella di Chrome>/schede, letto da sorveglia.mjs e da
+  // «chrome.mjs schede». Ogni 5 s si chiudono le pagine dei posti Chrome liberati (lib/schede.mjs, daChiudere).
+  let sporco = false;
+  const registro = registroSchede({usata: () => { sporco = true; }}), fileSchede = join(c.schede, `${process.pid}.json`);
+  const scrivi = () => {
+    sporco = false;
+    try { mkdirSync(c.schede, {recursive: true, mode: 0o700}); writeFileSync(fileSchede + '.tmp', JSON.stringify({pid: process.pid, aggiornato: Date.now(), pagine: registro.elenco()})); renameSync(fileSchede + '.tmp', fileSchede); } catch {}
+  };
+  const schede = {registro, salva: scrivi};
+  const i = intermediario({entrata: process.stdin, uscita, avviaServer, verifica, schede, copia: leggiCopia(), esci: codice => { try { rmSync(fileSchede, {force: true}); } catch {} process.exit(codice); }});
+  const chi = reteChrome() + ':' + porta();
+  let giri = 0;
+  setInterval(() => {
+    const via = registro.daChiudere(postiChrome(cartellaRegistro(), chi));
+    if (via.length) i.chiudi(via);
+    if (++giri % 6 === 0 || sporco) scrivi();
+  }, 5000).unref();
+  for (const seg of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(seg, () => { i.figlio()?.kill(seg); try { rmSync(fileSchede, {force: true}); } catch {} process.exit(0); });
   return new Promise(() => {});
+}
+
+// Le schede che le sessioni di questo container tengono aperte nel Chrome della skill, con il contesto (il nome che il
+// worker ha dato a new_page), da quanto non le usa nessuno e se il loro posto Chrome è ancora attivo.
+function elencaSchede() {
+  const c = cartelle(), attivi = postiChrome(cartellaRegistro(), reteChrome() + ':' + porta()), ora = Date.now();
+  const tutte = schedeAperte(c.schede);
+  if (!tutte.length) { console.log('Nessuna scheda registrata: Chrome MCP non è stato usato in questo container, o le sessioni sono chiuse.'); return 0; }
+  for (const p of tutte.sort((a, b) => a.ultimo - b.ultimo)) {
+    const ferma = Math.round((ora - p.ultimo) / 60000), posto = p.contesto ? (attivi.has(p.contesto) ? 'posto attivo' : 'nessun posto attivo') : 'contesto comune';
+    console.log(`pagina ${p.id} · ${p.contesto || '—'} · ${posto} · ferma da ${ferma} min · ${p.url}`);
+  }
+  console.log('Chiudi con close_page di Chrome MCP le pagine dei worker finiti; quelle di un posto si chiudono da sole quando il posto si libera.');
+  return 0;
 }
 
 // Per chi mantiene il plugin, quando cambia MCP_VERSIONE: chiede al server vero (installato con «prepara») le risposte a
@@ -479,9 +547,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const [cmd, ...args] = process.argv.slice(2);
   const fai = {
     stato: async () => { const st = await stato(); if (args.includes('--json')) console.log(JSON.stringify({...st, mancanze: mancanze(st)}, null, 1)); else stampaStato(st); return mancanze(st).some(x => x.blocca) ? 1 : 0; },
-    prepara, avvia: () => avvia(args), ferma, suono: () => suono(args), mcp: () => mcp(args), copia,
+    prepara, avvia: () => avvia(args), ferma, suono: () => suono(args), mcp: () => mcp(args), copia, schede: () => elencaSchede(),
   }[cmd];
-  if (!fai) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 20).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(2); }
+  if (!fai) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 21).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(2); }
   if (cmd === 'avvia' || cmd === 'ferma') {
     const fd = apriLock('.chrome-' + reteChrome().replace(/[^a-z0-9-]/gi, ''), 60);
     try { process.exitCode = await fai(); } finally { closeSync(fd); }

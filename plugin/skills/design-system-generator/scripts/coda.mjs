@@ -167,7 +167,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const previsto = imparato[l.motore || '-']?.length ? media(imparato[l.motore || '-']) : inCorsoStesso.length ? media(inCorsoStesso) : 1;
     // i lavori appena partiti non hanno ancora il loro browser: decidi prenota per ciascuno ciò che gli manca al costo pieno
     if (inCorso.size && usati + previsto > cpu * QUOTA_CPU) continue;
-    const posto = prenota({tipo: 'coda', chi: l.id, costo: {...costoMotore(l.motore), processori: previsto}});
+    const richiesta = {tipo: 'coda', chi: l.id, costo: {...costoMotore(l.motore), processori: previsto}};
+    let posto = prenota(richiesta);
+    // Senza lavori in corso la coda non resta ferma per la pressione o le prenotazioni degli altri: parte un lavoro
+    // solo, se processi e memoria veri lo reggono (così era prima della 0.48.0, che l'aveva tolto).
+    if (!posto.id && !inCorso.size) {
+      const forzato = prenota({...richiesta, forza: true});
+      if (forzato.id) { console.log(`ATTENZIONE: ${posto.motivi.join('; ')}. Avvio comunque un lavoro solo per non restare fermi.`); posto = forzato; }
+    }
     if (!posto.id) {
       const motivo = posto.motivi.join('; ');
       if (!inAttesa) console.log(`ATTESA ${l.id}: ${motivo}`);

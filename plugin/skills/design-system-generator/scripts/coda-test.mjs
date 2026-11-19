@@ -76,4 +76,15 @@ await prova('finita la sessione proprietaria, i lavori si fermano e restano da r
   assert.equal(esito('orfana', 'lungo').interrotto, true);
   const ps = spawnSync('ps', ['-eo', 'args='], {encoding: 'utf8'}).stdout; assert.equal(ps.includes(segno), false);
 });
+await prova('senza lavori in corso la pressione non ferma la coda: parte un lavoro solo, con un avviso', () => {
+  const f = scrivi('pressione.json', [{id: 'p1', comando: nodo('')}, {id: 'p2', comando: nodo('')}]);
+  // una soglia minima: qualunque pressione sulla macchina respinge, come una macchina carica per lavoro che il registro non vede
+  const r = spawnSync(process.execPath, [script, f, '--corsa=pressione'], {encoding: 'utf8', cwd: dir,
+    env: {...process.env, PASSO_PROPRIETARIO: '', VIBE_PSI_CPU: '0.000001', VIBE_PSI_MEMORIA: '0.000001'}});
+  const psi = readFileSync('/proc/pressure/cpu', 'utf8');
+  if (/some avg10=0\.00 avg60=0\.00/.test(psi)) return; // macchina senza alcuna pressione: il caso non si può provare qui
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /ATTENZIONE: pressione .* Avvio comunque un lavoro solo per non restare fermi/);
+  assert.equal(esito('pressione', 'p1').codice, 0); assert.equal(esito('pressione', 'p2').codice, 0);
+});
 console.log(`${n} prove della coda passate`);

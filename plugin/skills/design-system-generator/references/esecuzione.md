@@ -106,8 +106,12 @@ mantiene una sola scheda selezionata globale.
 
 Prima di assegnare una visita, chi coordina esegue dalla cartella del progetto
 `node <skill>/scripts/capacita.mjs prendi chrome <incarico>`. Per una build o un worker che
-avvia direttamente browser di misura usa `prendi build <incarico>`. Conserva il segno stampato.
-Con codice 3 il lavoro resta in attesa. Riprova quando si libera un posto o scende la pressione.
+avvia direttamente browser di misura usa `prendi build <incarico>`. Conserva il segno stampato e scrivi
+nell'incarico il nome del posto: il worker lo usa come `isolatedContext` di ogni pagina, e quando liberi il posto
+Chrome MCP chiude da solo le pagine rimaste in quel contesto.
+Con codice 3 il lavoro resta in attesa: il messaggio dice perché e, quando la macchina è carica, chi la sta usando
+(i processi del container e le schede del Chrome della skill rimaste aperte senza posto). Se il carico viene da
+schede dimenticate, chiudile; altrimenti riprova quando si libera un posto o scende la pressione.
 Avvia il worker solo dopo la prenotazione. A fine incarico, anche dopo un errore o un lancio fallito,
 esegui `node <skill>/scripts/capacita.mjs libera <segno>`. La prenotazione segue la sessione
 proprietaria. Se il comando segnala che la sessione è irriconoscibile, usa
@@ -115,7 +119,8 @@ proprietaria. Se il comando segnala che la sessione è irriconoscibile, usa
 
 Ogni Chrome accoglie al massimo due worker attivi, contando anche le altre sessioni sullo stesso
 browser. Per una ripresa che richiede precisione temporale usa `prendi chrome <incarico> --solo` per riservare il browser a quella visita anche fra progetti.
-Distribuisci gli stessi riferimenti su più turni. Esegui le misure Playwright prima o dopo le visite.
+Con due posti dividi i riferimenti fra due worker; quelli che restano vanno ai turni successivi.
+Esegui le misure Playwright prima o dopo le visite.
 Per un incarico eseguito interamente da `passo.mjs prendi` o da `coda.mjs` la prenotazione è già
 inclusa. Libera il posto del worker prima di passare a questi strumenti.
 
@@ -159,8 +164,16 @@ le risorse correnti. I progetti della stessa macchina usano il registro in `~/.c
 Se le home sono separate, configura `VIBE_REGISTRO_POSTI` sullo stesso volume locale per tutti i progetti.
 Un posto senza rinnovo scade dopo 60 secondi. Il registro considera la memoria disponibile, i limiti
 del container, i processori già prenotati e la pressione CPU e memoria. Con swap in uscita e stallo di memoria tiene libero anche il costo in memoria del prossimo lavoro.
-`VIBE_PSI_CPU` e `VIBE_PSI_MEMORIA` impostano le soglie percentuali delle medie a 10 secondi (CPU some e memoria full). I valori iniziali del 2,5% e del 2% vengono dalle prove su una macchina a 12 CPU. Per ritararle, confronta sulla macchina i tempi
-dello stesso comando e il PSI stampato da `capacita.mjs` a ogni aumento di carico.
+Un posto Chrome costa una scheda (60 thread e 400 MB), non un browser: la visita apre una scheda nel Chrome della
+skill, già acceso. Un posto prenota il suo costo finché il lavoro non può comparire nei contatori della macchina:
+chi dice il proprio consumo (`passo.mjs`, `coda.mjs`) prenota ciò che gli manca, gli altri il costo intero per i primi
+5 minuti e poi niente, perché ciò che usano è già nei processi e nella memoria letti dal sistema.
+La pressione (PSI, CPU «some» e memoria «full») ferma un posto solo se supera la soglia sia nella media degli ultimi
+10 secondi sia in quella dell'ultimo minuto: 20% per la CPU, 10% per la memoria. Da dove vengono è scritto in
+`scripts/lib/registro.mjs`; `VIBE_PSI_CPU` e `VIBE_PSI_MEMORIA` le cambiano. Per ritararle, confronta sulla macchina i
+tempi dello stesso comando e il PSI stampato da `capacita.mjs` a ogni aumento di carico.
+Senza lavori in corso `coda.mjs` non resta ferma per la pressione o per le prenotazioni degli altri: parte un lavoro
+solo, se processi e memoria veri lo reggono.
 
 ### Stato del lavoro e consumi
 
@@ -170,7 +183,11 @@ inizio e fine, durata, comandi e token misurati, esito e prossimo passo. Riporta
 stata calcolata. Durata, comandi e token vengono da `modello-effettivo.mjs`; i tempi delle matrici da `coda.mjs`.
 Aggiornalo dopo ogni attività e mostralo all'utente ai traguardi: attività finita, decisione presa o da prendere,
 problema trovato, con che cosa hanno comprato tempo e token. Non mandare un messaggio a ogni giro della
-sorveglianza. Prima di un lavoro lungo dichiara il piano (quanti casi, quanti in parallelo, stima del tempo);
+sorveglianza. **A che punto è un worker lo dicono i suoi file, non la memoria di chi coordina:** prima di dirlo al
+proprietario rileggi il suo `progresso.md` (o la cartella dei risultati) e riporta l'ultima unità finita e quella in
+corso. Passa i file di avanzamento a `sorveglia.mjs` con `--progresso=<file>`: ogni riga nuova arriva come AVANZAMENTO,
+e quando il proprietario ha chiesto di essere tenuto aggiornato è quella la notizia da dargli (19/11/2026: «una su
+sette» detto quando i siti visitati erano già tre). Prima di un lavoro lungo dichiara il piano (quanti casi, quanti in parallelo, stima del tempo);
 dopo, il tempo misurato. Una stima molto lontana dal misurato si spiega e si ripianifica il modo di lavorare,
 senza ridurre la copertura.
 

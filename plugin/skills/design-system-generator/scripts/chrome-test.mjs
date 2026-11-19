@@ -2,8 +2,12 @@
 // che fa partire Chrome MCP solo quando serve (con un server finto). Uso: node scripts/chrome-test.mjs
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import {PassThrough} from 'node:stream';
 import {audioDellaSkill, conAudio} from './lib/comune.mjs';
+import {leggiPagine, postiChrome, registroSchede} from './lib/schede.mjs';
 import {ID_INIZIO, MCP_VERSIONE, cartellaProgetto, argomentiChrome, argomentiMcp, intermediario, leggiCopia, mancanze, pacchettiMancanti,
   piano, rispostaInizio, schermoInUso, serverMcp, trovaChrome, FILE_COPIA} from './chrome.mjs';
 
@@ -167,6 +171,103 @@ await prova('intermediario: senza copia tutto passa subito al server, così com\
   await passa();
   assert.equal(c.avvii(), 1); assert.deepEqual(c.ricevuti.map(m => m.id), ['server-discover-probe-1', 0]);
   assert.equal(c.arrivati.find(m => m.id === 0).result.protocolVersion, '2025-06-18');
+});
+
+const ELENCO = ids => `## Pages\n${ids.map(([id, url, ctx, sel]) => `${id}: Titolo (con parentesi) (${url})${sel ? ' [selected]' : ''}${ctx ? ` isolatedContext=${ctx}` : ''}`).join('\n')}`;
+
+await prova('schede: l\'elenco di Chrome MCP con titoli fra parentesi, pagina selezionata e contesto isolato', () => {
+  assert.deepEqual(leggiPagine('Successfully navigated.\n' + ELENCO([[1, 'about:blank'], [23, 'https://cosmos.so/', 'visite-sito', true]]) + '\n## Console\nx'), [
+    {id: 1, url: 'about:blank', contesto: null, selezionata: false},
+    {id: 23, url: 'https://cosmos.so/', contesto: 'visite-sito', selezionata: true}]);
+  assert.equal(leggiPagine('Nessun elenco'), null);
+});
+
+await prova('schede: si chiudono le pagine di un posto Chrome liberato, mai quelle di un contesto senza posto', () => {
+  let t = 1000;
+  const r = registroSchede({ora: () => t});
+  r.aggiorna(ELENCO([[1, 'about:blank'], [5, 'https://a/', 'visite-sito', true], [6, 'https://b/', 'ricerca'], [7, 'https://c/', 'altra-visita']]));
+  t = 5000; r.usa({pageId: 5}); r.usa({});
+  assert.equal(r.elenco().find(p => p.id === 5).ultimo, 5000);
+  assert.deepEqual(r.daChiudere(new Set(['visite-sito', 'altra-visita'])), [], 'posti ancora attivi');
+  assert.deepEqual(r.daChiudere(new Set(['altra-visita'])).map(p => p.id), [5], 'il posto «visite-sito» si è liberato');
+  assert.deepEqual(r.daChiudere(new Set()).map(p => p.id).sort(), [5, 7]);
+  r.aggiorna(ELENCO([[1, 'about:blank'], [6, 'https://b/', 'ricerca']]));
+  assert.deepEqual(r.daChiudere(new Set()), [], '«ricerca» non è mai stato un posto: la chiude chi l\'ha aperta');
+  r.aggiorna(ELENCO([[1, 'about:blank'], [6, 'https://b/', 'ricerca'], [8, 'https://d/', 'visite-sito']]));
+  assert.deepEqual(r.daChiudere(new Set()), [], 'lo stesso nome, riaperto senza posto dopo la chiusura, non è più legato');
+});
+
+await prova('schede: un posto conta solo se è Chrome, dello stesso browser e con il battito', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'schede-test-'));
+  try {
+    const scrivi = (id, x, eta = 0) => { const f = path.join(d, id); fs.writeFileSync(f, JSON.stringify(x)); const v = new Date(Date.now() - eta); fs.utimesSync(f, v, v); };
+    scrivi('11111111-1111-4111-8111-111111111111', {tipo: 'chrome', chrome: 'net:1:9', chi: 'visite-sito'});
+    scrivi('22222222-2222-4222-8222-222222222222', {tipo: 'chrome', chrome: 'net:2:9', chi: 'altro-browser'});
+    scrivi('33333333-3333-4333-8333-333333333333', {tipo: 'build', chi: 'build'});
+    scrivi('44444444-4444-4444-8444-444444444444', {tipo: 'chrome', chrome: 'net:1:9', chi: 'scaduto'}, 120000);
+    fs.writeFileSync(path.join(d, '55555555-5555-4555-8555-555555555555'), '{a metà');
+    assert.deepEqual([...postiChrome(d, 'net:1:9')], ['visite-sito']);
+  } finally { fs.rmSync(d, {recursive: true, force: true}); }
+});
+
+// Un server che risponde come Chrome MCP con l'elenco delle pagine; close_page dell'ultima pagina dà l'errore vero.
+function chromeFinto(pagine) {
+  const ricevuti = [], stdout = new PassThrough(), stdin = new PassThrough(), f = Object.assign(new EventEmitter(), {stdin, stdout, kill() {}});
+  let resto = '';
+  const rispondi = (id, text, isError = false) => stdout.write(JSON.stringify({jsonrpc: '2.0', id, result: {content: [{type: 'text', text}], ...(isError ? {isError} : {})}}) + '\n');
+  stdin.on('data', d => {
+    resto += d; let i;
+    while ((i = resto.indexOf('\n')) >= 0) {
+      const m = JSON.parse(resto.slice(0, i)); resto = resto.slice(i + 1); ricevuti.push(m);
+      if (m.id === undefined) continue;
+      if (m.method === 'initialize') { stdout.write(JSON.stringify({jsonrpc: '2.0', id: m.id, result: {protocolVersion: m.params.protocolVersion}}) + '\n'); continue; }
+      const {name, arguments: a = {}} = m.params || {};
+      if (name === 'close_page') {
+        if (pagine.length === 1) { rispondi(m.id, 'The last open page cannot be closed. It is fine to keep it open.', true); continue; }
+        pagine.splice(pagine.findIndex(p => p[0] === a.pageId), 1);
+      }
+      if (name === 'navigate_page') pagine.find(p => p[0] === a.pageId)[1] = a.url;
+      if (name === 'new_page') pagine.push([Math.max(...pagine.map(p => p[0])) + 1, a.url, a.isolatedContext, true]);
+      rispondi(m.id, ELENCO(pagine));
+    }
+  });
+  return {f, ricevuti};
+}
+
+await prova('intermediario: impara le pagine dalle risposte, chiude quelle da chiudere senza che il cliente veda niente', async () => {
+  const entrata = new PassThrough(), uscita = new PassThrough(), arrivati = [], s = chromeFinto([[1, 'about:blank']]);
+  let salvate = 0, resto = '';
+  uscita.on('data', d => { resto += d; let i; while ((i = resto.indexOf('\n')) >= 0) { arrivati.push(JSON.parse(resto.slice(0, i))); resto = resto.slice(i + 1); } });
+  const registro = registroSchede();
+  const i = intermediario({entrata, uscita, copia: null, schede: {registro, salva: () => salvate++}, avviaServer: () => s.f});
+  const manda = m => entrata.write(JSON.stringify({jsonrpc: '2.0', ...m}) + '\n');
+  manda({id: 0, method: 'initialize', params: {protocolVersion: '2025-11-25'}});
+  manda({id: 1, method: 'tools/call', params: {name: 'new_page', arguments: {url: 'https://cosmos.so/', isolatedContext: 'visite-sito'}}});
+  manda({id: 2, method: 'tools/call', params: {name: 'new_page', arguments: {url: 'https://bezier.com/', isolatedContext: 'visite-sito'}}});
+  await passa();
+  assert.deepEqual(registro.elenco().map(p => [p.id, p.contesto]), [[1, null], [2, 'visite-sito'], [3, 'visite-sito']]);
+  assert.ok(salvate >= 2);
+  assert.equal(i.chiudi(registro.daChiudere(new Set(['visite-sito']))), 0);
+  assert.equal(i.chiudi(registro.daChiudere(new Set())), 2);
+  await passa();
+  assert.deepEqual(registro.elenco().map(p => p.id), [1]);
+  assert.deepEqual(arrivati.map(m => m.id), [0, 1, 2], 'le risposte alle chiusure non arrivano al cliente');
+  assert.deepEqual(s.ricevuti.filter(m => m.params?.name === 'close_page').map(m => m.params.arguments.pageId), [2, 3]);
+});
+
+await prova('intermediario: l\'ultima pagina, che non si può chiudere, va su about:blank e non si ritenta', async () => {
+  const entrata = new PassThrough(), uscita = new PassThrough(), s = chromeFinto([[4, 'https://pesante.3d/', 'visita', true]]);
+  const registro = registroSchede();
+  const i = intermediario({entrata, uscita, copia: null, schede: {registro, salva() {}}, avviaServer: () => s.f});
+  entrata.write(JSON.stringify({jsonrpc: '2.0', id: 0, method: 'initialize', params: {protocolVersion: '2025-11-25'}}) + '\n');
+  entrata.write(JSON.stringify({jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'list_pages', arguments: {}}}) + '\n');
+  await passa();
+  registro.daChiudere(new Set(['visita']));
+  assert.equal(i.chiudi(registro.daChiudere(new Set())), 1);
+  await passa();
+  assert.deepEqual(s.ricevuti.filter(m => m.params?.name === 'navigate_page').map(m => m.params.arguments), [{pageId: 4, type: 'url', url: 'about:blank'}]);
+  assert.equal(registro.elenco()[0].url, 'about:blank');
+  assert.equal(i.chiudi(registro.daChiudere(new Set())), 0, 'una pagina già vuota non si tocca più');
 });
 
 console.log(`\n${n} controprove passate`);

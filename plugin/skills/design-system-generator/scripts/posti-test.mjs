@@ -1,12 +1,13 @@
 // Le prove dei conti dei posti (lib/posti.mjs) su un /proc e un cgroup finti: nessun browser, girano anche in CI.
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {occupazione, prenota, rinnova, rilascia, SCADENZA_MS} from './lib/registro.mjs';
+import {occupazione, pressioneAlta, prenota, rinnova, rilascia, SCADENZA_MS} from './lib/registro.mjs';
+import {chiConsuma} from './capacita.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {COSTO, decidi, postiAncora, prossimoNumero, limiti, statoProcesso, consumo, proprietario, vivo} from './lib/posti.mjs';
+import {COSTO, COSTO_SCHEDA, GRAZIA_MS, decidi, prenotato, postiAncora, prossimoNumero, limiti, statoProcesso, consumo, proprietario, vivo} from './lib/posti.mjs';
 
 let n = 0;
 const prova = (nome, fn) => { fn(); console.log(`ok ${++n} ${nome}`); };
@@ -74,6 +75,17 @@ try {
   prova('decidi: un posto già oltre il costo non prenota altro', () => {
     assert.equal(decidi({limiti: l, posti: [{thread: 400, rssMB: 900}]}).processi.previsti, 400 + COSTO.thread);
   });
+  prova('un posto che non dice il consumo prenota il costo intero solo durante la grazia, poi niente', () => {
+    const ora = Date.now(), l = {processi: {max: 2048, attuali: 1419}, liberaMB: 8000};
+    const posti = [{tipo: 'build', preso: ora - 10 * 60000}, {tipo: 'build', preso: ora - 20 * 60000}];
+    // 19/11/2026: due build e una visita, 1419 processi veri; prima si prevedevano 1419 + 3 × 250 = 2169 e si aspettava
+    assert.equal(prenotato(posti[0], 'thread', 'thread', {ora}), 0);
+    const d = decidi({limiti: l, posti, costo: COSTO_SCHEDA, ora});
+    assert.equal(d.ammesso, true); assert.equal(d.processi.previsti, 1419 + COSTO_SCHEDA.thread);
+    assert.equal(prenotato({preso: ora - GRAZIA_MS + 1000}, 'thread', 'thread', {ora}), COSTO.thread);
+    assert.equal(prenotato({}, 'memoriaMB', 'rssMB', {ora}), 0, 'un posto di una versione precedente, già in corso, non prenota');
+    assert.equal(prenotato({thread: 100, rssMB: 0}, 'thread', 'thread', {ora}), COSTO.thread - 100, 'chi dice il consumo prenota ciò che manca');
+  });
   prova('postiAncora: quanti ne stanno adesso', () => {
     assert.equal(postiAncora({limiti: {processi: {max: 2048, attuali: 138}, liberaMB: 64000}, posti: []}), 6);
     assert.equal(postiAncora({limiti: {processi: {max: 2048, attuali: 1600}, liberaMB: 64000}, posti: []}), 0);
@@ -109,8 +121,7 @@ try {
     assert.equal(vivo(null, proc), false);
   });
   process.env.VIBE_REGISTRO_POSTI = path.join(radice, 'condivisi');
-  process.env.VIBE_PSI_CPU = '2.5';
-  process.env.VIBE_PSI_MEMORIA = '2';
+  delete process.env.VIBE_PSI_CPU; delete process.env.VIBE_PSI_MEMORIA;
   const macchina = {cpu: 8, processi: null, liberaMB: 8000, pressione: {cpu: 0, memoria: 0, swapOut: null}, ambiti: ['a']};
   const visita = {tipo: 'chrome', chi: 'visita', chrome: 'rete:porta'};
   prova('PSI e swap: mancanti restano sconosciuti, i valori reali si leggono distinti', () => {
@@ -120,18 +131,25 @@ try {
     fs.writeFileSync(path.join(proc, 'pressure/memory'), 'some avg10=20\nfull avg10=0.1 avg60=0.0 total=2');
     fs.appendFileSync(path.join(proc, 'meminfo'), 'SwapTotal: 10240 kB\nSwapFree: 4096 kB\n');
     fs.writeFileSync(path.join(proc, 'vmstat'), 'pswpout 23\n');
-    assert.deepEqual(limiti({proc, radice: cg}).pressione, {cpu: 3.25, memoria: 0.1, swapMB: 6, swapOut: 23});
+    assert.deepEqual(limiti({proc, radice: cg}).pressione, {cpu: 3.25, memoria: 0.1, cpu60: 1, memoria60: 0, swapMB: 6, swapOut: 23});
   });
   prova('si prenota il costo di ogni lavoro nel suo cgroup e nella memoria di tutta la macchina', () => {
-    const remoti = [{costo: {memoriaMB: 2000, thread: 800}, ambiti: ['b']}];
+    const remoti = [{costo: {memoriaMB: 2000, thread: 800}, ambiti: ['b'], preso: Date.now()}];
     const l = {liberaHostMB: 7000, liberaMB: 3000, vincoli: [{id: 'a', liberaMB: 3000, processi: {max: 1000, attuali: 100}}]};
     assert.equal(decidi({limiti: l, posti: remoti}).ammesso, true);
     assert.equal(decidi({limiti: {...l, liberaHostMB: 4000}, posti: remoti}).ammesso, false);
     assert.equal(decidi({limiti: l, posti: [{...remoti[0], ambiti: ['a']}]}).ammesso, false);
   });
-  prova('la pressione respinge anche il primo lavoro e ammette al recupero; lo swap solo occupato lascia passare', () => {
-    assert.match(prenota(visita, () => ({...macchina, pressione: {cpu: 3, memoria: 0, swapOut: null}})).motivi.join(), /CPU/);
-    assert.match(prenota(visita, () => ({...macchina, pressione: {cpu: 0, memoria: 3, swapOut: null}})).motivi.join(), /MEMORIA/);
+  prova('la pressione respinge solo se è alta nell\'ultimo minuto e negli ultimi 10 s; lo swap solo occupato lascia passare', () => {
+    const con = pressione => () => ({...macchina, pressione: {cpu: 0, cpu60: 0, memoria: 0, memoria60: 0, swapOut: null, ...pressione}});
+    assert.match(prenota(visita, con({cpu: 55, cpu60: 54})).motivi.join(), /pressione CPU 55% negli ultimi 10 s e 54% nell'ultimo minuto \(soglia 20%\)/);
+    assert.match(prenota(visita, con({memoria: 12, memoria60: 11})).motivi.join(), /MEMORIA/);
+    for (const [nome, p] of [['un picco di 10 s', {cpu: 40, cpu60: 6}], ['una pressione che scende', {memoria: 4, memoria60: 15}],
+      ['il carico normale del 19/11 (4,8% e 3,2%)', {cpu: 4.83, cpu60: 4.1, memoria: 3.17, memoria60: 3.2}]]) {
+      const r = prenota(visita, con(p)); assert.ok(r.id, nome + ': ' + r.motivi); rilascia(r.id);
+    }
+    assert.throws(() => pressioneAlta({cpu: 1}, {VIBE_PSI_CPU: '0'}), /VIBE_PSI_CPU/);
+    assert.deepEqual(pressioneAlta({cpu: 6, cpu60: 6}, {VIBE_PSI_CPU: '5'}).length, 1, 'la soglia si cambia con la variabile');
     const misura = () => ({...macchina, liberaMB: 2600, pressione: {cpu: 0, memoria: 1, swapOut: 200, swapMB: 2000}});
     const r = prenota(visita, misura); assert.ok(r.id); rilascia(r.id);
     fs.writeFileSync(path.join(process.env.VIBE_REGISTRO_POSTI, '.swap'), JSON.stringify({ora: Date.now()-8000, pagine: 180}));
@@ -166,6 +184,16 @@ try {
     rilascia(a); assert.equal(rinnova(c.id), true); assert.equal(occupazione().length, 2);
     rilascia(b); rilascia(c.id); assert.deepEqual(occupazione(), []);
     assert.throws(() => rilascia('../altro'), /Segno/);
+  });
+  prova('chi consuma: i processi sommati per nome e le schede ferme senza posto', () => {
+    const chrome = path.join(radice, 'chrome'); fs.mkdirSync(path.join(chrome, 'schede'), {recursive: true});
+    process.env.VIBE_CHROME_DIR = chrome;
+    fs.writeFileSync(path.join(chrome, 'schede', `${process.pid}.json`), JSON.stringify({pagine: [
+      {id: 1, url: 'about:blank', ultimo: 0}, {id: 7, url: 'https://3d/', contesto: 'ricerca', ultimo: 0}, {id: 8, url: 'https://x/', ultimo: Date.now()}]}));
+    const righe = chiConsuma({ps: () => ' 150.0 300000 01:00 chrome\n 120.0 200000 01:00 chrome\n 99.0 4000 00:00 ps\n 5.0 1000 00:10 bash\n'});
+    assert.match(righe[0], /chrome 270% in 2 processi \(488 MB\)/); assert.doesNotMatch(righe[0], /ps|bash/);
+    assert.match(righe[1], /schede aperte nel Chrome della skill: 3, di cui 1 senza un posto attivo e ferme/);
+    delete process.env.VIBE_CHROME_DIR;
   });
   console.log(`${n} prove dei posti passate`);
 } finally { fs.rmSync(radice, {recursive: true, force: true}); }

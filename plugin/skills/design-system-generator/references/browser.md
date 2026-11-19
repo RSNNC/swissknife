@@ -44,9 +44,12 @@ un container che condivide la rete con il computer la rende raggiungibile anche 
 
 ## Procedura del worker
 
-1. Apri ogni pagina con `new_page` e `isolatedContext` uguale al tuo nome: una finestra tua, con cookie e memoria tuoi.
-   Usa sempre il `pageId` che ricevi. `list_pages` mostra anche le pagine degli altri worker e delle altre sessioni:
-   non selezionarle, non chiuderle, non fotografarle. Alla fine chiudi le tue con `close_page`.
+1. Apri ogni pagina con `new_page` e `isolatedContext` uguale al nome del tuo posto, scritto nell'incarico (è il nome
+   che chi coordina ha dato a `capacita.mjs prendi chrome`): una finestra tua, con cookie e memoria tuoi. Usa sempre il
+   `pageId` che ricevi. `list_pages` mostra anche le pagine degli altri worker e delle altre sessioni: non
+   selezionarle, non chiuderle, non fotografarle. Chiudi con `close_page` ogni pagina finita, prima di passare al sito
+   successivo: una scheda aperta in una finestra sua continua a disegnare e a consumare processore. Quando chi
+   coordina libera il posto, le pagine rimaste in quel contesto le chiude Chrome MCP da solo.
 2. Attendi il rendering e registra URL iniziale e finale, strumento, misura o dispositivo, data e stato di accesso.
    Guarda una schermata a dimensione utile: `take_screenshot` con `filePath` nella cartella del progetto (Chrome MCP
    rifiuta le altre), `fullPage` per la pagina intera.
@@ -95,16 +98,27 @@ quell'overhead al sito senza verificarlo.
 
 ## Le risorse della macchina e i posti di `passo.mjs`
 
-Ogni browser costa fino a ~250 processi/thread e ~700 MB; ogni finestra di un worker nel Chrome della skill costa
-quanto un browser leggero. In un container con un limite dei processi, superarlo fa cadere anche l'host con tutti i
+Ogni browser costa fino a ~250 processi/thread e ~700 MB; ogni scheda nel Chrome della skill da 6 a 60 thread e da
+50 a 350 MB (misurato il 19/11/2026 su quattro siti veri). In un container con un limite dei processi, superarlo fa cadere anche l'host con tutti i
 worker (8/11/2026: otto visite in parallelo, più script con browser propri, hanno portato il container a 2048 processi
 su 2048 e Claude Code è caduto con «Aborted (core dumped)»). I siti 3D resi in software usano più processori di una
 pagina normale (16/11/2026: cinque visite insieme hanno portato il carico a 45 su 12 processori). Quindi:
 
 - **Al massimo due worker sullo stesso Chrome.** Prima di ogni lancio chi coordina prende il posto
-  con `capacita.mjs prendi chrome <incarico>` e lo libera a fine visita (procedura in `esecuzione.md`).
+  con `capacita.mjs prendi chrome <incarico>` e lo libera a fine visita (procedura in `esecuzione.md`). Con due posti
+  i riferimenti si dividono fra due worker; quelli che restano vanno ai turni successivi. Chrome MCP 1.13.0 esegue
+  in fila, per tutto il server, `evaluate_script`, `emulate`, `select_page`, `new_page`, `close_page` e lo
+  screencast (letto nel suo sorgente il 19/11/2026): mentre un worker misura per mezzo minuto dentro la pagina, l'altro
+  aspetta. Per questo sono due e non di più.
   Aggiungi `--solo` per riservare il browser a una sola visita e misurare i fotogrammi di una coreografia. Se una registrazione
   perde passaggi, ripeti il gesto da solo e conserva la sequenza completa.
+- **Le schede si chiudono.** Ogni worker apre le sue pagine nel contesto col nome del posto e le chiude a fine sito;
+  quelle rimaste si chiudono quando il posto si libera. Il ruolo di ricerca, che non ha posti, usa un contesto
+  `ricerca-<argomento>` e chiude le sue pagine prima di rispondere. `node <skill>/scripts/chrome.mjs schede` elenca le
+  schede aperte, di chi sono e da quanto sono ferme; `sorveglia.mjs` segnala come SCHEDA FERMA quelle senza posto e
+  senza uso da 15 minuti, che chi coordina chiude con `close_page` quando il loro worker ha finito (19/11/2026: diciotto
+  schede dimenticate, alcune in 3D rese in software, hanno tenuto la CPU al 55% di pressione e fermato le visite per
+  un'ora).
 - **Un browser per worker.** Chi visita con Chrome MCP non lancia altri browser durante la visita (script Playwright con
   `launch`, `misura-*.mjs`, un posto di `passo.mjs`): le misure si fanno prima o dopo.
 - **Il posto di `passo.mjs` è tuo solo con il suo segno.** Usa in ogni comando il posto come lo stampa `prendi`

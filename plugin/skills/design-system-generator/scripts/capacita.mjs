@@ -12,14 +12,16 @@
 // conta i thread, la memoria (PSS) e il tempo di processore dei processi nuovi. I processori misurati qui sono quelli
 // di un caricamento: un lavoro di prova che lavora senza pause ne usa di più, e coda.mjs lo impara dai lavori veri. Senza url usa una pagina locale con
 // testo, immagini e un'animazione. Il risultato si scrive nel progetto (metodo-capacita.json) e lo legge coda.mjs.
-import {spawn} from 'node:child_process';
+import {spawn, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {BATTITO_MS, occupazione, prenota, rilascia, rinnova} from './lib/registro.mjs';
+import {BATTITO_MS, SOGLIE_PSI, cartellaRegistro, occupazione, prenota, rilascia, rinnova} from './lib/registro.mjs';
 import {portaChrome, reteChrome} from './lib/ambiente.mjs';
-import {proprietario, vivo, limiti, consumo, elencoPid, statoProcesso, QUOTA_CPU, QUOTA_PROCESSI, MEMORIA_MINIMA_MB, COSTO} from './lib/posti.mjs';
+import {postiChrome, schedeAperte} from './lib/schede.mjs';
+import {cartelle} from './chrome.mjs';
+import {proprietario, vivo, limiti, consumo, elencoPid, statoProcesso, QUOTA_CPU, QUOTA_PROCESSI, MEMORIA_MINIMA_MB, COSTO, COSTO_SCHEDA} from './lib/posti.mjs';
 
 const leggi = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
 export const FILE = 'metodo-capacita.json';
@@ -85,6 +87,24 @@ async function misuraMotore(motore, url, pagine) {
     processori: cpu === null ? null : Math.round(cpu / durata * 100) / 100, durata_s: Math.round(durata)};
 }
 
+// Chi sta usando la macchina, per chi aspetta un posto: i processi che consumano più processore e memoria, e le schede
+// aperte nel Chrome della skill (una scheda dimenticata continua a disegnare: 19/11/2026, diciotto schede al 270% di CPU).
+export function chiConsuma({ps = () => spawnSync('ps', ['-eo', 'pcpu,rss,etime,comm', '--sort=-pcpu', '--no-headers'], {encoding: 'utf8', timeout: 5000}).stdout || ''} = {}) {
+  const righe = [];
+  // ps dà la media dall'avvio di ogni processo; per nome si sommano (le schede di Chrome sono tutte «chrome»)
+  const gruppi = new Map();
+  for (const [cpu, rss, , ...nome] of ps().split('\n').map(r => r.trim().split(/\s+/)).filter(x => x.length >= 4 && x.slice(3).join(' ') !== 'ps')) {
+    const g = gruppi.get(nome.join(' ')) || {cpu: 0, mb: 0, n: 0};
+    g.cpu += Number(cpu) || 0; g.mb += (Number(rss) || 0) / 1024; g.n++; gruppi.set(nome.join(' '), g);
+  }
+  const primi = [...gruppi].filter(([, g]) => g.cpu >= 20).sort((a, b) => b[1].cpu - a[1].cpu).slice(0, 5);
+  if (primi.length) righe.push('i processi di questo container che usano più CPU (media dall\'avvio): ' + primi.map(([nome, g]) => `${nome} ${Math.round(g.cpu)}%${g.n > 1 ? ` in ${g.n} processi` : ''} (${Math.round(g.mb)} MB)`).join(', '));
+  const schede = schedeAperte(cartelle().schede), attivi = postiChrome(cartellaRegistro(), reteChrome() + ':' + portaChrome()), ora = Date.now();
+  const ferme = schede.filter(x => x.url !== 'about:blank' && !(x.contesto && attivi.has(x.contesto)) && ora - x.ultimo > 10 * 60000);
+  if (schede.length) righe.push(`schede aperte nel Chrome della skill: ${schede.length}, di cui ${ferme.length} senza un posto attivo e ferme da più di 10 minuti (node chrome.mjs schede; chiudile con close_page se il loro worker ha finito)`);
+  return righe;
+}
+
 export function leggiMisura(file = FILE) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; } }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
@@ -103,8 +123,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   if (args[0] === 'prendi') {
     const [, tipo, chi] = args;
     if (!['chrome', 'build'].includes(tipo) || !chi) { console.error('Uso: capacita.mjs prendi chrome|build <incarico>'); process.exit(2); }
-    const r = prenota({tipo, chi, solo: tipo === 'chrome' && args.includes('--solo'), chrome: tipo === 'chrome' ? reteChrome() + ':' + portaChrome() : undefined});
-    if (!r.id) { console.error('ATTESA: ' + r.motivi.join('; ')); process.exit(3); }
+    const r = prenota({tipo, chi, solo: tipo === 'chrome' && args.includes('--solo'), chrome: tipo === 'chrome' ? reteChrome() + ':' + portaChrome() : undefined,
+      costo: tipo === 'chrome' ? COSTO_SCHEDA : COSTO});
+    if (!r.id) {
+      console.error('ATTESA: ' + r.motivi.join('; '));
+      if (r.motivi.some(m => /pressione|processi|memoria|swap/.test(m))) for (const riga of chiConsuma()) console.error('  ' + riga);
+      process.exit(3);
+    }
     const padrone = proprietario();
     if (padrone) {
       const figlio = spawn(process.execPath, [fileURLToPath(import.meta.url), '--custodisci', r.id, JSON.stringify(padrone)],
@@ -112,12 +137,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
       figlio.unref();
     } else console.error('Sessione proprietaria non identificata: rinnova il posto almeno ogni 30 s con «capacita.mjs rinnova <segno>».');
     console.log(r.id);
+    if (tipo === 'chrome') console.error(`Nell'incarico: il worker apre le sue schede con new_page e isolatedContext "${chi}". Quando liberi il posto, Chrome MCP le chiude da solo.`);
     process.exit(0);
   }
   const file = opz('file') || FILE, cpu = processori(), l = limiti();
   console.log(`macchina: ${cpu} processori utilizzabili, carico ${l.carico.toFixed(1)}, memoria libera ${l.liberaMB} MB, processi ${l.processi ? `${l.processi.attuali}/${l.processi.max}` : 'senza limite noto'}`);
   const p = l.pressione;
-  console.log(`PSI ultimi 10 s: CPU ${p.cpu ?? '?'}%, memoria ${p.memoria ?? '?'}%; swap occupato ${p.swapMB ?? '?'} MB`);
+  console.log(`PSI (10 s / 60 s): CPU ${p.cpu ?? '?'}% / ${p.cpu60 ?? '?'}%, memoria ${p.memoria ?? '?'}% / ${p.memoria60 ?? '?'}% (soglie ${SOGLIE_PSI.cpu}% e ${SOGLIE_PSI.memoria}% su entrambe); swap occupato ${p.swapMB ?? '?'} MB`);
   for (const posto of occupazione()) console.log(`  ${posto.tipo}: ${posto.chi} (${posto.progetto})`);
   if (!args.includes('--misura')) {
     const m = leggiMisura(file);
