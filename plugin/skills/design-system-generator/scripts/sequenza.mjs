@@ -50,7 +50,7 @@ mkdirSync(dirFotogrammi, {recursive: true});
 
 // ---------- una cartella si serve da sé (lib/servi.mjs) ----------
 let server = null, indirizzo = origine;
-try { ({indirizzo, server} = await apri(origine, opz.pagina || 'index.html')); } catch (e) { console.error(e.message); process.exit(2); }
+try { ({indirizzo, server} = await apri(origine, opz.pagina)); } catch (e) { console.error(e.message); process.exit(2); }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const virgola = n => String(n).replace('.', ',');

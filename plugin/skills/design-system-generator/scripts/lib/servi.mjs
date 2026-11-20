@@ -34,10 +34,15 @@ export function servi(radice, {porta = 0, fresco = false} = {}) {
 }
 
 // Un indirizzo resta com'è; una cartella si serve da sé. Dà l'indirizzo da aprire e il server da chiudere (o null).
-export async function origine(arg, pagina = 'index.html') {
-  if (/^[a-z]+:\/\//i.test(arg)) return {indirizzo: arg, server: null};
+// La pagina vale solo per una cartella: con un indirizzo si passa l'indirizzo della pagina. Scartarla in silenzio
+// faceva leggere la radice del sito al posto della pagina chiesta (20/11/2026, soglie di un'altra pagina).
+export async function origine(arg, pagina) {
+  if (/^[a-z]+:\/\//i.test(arg)) {
+    if (pagina !== undefined) throw new Error(`--pagina vale solo con una cartella: con un indirizzo passa l'indirizzo della pagina (${new URL(pagina, arg.endsWith('/') ? arg : arg + '/').href})`);
+    return {indirizzo: arg, server: null};
+  }
   const radice = resolve(arg);
   if (!existsSync(radice) || !statSync(radice).isDirectory()) throw new Error(`Non è un indirizzo né una cartella: ${arg}`);
   const server = await servi(radice);
-  return {indirizzo: `http://127.0.0.1:${server.address().port}/${pagina}`, server};
+  return {indirizzo: `http://127.0.0.1:${server.address().port}/${pagina ?? 'index.html'}`, server};
 }

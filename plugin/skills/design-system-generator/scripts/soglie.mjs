@@ -3,7 +3,7 @@
 // nascono lì e fra l'una e l'altra: una correzione guardata a due misure rompe quelle di mezzo, e l'elenco dei
 // dispositivi non cade per forza su ogni soglia. Per le regole @container cerca a quale larghezza della finestra il
 // contenitore attraversa la soglia.
-// Uso: node scripts/soglie.mjs <indirizzo | cartella del sito> [--pagina index.html] [--da 320] [--a 1920] [--altezza 900] [--json]
+// Uso: node scripts/soglie.mjs <indirizzo | cartella del sito> [--pagina index.html, solo con una cartella] [--da 320] [--a 1920] [--altezza 900] [--json]
 //   stampa le soglie con le regole che le usano e le misure da provare: ogni soglia e il pixel prima, il mezzo di ogni
 //   intervallo e i due estremi; l'elenco va com'è a esame-impaginazione.mjs (quarto argomento) e alle foto.
 // Limiti: non vede i cambi decisi da uno script (matchMedia, ResizeObserver) né i fogli di un altro sito che il browser
@@ -77,10 +77,10 @@ if (principale) {
   const BANDIERE = ['json'], opz = {}, posizionali = [];
   for (let i = 2; i < process.argv.length; i++) { const x = process.argv[i]; if (!x.startsWith('--')) { posizionali.push(x); continue; } const k = x.slice(2); opz[k] = BANDIERE.includes(k) ? true : process.argv[++i]; }
   const da = +(opz.da ?? 320), a = +(opz.a ?? 1920), altezza = +(opz.altezza ?? 900);
-  if (!posizionali[0] || !(da >= 200 && a > da && altezza >= 200)) { console.error('Uso: node scripts/soglie.mjs <indirizzo | cartella del sito> [--pagina index.html] [--da 320] [--a 1920] [--altezza 900] [--json]'); process.exit(2); }
+  if (!posizionali[0] || !(da >= 200 && a > da && altezza >= 200)) { console.error('Uso: node scripts/soglie.mjs <indirizzo | cartella del sito> [--pagina index.html, solo con una cartella] [--da 320] [--a 1920] [--altezza 900] [--json]'); process.exit(2); }
   const {avvia} = await import('./lib/comune.mjs'), {origine} = await import('./lib/servi.mjs');
   let indirizzo, server;
-  try { ({indirizzo, server} = await origine(posizionali[0], opz.pagina || 'index.html')); } catch (e) { console.error(e.message); process.exit(2); }
+  try { ({indirizzo, server} = await origine(posizionali[0], opz.pagina)); } catch (e) { console.error(e.message); process.exit(2); }
   const b = await avvia('chromium'), p = await b.newPage({viewport: {width: 1440, height: altezza}});
   let esito = 0;
   try {

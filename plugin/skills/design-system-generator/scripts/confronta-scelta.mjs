@@ -136,7 +136,7 @@ if (principale) {
   const {avvia} = await import('./lib/comune.mjs'), {origine} = await import('./lib/servi.mjs');
   const uscita = resolve(uscitaArg); mkdirSync(uscita, {recursive: true});
   const lati = [];
-  try { for (const [nome, arg] of [['scelta', argScelta], ['adesso', argAdesso]]) lati.push({nome, ...(await origine(arg, opz.pagina || 'index.html'))}); }
+  try { for (const [nome, arg] of [['scelta', argScelta], ['adesso', argAdesso]]) lati.push({nome, ...(await origine(arg, opz.pagina))}); }
   catch (e) { console.error(e.message); for (const l of lati) l.server?.close(); process.exit(2); }
   const b = await avvia('chromium'), sleep = ms => new Promise(r => setTimeout(r, ms)), virgola = n => String(n).replace('.', ',');
   const esiti = []; let diverse = 0, rotte = 0;

@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {leggiCondizione, misureDaProvare} from './soglie.mjs';
+import {origine} from './lib/servi.mjs';
 
 let n = 0;
 const prova = (nome, fatto) => { fatto(); n++; console.log(`ok  ${nome}`); };
@@ -36,6 +37,26 @@ prova('le misure da provare: ogni soglia e il pixel prima, il mezzo di ogni inte
   assert.deepEqual(misureDaProvare([200, 3000], 320, 1440), [320, 880, 1440]);
   assert.deepEqual(misureDaProvare([321, 322], 320, 400), [320, 321, 322, 361, 400]);
 });
+
+// La pagina vale solo per una cartella (lib/servi.mjs, usata da soglie, sequenza e confronta-scelta): con un indirizzo
+// la si rifiuta invece di leggere in silenzio la radice del sito (20/11/2026).
+{
+  const cartella = mkdtempSync(join(tmpdir(), 'metodo-origine-'));
+  try {
+    await assert.rejects(origine('http://127.0.0.1:9/', 'it/installa/index.html'), /--pagina vale solo con una cartella.*http:\/\/127\.0\.0\.1:9\/it\/installa\/index\.html/);
+    await assert.rejects(origine('http://127.0.0.1:9', 'index.html'), /--pagina vale solo con una cartella/);
+    const u = await origine('http://127.0.0.1:9/it/installa/');
+    const c = await origine(cartella), d = await origine(cartella, 'it/installa/index.html');
+    try {
+      prova('con un indirizzo e --pagina si ferma e dice l\'indirizzo da passare; senza, l\'indirizzo resta com\'è', () => {
+        assert.deepEqual(u, {indirizzo: 'http://127.0.0.1:9/it/installa/', server: null});
+      });
+      prova('una cartella si serve da sé: index.html se non si dice altro, altrimenti la pagina chiesta', () => {
+        assert.match(c.indirizzo, /^http:\/\/127\.0\.0\.1:\d+\/index\.html$/); assert.match(d.indirizzo, /\/it\/installa\/index\.html$/);
+      });
+    } finally { c.server.close(); d.server.close(); }
+  } finally { rmSync(cartella, {recursive: true, force: true}); }
+}
 
 if (!process.env.PLAYWRIGHT) { console.log(`${n} controprove delle soglie passate (PLAYWRIGHT non indicato: la prova nel browser è saltata)`); process.exit(0); }
 const qui = dirname(fileURLToPath(import.meta.url)), root = mkdtempSync(join(tmpdir(), 'metodo-soglie-'));
