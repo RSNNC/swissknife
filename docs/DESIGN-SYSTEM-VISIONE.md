@@ -137,3 +137,32 @@ Da fare: la fase delle prestazioni, da scrivere dopo averla provata sul risultat
 `accessibility-performance` di `routing.json`, da ridefinire lì); il controllo del cancello in
 `controlla-direzione.mjs`, quando una prova arriverà a scrivere `direzione.json`; la base sul colore; i token per
 l'applicazione; le valutazioni; la verifica dei ruoli su Codex; poi il rilascio, con autorizzazione.
+
+## Decisioni del 20 novembre 2026: una direzione fatta bene, il sistema con la proposta, la visione
+
+Prese dal proprietario dopo Haku, il primo progetto nuovo fatto da capo con il metodo del 13/11 («procedi e rilascia.
+Il test verrà fatto dopo il rilascio per tutti così ho più feedback su cui lavorare»).
+
+- **Una direzione, fatta bene, invece di tre.** «Vedo che la skill design fa sempre tre proposte e sono uno spreco di
+  tempo e token.» Su Haku le tre direzioni sono costate circa 340 dollari ai prezzi delle API, un decimo del lavoro
+  dei worker; il proprietario ne ha chiesto l'unione di due, e unione e rifacimenti, prima che gli piacesse, sono
+  costati circa tre volte tanto. Il sito rifatto su un'idea sua precisa è passato al primo sguardo. Più direzioni, al
+  massimo tre, solo se il proprietario le chiede o dopo una direzione respinta; un'unione passa prima da un abbozzo.
+  Supera la tripla direzione del 13/11.
+- **Il design system arriva con la proposta.** «Il risultato tende ad essere una proposta estetica (mockup) ma priva
+  del suo design system in html che racchiude una proposta per tutti gli elementi […] come utente mi piacerebbe
+  vedere anche quella oltre al mockup.» Il catalogo vivo nasce con la prima direzione e sta a ogni cancello accanto
+  alla pagina; alla consegna copre tutte le superfici. Su Haku esisteva solo una pagina dei pezzi del prodotto,
+  arrivata dopo una richiesta del proprietario, senza colori, scala, spazi, movimento con i comandi e sito.
+- **La ricerca dà valori, non descrizioni.** «Se ricerche diverse producono lo stesso risultato, c'è un problema a
+  monte.» Dal 13/11 le direzioni di progetti diversi sono uscite diverse, ma dove la ricerca lascia spazio il modello
+  riempie con le sue abitudini (su Haku una direzione aveva le grazie e le etichette in monospazio; il sito pubblicato
+  «grida AI slop»). Le visite misurano i valori (`pagina/valori.js`), il confronto li riunisce nella base estetica
+  (`base-estetica.mjs`), e ogni colore, carattere e tempo della direzione viene dalla base, dalla visione o da una
+  scelta dichiarata (`controlla-valori.mjs`).
+- **La visione del proprietario, dopo la ricerca.** «La ricerca è unbiased rispetto all'idea dell'utente (perché
+  scientifica) ma la realizzazione del mockup tiene in considerazione i suoi desiderata, solo dopo aver costruito la
+  base degli elementi estetici con il metodo scientifico della ricerca sui webby.» Si chiede all'inizio
+  (`visione.json`), sta fuori dagli incarichi di ricerca, visita e confronto, ed entra nella resa dell'aspetto; i
+  conflitti fra visione e ricerca si scrivono e decide il proprietario. La base estetica è un inventario di valori
+  misurati, non un sistema congelato prima dell'aspetto: il presidio del 13/11 resta.

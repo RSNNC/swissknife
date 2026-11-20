@@ -25,6 +25,8 @@ try {
 
   for (const d of [1, 2]) {
     scrivi(`direzione-${d}/sito/index.html`, '<!doctype html><title>viva</title>');
+    scrivi(`direzione-${d}/catalogo/index.html`, '<!doctype html><title>catalogo</title>');
+    scrivi(`direzione-${d}/sito/token.css`, `:root {\n  --fondo: #0a2540;\n  --accento: oklch(0.62 0.2 285); /* scelta: il viola dell'icona del progetto */\n  --carta: #f4f1ea;\n  --font-testo: "Inter", sans-serif;\n  --durata: 320ms;\n}`);
     scrivi(`direzione-${d}/sequenze/arrivo-1440x900.webm`, 'v'.repeat(5000)); scrivi(`direzione-${d}/sequenze/arrivo-390x844.webm`, 'v'.repeat(3000));
     for (const f of ['01', '02', '03']) { scrivi(`direzione-${d}/sequenze/fotogrammi/arrivo-1440x900-f${f}.jpg`); scrivi(`direzione-${d}/sequenze/fotogrammi/arrivo-390x844-f${f}.jpg`); }
   }
@@ -33,9 +35,11 @@ try {
   const descrizione = {titolo: 'Prova: due direzioni', premessa: 'Sono direzioni, non pagine finite.', uscita: 'cancello/index.html', giudizio: 'giudizio/riassunto.md',
     voci: [
       {nome: 'Direzione 1 · La voce prende corpo', idea: 'Una frase scritta diventa voce.', viva: 'direzione-1/sito/index.html',
-        video: [{file: 'direzione-1/sequenze/arrivo-1440x900.webm', didascalia: 'Arrivo al computer'}, {file: 'direzione-1/sequenze/arrivo-390x844.webm', didascalia: 'Arrivo al telefono', fermo: 1}]},
+        video: [{file: 'direzione-1/sequenze/arrivo-1440x900.webm', didascalia: 'Arrivo al computer'}, {file: 'direzione-1/sequenze/arrivo-390x844.webm', didascalia: 'Arrivo al telefono', fermo: 1}],
+        sistema: {catalogo: 'direzione-1/catalogo/index.html', token: 'direzione-1/sito/token.css'}},
       {nome: 'Direzione 2 · Alla pari', idea: 'La pagina è una riunione.', viva: 'direzione-2/sito/index.html',
-        video: [{file: 'direzione-2/sequenze/arrivo-1440x900.webm', fermo: 'direzione-2/sequenze/fotogrammi/arrivo-1440x900-f02.jpg'}, {file: 'direzione-2/sequenze/ascolto-1440x900.webm'}]},
+        video: [{file: 'direzione-2/sequenze/arrivo-1440x900.webm', fermo: 'direzione-2/sequenze/fotogrammi/arrivo-1440x900-f02.jpg'}, {file: 'direzione-2/sequenze/ascolto-1440x900.webm'}],
+        sistema: {catalogo: 'direzione-2/catalogo/index.html', token: 'direzione-2/sito/token.css'}},
     ]};
   const {html, avvisi} = componi(descrizione, root);
   await prova('pagina: per ogni voce l\'idea, la pagina viva e i video, con i percorsi relativi alla pagina scritta', () => {
@@ -56,19 +60,39 @@ try {
   });
   await prova('senza giudizio, senza idea o con una tabella nel riassunto: avvisi, non silenzio', () => {
     scrivi('giudizio/tabella.md', '| a | b |\n|---|---|\n| 1 | 2 |');
-    const a = componi({...descrizione, giudizio: undefined, voci: [{nome: 'Sola', viva: 'direzione-1/sito/index.html', video: []}]}, root).avvisi.join('\n');
+    const a = componi({...descrizione, giudizio: undefined, voci: [{nome: 'Sola', viva: 'direzione-1/sito/index.html', video: [], senza_sistema: 'prova'}]}, root).avvisi.join('\n');
     assert.match(a, /manca il riassunto del giudizio/); assert.match(a, /Sola: manca l'idea/); assert.match(a, /Sola: nessun video/);
     assert.match(componi({...descrizione, giudizio: 'giudizio/tabella.md'}, root).avvisi.join('\n'), /contiene una tabella/);
   });
   await prova('una pagina intera: una voce sola con i video in gruppi, ognuno con il suo titolo', () => {
     const h = componi({...descrizione, voci: [{nome: 'La home intera', idea: 'i', viva: 'direzione-1/sito/index.html', gruppi: [
-      {titolo: 'Scorrendo', video: [{file: 'direzione-1/sequenze/arrivo-1440x900.webm'}]}, {titolo: 'L\'arrivo', nota: 'Senza toccare nulla.', video: [{file: 'direzione-1/sequenze/arrivo-390x844.webm'}]}]}]}, root);
+      {titolo: 'Scorrendo', video: [{file: 'direzione-1/sequenze/arrivo-1440x900.webm'}]}, {titolo: 'L\'arrivo', nota: 'Senza toccare nulla.', video: [{file: 'direzione-1/sequenze/arrivo-390x844.webm'}]}], sistema: descrizione.voci[0].sistema}]}, root);
     assert.equal(h.avvisi.length, 0, h.avvisi.join('\n'));
     assert.match(h.html, /<h3>Scorrendo<\/h3>\n<div class="video"><figure class="pc">/); assert.match(h.html, /<h3>L'arrivo<\/h3><p class="nota">Senza toccare nulla\.<\/p>\n<div class="video"><figure class="tel">/);
   });
   await prova('un file dichiarato che non c\'è, o fuori dalla cartella, ferma tutto con il suo percorso', () => {
-    assert.throws(() => componi({...descrizione, voci: [{nome: 'X', idea: 'i', viva: 'non-esiste/index.html', video: []}]}, root), /manca il file non-esiste\/index\.html/);
+    assert.throws(() => componi({...descrizione, voci: [{nome: 'X', idea: 'i', viva: 'non-esiste/index.html', video: [], senza_sistema: 'prova'}]}, root), /manca il file non-esiste\/index\.html/);
     assert.throws(() => componi({...descrizione, giudizio: '../fuori.md'}, root), /fuori dalla cartella servita/);
+  });
+
+  await prova('il design system sta con la proposta: catalogo da aprire, colori, caratteri e tempi dei token', () => {
+    assert.match(html, /<h3>Il design system<\/h3>\n<p><a class="viva" href="\.\.\/direzione-1\/catalogo\/index\.html">Apri il catalogo<\/a>/);
+    assert.match(html, /<span class="campione"><i style="background:#0a2540"><\/i>--fondo<small>#0a2540<\/small><\/span>/);
+    assert.match(html, /Caratteri: Inter/); assert.match(html, /Tempi del movimento: 320ms/);
+  });
+  await prova('senza design system la pagina non si compone, salvo un motivo dichiarato', () => {
+    const {sistema: _, ...senza} = descrizione.voci[0];
+    assert.throws(() => componi({...descrizione, voci: [senza]}, root), /manca «sistema»/);
+    assert.throws(() => componi({...descrizione, voci: [{...senza, sistema: {catalogo: 'direzione-1/catalogo/index.html'}}]}, root), /vuole «catalogo».*e «token»/);
+    assert.match(componi({...descrizione, voci: [{...senza, senza_sistema: 'tre varianti del logo'}]}, root).html, /Senza design system: tre varianti del logo/);
+  });
+  await prova('con la base estetica la pagina dice da dove vengono i valori, le scelte e ciò che non ha fonte', () => {
+    scrivi('base.json', JSON.stringify({colori: [{valore: '#0b2541', riferimenti: {R01: 0.7}}], caratteri: [{famiglia: 'Inter', generica: 'sans-serif', riferimenti: {R02: 1}}]}));
+    const r = componi({...descrizione, base: 'base.json', voci: [descrizione.voci[0]]}, root);
+    assert.match(r.html, /2 dai siti studiati, 0 dalla tua visione, 1 scelta dichiarata, 1 senza fonte/);
+    assert.match(r.html, /Scelta: --accento oklch\(0\.62 0\.2 285\): il viola dell'icona del progetto/);
+    assert.match(r.html, /Senza fonte: --carta #f4f1ea/); assert.match(r.html, /--carta \(fondo chiaro caldo, crema o carta\)/);
+    assert.ok(r.avvisi.some(a => /1 valori del sistema senza fonte/.test(a)));
   });
 
   scrivi('cancello.json', JSON.stringify(descrizione));

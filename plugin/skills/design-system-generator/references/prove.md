@@ -435,9 +435,11 @@ mentre si procede, con gravità e prova. La parte di qualità usa la scheda di `
   angolo arrotondato. Con la controprova (l'elemento scurito apposta deve risultare scuro).
 - **La finestra vera** (`mostra.mjs`): Chromium con la finestra sullo schermo di chi guarda, una per il computer e una
   per il telefono, così vede quello che vedi tu e lo prova con le mani. Si chiude da sola dopo tre ore.
-- **La pagina per chi decide** (`cancello.mjs <cancello.json> [--servi [porta] | --su <indirizzo>] [--apri]`): le cose da guardare, tre direzioni o
-  il percorso, ognuna con l'idea in una frase, la pagina viva e i video con un fotogramma fermo, e il riassunto del
-  giudice in fondo. Dice ciò che manca (un video senza fotogramma, il giudizio, la pagina viva). La serve su questa
+- **La pagina per chi decide** (`cancello.mjs <cancello.json> [--servi [porta] | --su <indirizzo>] [--apri]`): le cose da guardare, la direzione
+  (o le direzioni chieste) o il percorso, ognuna con l'idea in una frase, la pagina viva, i video con un fotogramma
+  fermo e il suo design system (catalogo da aprire, valori dei token e, con `base`, da dove vengono), e il riassunto
+  del giudice in fondo. Senza il sistema non compone la pagina; dice ciò che manca (un video senza fotogramma, il
+  giudizio, la pagina viva, valori senza fonte). La serve su questa
   macchina; la apre sullo schermo soltanto chi coordina. Prima di aprire dice se la finestra sarà muta (nessuna
   scheda audio né server audio, `uscitaAudio()` di `lib/comune.mjs`): una pagina che suona va allora fatta
   ascoltare in un altro modo, e detto a chi decide (`direzione.md` §5).

@@ -1,6 +1,10 @@
-// La pagina con cui il proprietario guarda e decide (references/direzione.md §5 e §6): per ogni cosa da guardare, le
-// tre direzioni o il percorso nella direzione scelta, l'idea in una frase, il collegamento alla pagina viva, i video
-// con un fotogramma fermo, e in fondo il riassunto del giudice. Composta a mano ogni volta, questa pagina aveva i
+// La pagina con cui il proprietario guarda e decide (references/direzione.md §5 e §6): per ogni cosa da guardare (la
+// direzione, le direzioni se ne ha chieste più d'una, o il percorso nella direzione scelta) l'idea in una frase, il
+// collegamento alla pagina viva, i video con un fotogramma fermo, **il suo design system** (il catalogo vivo da aprire,
+// i colori, i caratteri e i tempi del file dei token e da dove vengono), e in fondo il riassunto del giudice.
+// Il sistema è obbligatorio (decisione del proprietario del 20/11/2026: vedere, oltre al mockup, il design system in
+// HTML con tutti gli elementi, cliccabili e animati): una voce senza «sistema» ferma la pagina, salvo
+// «senza_sistema»: "<motivo>" per ciò che un sistema non ha (per esempio le varianti di un logo). Composta a mano ogni volta, questa pagina aveva i
 // suoi difetti (video bianchi prima di «play», righe del riassunto spezzate): per questo c'è uno strumento.
 // Uso: node scripts/cancello.mjs <cancello.json> [--servi [porta]] [--su <indirizzo>] [--apri] [--ore 12]
 //   senza opzioni scrive la pagina e finisce. I percorsi nel file sono relativi alla sua cartella, che è anche la
@@ -8,7 +12,9 @@
 //   {"titolo": "…", "premessa": "che cosa si guarda e che cosa si decide", "uscita": "cancello/index.html",
 //    "voci": [{"nome": "Direzione 1 · …", "idea": "l'idea in una frase", "viva": "direzione-1/sito/index.html",
 //              "video": [{"file": "direzione-1/sequenze/arrivo-1440x900.webm", "didascalia": "Arrivo al computer",
-//                         "fermo": 18}]}],                          // fermo: numero del fotogramma, un file, o niente
+//                         "fermo": 18}],                            // fermo: numero del fotogramma, un file, o niente
+//              "sistema": {"catalogo": "direzione-1/catalogo/index.html", "token": "direzione-1/sito/token.css"}}],
+//    "base": "base.json",   // facoltativo: la base estetica, per dire da dove vengono i valori (controlla-valori.mjs)
 //              // oppure, per una pagina intera: "gruppi": [{"titolo": "Scorrendo", "nota": "…", "video": [...]}]
 //    "giudizio": "giudizio/riassunto.md", "altre": [{"nome": "Le tre direzioni di prima", "pagina": "cancello/index.html"}]}
 //   Il fotogramma fermo viene dalla stessa registrazione di sequenza.mjs (fotogrammi/<video>-fNN.jpg): senza
@@ -22,6 +28,8 @@
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, relative, resolve, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {controlla, leggiToken} from './controlla-valori.mjs';
+import {coloriNelTesto, leggi} from './lib/colore.mjs';
 
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -61,6 +69,36 @@ export function componi(c, radice) {
     if (!scelto) { avvisi.push(`${v.file}: nessun fotogramma fermo${typeof v.fermo === 'number' ? ` numero ${v.fermo}` : ''} in fotogrammi/: prima di «play» il riquadro resta vuoto`); return null; }
     return verso(relative(radice, join(cartella, scelto)));
   };
+  const base = c.base ? JSON.parse(readFileSync(qui(c.base), 'utf8')) : null;
+  // Il design system della voce: il catalogo da aprire, poi i valori del file dei token e da dove vengono
+  const sistema = v => {
+    if (!v.sistema) {
+      if (v.senza_sistema) return `<h3>Il design system</h3>\n<p class="nota">Senza design system: ${esc(v.senza_sistema)}</p>`;
+      throw new Error(`${v.nome}: manca «sistema» (catalogo e file dei token). Il proprietario guarda la proposta insieme al suo design system; se questa voce non ne ha uno, scrivi «senza_sistema» con il motivo`);
+    }
+    if (!v.sistema.catalogo || !v.sistema.token) throw new Error(`${v.nome}: «sistema» vuole «catalogo» (la pagina HTML del catalogo vivo) e «token» (il file dei token)`);
+    const voci = leggiToken(readFileSync(qui(v.sistema.token), 'utf8'));
+    const colori = voci.flatMap(t => coloriNelTesto(t.valore).filter(x => leggi(x)).map(x => [t.nome, x])).filter(([nome], k, a) => a.findIndex(y => y[0] === nome) === k);
+    const famiglie = [...new Set(voci.filter(t => /font|famiglia|carattere/i.test(t.nome) && /["',]|serif|sans|mono/.test(t.valore) && !/size|weight|grandezz|peso/i.test(t.nome)).map(t => t.valore.split(',')[0].trim().replace(/^["']|["']$/g, '')))];
+    const tempi = [...new Set(voci.flatMap(t => [...t.valore.matchAll(/(?<![\w.-])\d*\.?\d+m?s\b/g)].map(m => m[0])))];
+    let provenienza = '';
+    if (base) {
+      const e = controlla(voci, base).filter(x => !x.informativo);
+      const dalla = e.filter(x => x.fonte && !/visione/.test(x.fonte)).length, visione = e.filter(x => x.fonte && /visione/.test(x.fonte)).length;
+      const scelte = e.filter(x => !x.fonte && x.nota), senza = e.filter(x => !x.fonte && !x.nota), stile = e.filter(x => x.stile);
+      const scelteN = scelte.length === 1 ? '1 scelta dichiarata' : `${scelte.length} scelte dichiarate`;
+      provenienza = `\n<p class="nota">Da dove vengono colori e caratteri: ${dalla} dai siti studiati, ${visione} dalla tua visione, ${scelteN}, ${senza.length} senza fonte.</p>`
+        + (scelte.length ? `\n<ul class="nota">${scelte.map(x => `<li>Scelta: ${esc(x.nome)} ${esc(x.valore)}: ${esc(x.nota.testo)}</li>`).join('')}</ul>` : '')
+        + (senza.length ? `\n<ul class="nota">${senza.map(x => `<li>Senza fonte: ${esc(x.nome)} ${esc(x.valore)}</li>`).join('')}</ul>` : '')
+        + (stile.length ? `\n<p class="nota">Tratti dello stile di default dei modelli: ${stile.map(x => `${esc(x.nome)} (${esc(x.stile)})`).join('; ')}.</p>` : '');
+      if (senza.length) avvisi.push(`${v.nome}: ${senza.length} valori del sistema senza fonte né dichiarazione (controlla-valori.mjs)`);
+    }
+    if (!colori.length) avvisi.push(`${v.nome}: il file dei token non ha colori: è davvero quello del sistema?`);
+    return `<h3>Il design system</h3>
+<p><a class="viva" href="${verso(v.sistema.catalogo)}">Apri il catalogo</a> <span class="nota">Ogni elemento del sistema, vivo: stati, varianti, movimento, da toccare.</span></p>
+<div class="campioni">${colori.slice(0, 48).map(([nome, x]) => `<span class="campione"><i style="background:${esc(x)}"></i>${esc(nome)}<small>${esc(x)}</small></span>`).join('')}</div>
+${famiglie.length ? `<p class="nota">Caratteri: ${famiglie.map(esc).join(', ')}</p>` : ''}${tempi.length ? `\n<p class="nota">Tempi del movimento: ${tempi.slice(0, 16).map(esc).join(', ')}</p>` : ''}${provenienza}`;
+  };
   const sezioni = c.voci.map((v, i) => {
     if (!v.nome) throw new Error(`voce ${i + 1}: manca «nome»`);
     if (!v.idea) avvisi.push(`${v.nome}: manca l'idea in una frase`);
@@ -74,7 +112,8 @@ export function componi(c, radice) {
     if (!gruppi.some(g => g.video?.length)) avvisi.push(`${v.nome}: nessun video`);
     const righe = gruppi.map(g => `${g.titolo ? `<h3>${esc(g.titolo)}</h3>` : ''}${g.nota ? `<p class="nota">${esc(g.nota)}</p>` : ''}\n<div class="video">${(g.video || []).map(figura).join('')}</div>`);
     return `<section id="v${i + 1}"><h2>${esc(v.nome)}</h2>${v.idea ? `\n<p class="idea">${esc(v.idea)}</p>` : ''}${v.viva ? `\n<p><a class="viva" href="${verso(v.viva)}">Apri la pagina viva</a> <span class="nota">${esc(v.nota_viva || 'Indietro per tornare qui')}</span></p>` : ''}
-${righe.join('\n')}</section>`;
+${righe.join('\n')}
+${sistema(v)}</section>`;
   });
   let giudizio = '<p class="nota">Il giudizio non è ancora pronto.</p>';
   if (c.giudizio) { const md = readFileSync(qui(c.giudizio), 'utf8'); if (/^\s*\|.*\|\s*$/m.test(md)) avvisi.push(`${c.giudizio}: contiene una tabella, che qui resta testo: il riassunto per il proprietario usa titoli ed elenchi`); giudizio = `<div class="giudizio">${testo(md)}</div>`; }
@@ -92,6 +131,8 @@ a{color:#8fc7ff} a.viva{display:inline-block;background:#eceef1;color:#16171a;fo
 .video{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap} figure{margin:12px 0} figcaption{color:#aeb3bd;font-size:15px;margin-bottom:6px}
 video{display:block;max-width:100%;background:#000;border:1px solid #3a3d44} .pc video{width:1040px} .tel video{width:300px}
 nav a{margin-right:18px} .giudizio{max-width:90ch} code{font-size:14px;color:#c9ced8}
+.campioni{display:flex;flex-wrap:wrap;gap:10px 16px;margin:10px 0} .campione{display:flex;align-items:center;gap:8px;font-size:14px;color:#c9ced8}
+.campione i{display:inline-block;width:28px;height:28px;border-radius:6px;border:1px solid #3a3d44} .campione small{color:#8d929c}
 </style>
 <main>
 <h1>${esc(c.titolo)}</h1>${c.premessa ? `\n<p class="nota">${esc(c.premessa)}</p>` : ''}

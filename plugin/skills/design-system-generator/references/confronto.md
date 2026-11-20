@@ -47,6 +47,28 @@ prove, `comune_identica` soltanto con copertura completa e una variante, `meccan
 e le peculiarità singole. Con un solo riferimento non si dichiara una caratteristica comune fra siti.
 Una peculiarità con fonti non osservate è «singolare fra le osservazioni disponibili», non unicità dimostrata.
 
+## La base estetica
+
+I colori, i caratteri, le forme dei pulsanti e il movimento misurati durante le visite (`browser.md`, «I valori si
+misurano») si riuniscono in `base.json`, con la fonte di ogni valore e in quanti riferimenti compare:
+
+```bash
+node <skill>/scripts/base-estetica.mjs <cartella dei riferimenti> --visione visione.json --uscita base.json
+```
+
+Due colori a meno di 0,035 in OKLab sono lo stesso colore. La visione del proprietario (`progetto.md`) entra nella
+base a parte, sotto `visione`, e non cambia i valori misurati. Chi rende la direzione prende da qui i suoi colori, i
+suoi caratteri e i suoi tempi; `controlla-valori.mjs` verifica poi che ogni valore dei token venga dalla base, dalla
+visione o da una scelta dichiarata (`direzione.md` §3). Senza questo passaggio la ricerca resta descrizione, e dove
+lascia spazio chi rende riempie con le abitudini del modello (`giudizio.md`, parte E): il 19/11/2026 una direzione
+aveva un carattere con le grazie e le etichette in monospazio, e il sito pubblicato «gridava AI slop» a detta del
+proprietario. Un riferimento senza misure si dichiara e resta fuori dalla base. Le prove esterne vanno nella stessa
+direzione, con i loro limiti: le pagine generate da un modello senza riferimenti tendono a un aspetto molto
+specifico, ed estrarre prima gli attributi da pagine vere ne aumenta molto la varietà (Triaridis e altri, «Mine,
+Sample, Render», 2026); dare i valori in forma strutturata rende il risultato più fedele (Hsieh e Wang, 2026, su un
+caso solo). La guida frontend di OpenAI chiede di partire da palette e caratteri fissati e di controllare i colori del
+CSS prima di consegnare.
+
 ## Dal confronto al sistema
 
 Compila per ogni caratteristica comune e per ogni variante/peculiarità una riga di trasferimento:

@@ -84,10 +84,14 @@ export function argomentiChrome({profilo, porta: p = PORTA, grafica = true, larg
 }
 
 // Il server MCP non manda statistiche d'uso né indirizzi al servizio CrUX di Google (CLAUDE.md: niente telemetria).
-// Scrive file (foto, video, tracce) solo nella cartella del progetto e in quella temporanea.
-export function argomentiMcp({porta: p = PORTA, progetto, temporanea = tmpdir()}) {
+// Scrive file (foto, video, tracce) solo nella cartella del progetto e in quella temporanea. Legge anche le funzioni
+// di misura della skill (scripts/pagina, per evaluate_script con sourcePath): Chrome MCP apre solo i file dentro
+// queste cartelle.
+export const PAGINA = fileURLToPath(new URL('./pagina', import.meta.url));
+export function argomentiMcp({porta: p = PORTA, progetto, temporanea = tmpdir(), misure = PAGINA}) {
   return [`--browserUrl=http://127.0.0.1:${p}`, '--no-usage-statistics', '--no-performance-crux',
-    `--workspace=${resolve(progetto)}`, ...(resolve(temporanea) === resolve(progetto) ? [] : [`--workspace=${resolve(temporanea)}`])];
+    `--workspace=${resolve(progetto)}`, ...(resolve(temporanea) === resolve(progetto) ? [] : [`--workspace=${resolve(temporanea)}`]),
+    ...(misure ? [`--workspace=${resolve(misure)}`] : [])];
 }
 
 // Chrome MCP installato da «prepara» nella cartella della skill, se è la versione fissata; altrimenti npx, che lo

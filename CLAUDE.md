@@ -54,16 +54,23 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione
   proprietaria finisce. Le regole per worker in parallelo sono in `references/browser.md` ed
   `esecuzione.md`; il coordinatore ha `sorveglia.mjs`, `modello-effettivo.mjs`, `capacita.mjs` e `coda.mjs`.
-  La direzione parte da un criterio di ambizione positivo e tratta i requisiti funzionali come ripieghi. L'aspetto
-  si decide guardando: tre direzioni rese in movimento, giudicate da chi non le ha rese, fra cui sceglie il
-  proprietario; poi la pagina intera nella direzione scelta, resa dal ruolo di direzione, completata dal ruolo di
-  costruzione, giudicata e mostrata prima di estendersi, con la scelta del proprietario come termine di confronto
-  (`references/direzione.md`, `cancello.mjs`, `confronta-scelta.mjs`, `controlla-direzione.mjs`);
-  `contrasto-qa.mjs` misura il contrasto del testo reso.
-  **Il sistema nasce con la direzione (decisione del 15/11/2026):** ogni direzione è scritta sui suoi token e
-  componenti, senza una base in comune e senza congelare nulla prima della scelta; la pagina intera è costruita
-  sopra quelli della direzione scelta e il catalogo cresce con lei. Al proprietario arrivano insieme la pagina e il
-  suo sistema (file dei token, componenti, catalogo); il sistema non si ricava a posteriori da una pagina finita.
+  La direzione parte da un criterio di ambizione positivo e tratta i requisiti funzionali come ripieghi.
+  **Una direzione fatta bene, con il suo sistema (decisione del 20/11/2026).** All'inizio si chiede al proprietario
+  che cosa si immagina (`visione.json`): non entra nella ricerca, che resta un'osservazione, ma nella resa
+  dell'aspetto. Le visite misurano i valori dei riferimenti (`pagina/valori.js`) e il confronto li riunisce nella base
+  estetica (`base-estetica.mjs`). L'aspetto si decide guardando una direzione resa in movimento sulla base e sulla
+  visione, con il suo catalogo HTML vivo; ogni colore, carattere e tempo viene dalla base, dalla visione o da una
+  scelta dichiarata (`controlla-valori.mjs`). La giudica chi non l'ha resa e decide il proprietario; più direzioni
+  solo se le chiede o dopo una respinta, e un'unione di due direzioni passa prima da un abbozzo. Poi la pagina intera
+  nella direzione approvata, resa dal ruolo di direzione, completata dal ruolo di costruzione, giudicata e mostrata
+  prima di estendersi, con la scelta del proprietario come termine di confronto (`references/direzione.md`,
+  `cancello.mjs`, `confronta-scelta.mjs`, `controlla-direzione.mjs`); `contrasto-qa.mjs` misura il contrasto del testo
+  reso.
+  **Il sistema nasce con la direzione (decisione del 15/11/2026):** la direzione è scritta sui suoi token e
+  componenti, senza congelare nulla prima della scelta; la pagina intera è costruita sopra quelli della direzione
+  approvata e il catalogo cresce con lei. Al proprietario arrivano sempre insieme la proposta e il suo sistema (file
+  dei token, componenti, catalogo vivo), dalla prima direzione: `cancello.mjs` non compone la pagina senza (20/11);
+  il sistema non si ricava a posteriori da una pagina finita, e alla consegna copre tutte le superfici.
   Prima di rendere la pagina si elenca dal documento di progetto ciò che dice e ciò che lascia fuori, e gli
   incarichi rimandano a quel documento senza riassumerlo.
   **Visione e priorità (decisione del 13/11/2026):** il risultato privilegia l'estetica e la

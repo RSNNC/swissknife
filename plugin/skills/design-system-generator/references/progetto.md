@@ -39,6 +39,28 @@ studiare guida e ripresa; un pannello usato per ore richiede confronto, densità
 vetrina deve far comprendere lo stesso servizio a chi non lo conosce. Cerca le categorie ufficiali che coprono
 questi bisogni, senza inventarne i nomi o riusare quelle scelte per altri progetti.
 
+## La visione del proprietario
+
+Mentre ricostruisci il progetto, chiedi al proprietario, in una volta sola, che cosa si immagina: le parole con cui
+lo descriverebbe, che cosa deve far provare, gli esempi che ha in mente (siti, app, oggetti, film, e che cosa gli
+piace di ciascuno), che cosa non vuole, e i colori o i caratteri a cui tiene (decisione del proprietario del
+20/11/2026). Se non ha una visione, va bene: si scrive «nessuna» e la direzione parte dalla sola ricerca.
+
+Si scrive in `visione.json` nella cartella del metodo, con le sue parole e la data:
+
+```json
+{"data": "2026-11-20", "parole": "le sue parole, citate", "far_provare": "…",
+ "esempi": [{"cosa": "…", "perche": "che cosa gli piace"}], "no": ["ciò che non vuole"],
+ "colori": [{"valore": "#2e7d32", "fonte": "il verde del logo, 20/11"}], "caratteri": [{"famiglia": "…", "fonte": "…"}]}
+```
+
+**La visione non guida la ricerca.** Categorie, vincitori, visite, schede e confronto si fanno senza conoscerla, così
+la ricerca resta un'osservazione e non cerca conferme: `visione.json` sta fuori da `progetto.md`, e gli incarichi di
+ricerca, di visita e di confronto non la citano né la riassumono. Entra dopo, quando si rende l'aspetto, sopra la base
+estetica ricavata dalla ricerca (`confronto.md`, `direzione.md` §2). Dove visione e ricerca si contraddicono, il
+conflitto si scrive e decide il proprietario. Un vincolo già deciso (un carattere, un logo, un colore di marchio) non
+è visione: è un vincolo del progetto e sta in `progetto.md`.
+
 La scheda è pronta quando un'altra persona può spiegare cosa succede nel prodotto e perché, senza citare colori,
 font o forme. I vincoli visivi già decisi dal proprietario (carattere, logo, accessibilità, canali) si registrano con
 la fonte e la data: sono vincoli del sistema, non eredità da rimettere in discussione. Poi si passa alle persone e ai

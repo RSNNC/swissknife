@@ -70,6 +70,13 @@ un container che condivide la rete con il computer la rende raggiungibile anche 
    fotogrammi si estraggono con `ffmpeg -i <video>.mp4 -vf fps=12 <cartella>/f-%03d.png` e si guardano uno per uno.
    Proprietà, keyframe e tempi dal runtime con `evaluate_script` (per esempio `document.getAnimations()` con
    `effect.getKeyframes()` e `effect.getTiming()`); tracce con `performance_start_trace`.
+   **I valori si misurano.** In ogni stato che conta (il primo schermo al computer e al telefono, dopo uno
+   scorrimento, un menu o un pannello aperti) lancia la misura della skill: `evaluate_script` con
+   `sourcePath: "<skill>/scripts/pagina/valori.js"`, `filePath: "<cartella del riferimento>/valori/<stato>-<misura>.json"`
+   e `waitForStableDom: false`. Dà i colori per superficie con la quota che occupano, i caratteri per quantità di
+   testo con pesi, grandezze e corsivo, le forme dei pulsanti, le durate e le curve del movimento. È la base estetica
+   del progetto (`confronto.md`): una descrizione a parole («palette scura con un accento») non la sostituisce. I
+   colori di immagini, video e canvas non si misurano così: la loro quota è in `media`, e si guardano nelle foto.
 5. **Suono.** Il Chrome della skill suona sull'uscita audio virtuale a tempo vero, dopo circa due secondi di avvio.
    Mentre la pagina suona, `node <skill>/scripts/chrome.mjs suono <cartella>/<nome>.wav --secondi=N --posto=<nome del
    posto>` registra e dice il livello: «SILENZIO» vuol dire che in quei secondi non suonava niente. Ogni Chrome suona su

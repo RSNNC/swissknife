@@ -11,6 +11,9 @@ senza chiederlo.
 Leggi regole e decisioni correnti; apri il prodotto e il codice dei percorsi. Compila `progetto.md` secondo
 `references/progetto.md`: persone, compiti, superfici, funzionamento, vincoli e prove disponibili. Non inventare
 funzioni per rendere più ricca un'anteprima. Un sistema esistente si estende rispettandone le decisioni autorizzate.
+Chiedi al proprietario che cosa si immagina e scrivilo in `visione.json` con le sue parole: resta fuori dalla ricerca
+e dagli incarichi di visita e di confronto, ed entra quando si rende l'aspetto (`progetto.md`, «La visione del
+proprietario»).
 
 ## 2. Selezionare e studiare i riferimenti
 
@@ -23,7 +26,8 @@ Non fermarti alla home o ai componenti più facili da riprodurre. Analizza l'esp
 linguaggio visivo insieme al funzionamento. Per ogni effetto e animazione applica `movimento.md`: il movimento
 non è soltanto durata e curva, e non si ricostruisce da una schermata ferma.
 
-Prodotti: schede individuali, percorso fotografato, inventari del movimento, evidenze grezze e lacune.
+Prodotti: schede individuali, percorso fotografato, inventari del movimento, valori misurati (`valori/`, con
+`pagina/valori.js`), evidenze grezze e lacune.
 Le viste delle stesse osservazioni condividono una fonte: non ricopiare la ricerca per ogni consegna.
 Le liste lunghe di riferimenti si dividono fra ricercatori secondo le regole del progetto; il coordinatore
 controlla copertura e qualità, non sostituisce le schede con il solo riepilogo.
@@ -37,6 +41,9 @@ dispositivo), esplicitando quando contesti diversi impediscono il confronto. Pro
 - meccanismi condivisi con realizzazioni differenti, conservando tutte le varianti;
 - peculiarità di ciascun sito, anche presenti in un solo riferimento;
 - assenze verificate e osservazioni mancanti, distinte e con il motivo.
+
+Poi riunisci i valori misurati nella base estetica (`base-estetica.mjs`, `confronto.md`): colori, caratteri, forme e
+tempi con la fonte di ciascuno, e la visione del proprietario a parte.
 
 Non promuovere un tratto a comune se una fonte non è osservata. Non scartare una peculiarità perché rara, né
 confondere ricorrenza con efficacia o motivo del premio. Lo storico si consulta dopo le schede indipendenti:
@@ -60,10 +67,12 @@ Se due peculiarità sono incompatibili nello stesso contesto, esplicita il confl
 o distribuiscile in varianti pertinenti. Non fonderle in una media. Una caratteristica non pertinente resta
 nella matrice con ragione dell'esclusione, mai scompare dal riepilogo. La rarità non è una ragione per escluderla.
 
-L'aspetto si decide guardando (`direzione.md` §2 e §5): tre direzioni diverse sugli stessi contenuti reali, ognuna
-resa come primo schermo vero, in movimento, con il prodotto al lavoro. Cambiare la sola palette non fa una direzione
-diversa. Chi non le ha rese le giudica a coppie con i riferimenti più forti (`giudizio.md`); il proprietario le
-guarda e ne sceglie una, o le respinge. Un sistema esistente con decisioni autorizzate non riapre ciò che è già
+L'aspetto si decide guardando (`direzione.md` §2 e §5): una direzione sui contenuti reali, resa come primo schermo
+vero, in movimento, con il prodotto al lavoro, costruita sulla base estetica e sulla visione del proprietario, con il
+suo catalogo vivo. Ogni colore, carattere e tempo viene dalla base, dalla visione o da una scelta dichiarata
+(`controlla-valori.mjs`). Chi non l'ha resa la giudica a coppie con i riferimenti più forti (`giudizio.md`); il
+proprietario guarda la direzione e il suo sistema, e la approva, chiede correzioni o la respinge. Più direzioni, al
+massimo tre, solo se le chiede o dopo una direzione respinta; un'unione di due direzioni passa prima da un abbozzo. Un sistema esistente con decisioni autorizzate non riapre ciò che è già
 deciso. Se l'utente chiede di decidere senza alternative, la scelta resta ricostruibile: insieme dei candidati ed
 eliminazione che lascia un solo valore (`direzione.md` §4).
 
@@ -79,7 +88,7 @@ e componenti riusabili; la forma concreta dei token e dell'implementazione dipen
 Componenti, composizioni, contenuti, media, icone e movimento si sviluppano insieme, in tutti gli stati pertinenti.
 Il codice di un altro progetto non è il punto di partenza implicito.
 
-Nella direzione scelta realizza prima un percorso completo, con contenuti, stati, movimento e recupero reali
+Nella direzione approvata realizza prima un percorso completo, con contenuti, stati, movimento e recupero reali
 (`direzione.md` §6). L'aspetto e il movimento della pagina intera li decide rendendoli il ruolo di direzione; il
 ruolo di costruzione completa stati, errori, larghezze e prove senza ridisegnare; chi non ha reso né costruito la
 giudica intera, accanto ai riferimenti; si corregge una volta e la si mostra al proprietario. Ciò che il proprietario

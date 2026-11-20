@@ -31,9 +31,10 @@ await prova('argomenti di Chrome: profilo suo, porta solo locale, WebGL in softw
 });
 
 await prova('argomenti di Chrome MCP: collegato alla porta, senza statistiche né CrUX, file nel progetto e nella cartella temporanea', () => {
-  const a = argomentiMcp({porta: 9400, progetto: '/lavoro/sito', temporanea: '/tmp'});
-  assert.deepEqual(a, ['--browserUrl=http://127.0.0.1:9400', '--no-usage-statistics', '--no-performance-crux', '--workspace=/lavoro/sito', '--workspace=/tmp']);
-  assert.deepEqual(argomentiMcp({porta: 1, progetto: '/tmp', temporanea: '/tmp'}).filter(x => x.startsWith('--workspace')), ['--workspace=/tmp']);
+  const a = argomentiMcp({porta: 9400, progetto: '/lavoro/sito', temporanea: '/tmp', misure: '/skill/scripts/pagina'});
+  assert.deepEqual(a, ['--browserUrl=http://127.0.0.1:9400', '--no-usage-statistics', '--no-performance-crux', '--workspace=/lavoro/sito', '--workspace=/tmp', '--workspace=/skill/scripts/pagina']);
+  assert.deepEqual(argomentiMcp({porta: 1, progetto: '/tmp', temporanea: '/tmp', misure: null}).filter(x => x.startsWith('--workspace')), ['--workspace=/tmp']);
+  assert.ok(argomentiMcp({porta: 1, progetto: '/p'}).at(-1).endsWith('/scripts/pagina'), 'le funzioni di misura della skill si leggono');
 });
 
 await prova('server MCP: quello installato se è la versione fissata, altrimenti npx con la versione fissata', () => {

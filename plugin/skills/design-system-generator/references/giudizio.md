@@ -61,8 +61,8 @@ B2 e B15 negativi descrivono il collage; B5, B7 e B8 negativi il risultato timid
 ### E. Stile di default (solo per ciò che il progetto produce)
 I modelli che generano interfacce ricadono su pochi stili fissi, descritti dai loro stessi fornitori. A novembre
 2026 i più noti sono: fondo crema o avorio con un carattere con le grazie, una parola in corsivo come accento nel
-titolo e un accento mattone o ambra; gradiente viola su bianco o su scuro; Inter, Roboto, Arial o il carattere di
-sistema usati senza una scelta; griglia di schede tutte uguali; etichette numerate 01, 02, 03; etichette in
+titolo e un accento mattone o ambra; gradiente viola su bianco o su scuro; Inter, Roboto, Arial, il carattere di
+sistema o Space Grotesk usati senza una scelta; griglia di schede tutte uguali; etichette numerate 01, 02, 03; etichette in
 monospazio maiuscolo; pulsanti a pillola; palette beige e sabbia o blu ardesia. Sotto il primo schermo, visti nella
 prima prova di questo metodo: sezioni impilate sullo stesso fondo e separate da fasce vuote; ogni blocco che entra
 con la stessa dissolvenza dal basso; un elenco di requisiti con le spunte.
@@ -88,6 +88,9 @@ Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più f
 6. Le voci A ed E per ciò che il progetto ha prodotto.
 7. Quando si giudicano più direzioni: affiancate fra loro, restano diverse in almeno quattro aspetti? Due direzioni
    con lo stesso mondo di colore e la stessa immagine del prodotto sono una direzione sola in due impaginazioni.
+8. Il sistema della direzione: il catalogo si apre e mostra ciò che la proposta usa, con gli stati e i movimenti da
+   rivedere? `controlla-valori.mjs` con la base estetica lascia colori o caratteri senza fonte né dichiarazione? Un
+   catalogo che manca o valori senza fonte sono problemi importanti.
 
 Chi giudica non è chi ha costruito e guarda prima di leggere qualunque nota. Il giudizio si scrive mentre si guarda,
 in un file del progetto. Se due risposte cambiano scambiando le posizioni, la differenza è troppo piccola per
@@ -112,6 +115,9 @@ Oltre alla scheda risponde a queste domande, ognuna con la prova:
 - Il sistema c'è? Con la pagina devono esserci il file dei token, i componenti e il catalogo di ciò che la pagina
   mostra, dalla stessa fonte (`controlla-sorgenti.mjs` verde; il catalogo aperto e provato). Una pagina con i valori
   scritti a mano nel suo foglio di stile non è consegnabile, anche se è bella: è un problema importante.
+- Da dove vengono i valori? `controlla-valori.mjs` con la base estetica: un colore o un carattere senza fonte e senza
+  dichiarazione è un problema importante; una scelta dichiarata si giudica guardandola, e un tratto dello stile di
+  default che non viene da un vincitore dello stesso genere si nomina.
 - La pagina dice ciò che il progetto deve dire? Chi giudica legge il documento di progetto, non l'incarico di chi ha
   reso, e cerca sulla pagina ogni funzione, ciò che il prodotto non è e ogni cosa esclusa che il progetto vuole
   spiegata; poi confronta con l'elenco di chi ha reso (`CONTENUTI.md`). Una voce che manca senza una decisione

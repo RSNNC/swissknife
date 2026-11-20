@@ -27,12 +27,12 @@ def design_routing_context(runtime):
                             for key in ("visual", "direction", "judge", "build", "review"))
     return (
         "[vibe-next design execution] When design-system-generator applies, source gathering stays "
-        "with the research role; delegate visual visits/analysis, the idea, its rendered directions and "
+        "with the research role; delegate visual visits/analysis, the idea, its rendered direction and "
         "the look of the full page in the chosen one, their judgment against the references, "
         "completion/build and scoped escalation "
         f"through the native host roles: {assignments}. Read the skill's references/esecuzione.md "
         "and only this host's table before assigning activities. The judge never judges work it made; "
-        "the owner chooses among the rendered directions, and what the owner chose stays the term "
+        "the owner decides on the rendered direction shown with its design-system catalog, and what the owner chose stays the term "
         "of comparison. Review is only for an evidenced "
         "unresolved problem, not a routine stage. Use Chrome MCP or an equivalent interactive browser "
         "first for site visits; a blocked fetch is not a visit. Report unavailable roles/models/tools "

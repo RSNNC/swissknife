@@ -98,7 +98,11 @@ Chi coordina, riassumendo, perde righe e cambia il senso di altre senza accorger
 che cosa manca (12/11/2026: un'ipotesi mai confermata passata per requisito; 15/11/2026: «escluso, da spiegare»
 diventato «non c'è»). Nell'incarico stanno lo scopo, i confini e ciò che è nuovo rispetto al documento. Una
 decisione che il proprietario prende a lavoro avviato si aggiunge al documento di progetto, con la data e le sue
-parole, e gli incarichi rimandano lì: lasciata in un incarico, il worker successivo non la trova. Gli altri worker possono essere attivi: non devono annullarne le modifiche. Parallelizza solo
+parole, e gli incarichi rimandano lì: lasciata in un incarico, il worker successivo non la trova.
+**La visione del proprietario** (`visione.json`, `progetto.md`) non sta negli incarichi di ricerca, di visita e di
+confronto, nemmeno riassunta, e non si indica loro dove trovarla: la ricerca resta un'osservazione e non cerca
+conferme. La ricevono, con `base.json`, chi rende la direzione, chi la giudica e chi costruisce il catalogo.
+Gli altri worker possono essere attivi: non devono annullarne le modifiche. Parallelizza solo
 lavori indipendenti, con sessioni browser separate o turni espliciti; due schede non bastano se il tool
 mantiene una sola scheda selezionata globale.
 

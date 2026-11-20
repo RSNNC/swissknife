@@ -25,8 +25,9 @@ node <skill>/scripts/confronta-riferimenti.mjs ricerca.json confronto.json
 
 La direzione si controlla con `node <skill>/scripts/controlla-direzione.mjs direzione.json --confronto confronto.json`
 (ambizione positiva, esclusioni motivate, ripieghi dei requisiti funzionali, copertura del confronto). L'aspetto si
-decide guardando: tre direzioni rese in movimento, giudicate da chi non le ha rese, fra cui sceglie il proprietario
-(`cancello.mjs`); poi la pagina intera nella direzione scelta, con ciò che ha scelto come termine di confronto
+decide guardando: una direzione resa in movimento sulla base estetica misurata nei riferimenti (`base-estetica.mjs`) e
+sulla visione del proprietario, con i valori controllati (`controlla-valori.mjs`) e il suo catalogo vivo, giudicata da
+chi non l'ha resa e decisa dal proprietario (`cancello.mjs`); poi la pagina intera nella direzione approvata, con ciò che ha scelto come termine di confronto
 (`confronta-scelta.mjs`), prima di estendere il lavoro (`references/direzione.md`). Il contrasto reso si
 misura con `contrasto-qa.mjs`; le matrici lunghe girano in `coda.mjs` con il parallelo misurato da `capacita.mjs`.
 

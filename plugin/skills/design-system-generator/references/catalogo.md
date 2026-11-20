@@ -1,5 +1,15 @@
 # Il catalogo completo e vivo
 
+**Il catalogo arriva con la proposta** (decisione del proprietario del 20/11/2026: «come utente mi piacerebbe vedere
+anche quella oltre al mockup»). Nasce con la prima direzione resa, dagli stessi token e componenti, e il proprietario
+lo apre a ogni cancello accanto alla pagina (`cancello.mjs` non compone la pagina senza). Alla prima direzione copre
+ciò che la proposta usa e la base del sistema: colori e materiali, caratteri e scala, spazi e forme, i componenti
+visibili con tutti i loro stati, ogni movimento con il comando per rivederlo, e per ogni valore da dove viene
+(riferimento della base, visione del proprietario o scelta dichiarata, da `controlla-valori.mjs`). Dopo
+l'approvazione cresce fino a tutti gli ambiti qui sotto, per tutte le superfici del progetto (sito e applicazione,
+se ci sono entrambi): un sistema che copre una superficie sola non è consegnato. Prima di questa decisione il catalogo
+completo era rimandato a dopo l'approvazione, senza un passo che lo facesse partire, e su Haku non è mai arrivato.
+
 Il catalogo mostra il design system del progetto usando i suoi token e componenti reali. Ogni elemento è
 ispezionabile e interattivo nei suoi stati. La completezza riguarda contenuti, regole, comportamento, varianti,
 ricerca e verifiche; non prescrive lo stile o l’impaginazione del catalogo. Le schede dei riferimenti, la matrice

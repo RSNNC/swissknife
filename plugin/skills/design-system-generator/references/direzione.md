@@ -1,9 +1,18 @@
-# La direzione: un'idea, tre direzioni rese, la scelta del proprietario, il percorso
+# La direzione: un'idea, una direzione resa con il suo sistema, la scelta del proprietario, il percorso
 
 Una direzione decisa a parole produce un modello generico, con valori sicuri e nessun momento che resti in mente,
-oppure un collage di tratti presi da siti diversi. L'aspetto si decide guardandolo: più direzioni vere, in movimento,
-accanto ai riferimenti, e la scelta è del proprietario. Prima viene la versione più bella e viva possibile, purché
-funzioni per chi la usa; l'ottimizzazione per i dispositivi viene dopo l'approvazione e non riduce l'idea.
+oppure un collage di tratti presi da siti diversi. L'aspetto si decide guardandolo: una direzione vera, in movimento,
+accanto ai riferimenti, con il suo design system vivo, e la decisione è del proprietario. Prima viene la versione più
+bella e viva possibile, purché funzioni per chi la usa; l'ottimizzazione per i dispositivi viene dopo l'approvazione e
+non riduce l'idea.
+
+**Una direzione, fatta bene** (decisione del proprietario del 20/11/2026). Le tre direzioni rese in parallelo (13/11)
+costavano tempo e token e non lo portavano più vicino a ciò che voleva: su Haku ha chiesto di unirne due, e l'unione
+con i rifacimenti che ne sono seguiti, prima che gli piacesse, è costata circa tre volte le tre direzioni; il sito
+rifatto su un'idea sua precisa è passato al primo sguardo. Ciò che le tre direzioni dovevano dare, cioè non ricadere sulle abitudini del modello e
+avvicinarsi al gusto del proprietario, lo danno ora la base estetica misurata nei riferimenti (`confronto.md`) e la sua
+visione, chiesta all'inizio e tenuta fuori dalla ricerca (`progetto.md`). Più direzioni si rendono soltanto se il
+proprietario le chiede, o dopo che ha respinto la prima.
 
 ## 1. L'idea e l'ambizione
 
@@ -27,7 +36,7 @@ prodotto fa oggi e lo dice.
 vietare, escludere o attenuare nulla finché il proprietario non la conferma. Prima della direzione chi coordina gli
 porta, in una volta sola, le supposizioni da cui dipende una scelta.
 
-## 2. Tratti comuni, peculiarità e tre direzioni rese
+## 2. Tratti comuni, peculiarità e la direzione resa
 
 - **I tratti comuni sono la base.** Ciò che i riferimenti dello stesso genere hanno in comune si adotta in modo che
   si riconosca nel risultato messo accanto alle fonti. Un tratto «adattato» fino a non vedersi più non è adottato.
@@ -40,12 +49,21 @@ porta, in una volta sola, le supposizioni da cui dipende una scelta.
   colori e forme dello stesso sito, presi insieme, sono una copia, anche se ricolorata: una direzione «come» un
   riferimento non è una direzione. La composizione nasce dall'idea e dai tratti comuni del genere.
 
-Prepara **tre direzioni**. Ognuna ha un'idea sola, detta in una frase, da cui discende il resto. Tutte partono dai
-tratti comuni; ognuna prende un sottoinsieme diverso di peculiarità. Differiscono in almeno quattro fra tipografia,
-colore, composizione, linguaggio grafico e immagini, movimento, modo di mostrare il prodotto: tre palette sulla
-stessa pagina non sono tre direzioni.
+Prepara **una direzione**. Ha un'idea sola, detta in una frase, da cui discende il resto. Parte dai tratti comuni e
+dalla base estetica (`base.json`), prende le peculiarità che servono all'idea e tiene conto della visione del
+proprietario (`visione.json`): la ricerca dà i materiali, la visione dice che cosa farne. Dove la visione chiede
+qualcosa che la ricerca non ha, o il contrario, lo scrive nelle note e lo porta al proprietario con la direzione.
+**Prima di rendere, tre abbozzi interni.** Chi rende esplora da sé almeno tre possibilità dell'idea sulla stessa base:
+un fotogramma fermo del primo schermo ciascuna, alla misura del computer, in poco tempo. Le mette accanto ai
+riferimenti più forti, sceglie la più forte e scrive perché; gli abbozzi restano nelle sue note e non vanno al
+proprietario. Esplorare in parallelo dà risultati migliori che inseguire la prima idea (Dow e altri, Stanford, 2012, su
+prototipi in parallelo), e gli studi che presentano una proposta sola la scelgono fra molti abbozzi interni: si
+risparmia la resa intera di tre direzioni, non la ricerca della migliore.
+Se il proprietario ha chiesto più direzioni, al massimo tre: ognuna con la sua idea e un sottoinsieme diverso di
+peculiarità, diverse in almeno quattro fra tipografia, colore, composizione, linguaggio grafico e immagini,
+movimento, modo di mostrare il prodotto; tre palette sulla stessa pagina non sono tre direzioni.
 
-Ogni direzione si **rende**, non si descrive:
+La direzione si **rende**, non si descrive:
 
 - il primo schermo vero, in HTML e CSS con i contenuti reali, alla misura del computer e a quella del telefono; e
   guardato anche su uno schermo basso (un portatile da 1366×768 lascia alla pagina circa 640 px), dove ciò che deve
@@ -57,21 +75,43 @@ Ogni direzione si **rende**, non si descrive:
 - **scritta sul suo sistema fin dalla prima riga** (decisione del 15/11/2026). I valori della direzione (colori e
   materiali, caratteri e scala del testo, spazi, raggi, ombre, tempi e curve) stanno in un solo file dei token, con
   nomi per ruolo; i pezzi che tornano (un pulsante, una scheda, una bolla) hanno un nome e una regola sola. È un
-  modo di scrivere, non un sistema deciso prima dell'aspetto: ogni direzione ha i suoi token, le tre non hanno una
-  base in comune, niente è congelato, e non si completa ciò che lo schermo non usa. Un valore che serve entra dal
-  file dei token (`controlla-sorgenti.mjs`). Il sistema è ciò che il proprietario porta via: se nasce dopo, va
-  ricavato da una pagina finita (15/11/2026: una pagina resa e completata con i valori nel foglio di stile aveva
-  alla consegna 125 colori, 28 grandezze di testo e 49 durate scritti a mano, e nessun file dei token).
+  modo di scrivere, non un sistema deciso prima dell'aspetto: niente è congelato prima della scelta. Un valore che
+  serve entra dal file dei token (`controlla-sorgenti.mjs`) e viene dalla base, dalla visione o da una scelta
+  dichiarata (§3). Il sistema è ciò che il proprietario porta via: se nasce dopo, va ricavato da una pagina finita
+  (15/11/2026: una pagina resa e completata con i valori nel foglio di stile aveva alla consegna 125 colori, 28
+  grandezze di testo e 49 durate scritti a mano, e nessun file dei token);
+- **con il suo catalogo vivo** (`catalogo.md`): una pagina HTML costruita con gli stessi token e componenti, dove il
+  proprietario vede e tocca ogni elemento della proposta (colori e materiali, caratteri e scala, spazi e forme, ogni
+  componente con i suoi stati, ogni movimento con il comando per rivederlo) e da dove viene ciascun valore. Arriva
+  con la direzione, non dopo l'approvazione: il proprietario lo ha chiesto il 20/11/2026, dopo un progetto in cui
+  aveva visto soltanto i mockup.
 
-Chi rende una direzione la guarda accanto ai riferimenti prima di consegnarla e corregge ciò che stona. Le direzioni
-non si fondono: scelta una, non si recuperano pezzi delle altre, salvo richiesta del proprietario.
+Chi rende una direzione la guarda accanto ai riferimenti prima di consegnarla e corregge ciò che stona.
+
+**Unire due direzioni costa: prima un abbozzo.** Se il proprietario chiede di unire due direzioni o di innestare pezzi
+dell'una nell'altra, prima della resa intera si fa un abbozzo dell'unione: il primo schermo fermo alle due misure e un
+gesto, in un'ora al massimo, con le parti prese da ciascuna dette per nome, accanto alle due direzioni da cui nasce.
+Lo guarda il proprietario; solo se gli piace si rende per intero. Così fanno gli studi che lo documentano: abbozzare
+l'unione e decidere dopo averla vista, invece di rifiutarla o di renderla subito (Readymag, 2025). Su Haku (17/11/2026) l'innesto reso per intero è costato più delle tre direzioni insieme e
+il proprietario l'ha giudicato «sufficiente, un 6 stiracchiato».
 
 ## 3. Fonti, invenzione e stile di default
 
-Ogni valore ha una fonte, cioè un riferimento con la sua foto, **oppure** una motivazione progettuale dichiarata,
-legata a persona, compito o ambizione. Dove le evidenze non danno un valore che serve l'ambizione, inventare è
-legittimo e atteso: si registra come scelta progettuale, non come lacuna. La variante osservata più prudente non è
-una scelta di riserva automatica.
+Ogni valore viene dalla base estetica (misurato in un riferimento), dalla visione del proprietario, **oppure** da una
+scelta progettuale dichiarata, legata a persona, compito o ambizione. Dove le evidenze non danno un valore che serve
+l'ambizione, inventare è legittimo e atteso: si dichiara sulla riga del file dei token, con `/* scelta: … */` (perché,
+per chi) o `/* sostituto: … */` (un carattere della base che non si può usare, e quale lo sostituisce). La variante
+osservata più prudente non è una scelta di riserva automatica.
+
+```bash
+node <skill>/scripts/controlla-valori.mjs <file dei token> --base base.json
+```
+
+Il controllo legge colori, caratteri e tempi del file dei token: un colore è tracciato se è lo stesso di uno della base
+o della visione, o una sua variante più chiara o più scura della stessa tinta; un carattere se è fra quelli misurati o
+voluti. Uscita 1 se restano colori o caratteri senza fonte e senza dichiarazione: si prendono dalla base o si
+dichiarano. Nomina anche i tratti dello stile di default (crema, terracotta, grazie, spaziatura fissa) perché il giudice
+li guardi. Dice da dove vengono i valori, non se sono belli.
 
 - **Un valore si sceglie guardandolo reso**, mai con una regola sulle misure: non il colore con la croma più alta,
   non la mediana delle dimensioni.
@@ -133,29 +173,36 @@ chi coordina la accoglie fra le `regole` o la respinge. Gli identificatori non s
 
 ## 5. Il cancello: il giudizio e la scelta del proprietario
 
-1. **Il giudizio.** Un agente che non ha reso le direzioni le confronta, una per una, con i tre riferimenti più
-   forti dello stesso tipo di superficie, con la scheda e il metodo a coppie di `giudizio.md`. Scrive i problemi con
-   la gravità e le prove. Chi ha reso una direzione corregge una volta i problemi bloccanti; il giudice riguarda i
-   punti corretti e controlla che le direzioni siano rimaste diverse fra loro. Una correzione suggerita a più
-   autori nello stesso modo (la stessa tinta, la stessa composizione) le fa convergere: a ognuno la sua.
-2. **La scelta.** Mostra al proprietario le tre direzioni: il video e la pagina viva di ognuna, la sua idea in una
-   frase e il riassunto del giudizio, i problemi per primi. `cancello.mjs` compone questa pagina e la serve; la apre
+1. **Il giudizio.** Un agente che non ha reso la direzione la confronta con i tre riferimenti più forti dello stesso
+   tipo di superficie, con la scheda e il metodo a coppie di `giudizio.md`: un design guardato da solo viene giudicato
+   più benevolmente che accanto ad altri (Tohidi e altri, CHI 2006), e i riferimenti accanto sono il termine di
+   paragone che le altre direzioni non danno più; apre e prova il catalogo, e legge l'esito
+   di `controlla-valori.mjs`. Scrive i problemi con la gravità e le prove. Chi ha reso la direzione corregge una volta
+   i problemi bloccanti; il giudice riguarda i punti corretti. Con più direzioni controlla anche che siano rimaste
+   diverse fra loro: una correzione suggerita a più autori nello stesso modo le fa convergere, a ognuno la sua.
+2. **La decisione.** Mostra al proprietario la direzione: il video e la pagina viva, l'idea in una frase, **il suo
+   design system** (il catalogo da aprire, i valori e da dove vengono), dove ha seguito la sua visione e dove la
+   ricerca l'ha portata altrove, e il riassunto del giudizio, i problemi per primi. `cancello.mjs` compone questa
+   pagina e non la compone senza il sistema; la serve; la apre
    sullo schermo soltanto chi coordina. **Se la pagina ha suono, il proprietario deve poterlo sentire prima di
    scegliere:** dove non c'è un'uscita audio (un container) la finestra aperta è muta e lo strumento lo dice; chi
    coordina lo dice al proprietario e gli dà un modo per ascoltare (l'indirizzo aperto nel suo browser), e i video
    registrati non hanno l'audio. Una scelta fatta senza sentire una pagina che parla è una scelta a metà.
-   Sceglie una direzione, oppure le respinge tutte. Finché non ha scelto non si
-   congelano token, non si estendono regole, non si lancia la matrice delle prove. Con la scelta, il file dei token
-   e i componenti della direzione scelta diventano la fonte del sistema: da lì in poi si aggiunge, non si riscrive.
-3. **Se le respinge.** Si rifà il §2 a partire da ciò che ha detto. Dopo due giri respinti si propone il ripiego:
-   partire dal riferimento più forte dello stesso tipo e adattarlo al progetto, dichiarandolo.
-4. **Il percorso.** La direzione scelta diventa un percorso completo di una persona, giudicato e mostrato al
-   proprietario, prima di estendere il lavoro alle altre superfici: §6.
+   La approva, chiede correzioni o la respinge (con più direzioni ne sceglie una o le respinge tutte). Finché non ha
+   approvato non si congelano token, non si estendono regole, non si lancia la matrice delle prove. Con
+   l'approvazione, il file dei token e i componenti della direzione diventano la fonte del sistema: da lì in poi si
+   aggiunge, non si riscrive.
+3. **Se la respinge.** Si rifà il §2 a partire da ciò che ha detto; se lo chiede, con più direzioni. Dopo due giri
+   respinti si propone il ripiego: partire dal riferimento più forte dello stesso tipo e adattarlo al progetto,
+   dichiarandolo.
+4. **Il percorso.** La direzione approvata diventa un percorso completo di una persona, giudicato e mostrato al
+   proprietario con il suo sistema, prima di estendere il lavoro alle altre superfici: §6.
 
 Si attende quando il proprietario può rispondere durante la sessione. Se ha delegato espressamente anche questa
 scelta (non basta «decidi tu» sulle singole scelte), o se la sessione non ha un utente che possa rispondere, si
-prosegue con la direzione che il giudizio indica come più forte e `STATO.md` registra che la scelta non è del
-proprietario e perché. Una direzione respinta qui costa tre primi schermi, non un catalogo.
+prosegue con la direzione resa (o con quella che il giudizio indica come più forte, se ce n'erano più d'una) e
+`STATO.md` registra che la decisione non è del proprietario e perché. Una direzione respinta qui costa un primo
+schermo e il suo catalogo, non un sistema intero.
 
 Un aspetto curato rende tollerabili i difetti piccoli, non gli ostacoli al compito: la qualità visiva non compensa
 un difetto d'uso. E un risultato corretto ma senza un momento che resti in mente non ha superato il cancello.

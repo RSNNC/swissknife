@@ -52,7 +52,7 @@ i blocchi persistenti e le parti non osservabili si dichiarano.
 | Fasi del lavoro e passaggio dalle evidenze alle scelte | `references/metodo.md` |
 | Scelta dei vincitori, visita, scheda individuale | `references/riferimenti.md` |
 | Caratteristiche identiche, varianti e peculiarità di ciascun sito | `references/confronto.md` |
-| Idea, tre direzioni rese, cancello, percorso nella direzione scelta e formato delle decisioni | `references/direzione.md` |
+| Idea, la direzione resa con il suo sistema, cancello, percorso e formato delle decisioni | `references/direzione.md` |
 | Scheda di giudizio, giudizio a coppie, pagina intera, secondo sguardo e riassunto per il proprietario | `references/giudizio.md` |
 | Inventario e analisi dettagliata di ogni effetto e animazione | `references/movimento.md` |
 | Elementi, stati, simulazioni e prove visibili nel catalogo | `references/catalogo.md` |
@@ -63,26 +63,33 @@ i blocchi persistenti e le parti non osservabili si dichiarano.
 
 ## Il ciclo
 
-1. Ricostruisci cosa fa il progetto, come e perché. Documenta persone, compiti, superfici, vincoli e lacune.
+1. Ricostruisci cosa fa il progetto, come e perché. Documenta persone, compiti, superfici, vincoli e lacune. Chiedi
+   al proprietario che cosa si immagina e scrivilo in `visione.json`: non entra negli incarichi di ricerca, di visita
+   e di confronto, ma nella resa dell'aspetto (`references/progetto.md`).
 2. Scegli categorie e vincitori dai compiti. Verifica anno, categoria e riconoscimento. Separa la motivazione
    ufficiale disponibile da osservazione e interpretazione; non dedurre il motivo del premio dallo stile.
 3. Visita ogni riferimento con gesti decisi osservando il risultato precedente. Salva evidenze per ogni
    dimensione e un inventario di effetti e animazioni, comprese interruzioni, uscite e varianti sui dispositivi.
+   Misura i valori in ogni stato che conta con `pagina/valori.js` (`references/browser.md`).
 4. Metti a fattor comune le caratteristiche realmente identiche in tutti i riferimenti. Conserva insieme tutte
    le varianti e peculiarità, anche singole, con provenienza, valori e contesto. Non sostituirle con medie,
    mediane o le sole ricorrenze. Se l'intersezione è vuota, dichiaralo: non inventare un denominatore comune.
+   Riunisci i valori misurati nella base estetica (`base-estetica.mjs`), con la visione del proprietario a parte.
 5. Scrivi l'idea e il criterio di ambizione: che cosa questo prodotto fa o mostra che nessun riferimento mostra, per
    chi e dove (`references/direzione.md`). I tratti comuni del genere sono la base e si adottano in modo che si
-   riconoscano; ogni peculiarità è candidata e resta se, provata resa, rafforza l'insieme. Prepara tre direzioni
-   diverse e rendile: il primo schermo vero, in movimento, con il prodotto al lavoro, ognuna scritta sui suoi token
-   e sui suoi componenti (nessuna base in comune, niente congelato). Movimento ridotto, senza
+   riconoscano; ogni peculiarità è candidata e resta se, provata resa, rafforza l'insieme. Prepara una direzione e
+   rendila: il primo schermo vero, in movimento, con il prodotto al lavoro, sulla base estetica e sulla visione del
+   proprietario, scritta sui suoi token e componenti (niente congelato) e con il suo catalogo vivo; ogni valore viene
+   dalla base, dalla visione o da una scelta dichiarata (`controlla-valori.mjs`). Più direzioni, al massimo tre, solo
+   se il proprietario le chiede o dopo una direzione respinta. Movimento ridotto, senza
    JavaScript, tastiera e testo grande chiedono un ripiego, non escludono. Le scelte non dimostrate si dichiarano
    come progettuali; dove l'ambizione lo chiede, inventare è legittimo.
-6. Il cancello: chi non ha reso le direzioni le giudica a coppie con i riferimenti più forti
-   (`references/giudizio.md`); il proprietario le guarda in video e dal vivo (`cancello.mjs`) e ne sceglie una, o le
-   respinge tutte. Prima della scelta non si congelano token, non si estendono regole e non si lancia la matrice
-   delle prove.
-7. Il percorso (`references/direzione.md` §6): nella direzione scelta il ruolo di direzione rende la pagina intera,
+6. Il cancello: chi non ha reso la direzione la giudica a coppie con i riferimenti più forti
+   (`references/giudizio.md`); il proprietario la guarda in video e dal vivo insieme al suo design system
+   (`cancello.mjs`, che non compone la pagina senza il catalogo) e la approva, chiede correzioni o la respinge.
+   Un'unione di due direzioni passa prima da un abbozzo. Prima dell'approvazione non si congelano token, non si
+   estendono regole e non si lancia la matrice delle prove.
+7. Il percorso (`references/direzione.md` §6): nella direzione approvata il ruolo di direzione rende la pagina intera,
    il ruolo di costruzione completa stati, errori, larghezze e prove senza ridisegnare, il giudice la guarda intera,
    si corregge una volta e la si mostra al proprietario. La pagina è costruita sopra i token e i componenti della
    direzione scelta e il catalogo cresce con lei: al proprietario arrivano insieme la pagina e il suo sistema
@@ -93,8 +100,9 @@ i blocchi persistenti e le parti non osservabili si dichiarano.
 8. Poi registra le decisioni della direzione scelta in `direzione.json`: ogni caratteristica comune e ogni
    peculiarità ha una decisione con la sua prova, e un'esclusione ha una motivazione di compito, vincolo o conflitto;
    `controlla-direzione.mjs` verifica il metodo. Estendi il sistema, che esiste dal passo 5, alle altre pagine e
-   superfici: token, componenti, composizioni, contenuti, icone, effetti e animazioni. Il catalogo cresce insieme e
-   mostra ogni elemento vivo, con stati, varianti e regole, senza uno stile parallelo.
+   superfici, sito e applicazione se ci sono entrambi: token, componenti, composizioni, contenuti, icone, effetti e
+   animazioni. Il catalogo cresce insieme fino a tutti gli ambiti di `references/catalogo.md` e mostra ogni elemento
+   vivo, con stati, varianti, regole e provenienza, senza uno stile parallelo.
 9. Deriva le combinazioni delle prove da `references/prove.md`, partendo dai motori su cui il prodotto gira e con
    il parallelo misurato da `capacita.mjs` in una coda sola (`coda.mjs`): tutti i dispositivi al 100% nei tre motori;
    testo grande e zoom sulle misure lì previste, con le capacità effettive dei motori. Gli altri controlli seguono
@@ -122,6 +130,7 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `misura-movimento.mjs`, `lib/movimento.mjs` | Misure CSS, WAAPI, GSAP e mutazioni osservabili; arrivo, scroll e hover sono ricognizione, non visita completa |
 | `confronta-riferimenti.mjs` | Intersezione esatta, varianti e peculiarità con denominatori e provenienza, senza cancellare i dettagli; `--controlla` per chi compila le osservazioni |
 | `controlla-direzione.mjs` | Metodo della direzione: ambizione positiva, esclusioni motivate, ripieghi, concorrenti, regole, copertura del confronto; non giudica la qualità visiva |
+| `pagina/valori.js`, `base-estetica.mjs`, `controlla-valori.mjs` | La base estetica: la misura nella pagina durante la visita (colori per superficie, caratteri, forme, tempi; con Chrome MCP `evaluate_script` e `sourcePath`), la base con la fonte di ogni valore e la visione del proprietario a parte, il controllo che colori, caratteri e tempi dei token vengano dalla base, dalla visione o da una scelta dichiarata, con i tratti dello stile di default nominati |
 | `build.mjs` | Riuso locale di una build deterministica quando contratto, input e output sono verificabili. Configurazione ed esempi in `references/lavoro-incrementale.md` |
 | `controlla-piano.mjs` | Controllo su richiesta di requisiti scoperti, casi duplicati e risultati superati; non genera matrici né esegue prove (`references/lavoro-incrementale.md`) |
 | `misura-vincitori.mjs`, `fogli-foto.mjs`, `strisce-copie.mjs` | Misure e foto comparabili; non sostituiscono l'analisi del percorso né quella del motion design |
@@ -137,9 +146,9 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `sequenza.mjs` | I primi secondi di una pagina o un gesto: foglio di fotogrammi per chi giudica, video per chi decide; i tempi sono quelli della macchina. Con `--lento` la stessa sequenza a processore rallentato; con `--fluidita` i fotogrammi disegnati al secondo, il tempo a scatti e che cosa lo causa |
 | `affianca.mjs` | Due foto affiancate alla stessa larghezza, in due fogli con le posizioni scambiate, per il giudizio a coppie |
 | `confronta-scelta.mjs` | La stessa schermata nella direzione scelta dal proprietario e nella pagina di adesso: che cosa si è spostato, è cambiato, manca o è in più, e i pixel diversi; ogni differenza voluta si dichiara dicendo quale è e perché |
-| `cancello.mjs` | La pagina per chi decide: per ogni direzione o per il percorso l'idea, la pagina viva, i video con un fotogramma fermo e il riassunto del giudice; la serve su questa macchina e, per chi coordina, la apre sullo schermo |
+| `cancello.mjs` | La pagina per chi decide: per la direzione (o le direzioni chieste) o per il percorso l'idea, la pagina viva, i video con un fotogramma fermo, il design system (catalogo da aprire, colori, caratteri e tempi dei token e da dove vengono, con `base`) e il riassunto del giudice; senza il sistema non si compone; la serve su questa macchina e, per chi coordina, la apre sullo schermo |
 | `prepara-motori.sh`, `risolvi-deb.py`, `lib/comune.mjs`, `lib/servi.mjs` | Preparazione e funzioni comuni dei browser (con l'uscita audio virtuale del Chrome della skill, se è accesa); il server locale di una cartella |
-| `chrome-test.mjs`, `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `soglie-test.mjs`, `scelta-test.mjs`, `cancello-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs`, `motori-test.mjs` | Regressioni e controprove degli strumenti; l'ultimo dice se i tre motori preparati sanno far suonare un suono e partire un video |
+| `chrome-test.mjs`, `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `soglie-test.mjs`, `scelta-test.mjs`, `cancello-test.mjs`, `valori-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs`, `motori-test.mjs` | Regressioni e controprove degli strumenti; l'ultimo dice se i tre motori preparati sanno far suonare un suono e partire un video |
 
 Le analisi e il catalogo si salvano nel progetto. I dati di un progetto non si scrivono nelle istruzioni di questa
 skill; nello storico si aggiornano solo osservazioni verificabili dei riferimenti, con limiti e provenienza.

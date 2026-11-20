@@ -121,7 +121,9 @@ procedi a turni. Chi coordina controlla schede e copertura.
     Cosa fa per la persona · Che sensazione dà · Foto.
 
 11. **Cosa serve al sistema**: per ogni sezione del catalogo che il riferimento informa (`catalogo.md`), gli stati
-    visti, le varianti, le misure e ciò che non si è potuto vedere.
+    visti, le varianti, le misure e ciò che non si è potuto vedere. I colori, i caratteri, le forme e i tempi si
+    misurano con `pagina/valori.js` in ogni stato che conta (`browser.md`) e restano in `valori/` nella cartella del
+    riferimento: sono la base estetica (`confronto.md`).
 12. **Immagini in movimento, 3D, video, suono**, se ci sono: a cosa servono nel percorso, chi li controlla, cosa
     succede se non si caricano. Un elenco di tecnologie non è questa analisi.
 

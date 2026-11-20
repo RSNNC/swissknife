@@ -14,8 +14,8 @@ Applicare `esecuzione.md` per preparazione, disponibilità, delega e verifica.
 | Inventario e analisi dettagliata di effetti e animazioni | `vibe_design_visual` → `gpt-6.1-terra` (`medium`) | Script + giudizio |
 | Intersezione, varianti, peculiarità e confronto contestuale | `vibe_design_build` → `gpt-6.1-sol` (`medium`) | Script + giudizio |
 | Confronto storico dopo le schede indipendenti | `vibe_research` → `latest-luna` (`catalog-default`); `vibe_design_build` → `gpt-6.1-sol` (`medium`) | Giudizio |
-| Idea, direzioni rese in movimento e scelta del proprietario | `vibe_design_direction` → `gpt-6-astra` (`medium`) | Giudizio |
-| Giudizio a coppie di direzioni e percorso accanto ai riferimenti, e secondo sguardo dopo le correzioni | `vibe_design_judge` → `gpt-6-astra` (`medium`) | Giudizio |
+| Idea e direzione resa in movimento sulla base estetica e sulla visione del proprietario, con il suo catalogo; più direzioni solo se le chiede | `vibe_design_direction` → `gpt-6-astra` (`medium`) | Giudizio |
+| Giudizio a coppie della direzione, del suo catalogo e della provenienza dei valori, e del percorso, accanto ai riferimenti; secondo sguardo dopo le correzioni | `vibe_design_judge` → `gpt-6-astra` (`medium`) | Giudizio |
 | Aspetto e movimento della pagina intera nella direzione scelta, e le loro correzioni | `vibe_design_direction` → `gpt-6-astra` (`medium`) | Giudizio |
 | Completamento del percorso senza ridisegnare: stati, errori, larghezze e prove | `vibe_design_build` → `gpt-6.1-sol` (`medium`) | Script + giudizio |
 | Decisioni della direzione scelta e controllo del metodo | `vibe_design_build` → `gpt-6.1-sol` (`medium`) | Script + giudizio |
