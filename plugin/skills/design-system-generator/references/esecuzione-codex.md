@@ -26,7 +26,7 @@ Applicare `esecuzione.md` per preparazione, disponibilità, delega e verifica.
 | Catalogo vivo e simulazioni di tutti i dispositivi | `vibe_design_build` → `gpt-6.1-sol` (`medium`) | Giudizio |
 | Verifiche tecniche, stati, tutti i dispositivi e tre motori | `vibe_design_build` → `gpt-6.1-sol` (`medium`) | Script + giudizio |
 | Accessibilità, testo grande, movimento ridotto e prestazioni | `vibe_design_build` → `gpt-6.1-sol` (`medium`); `vibe_design_visual` → `gpt-6.1-terra` (`medium`) | Script + giudizio |
-| Revisione visiva di schermate, sequenze e comportamenti | `vibe_design_visual` → `gpt-6.1-terra` (`medium`) | Giudizio |
+| Prova del prodotto con Chrome MCP e l'input di ogni dispositivo, revisione visiva di schermate e comportamenti, movimenti misurati | `vibe_design_visual` → `gpt-6.1-terra` (`medium`) | Script + giudizio |
 | Integrazione nel prodotto, consegna e manutenzione | `vibe_design_build` → `gpt-6.1-sol` (`medium`) | Giudizio |
 | Aggiornamento annuale dello storico e riclassificazione | `vibe_research` → `latest-luna` (`catalog-default`); `vibe_design_build` → `gpt-6.1-sol` (`medium`) | Script + giudizio |
 | Problema complesso irrisolto, con motivazione ed evidenze (solo escalation motivata) | `vibe_design_review` → `gpt-6-astra` (`medium`) | Giudizio |

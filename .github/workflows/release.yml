@@ -53,6 +53,14 @@ jobs:
           node plugin/skills/design-system-generator/scripts/chrome-test.mjs
           node plugin/skills/design-system-generator/scripts/valori-test.mjs
           git diff --exit-code
+      - name: Test visible motion measures on ffmpeg-made videos
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          ffprobe -version >/dev/null
+          node plugin/skills/design-system-generator/scripts/movimento-visibile-test.mjs | tee "$RUNNER_TEMP/movimento-visibile.log"
+          grep -q 'controprove di movimento-visibile passate' "$RUNNER_TEMP/movimento-visibile.log"
       - name: Test screenshot language and viewport matrix in Chromium
         run: |
           set -euo pipefail

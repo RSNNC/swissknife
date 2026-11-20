@@ -26,7 +26,7 @@ Applicare `esecuzione.md` per preparazione, disponibilità, delega e verifica.
 | Catalogo vivo e simulazioni di tutti i dispositivi | `vibe-next:design-build` → `sonnet` (`xhigh`) | Giudizio |
 | Verifiche tecniche, stati, tutti i dispositivi e tre motori | `vibe-next:design-build` → `sonnet` (`xhigh`) | Script + giudizio |
 | Accessibilità, testo grande, movimento ridotto e prestazioni | `vibe-next:design-build` → `sonnet` (`xhigh`); `vibe-next:design-visual` → `sonnet` (`high`) | Script + giudizio |
-| Revisione visiva di schermate, sequenze e comportamenti | `vibe-next:design-visual` → `sonnet` (`high`) | Giudizio |
+| Prova del prodotto con Chrome MCP e l'input di ogni dispositivo, revisione visiva di schermate e comportamenti, movimenti misurati | `vibe-next:design-visual` → `sonnet` (`high`) | Script + giudizio |
 | Integrazione nel prodotto, consegna e manutenzione | `vibe-next:design-build` → `sonnet` (`xhigh`) | Giudizio |
 | Aggiornamento annuale dello storico e riclassificazione | `vibe-next:research` → `haiku`; `vibe-next:design-build` → `sonnet` (`xhigh`) | Script + giudizio |
 | Problema complesso irrisolto, con motivazione ed evidenze (solo escalation motivata) | `vibe-next:design-review` → `opus` | Giudizio |

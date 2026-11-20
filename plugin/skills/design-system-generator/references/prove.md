@@ -204,7 +204,8 @@ compresi: una scheda che a 1440×900 sta nello schermo, a 1366×640 finisce sott
 Uno stato che a certe misure non esiste (il menu dove la barra mostra le voci) lo dice `dopo` restituendo `false`:
 lì la voce è saltata e resta scritto.
 L'esame gira con «riduci movimento», per misurare cose ferme; i dispositivi girano con il movimento vero. Uno stato
-si prova con tutti e due, e il movimento stesso si guarda con `sequenza.mjs`.
+si prova con tutti e due, e il movimento stesso si prova in Chrome MCP con l'input del dispositivo e si misura con
+`movimento-visibile.mjs` (`browser.md`, «Il prodotto»).
 
 **I limiti dichiarati.** A certe misure non ci sta tutto (il telefono girato, uno schermo quadrato di 326 px) e la
 direzione decide che cosa resta in vista. Quella segnalazione torna a ogni giro e, mischiata alle altre, nasconde un
@@ -431,6 +432,10 @@ mentre si procede, con gravità e prova. La parte di qualità usa la scheda di `
 - **Per il testo grande** la foto si fa schermata per schermata: la foto «pagina intera» di Playwright rimette il
   carattere a 16 px.
 - **A metà gesto**: una foto subito dopo il gesto e una dopo la durata, per vedere che non scatta.
+- **Il movimento non si giudica dai fotogrammi.** Ogni entrata e ogni uscita si registra con lo screencast di Chrome
+  MCP e si misura con `movimento-visibile.mjs`: durata visibile, come cambia ciò che c'era, ritmo, e una striscia sola
+  al posto della cartella dei fotogrammi. Le misure vanno accanto a quelle dei riferimenti; la sensazione a velocità
+  vera la giudica il proprietario sul video.
 - **Leggere un pixel**: si fotografa l'elemento e si legge un punto che è sicuramente suo (il margine interno), mai un
   angolo arrotondato. Con la controprova (l'elemento scurito apposta deve risultare scuro).
 - **La finestra vera** (`mostra.mjs`): Chromium con la finestra sullo schermo di chi guarda, una per il computer e una

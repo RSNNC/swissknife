@@ -50,8 +50,12 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   Ogni posto di visita ha un Chrome suo finché la macchina regge, dietro lo stesso server, senza niente da installare
   in più (decisione del 19/11/2026: «l'importante è che si installi insieme al plugin»).
   Playwright senza finestra non vale come visita: si presenta come automazione e senza uscita audio i suoni finiscono
-  subito. `passo.mjs` resta per le misure e dà posti con
-  segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione
+  subito. **Anche il prodotto si prova con Chrome MCP** (decisione del 20/11/2026, #83 e #84): gesti veri con l'input
+  di ogni dispositivo (mouse e tastiera al computer, tocco al telefono), ogni movimento registrato nei due versi e
+  misurato con `movimento-visibile.mjs` accanto ai riferimenti, perché il modello legge fotogrammi fermi e non vede la
+  velocità vera; il giudice non promuove un movimento senza misure, e un movimento nuovo o corretto si chiude dopo che
+  il proprietario ne ha visto il video. Playwright resta per misure e regressioni. `passo.mjs` resta per le misure e
+  dà posti con segno, ammessi secondo processi e memoria della macchina, che si chiudono da soli quando la sessione
   proprietaria finisce. Le regole per worker in parallelo sono in `references/browser.md` ed
   `esecuzione.md`; il coordinatore ha `sorveglia.mjs`, `modello-effettivo.mjs`, `capacita.mjs` e `coda.mjs`.
   La direzione parte da un criterio di ambizione positivo e tratta i requisiti funzionali come ripieghi.

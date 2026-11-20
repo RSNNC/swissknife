@@ -15,7 +15,8 @@ Perché proprio così (17/11/2026, provato sui siti):
 - Senza uscita audio un brano di tre minuti finisce in un secondo.
 
 Una richiesta HTTP, un estrattore di testo, lo snippet di ricerca o il solo DOM non sono una visita visiva. Non lo è
-più nemmeno Playwright senza finestra: resta per le misure (sotto).
+più nemmeno Playwright senza finestra: resta per le misure (sotto). Con lo stesso Chrome si prova anche il prodotto
+(«Il prodotto», più sotto).
 
 ## Prima delle visite: chi coordina
 
@@ -95,11 +96,65 @@ un container che condivide la rete con il computer la rende raggiungibile anche 
 Non aprire profili privati, recuperare credenziali o riutilizzare sessioni non autorizzate per superare un blocco.
 Non inviare moduli, acquistare o creare account durante una semplice analisi dei riferimenti.
 
+## Il prodotto: provarlo come lo usa il proprietario
+
+Decisione del 20/11/2026. In un progetto, per due giorni, aspetto, interazioni e movimento del prodotto sono stati
+guardati solo da fogli di fotogrammi presi senza finestra: 860 immagini lette, nessuna prova con Chrome MCP. Il giudice
+ha promosso entrate, uscite e calendario da sequenze con il tocco emulato anche a 1920; un'ora dopo il proprietario,
+con il mouse, non vedeva l'uscita del calendario né il passaggio di tema, e le foto si sfogliavano solo trascinando.
+L'uscita c'era: 380 ms nel CSS, visibile per 240 ms, il pannello tagliato senza dissolversi. Nel foglio sembrava
+un'uscita pulita, a velocità vera era un lampo. Il filmato con la finestra mostra la stessa uscita: il guaio non era lo
+strumento, ma tre cose:
+- un modello legge fotogrammi fermi e non vede la velocità vera;
+- il tocco emulato al computer nasconde ciò che il mouse non sa fare;
+- il primo a guardare il movimento a velocità vera era il proprietario.
+
+Per questo, sul prodotto (la direzione resa, la pagina intera, le correzioni, il catalogo):
+
+1. **Con Chrome MCP, un posto per worker.** Chi prova il prodotto (ruolo visivo, direzione, giudizio, costruzione) ha un
+   posto Chrome come per le visite (`esecuzione.md`) e segue la procedura del worker qui sopra: `isolatedContext`,
+   `pageId`, `close_page`. La pagina locale si apre al suo indirizzo (`http://localhost:<porta>/…`, o `file://`).
+2. **Con l'input del dispositivo.** Al computer `emulate` con una misura senza tocco (per esempio `1440x900x1`) e i
+   gesti del mouse e della tastiera: `click`, `hover`, `drag`, `press_key` (Tab, Invio, Esc, le frecce). Al telefono e
+   al tablet `emulate` con `mobile,touch`. Il tocco non si emula alle misure del computer: un gesto che funziona solo
+   con il dito, così, non si vede. Prima di tutte, la configurazione del proprietario (dispositivo, browser, misura,
+   input), scritta nel progetto (`progetto.md`).
+   Il tocco emulato cambia ciò che la pagina sa del dispositivo (misure, `pointer: coarse`, `hover: none`), ma i gesti
+   di Chrome MCP le arrivano come mouse (`pointerType` «mouse», provato il 20/11/2026): un gesto che esiste solo per il
+   dito (scorrere con il dito, pizzicare, tenere premuto) così non si prova. Si prova con Playwright in un contesto con
+   il tocco (`hasTouch`, `page.tap`, eventi di tocco) o sul telefono vero, e lo si dichiara.
+   Dopo ogni gesto si controlla che sia arrivato dove doveva: lo stato che deve cambiare, `aria-expanded`, il focus. Un
+   clic sulla chiusura di un pannello fisso, a densità 3 in una pagina senza viewport per il telefono, è arrivato a un
+   terzo delle coordinate (20/11/2026); se succede, il gesto si rifà a densità 1 e la densità vera resta per le foto.
+3. **Ogni movimento nei due versi.** Entrata e uscita, interruzione e inversione, in tema chiaro e scuro, un gesto alla
+   volta. `screencast_start` prima del gesto, `screencast_stop` dopo che tutto si è posato: si aspetta la fine (con
+   `evaluate_script` e un'attesa), perché una registrazione fermata subito taglia proprio l'uscita.
+4. **Ogni video si misura** con `node <skill>/scripts/movimento-visibile.mjs <video> --uscita <cartella>` (`--zona
+   x,y,l,a` per guardare solo il pezzo che si muove). Dice per quanto lo schermo cambia davvero, quanta parte e dove,
+   come cambia ciò che c'era (sfuma, salta di colpo al passaggio di un bordo, è coperto o spostato da altro), in quanto
+   tempo passa ogni punto e quando avviene metà del cambiamento; per ogni tratto fa una striscia sola con i fotogrammi
+   in cui qualcosa cambia. Si guarda la striscia, non la cartella dei fotogrammi. Lo screencast di Chrome registra un
+   fotogramma quando lo schermo cambia, con il suo istante, fino a uno ogni 33 ms circa: la precisione è di un
+   fotogramma.
+5. **Le misure si mettono accanto, non si votano.** Il termine di paragone sono gli stessi gesti misurati allo stesso
+   modo sui riferimenti (gli screencast delle visite, `movimento.md`) e la scelta del proprietario: lo strumento non ha
+   soglie, e il metodo non ne inventa.
+6. **La sensazione a velocità vera la giudica il proprietario.** Un movimento nuovo o corretto si dichiara fatto solo
+   dopo che il proprietario ne ha visto il video (o la pagina viva), con la misura e il riferimento accanto
+   (`direzione.md` §6).
+7. **Playwright resta per ciò che si ripete:** misure, soglie, impaginazione, dispositivi, tre motori, regressioni
+   (`sequenza.mjs`, `passo.mjs`, `prove.md`). Prima o dopo la sessione con Chrome MCP, mai durante.
+
+Limite da dichiarare: senza scheda grafica (niente `/dev/dri`) ogni Chrome di questa macchina disegna in software. Qui
+si vede se un movimento c'è, quanto dura e come cambia; i fotogrammi persi e gli scatti si confermano sul dispositivo
+del proprietario. Con la macchina carica i tempi del video sono anche della macchina: si dice.
+
 ## Misure, sequenze e sessioni
 
-Gli script Playwright restano utili per misure e verifiche ripetibili, soprattutto sul prodotto locale. Su un
-riferimento sono una sessione diversa dalla visita, senza finestra: si dichiara, si verifica che mostri gli stessi
-contenuti e stati, e non sostituisce la visita. Quando il Chrome della skill ha acceso l'uscita audio virtuale, anche
+Gli script Playwright restano utili per misure e verifiche ripetibili, anche sul prodotto, dove non sostituiscono la
+prova con Chrome MCP (sopra). Su un riferimento sono una sessione diversa dalla visita, senza finestra: si dichiara, si
+verifica che mostri gli stessi contenuti e stati, e non sostituisce la visita. Quando il Chrome della skill ha acceso
+l'uscita audio virtuale, anche
 i browser degli script suonano a tempo vero (`lib/comune.mjs`).
 
 Per il motion conserva sequenze durante il gesto e, quando accessibili, proprietà, keyframe e timing dal runtime.

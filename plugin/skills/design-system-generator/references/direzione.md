@@ -71,7 +71,9 @@ La direzione si **rende**, non si descrive:
 - **in movimento**: ciò che accade all'arrivo e almeno un gesto. Il linguaggio del movimento (che cosa si muove, in
   che ordine, con quali curve e durate) si decide insieme all'impaginazione, non dopo (`movimento.md`);
 - con il prodotto mostrato al lavoro, dove la pagina lo presenta;
-- con le prove: `sequenza.mjs` dà il foglio di fotogrammi per chi giudica e il video per chi decide;
+- con le prove: provata in Chrome MCP con l'input di ogni misura, l'arrivo e il gesto registrati nei due versi e
+  misurati con `movimento-visibile.mjs` (`browser.md`, «Il prodotto»); `sequenza.mjs` dà le sequenze ripetibili e il
+  video per chi decide;
 - **scritta sul suo sistema fin dalla prima riga** (decisione del 15/11/2026). I valori della direzione (colori e
   materiali, caratteri e scala del testo, spazi, raggi, ombre, tempi e curve) stanno in un solo file dei token, con
   nomi per ruolo; i pezzi che tornano (un pulsante, una scheda, una bolla) hanno un nome e una regola sola. È un
@@ -254,14 +256,18 @@ stessa fonte. Dopo l'approvazione il sistema si estende ad altre pagine e superf
    tratto qualcosa che accade perché serve a capire, a provare o a decidere (`giudizio.md`, parte D). Ogni contenuto
    ha il suo posto dentro l'idea e nessuno è una scheda uguale alle altre messa in fila; fra un tratto e l'altro c'è
    un cambio di scena, non una fascia vuota. Prima si guarda che cosa fanno i riferimenti sotto il primo schermo,
-   nelle loro sequenze di scorrimento, prendendo un tratto alla volta. Chi rende registra arrivo, scorrimento e gesti
-   alle due misure (`sequenza.mjs`), mette la pagina accanto agli scorrimenti dei tre riferimenti più forti e scrive
+   nelle loro sequenze di scorrimento, prendendo un tratto alla volta. Chi rende prova la pagina in Chrome MCP, registra
+   e
+   misura arrivo, scorrimento e gesti alle due misure (`movimento-visibile.mjs`; `sequenza.mjs` per le sequenze
+   ripetibili), mette la pagina accanto agli scorrimenti dei tre riferimenti più forti e scrive
    il piano: per ogni tratto che cosa è dentro l'idea, che cosa si muove e a che scopo, la fonte o la motivazione; poi
    l'elenco di ciò che lascia da completare.
 2. **Il ruolo di costruzione completa, senza ridisegnare.** Gli stati di ogni comando, gli errori e il recupero,
    senza JavaScript, la tastiera, il movimento ridotto, lo scorrimento veloce, il ritorno, la ricarica e la scheda in
    secondo piano, e tutte le larghezze: quelle dei dispositivi e quelle a cui la pagina cambia (`soglie.mjs`), con
-   gli strumenti di `prove.md`. Nella configurazione degli strumenti elenca ogni stato che cambia l'impaginazione
+   gli strumenti di `prove.md`. Ogni stato e ogni gesto che completa li prova in Chrome MCP con l'input del
+   dispositivo, mouse e tastiera al computer e tocco al telefono (`browser.md`, «Il prodotto»). Nella configurazione
+   degli strumenti elenca ogni stato che cambia l'impaginazione
    (una scheda, un menu, un errore aperti) con ciò che il gesto apre: a riposo gli strumenti non li vedono. Le
    differenze volute dalla scelta le dichiara una per una, dicendo quale e perché (`confronta-scelta.mjs`); ciò che
    a una misura la direzione ha deciso di non poter dare lo trascrive nei `limiti`, con il rimando alla decisione,
@@ -279,7 +285,9 @@ stessa fonte. Dopo l'approvazione il sistema si estende ad altre pagine e superf
    stato toccato e i suoi usi, le larghezze di mezzo di quel tratto (una correzione guardata a due misure le
    rompe) e il confronto del primo schermo con la scelta. Il giudice riguarda ciò che è cambiato (`giudizio.md`,
    «Il secondo sguardo»). Poi si mostra al proprietario la pagina viva, con i video dello
-   scorrimento, dell'arrivo e di un gesto, con il riassunto del giudice, i problemi rimasti per primi, con
+   scorrimento, dell'arrivo e di un gesto e quelli di ogni movimento nuovo o corretto, con la misura accanto a quella
+   del riferimento (un movimento si chiude solo dopo che lui l'ha visto a velocità vera), con il riassunto del giudice,
+   i problemi rimasti per primi, con
    l'elenco di ciò che la pagina dice e di ciò che lascia fuori (punto 0), detto in chiaro, e con il suo sistema
    (file dei token, componenti, catalogo) (`cancello.mjs`). Se il proprietario chiede altre correzioni, si rifà lo stesso giro.
 

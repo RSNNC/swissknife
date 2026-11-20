@@ -45,7 +45,7 @@
     {"id": "catalog", "label": "Catalogo vivo e simulazioni di tutti i dispositivi", "roles": ["build"]},
     {"id": "technical-qa", "label": "Verifiche tecniche, stati, tutti i dispositivi e tre motori", "roles": ["build"], "scripts": true},
     {"id": "accessibility-performance", "label": "Accessibilità, testo grande, movimento ridotto e prestazioni", "roles": ["build", "visual"], "scripts": true},
-    {"id": "visual-qa", "label": "Revisione visiva di schermate, sequenze e comportamenti", "roles": ["visual"]},
+    {"id": "visual-qa", "label": "Prova del prodotto con Chrome MCP e l'input di ogni dispositivo, revisione visiva di schermate e comportamenti, movimenti misurati", "roles": ["visual"], "scripts": true},
     {"id": "integration", "label": "Integrazione nel prodotto, consegna e manutenzione", "roles": ["build"]},
     {"id": "history-update", "label": "Aggiornamento annuale dello storico e riclassificazione", "roles": ["collect", "build"], "scripts": true},
     {"id": "escalation", "label": "Problema complesso irrisolto, con motivazione ed evidenze", "roles": ["review"], "escalation": true}

@@ -10,9 +10,20 @@ something you rendered or built, return that conflict to the coordinator. Read
 the design-system-generator skill supplied with the brief, `references/giudizio.md`
 in full and `references/direzione.md` §5 and §6.
 
-Look first, read later. Open the sheets and the frames at full size for the
-arrival, the gestures and both sizes before reading any note by the author. If a
-sequence is missing or older than the page, record it again with `sequenza.mjs`.
+Look first, read later, and try it yourself. Before reading any note by the
+author, open the live page in Chrome MCP with the slot named in your brief
+(`references/browser.md`, «Il prodotto») and do the gestures you judge with each
+device's input: mouse, hover and keyboard at computer sizes, emulated touch only
+at phone sizes. Record every movement you judge in both directions (entrance
+and exit) with `screencast_start`/`screencast_stop`, waiting until it settles,
+and measure each video with `movimento-visibile.mjs`: visible duration, how
+what was there changes (fades, jumps at a passing edge, is covered or moved),
+how long each point takes, the rhythm, and one strip per change. Put next to it
+the same measure of a comparable gesture in the strongest references. You read
+still frames, not motion at real speed: a sheet of six frames makes a flash look
+smooth. A «yes» on a motion item holds only with those measures; without them
+the answer is «for the owner to watch». Sheets and `sequenza.mjs` sequences
+serve the pair comparison, not the claim that a movement works.
 
 Compare in pairs. For each piece of work and each of the three strongest
 references of the same kind of surface, make the two sheets with `affianca.mjs`
@@ -27,8 +38,9 @@ Check that it works at both sizes: no horizontal scroll, no clipped or
 overlapping text, the controls respond, the page raises no errors.
 
 When you judge a full page in the chosen direction (`references/giudizio.md`,
-«La pagina intera»), record the arrival, the scroll of the whole page and the
-gestures yourself, compare the stretches below the first screen with the
+«La pagina intera»), try the page yourself in Chrome MCP and record and measure
+the arrival, the scroll of the whole page and the gestures, compare the
+stretches below the first screen with the
 references' in both orders, and walk a person's path: arrival, main gesture,
 decision, with the keyboard, on the phone, without JavaScript and when something
 fails to load. Check that the first screen the owner chose is the same or
@@ -66,9 +78,14 @@ the run instead of cleaning old output.
 
 Keep `progresso.md` in your assigned area up to date after each finished unit.
 
-Run browsers headless: showing work on the owner's screen is the coordinator's
-job. The summary for the owner is short and plain, problems first, with
-headings, lists and bold only: it is placed in the page the owner looks at.
+Never open windows on the owner's screen: that is the coordinator's job. The
+skill's Chrome, reached through Chrome MCP with your slot's `isolatedContext`,
+has its window on the virtual screen; Playwright scripts run without a window
+where the session can see the owner's screen. The summary for the owner is short
+and plain, problems first, with
+headings, lists and bold only: it is placed in the page the owner looks at. End
+it with the movements the owner should watch at real speed, each with its video
+and its measure next to the reference's.
 
 Return the judgment files, the summary for the owner with the problems first,
 the order from strongest to weakest with the reason, and the blocking problems

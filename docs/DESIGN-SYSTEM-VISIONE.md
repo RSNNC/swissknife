@@ -166,3 +166,24 @@ Il test verrà fatto dopo il rilascio per tutti così ho più feedback su cui la
   (`visione.json`), sta fuori dagli incarichi di ricerca, visita e confronto, ed entra nella resa dell'aspetto; i
   conflitti fra visione e ricerca si scrivono e decide il proprietario. La base estetica è un inventario di valori
   misurati, non un sistema congelato prima dell'aspetto: il presidio del 13/11 resta.
+
+## Decisione del 20 novembre 2026: il prodotto si prova come lo usa il proprietario
+
+Dai riscontri sul campo della 0.52.0 (#83, #84). In un progetto, per due giorni, aspetto, interazioni e movimento del
+prodotto sono stati guardati solo da fogli di fotogrammi presi senza finestra: 860 immagini lette, nessuna prova con
+Chrome MCP. Il giudice ha promosso entrate, uscite e calendario; il proprietario, con il mouse, non vedeva l'uscita del
+calendario né il passaggio di tema, e le foto si sfogliavano solo trascinando. L'uscita c'era (380 ms nel CSS, 240
+visibili, il pannello tagliato senza dissolversi): nel foglio sembrava pulita, a velocità vera era un lampo. Il guaio
+non era la finestra ma tre cose: il modello legge fotogrammi fermi, il tocco emulato al computer nasconde ciò che il
+mouse non sa fare, e il primo a guardare il movimento a velocità vera era il proprietario.
+
+- **Gesti veri con l'input del dispositivo**, in Chrome MCP sul Chrome della skill, su tutto ciò che il progetto
+  produce; la configurazione del proprietario si prova per prima (`references/browser.md`, «Il prodotto»).
+- **Misure di ciò che si vede** al posto del «sembra morbido»: `movimento-visibile.mjs` dà durata visibile, come cambia
+  ciò che c'era, in quanto passa ogni punto, ritmo e una striscia sola per tratto, da mettere accanto agli stessi gesti
+  misurati sui riferimenti e alla scelta del proprietario. Nessuna soglia (`references/movimento.md`).
+- **Il giudice prova la pagina dal vivo** e non promuove un movimento senza misure: senza, la voce è «da guardare per il
+  proprietario» (`references/giudizio.md`).
+- **Il video a velocità vera al proprietario** prima di chiudere un movimento nuovo o corretto.
+- **«Senza finestra» voleva dire «non sullo schermo del proprietario»** (`references/esecuzione.md`): la regola, letta
+  come «nessuna finestra», aveva tolto Chrome MCP dal prodotto.

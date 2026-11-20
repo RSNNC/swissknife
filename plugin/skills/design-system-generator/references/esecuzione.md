@@ -83,11 +83,13 @@ non un pomeriggio.
   Chromium (15/11/2026: un giorno intero, e una controprova che dipendeva dal motore non era mai stata lanciata
   negli altri due). Gli orari che un worker scrive nel
   progresso sono stime: per l'ordine dei fatti valgono le date dei file.
-- **Mostra il lavoro soltanto chi coordina.** Gli strumenti di questa skill partono senza finestra. Un worker non
-  apre finestre sullo schermo dell'utente con `mostra.mjs`, con `cancello.mjs --apri` o con un browser lanciato da
-  sé; dove la sessione vede lo schermo vero dell'utente l'incarico dice come evitarlo (su Linux: i comandi con un
-  browser senza `DISPLAY` e `WAYLAND_DISPLAY`). Le visite con Chrome MCP seguono `browser.md`: il Chrome della skill
-  parte sullo schermo virtuale, a meno che il proprietario non chieda di vederlo.
+- **Sullo schermo del proprietario mostra il lavoro soltanto chi coordina.** Un worker non apre finestre sullo
+  schermo dell'utente con `mostra.mjs`, con `cancello.mjs --apri` o con un browser lanciato da sé; dove la sessione vede
+  lo schermo vero dell'utente, gli script Playwright girano senza finestra (su Linux: senza `DISPLAY` e
+  `WAYLAND_DISPLAY`). Non vuol dire «niente finestre»: il Chrome della skill ha la finestra sullo schermo virtuale, e
+  con Chrome MCP si visitano i riferimenti e si prova il prodotto (`browser.md`). Parte sullo schermo del proprietario
+  solo se lui chiede di vederlo. (20/11/2026: letta come «nessuna finestra», questa regola aveva tolto Chrome MCP dal
+  prodotto per due giorni: aspetto e movimento giudicati solo da fogli di fotogrammi.)
 
 Sono file espliciti dell'incarico, non una memoria o un passaggio automatico globale.
 
@@ -108,7 +110,8 @@ mantiene una sola scheda selezionata globale.
 
 ### Worker in parallelo: risorse, permessi e attese
 
-Prima di assegnare una visita, chi coordina esegue dalla cartella del progetto
+Prima di assegnare una visita, o una prova del prodotto con Chrome MCP (chi rende, chi costruisce, chi giudica, il
+ruolo visivo), chi coordina esegue dalla cartella del progetto
 `node <skill>/scripts/capacita.mjs prendi chrome <incarico>`. Per una build o un worker che
 avvia direttamente browser di misura usa `prendi build <incarico>`. Conserva il segno stampato e scrivi
 nell'incarico il nome del posto: il worker lo usa come `isolatedContext` di ogni pagina, che così arriva al Chrome del

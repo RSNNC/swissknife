@@ -6,8 +6,18 @@ due giudizi si confrontano. Le misure tecniche dicono come un sito è fatto; que
 
 ## Come si giudica
 
-- **Guardando.** Primo schermo a grandezza vera, pagina intera, sequenza dei primi secondi e sequenze dei gesti
-  (`sequenza.mjs`, `passo.mjs`). Mai dal codice, da una descrizione o dalle note di chi ha costruito.
+- **Guardando e provando.** Primo schermo a grandezza vera e pagina intera; per ciò che il progetto produce, la pagina
+  viva in Chrome MCP, con i gesti che si giudicano rifatti da sé con l'input del dispositivo: mouse, puntatore e
+  tastiera al computer, tocco emulato al telefono (`browser.md`, «Il prodotto»). Per i riferimenti, gli screencast e le
+  schede della visita. Le sequenze di `sequenza.mjs` e i fogli affiancati servono al confronto a coppie, non a dire che
+  un movimento funziona. Mai dal codice, da una descrizione o dalle note di chi ha costruito.
+- **Il movimento con le misure.** Un modello legge fotogrammi fermi: un foglio di sei fotogrammi rende morbido ciò che a
+  velocità vera è un lampo (20/11/2026: un'uscita visibile per 240 ms, tagliata senza dissolversi, promossa dai fogli e
+  non vista dal proprietario). Per ogni movimento che giudica, chi giudica lo registra nei due versi e mette accanto la
+  misura di `movimento-visibile.mjs` (durata visibile, come cambia ciò che c'era, ritmo) e quella di un gesto
+  comparabile dei riferimenti (`movimento.md`, «Che cosa si vede»). «Sì» su una voce di movimento vale solo con le
+  misure; senza, la risposta è «da guardare per il proprietario». La sensazione a velocità vera resta del proprietario,
+  sul video.
 - **A voci atomiche.** Ogni voce ha una risposta (sì, no, in parte) e una prova: il file e che cosa vi si vede.
   «È pulito» non è una risposta. «Titolo e comando stanno in una riga sola e niente altro compete» lo è.
 - **Anche il gusto.** Si dice che cosa è bello e che cosa è goffo, datato, generico, rumoroso o sbilanciato, e
@@ -54,9 +64,16 @@ B2 e B15 negativi descrivono il collage; B5, B7 e B8 negativi il risultato timid
   bellezza, niente. Un movimento che non fa perdere niente è da togliere; uno che fa perdere soltanto bellezza può
   restare se dà carattere e non ostacola.
 - **D5** La qualità: che cosa parte prima e che cosa segue, se parte e si ferma in modo naturale o meccanico, quanto
-  dura.
+  dura a vista e come cambia ciò che c'era (misura accanto a quella del riferimento).
 - **D6** C'è un momento di movimento che una persona noterebbe e ricorderebbe?
 - **D7** Movimento, forma e tipografia parlano la stessa lingua?
+- **D8** Entrata e uscita: ciò che entra con un movimento esce con un movimento che si vede, o sparisce? Con la misura
+  dei due versi accanto alle uscite dei riferimenti. Un'uscita un po' più breve dell'entrata è una convenzione comune;
+  si nomina l'uscita che i riferimenti fanno vedere e la nostra no (una durata visibile molto più corta, o un salto
+  dove le loro sfumano).
+- **D9** Con l'input di ogni dispositivo: ciò che si fa con il dito si fa anche con il mouse e la tastiera al computer,
+  e il contrario? Un gesto che esiste su un solo input, senza una decisione del progetto, è un problema importante. Il
+  tocco emulato di Chrome MCP arriva alla pagina come mouse: un gesto solo a dito si prova come dice `browser.md`.
 
 ### E. Stile di default (solo per ciò che il progetto produce)
 I modelli che generano interfacce ricadono su pochi stili fissi, descritti dai loro stessi fornitori. A novembre
@@ -78,7 +95,7 @@ soltanto su un altro default.
 Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più forti dello stesso tipo di superficie:
 
 1. Un foglio con i due primi schermi affiancati alla stessa misura, e un secondo foglio con le posizioni scambiate.
-   Accanto, le due sequenze dei primi secondi.
+   Accanto, le due sequenze dei primi secondi e le misure dei movimenti di gesti comparabili.
 2. Le voci B, C e D per tutti e due, con le prove.
 3. Per ogni faccia: regge il confronto, non lo regge, è meglio. E perché.
 4. In assoluto: fra i vincitori della sua categoria starebbe al suo posto o stonerebbe? Che cosa è goffo, datato,
@@ -99,8 +116,9 @@ deciderla qui: si dichiara e la decide il proprietario.
 ## La pagina intera
 
 Quando si giudica il percorso nella direzione scelta (`direzione.md` §6) il confronto non si ferma al primo schermo.
-Chi giudica registra da sé l'arrivo, lo scorrimento dell'intera pagina e i gesti alle due misure, guarda la pagina
-intera dopo averla scorsa e mette i tratti sotto il primo schermo accanto a quelli dei riferimenti, nei due versi.
+Chi giudica prova da sé la pagina in Chrome MCP: registra l'arrivo, lo scorrimento dell'intera pagina e i gesti alle
+due misure, con l'input di ciascuna, misura i movimenti, guarda la pagina intera dopo averla scorsa e mette i tratti
+sotto il primo schermo accanto a quelli dei riferimenti, nei due versi.
 Oltre alla scheda risponde a queste domande, ognuna con la prova:
 
 - L'idea tiene dal primo schermo al piede, o sotto la pagina torna una vetrina di sezioni impilate?
@@ -138,11 +156,13 @@ parere sulle scelte lasciate al proprietario. Una correzione non è buona perch�
 
 È ciò che il proprietario legge accanto a quello che guarda; `cancello.mjs` lo mette nella pagina. Al massimo una
 trentina di righe, in parole semplici: i problemi per primi con la gravità, poi che cosa funziona, il confronto con i
-riferimenti e che cosa non è stato verificato. Soltanto titoli, elenchi e grassetti. Dopo un secondo sguardo si
+riferimenti e che cosa non è stato verificato. Poi l'elenco dei movimenti da guardare a velocità vera, ognuno con il
+suo video e la misura accanto a quella del riferimento. Soltanto titoli, elenchi e grassetti. Dopo un secondo sguardo si
 riscrive sulla pagina di adesso, e quello di prima si conserva accanto.
 
 ## Fonti e limiti
 
 Facce dell'estetica: VisAWI (Moshagen e Thielsch, 2010). Criteri del premio: Webby Awards. La prova della rimozione
-è una pratica di progetto, non una misura validata; nessuno strumento validato misura il movimento. La scheda
-ordina il giudizio e lo rende confrontabile: non lo rende oggettivo.
+è una pratica di progetto, non una misura validata; nessuno strumento validato misura il movimento.
+`movimento-visibile.mjs` misura che cosa cambia sullo schermo e quando, non come lo si percepisce: è un termine di
+confronto, non un voto. La scheda ordina il giudizio e lo rende confrontabile: non lo rende oggettivo.

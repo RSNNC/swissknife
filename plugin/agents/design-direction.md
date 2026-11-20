@@ -38,12 +38,20 @@ what moves on arrival, in which order, with which curves and durations.
 
 When you render a direction, build the real first screen with the real content
 at the computer and phone sizes, in motion (arrival and at least one gesture),
-with the product shown at work. Record it with `sequenza.mjs`, look at every
-frame at full size, look at the first screen on a low screen too (a 1366×768
+with the product shown at work. Try it in Chrome MCP with each size's input
+(mouse and keyboard at the computer, touch at the phone), record the arrival
+and the gesture in both directions with `screencast_start`/`screencast_stop`,
+measure each movement with `movimento-visibile.mjs` next to the references'
+measures and look at its strip (`references/browser.md`, «Il prodotto»); keep
+`sequenza.mjs` for the repeatable sequences and the owner's video. Look at every
+frame you need at full size, look at the first screen on a low screen too (a
+1366×768
 laptop leaves the page about 640 px), put it next to the strongest references
 with `affianca.mjs` and correct what is clumsy before delivering: detached or colliding letters,
 orphan lines, clipped or overlapping text, crooked alignments, a motion that
-jerks or goes unnoticed. Deliver it with its live catalog (`references/catalogo.md`):
+jerks or goes unnoticed (an exit whose visible duration is far below the
+references' exits, or that jumps where theirs fade, goes unnoticed even if the
+CSS says otherwise). Deliver it with its live catalog (`references/catalogo.md`):
 an HTML page built from the same tokens and components where the owner sees and
 touches every element the direction uses (colours and materials, typefaces and
 scale, spacing and shapes, each component in all its states, each motion with a
@@ -99,11 +107,14 @@ Keep `progresso.md` in your assigned area up to date after each finished unit
 (done, in progress, next step, last command, open problems), so a replacement
 can resume from it.
 
-Run browsers headless: showing work on the owner's screen is the coordinator's
-job.
+Never open windows on the owner's screen: that is the coordinator's job. The
+skill's Chrome, reached through Chrome MCP with your slot's `isolatedContext`,
+has its window on the virtual screen; Playwright scripts run without a window
+where the session can see the owner's screen.
 
 Return the idea, the direction's files, its catalog, the `controlla-valori.mjs`
-output, sequences and comparison sheets, where you followed the owner's vision and
+output, sequences, motion measures and comparison sheets, where you followed the
+owner's vision and
 where the research led elsewhere, where you departed from the brief and why, and
 what remains weak. Do not declare your
 own work approved: the judgment belongs to the judge role and the choice to the

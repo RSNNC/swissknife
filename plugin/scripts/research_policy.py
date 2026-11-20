@@ -35,7 +35,11 @@ def design_routing_context(runtime):
         "the owner decides on the rendered direction shown with its design-system catalog, and what the owner chose stays the term "
         "of comparison. Review is only for an evidenced "
         "unresolved problem, not a routine stage. Use Chrome MCP or an equivalent interactive browser "
-        "first for site visits; a blocked fetch is not a visit. Report unavailable roles/models/tools "
+        "first for site visits; a blocked fetch is not a visit. Try the product the same way, with each "
+        "device's input (mouse and keyboard at computer sizes, touch at phone sizes); measure every movement "
+        "with movimento-visibile.mjs next to the references' measures, since still frames hide the real "
+        "speed, and close a new or corrected movement only after the owner has watched its video. "
+        "Report unavailable roles/models/tools "
         "without silent substitution. Workers perform their brief directly and never spawn agents."
         + fresh_context(runtime)
     )

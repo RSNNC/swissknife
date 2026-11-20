@@ -181,6 +181,10 @@ schermate e sequenze richieste devono essere state viste.
 Un filtro di sviluppo o una revisione anticipata non chiudono la copertura finale. Quando non si può
 dimostrare la validità di un risultato, riesegui il caso.
 
+Una correzione di movimento si prova come il resto del prodotto: in Chrome MCP con l'input del dispositivo, nei due
+versi, con la misura di `movimento-visibile.mjs` prima e dopo (`--accanto`) e accanto al riferimento; si chiude dopo
+che il proprietario ne ha visto il video (`browser.md`, «Il prodotto»).
+
 ## Unità di incarico e diagnostica
 
 Dividi il lavoro per artefatti coerenti e dipendenze, come descritto in `esecuzione.md`, senza frammentare

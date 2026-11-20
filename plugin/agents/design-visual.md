@@ -25,7 +25,17 @@ when you finish that site: an open tab keeps rendering in its own window. Follow
 protocol for missing tools, failed rendering, access challenges and evidence.
 
 Inspect the actual paths, states, all 21 dimensions and every observed motion
-effect relevant to the brief. Save screenshots, sequences, raw measurements,
+effect relevant to the brief. Measure every screencast with
+`movimento-visibile.mjs` (visible duration, how what was there changes, rhythm,
+one strip per change) and look at its strip instead of a folder of frames; on a
+reference, also record the gestures the product will surely have (a panel or
+menu opening and closing, a view change, a theme switch) so the product's
+motion has a term of comparison. When the brief is to review the product, try
+it the same way in Chrome MCP with each device's input (mouse, hover and
+keyboard at computer sizes, touch only at phone sizes), per
+`references/browser.md` «Il prodotto»: you read still frames, so put the
+measures next to the references' and leave the feel at real speed to the owner.
+Save screenshots, sequences, raw measurements,
 source URLs and gaps. Distinguish measurements, visual estimates and judgments;
 preserve rare traits. Never infer exact easing or timing from a static image.
 Do not reduce the required device/state coverage to save tokens.

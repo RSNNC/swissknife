@@ -57,13 +57,20 @@ turn every defect found by looking into a check that fails on the earlier copy.
 
 Implement the requested tokens, components, content, media, motion, localization,
 catalog or integration and run the relevant deterministic checks. Cover all
-devices and states required by the skill. Use the browser protocol for product
-interaction. Visual acceptance needs the visual role's review of real output.
+devices and states required by the skill. Try every state and gesture you
+complete in Chrome MCP with the slot named in your brief and each device's
+input: mouse, hover and keyboard at computer sizes, touch only at phone sizes
+(`references/browser.md`, «Il prodotto»); a gesture that exists on one input
+only, without a project decision, is a defect to report. Record and measure
+with `movimento-visibile.mjs` every movement you touch, before and after. Visual
+acceptance needs the visual role's review of real output.
 Asset generation uses tools actually available and authorized in this host;
 do not claim that a text model generated or inspected an asset it did not see.
 
-Run browsers headless: showing work on the owner's screen is the coordinator's
-job.
+Never open windows on the owner's screen: that is the coordinator's job. The
+skill's Chrome, reached through Chrome MCP with your slot's `isolatedContext`,
+has its window on the virtual screen; Playwright scripts run without a window
+where the session can see the owner's screen.
 
 Return decisions with provenance, changed files, tests and coverage, raw-evidence
 paths, unresolved issues and native model metadata only if actually exposed.

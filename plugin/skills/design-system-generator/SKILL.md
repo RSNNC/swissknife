@@ -33,6 +33,13 @@ I riferimenti si visitano con **Chrome MCP sul Chrome della skill** (`scripts/ch
 pagina bloccata o Playwright senza finestra non sono una visita. Gli script affiancano la visita con misure e prove;
 i blocchi persistenti e le parti non osservabili si dichiarano.
 
+**Anche il prodotto si prova con Chrome MCP** (decisione del 20/11/2026): la direzione resa, la pagina intera, le
+correzioni e il catalogo, un gesto alla volta con l'input del dispositivo (mouse e tastiera al computer, tocco al
+telefono). Ogni movimento si registra nei due versi e si misura con `scripts/movimento-visibile.mjs`, perché un modello
+legge fotogrammi fermi e non vede la velocità vera; le misure stanno accanto a quelle dei riferimenti, e un movimento
+nuovo o corretto si chiude solo dopo che il proprietario ne ha visto il video. Playwright resta per misure e
+regressioni (`references/browser.md`, «Il prodotto»).
+
 ## Due modi d'uso
 
 - **Creare o rifare un sistema:** scheda del progetto, ricerca, confronto, decisioni, costruzione e catalogo vivo,
@@ -110,8 +117,9 @@ i blocchi persistenti e le parti non osservabili si dichiarano.
    dispositivi, gli esiti dai log e le lacune. Un filtro durante lo sviluppo non è una verifica completa.
 10. Guarda tutte le schermate e le sequenze a grandezza utile: la revisione visiva è obbligatoria, con copertura
     dichiarata e risultati scritti mentre si procede. Una matrice senza fallimenti non vede composizione, gerarchia,
-    menu stretti o contrasto reso: usa anche `contrasto-qa.mjs` e STRETTO. Prova i gesti e correggi ogni caso dello
-    stesso difetto. Le nuove verifiche devono riconoscere anche una copia guastata apposta.
+    menu stretti o contrasto reso: usa anche `contrasto-qa.mjs` e STRETTO. Prova i gesti in Chrome MCP con l'input
+    del dispositivo, misura ogni movimento con `movimento-visibile.mjs` e correggi ogni caso dello stesso difetto. Le
+    nuove verifiche devono riconoscere anche una copia guastata apposta.
 11. Riferisci risultati, limiti e decisioni ancora aperte; `STATO.md` dice in ogni momento fasi, tempi, consumi e
     ciò che resta. Una simulazione non è una prova su hardware reale.
     Salva il lavoro nel progetto; pubblicazione e rilascio seguono le autorizzazioni della sessione.
@@ -143,12 +151,13 @@ Per i controlli copia `scripts/config.esempio.mjs` in `metodo.config.mjs`: nessu
 | `alfabeti-qa.mjs`, `controlla-lingue.mjs` | Copertura dei caratteri e integrità delle traduzioni |
 | `controlla-sorgenti.mjs` | Fonte unica dei valori e vincoli dichiarati dal progetto |
 | `foto.mjs`, `mostra.mjs` | Foto e finestre reali per la revisione. Con `foto.mjs --matrice` si provano le lingue, le scritture e le larghezze configurate nel progetto (vedi `references/prove.md`) |
-| `sequenza.mjs` | I primi secondi di una pagina o un gesto: foglio di fotogrammi per chi giudica, video per chi decide; i tempi sono quelli della macchina. Con `--lento` la stessa sequenza a processore rallentato; con `--fluidita` i fotogrammi disegnati al secondo, il tempo a scatti e che cosa lo causa |
+| `movimento-visibile.mjs` | Da uno screencast (o da un video di `sequenza.mjs`) che cosa si vede di un movimento: per quanto lo schermo cambia davvero, quanta parte e dove, se ciò che c'era sfuma, salta o è coperto, in quanto passa ogni punto, quando avviene metà del cambiamento, e una striscia sola per tratto; `--zona` per un pezzo, `--accanto` per la misura di un riferimento. Non ha soglie e non giudica la sensazione: quella è del proprietario, sul video |
+| `sequenza.mjs` | I primi secondi di una pagina o un gesto, ripetibili e senza finestra: fotogrammi, foglio e video per chi decide; i tempi sono quelli della macchina. Con `--lento` la stessa sequenza a processore rallentato; con `--fluidita` i fotogrammi disegnati al secondo, il tempo a scatti e che cosa lo causa. Non sostituisce la prova con Chrome MCP né la misura di ciò che si vede |
 | `affianca.mjs` | Due foto affiancate alla stessa larghezza, in due fogli con le posizioni scambiate, per il giudizio a coppie |
 | `confronta-scelta.mjs` | La stessa schermata nella direzione scelta dal proprietario e nella pagina di adesso: che cosa si è spostato, è cambiato, manca o è in più, e i pixel diversi; ogni differenza voluta si dichiara dicendo quale è e perché |
 | `cancello.mjs` | La pagina per chi decide: per la direzione (o le direzioni chieste) o per il percorso l'idea, la pagina viva, i video con un fotogramma fermo, il design system (catalogo da aprire, colori, caratteri e tempi dei token e da dove vengono, con `base`) e il riassunto del giudice; senza il sistema non si compone; la serve su questa macchina e, per chi coordina, la apre sullo schermo |
 | `prepara-motori.sh`, `risolvi-deb.py`, `lib/comune.mjs`, `lib/servi.mjs` | Preparazione e funzioni comuni dei browser (con l'uscita audio virtuale del Chrome della skill, se è accesa); il server locale di una cartella |
-| `chrome-test.mjs`, `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `soglie-test.mjs`, `scelta-test.mjs`, `cancello-test.mjs`, `valori-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs`, `motori-test.mjs` | Regressioni e controprove degli strumenti; l'ultimo dice se i tre motori preparati sanno far suonare un suono e partire un video |
+| `chrome-test.mjs`, `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`, `qa-test.mjs`, `sequenza-test.mjs`, `movimento-visibile-test.mjs`, `soglie-test.mjs`, `scelta-test.mjs`, `cancello-test.mjs`, `valori-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs`, `motori-test.mjs` | Regressioni e controprove degli strumenti; l'ultimo dice se i tre motori preparati sanno far suonare un suono e partire un video |
 
 Le analisi e il catalogo si salvano nel progetto. I dati di un progetto non si scrivono nelle istruzioni di questa
 skill; nello storico si aggiornano solo osservazioni verificabili dei riferimenti, con limiti e provenienza.

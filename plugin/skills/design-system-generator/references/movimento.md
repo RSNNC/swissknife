@@ -29,7 +29,7 @@ si dichiara per sito; il sistema consegnato si verifica su tutti i dispositivi d
 | Bersagli | Elementi, pseudo-elementi, gruppi, livelli, origine, ancoraggi, coordinate, dimensioni e relazione con viewport/contenitore |
 | Proprietà | Posizione e percorso, scala, rotazione, opacità, colore, dimensione, spazi, tipografia, maschere, clip, filtri, ombre, gradienti, blend, tracciati SVG, texture o parametri 3D realmente osservati |
 | Valori e fasi | Valore iniziale/finale e intermedi, unità, offset dei keyframe, easing per tratto, origine di trasformazione e composizione fra animazioni |
-| Tempo | Durata, delay e endDelay, velocità di riproduzione, ripetizioni, pausa fra cicli, direzione, fill, hold, avvio e fine effettivi |
+| Tempo | Durata, delay e endDelay, velocità di riproduzione, ripetizioni, pausa fra cicli, direzione, fill, hold, avvio e fine effettivi; durata visibile, come cambia ciò che c'era e ritmo misurati sul video (`movimento-visibile.mjs`) |
 | Curva e fisica | Easing esatto quando ispezionabile, overshoot, rimbalzo, smorzamento, massa/rigidezza se esposte, accelerazione; non inventare parametri da un'impressione |
 | Coreografia | Sequenza, simultaneità, sovrapposizioni, sfalsamenti e loro ordine, elementi fermi, punto focale, dipendenze fra timeline e sincronizzazione con audio/video |
 | Scroll e input continuo | Sorgente, asse, start/end, distanza, scrub, pin, snap, smoothing, rapporto fra gesto e avanzamento, velocità e comportamento al ritorno |
@@ -65,6 +65,47 @@ sessione e verifica che mostri gli stessi contenuti e stati. Un blocco dell'auto
    può non comparire nelle API. Shadow DOM, iframe, canvas e librerie non esposte richiedono osservazione dedicata.
 5. Per video/canvas/WebGL conserva sequenza o registrazione, condizioni del gesto e descrizione fotogramma per
    fotogramma. Parametri non esposti restano ignoti; non chiamare la descrizione visiva una misura del motore 3D.
+6. Ogni screencast si misura con `movimento-visibile.mjs` (sotto). Nella visita registra anche i gesti che il prodotto
+   avrà di sicuro (un pannello o un menu che si apre e si chiude, un passaggio di vista, un cambio di tema, se il sito
+   li
+   ha): danno il termine di paragone per i movimenti del prodotto.
+
+## Che cosa si vede
+
+La durata scritta nel CSS non è quella che si vede. Con una curva che rallenta alla fine, la coda cambia lo schermo
+troppo poco per contare: una dissolvenza di 400 ms con `cubic-bezier(.2,0,0,1)`, registrata dallo screencast di
+Chrome, cambia lo schermo per 233 ms, con metà del cambiamento nei primi 66 ms (prova del 20/11/2026). E due movimenti
+della stessa durata fanno effetti opposti: in una dissolvenza ogni punto passa piano da prima a dopo, in una tendina il
+bordo si muove per 240 ms ma ogni punto salta di colpo. In un foglio di fotogrammi si somigliano.
+
+`movimento-visibile.mjs` misura dallo screencast di Chrome MCP (o dal video di `sequenza.mjs`), per ogni tratto:
+- **durata visibile**: da quando lo schermo cambia a quando si posa, con la precisione di un fotogramma;
+- **quanto e dove**: la parte che cambia, al massimo e alla fine, e il rettangolo;
+- **come cambia ciò che c'era**: sfuma, salta di colpo (un taglio, una tendina, un bordo che passa) o è coperto e
+  spostato da altro, e in quanto tempo passa ogni punto;
+- **ritmo**: entro quanto avviene metà del cambiamento, e nove decimi;
+- **la striscia**: un'immagine sola con lo stato di prima, i fotogrammi in cui qualcosa cambia e lo stato in cui si
+  posa, al posto di una cartella di fotogrammi.
+
+Si misura allo stesso modo sui riferimenti e sul prodotto, per gesti comparabili, alla stessa misura e con zone
+comparabili (`--zona` sul pezzo che si muove). Le misure dei riferimenti stanno accanto alla scheda dell'effetto;
+quelle del prodotto vanno con la prova nel rapporto e nella scheda di giudizio (`--accanto` le stampa vicine). Sono un
+termine di confronto, non un voto: dicono che un'uscita del prodotto dura la metà di quelle dei riferimenti, o che salta
+dove quelle sfumano; non dicono che è bella. La sensazione a velocità vera la giudica il proprietario sul video
+(`browser.md`, «Il prodotto»).
+
+Perché senza soglie: nessuno studio trovato misura come si percepisce l'uscita di un'interfaccia, né confronta il
+giudizio dai fotogrammi con quello a velocità vera (ricerca del 20/11/2026). Gli 0,1 secondi oltre cui una risposta non
+sembra più istantanea sono un'euristica (Nielsen, da Miller 1968 e Card, Moran e Newell); le durate dei sistemi di
+design
+(uscite un po' più brevi delle entrate, durate che crescono con la distanza: NN/g, Material, Carbon, Fluent) sono
+convenzioni, coerenti nella direzione e diverse nei valori. Il termine di paragone resta quindi quello misurato sui
+riferimenti, e il giudizio della sensazione quello del proprietario.
+
+Limiti: lo strumento vede i pixel, non le intenzioni. Un movimento continuo nel rettangolo guardato (un punto che
+pulsa) fa sembrare lo schermo mai fermo: si restringe con `--zona`. Un cambiamento più lento di circa 12 livelli di
+luminosità ogni 250 ms si spezza in più tratti: si allunga `--pausa`. Con la grafica in software o la macchina carica i
+tempi sono anche della macchina.
 
 ## Confrontare e progettare
 
