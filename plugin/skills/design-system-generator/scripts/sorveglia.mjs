@@ -4,11 +4,14 @@
 // --una-volta. Non registra niente: stampa e basta.
 //
 //   node sorveglia.mjs [--cartella=<transcript dei worker>]... [--claude] [--codex] [--progresso=<file>]... [--ogni=20]
-//                      [--fermo=10] [--scheda-ferma=15] [--pausa=120] [--una-volta]
+//                      [--fermo=10] [--scheda-ferma=15] [--pausa=120] [--giro=150] [--una-volta]
 //
 // --ogni secondi fra un giro e l'altro · --fermo minuti senza scrivere prima di FERMO · --scheda-ferma minuti senza uso
 // prima di SCHEDA FERMA · --pausa secondi minimi di buco fra due giri per dire PAUSA DEL SISTEMA (almeno tre intervalli)
 // --progresso=… il file di avanzamento di un worker (progresso.md); si può ripetere
+// --giro minuti di un giro normale, oltre i quali un worker che non ha consegnato è un INCARICO LUNGO (150: su 227
+//               incarichi di design misurati il 20/11/2026 la mediana è 85 minuti e tre su quattro finiscono entro 164;
+//               se l'incarico dichiara un altro tempo, si passa quello)
 //
 // --claude      la cartella subagents/ più recente della sessione di Claude Code di questa cartella di lavoro
 // --codex       i rollout di Codex di oggi
@@ -22,12 +25,16 @@
 //   SCHEDA FERMA      una scheda del Chrome della skill che nessuno strumento usa da --scheda-ferma minuti e che non è di
 //                     un posto Chrome attivo: se il worker che l'ha aperta ha finito, va chiusa (una scheda aperta continua
 //                     a disegnare; 19/11/2026: diciotto schede dimenticate hanno fermato le visite per un'ora)
+//   INCARICO LUNGO    un worker lavora da più di un giro e non ha consegnato: si fa chiudere su ciò che è su disco, e ciò
+//                     che manca diventa un incarico a parte (esecuzione.md, «Un incarico ha il tempo di un giro»); si ripete
+//                     ogni 30 minuti. 20/11/2026: un incarico di ripresa allargato tre volte da chi coordina è andato avanti
+//                     sei ore, mentre lo stato diceva soltanto «worker al lavoro»
 //   AVANZAMENTO       le righe nuove o cambiate di un file --progresso: è da lì che si dice al proprietario a che punto è
 //   PAUSA DEL SISTEMA la sorveglianza stessa non ha girato per molto più del suo intervallo: la macchina o il container
 //                     erano sospesi. Si dice una volta, si azzerano i tempi di fermo e si indicano i worker rimasti con
 //                     una richiesta all'API senza risposta (dopo una sospensione non ripartono: vanno rilanciati dal
 //                     loro file di avanzamento)
-//   stato             ogni 10 minuti: risorse, posti, worker ancora al lavoro
+//   stato             ogni 10 minuti: risorse, posti, worker ancora al lavoro e da quanto
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -42,7 +49,7 @@ import {cartelle as cartelleChrome} from './chrome.mjs';
 const args = process.argv.slice(2);
 const valore = (k, d) => Number(args.find(a => a.startsWith(`--${k}=`))?.split('=')[1] ?? d);
 const ogni = valore('ogni', 20) * 1000, fermoMs = valore('fermo', 10) * 60000, pausaMinima = valore('pausa', 120) * 1000, unaVolta = args.includes('--una-volta');
-const schedaFermaMs = valore('scheda-ferma', 15) * 60000, progressi = args.filter(a => a.startsWith('--progresso=')).map(a => a.slice(12));
+const giroMs = valore('giro', 150) * 60000, schedaFermaMs = valore('scheda-ferma', 15) * 60000, progressi = args.filter(a => a.startsWith('--progresso=')).map(a => a.slice(12));
 const PASSO = path.join(path.dirname(fileURLToPath(import.meta.url)), 'passo.mjs');
 
 function cartelle() {
@@ -93,6 +100,23 @@ export function ultimaVoce(righe) {
   }
   return voce;
 }
+// L'inizio del lavoro di un worker: il primo istante scritto nel suo transcript (Claude Code e Codex lo scrivono)
+export function inizioDa(righe) {
+  for (const riga of righe) {
+    if (!riga.startsWith('{')) continue;
+    let x; try { x = JSON.parse(riga); } catch { continue; }
+    const t = Date.parse(x.timestamp || x.payload?.timestamp || '');
+    if (Number.isFinite(t)) return t;
+  }
+  return null;
+}
+function testa(f) {
+  try { const fd = fs.openSync(f, 'r'), b = Buffer.alloc(65536), n = fs.readSync(fd, b, 0, b.length, 0); fs.closeSync(fd); return b.subarray(0, n).toString('utf8').split('\n'); }
+  catch { return []; }
+}
+export const durata = ms => { const m = Math.round(ms / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`; };
+// Va detto adesso: oltre un giro, e non detto negli ultimi 30 minuti
+export const lungo = (inizio, ora, giro, detto) => inizio !== null && ora - inizio >= giro && (detto === undefined || ora - detto >= 1800000);
 function coda(f) {
   try { const fd = fs.openSync(f, 'r'), n = fs.fstatSync(fd).size, b = Buffer.alloc(Math.min(n, 262144)); fs.readSync(fd, b, 0, b.length, n - b.length); fs.closeSync(fd); return b.toString('utf8').split('\n'); }
   catch { return []; }
@@ -115,7 +139,7 @@ export function schedeFerme(schede, attivi, ora, ferma) {
 
 let dove = [];
 const letti = new Map(), schedeDette = new Map();
-let ultimoAllarme = 0, ultimoStato = 0, ultimoGiro = Date.now(), ripresa = 0; const avvisati = new Map(), visti = new Set();
+let ultimoAllarme = 0, ultimoStato = 0, ultimoGiro = Date.now(), ripresa = 0; const avvisati = new Map(), visti = new Set(), lunghi = new Map(), inizi = new Map();
 // Una sospensione si riconosce dal proprio orologio: un giro arriva molto dopo il suo intervallo
 export const pausa = (ora, prima, intervallo, minima = 120000) => ora - prima > Math.max(3 * intervallo, minima) ? ora - prima : 0;
 function giro() {
@@ -133,7 +157,13 @@ function giro() {
   for (const f of file) {
     const scritto = fs.statSync(f).mtimeMs, fermo = ora - Math.max(scritto, ripresa);
     if (finito(f)) continue;
-    alLavoro.push(nome(f));
+    if (!inizi.has(f)) inizi.set(f, inizioDa(testa(f)));
+    const inizio = inizi.get(f);
+    alLavoro.push(inizio === null ? nome(f) : `${nome(f)} (da ${durata(ora - inizio)})`);
+    if (lungo(inizio, ora, giroMs, lunghi.get(f))) {
+      console.log(`INCARICO LUNGO: ${nome(f)} lavora da ${durata(ora - inizio)} e non ha consegnato (un giro: ${durata(giroMs)}). Scrivigli di consegnare adesso con ciò che ha fatto e ciò che resta non verificato; ciò che manca, o un difetto nuovo, diventa un incarico a parte (esecuzione.md, «Un incarico ha il tempo di un giro»). Non aggiungere lavoro a questo incarico.`);
+      lunghi.set(f, ora);
+    }
     const voce = ultimaVoce(coda(f));
     if (sospesa && voce === 'api' && scritto < ora - sospesa + 60000) console.log(`DA RILANCIARE: ${nome(f)} aveva una richiesta all'API aperta quando il sistema si è sospeso; di solito non riparte. Fermalo e rilancialo dal suo file di avanzamento.`);
     if (fermo >= fermoMs && (!avvisati.has(f) || ora - avvisati.get(f) >= 900000)) {

@@ -303,7 +303,8 @@ con il proprietario in attesa):
   e scrive nella consegna che cosa è provato sui file di prima e che cosa su quelli di adesso; non ricomincia.
 - **Un incarico in corso non si allarga.** Chi coordina non aggiunge matrici o motori a un incarico già partito:
   ciò che manca diventa un incarico a parte, dopo la consegna, se serve ancora.
-- **Un incarico che non consegna si chiude.** Se dopo il tempo di un giro normale non c'è una consegna, chi coordina
+- **Un incarico che non consegna si chiude.** `sorveglia.mjs` lo segnala come INCARICO LUNGO (`esecuzione.md`, «Un
+  incarico ha il tempo di un giro»). Se dopo il tempo di un giro normale non c'è una consegna, chi coordina
   guarda che cosa è su disco e fa chiudere su quello, con il non verificato scritto: non aspetta.
 
 Finché il proprietario non ha approvato l'aspetto del percorso il lavoro non si estende alle altre superfici, e nulla

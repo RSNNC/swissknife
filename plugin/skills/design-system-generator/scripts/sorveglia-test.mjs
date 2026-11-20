@@ -6,7 +6,7 @@ import {appendFileSync, mkdtempSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {pausa, righeNuove, schedeFerme, ultimaVoce} from './sorveglia.mjs';
+import {durata, inizioDa, lungo, pausa, righeNuove, schedeFerme, ultimaVoce} from './sorveglia.mjs';
 
 let n = 0;
 const prova = async (nome, fn) => { await fn(); console.log(`ok ${++n} ${nome}`); };
@@ -66,5 +66,29 @@ await prova('dal vivo: una riga aggiunta al file di avanzamento arriva come AVAN
   await attendi(1500); appendFileSync(f, '| S02 | **finito** 12:12 |\n'); await attendi(2000); p.kill('SIGTERM');
   assert.match(uscita, /AVANZAMENTO progresso\.md: \| S02 \| \*\*finito\*\* 12:12 \|/);
   assert.doesNotMatch(uscita, /AVANZAMENTO progresso\.md: \| S01/, 'ciò che c\'era all\'avvio non si ripete');
+});
+await prova('incarico lungo: l\'inizio dal transcript, oltre un giro, ripetuto ogni 30 minuti', () => {
+  assert.equal(inizioDa(['non json', j({type: 'mode'}), j({type: 'user', timestamp: '2026-11-20T10:18:23.030Z'}), j({timestamp: '2026-11-20T11:00:00Z'})]), Date.parse('2026-11-20T10:18:23.030Z'));
+  assert.equal(inizioDa([j({type: 'session_meta', payload: {timestamp: '2026-11-20T09:00:00Z'}})]), Date.parse('2026-11-20T09:00:00Z'));
+  assert.equal(inizioDa([j({type: 'mode'})]), null);
+  const giro = 150 * 60000, t0 = 0;
+  assert.equal(lungo(t0, t0 + giro - 1, giro), false); assert.equal(lungo(t0, t0 + giro, giro), true);
+  assert.equal(lungo(t0, t0 + giro + 60000, giro, t0 + giro), false); assert.equal(lungo(t0, t0 + giro + 1800000, giro, t0 + giro), true);
+  assert.equal(lungo(null, 1e12, giro), false);
+  assert.equal(durata(45 * 60000), '45 min'); assert.equal(durata(363 * 60000), '6 h 03 min');
+});
+await prova('dal vivo: un worker al lavoro da più di un giro è un INCARICO LUNGO, e lo stato dice da quanto', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'vibe-lungo-')), tre = new Date(Date.now() - 3 * 3600000).toISOString(), ora = new Date().toISOString();
+  writeFileSync(join(dir, 'agent-b1.jsonl'), [j({type: 'user', timestamp: tre}), j({type: 'assistant', timestamp: ora, message: {content: [{type: 'tool_use'}]}}), j({type: 'user', timestamp: ora})].join('\n') + '\n');
+  writeFileSync(join(dir, 'agent-b1.meta.json'), j({description: 'ripresa della costruzione'}));
+  writeFileSync(join(dir, 'agent-b2.jsonl'), [j({type: 'user', timestamp: ora})].join('\n') + '\n');
+  writeFileSync(join(dir, 'agent-b2.meta.json'), j({description: 'visita breve'}));
+  const script = join(dirname(fileURLToPath(import.meta.url)), 'sorveglia.mjs');
+  const p = spawn(process.execPath, [script, `--cartella=${dir}`, '--una-volta', '--giro=120'], {stdio: ['ignore', 'pipe', 'inherit'], env: {...process.env, VIBE_REGISTRO_POSTI: join(dir, 'posti'), VIBE_CHROME_DIR: join(dir, 'chrome')}});
+  let uscita = ''; p.stdout.on('data', d => { uscita += d; });
+  await new Promise(r => p.on('close', r));
+  assert.match(uscita, /INCARICO LUNGO: «ripresa della costruzione» lavora da 3 h 00 min e non ha consegnato \(un giro: 2 h 00 min\)/);
+  assert.doesNotMatch(uscita, /INCARICO LUNGO: «visita breve»/);
+  assert.match(uscita, /worker al lavoro: .*«ripresa della costruzione» \(da 3 h 00 min\)/);
 });
 console.log(`${n} prove della sorveglianza passate`);

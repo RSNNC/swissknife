@@ -89,6 +89,10 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   coerenti, revisione visiva anticipata e regressioni per dipendenze, con ampliamento se l'impatto è ignoto.
   Procedura in `references/lavoro-incrementale.md`; `controlla-piano.mjs` verifica il piano dichiarato e
   l'attualità delle prove, senza eseguire test né decidere quali requisiti omettere.
+  **Un incarico ha il tempo di un giro (decisione del 20/11/2026):** un incarico in corso non si allarga (un difetto
+  nuovo va nella consegna e diventa un incarico a parte) e uno che non consegna si chiude su ciò che c'è;
+  `sorveglia.mjs` dice INCARICO LUNGO oltre un giro (150 minuti, o il tempo dichiarato). Non è un tetto al lavoro:
+  ciò che manca continua in un incarico nuovo (`references/esecuzione.md`).
 - **Ruoli e modelli per attività** (fonte unica `plugin/skills/design-system-generator/routing.json`):
 
   | Attività | Codex | Claude Code |

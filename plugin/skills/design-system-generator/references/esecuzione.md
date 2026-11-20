@@ -62,6 +62,24 @@ completa o un gruppo coerente di scene. Passa solo regole, fonti e prove pertine
 Un incarico grande si divide in unità, ciascuna con un punto fermo su disco: un worker bloccato costa un'unità,
 non un pomeriggio.
 
+### Un incarico ha il tempo di un giro
+
+Le regole di `direzione.md` («Quanto costa un giro», 15/11/2026) valgono per ogni incarico, e le applica chi coordina,
+anche mentre scrive ai worker (20/11/2026: un incarico di ripresa, «correggi un difetto e consegna», allargato tre
+volte con messaggi al worker, è andato avanti sei ore; chi coordina non aveva letto quelle regole, e lo stato diceva
+soltanto «worker al lavoro»).
+- **Un incarico in corso non si allarga.** Un difetto nuovo trovato durante il lavoro, anche vero e importante, si
+  scrive nella consegna con la prova e diventa un incarico a parte, dopo. A un worker al lavoro si mandano avvisi
+  (il carico della macchina, un file cambiato), non compiti nuovi.
+- **Un incarico che non consegna si chiude.** `sorveglia.mjs` dice INCARICO LUNGO quando un worker lavora da più di
+  un giro senza consegnare (150 minuti, o il tempo che l'incarico dichiara con `--giro`): chi coordina guarda che
+  cosa è su disco e gli scrive di consegnare adesso, con ciò che resta non verificato. Non è un tetto al lavoro: ciò
+  che manca continua in un incarico nuovo, con il suo brief.
+- **Una correzione piccola si prova dove può avere effetto**, con il motivo scritto (`lavoro-incrementale.md`); si
+  allarga solo dove l'impatto non si sa dimostrare, non per abitudine.
+- **Un incarico di ripresa consegna quando il compito è fatto**: «non chiudere il turno finché la consegna non è fatta»
+  vuol dire consegnare ciò che c'è, non aprire un giro in più.
+
 - **Il brief sta su disco prima del lancio**, in `incarichi/<attività>.md` nel progetto; il prompt del worker
   rimanda a quel file. Chi riprende il lavoro non deve ripescarlo dal transcript.
 - **Il worker tiene `progresso.md` nella sua area** e lo aggiorna a ogni unità finita: fatto, in corso, prossimo
@@ -154,7 +172,10 @@ node <skill>/scripts/sorveglia.mjs --claude      # oppure --codex, oppure --cart
 
 Segnala risorse oltre i limiti, posti abbandonati e worker che non scrivono da 10 minuti senza aver finito, dicendo
 se l'ultima voce è un comando senza risultato (forse una richiesta di permesso) o una richiesta all'API senza
-risposta. Per un worker fermo chiedi all'utente di guardare il terminale oppure scrivigli. Una `PAUSA DEL SISTEMA`
+risposta. Per un worker fermo chiedi all'utente di guardare il terminale oppure scrivigli. Segnala anche l'INCARICO
+LUNGO, un worker che lavora da più di un giro senza consegnare (`--giro=150` minuti, o il tempo dichiarato
+nell'incarico): fallo consegnare su ciò che c'è («Un incarico ha il tempo di un giro», sopra). Lo stato di ogni
+dieci minuti dice da quanto lavora ogni worker: riferiscilo al proprietario. Una `PAUSA DEL SISTEMA`
 (macchina o container sospesi) si segnala una volta e azzera i tempi di fermo; i worker `DA RILANCIARE` erano su
 una richiesta all'API quando il sistema si è fermato: rilanciali dal loro `progresso.md`. Per lavori lunghi chiedi
 all'utente di tenere la macchina sveglia. Dopo un crash dell'host: `node <skill>/scripts/passo.mjs pulisci`, poi
