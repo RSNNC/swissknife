@@ -1,35 +1,86 @@
-TUTTI I DIRITTI RISERVATI — ALL RIGHTS RESERVED
-
+org-j | CONDIZIONI DI LICENZA DEL SOFTWARE E RISERVA DEI DIRITTI
 Copyright © 2026 Davide Briani. Tutti i diritti riservati.
 
-1. Titolarità
-Tutto ciò che riguarda il software contenuto in questo repository («vibe-next») è di titolarità esclusiva di Davide Briani: l'ideazione e il concetto, la progettazione e l'architettura, le specifiche, i prototipi, il codice sorgente e compilato, le interfacce grafiche e il design, la documentazione, i test, gli script, le configurazioni, le procedure di sviluppo, di messa in produzione e di esercizio, il know-how e ogni altra opera dell'ingegno, invenzione o informazione connessa, in ogni versione presente e futura. Davide Briani ne è autore e titolare di tutti i diritti di proprietà intellettuale e industriale, patrimoniali e morali, nella misura massima consentita dalla legge.
+1. Software proprietario e titolarità
 
-2. Nessuna licenza
-Nessuna licenza è concessa, né espressamente né implicitamente. Salvo preventivo consenso scritto di Davide Briani, è vietato usare, copiare, riprodurre, modificare, tradurre, adattare, decompilare, distribuire, pubblicare, concedere in sublicenza, vendere o comunque sfruttare il software o sue parti, crearne opere derivate e usarlo per addestrare o valutare sistemi di intelligenza artificiale.
+Davide Briani si riserva in via esclusiva i diritti di utilizzazione economica sul codice proprietario dei progetti dell’organizzazione GitHub org-j da lui creato o del quale abbia acquisito i relativi diritti. La presente licenza si applica al codice sorgente e oggetto del repository che la contiene e, nella misura in cui siano protetti, alla relativa architettura, alle specifiche, alle interfacce, alla documentazione, ai test, agli script e alle configurazioni (il «Software»). Sono compresi il codice del sito istituzionale società-j e quello della piattaforma progetto-m nei rispettivi repository. Gli articoli 2 e 5, lettera a), si applicano ai progetti che incorporano i materiali progetto-m ivi descritti.
 
-3. Organizzazione GitHub e accesso
-La presenza del repository nell'organizzazione GitHub «org-j», intestata a Davide Briani, e l'accesso concesso a collaboratori o a società, compresa società-j, non comportano alcuna cessione né licenza di diritti. Ogni autorizzazione d'uso risulta soltanto da un atto scritto di Davide Briani ed è revocabile salvo diverso accordo scritto.
+Le attribuzioni di paternità dei singoli apporti restano disciplinate dalla legge. La presente licenza regola l’utilizzazione dei diritti di cui Davide Briani può disporre. La sua adozione non costituisce un atto di cessione da parte di altri autori. Gli avvisi di attribuzione e le condizioni applicabili ai materiali di terzi conservano efficacia.
 
-4. Componenti di terzi
-Le librerie, i caratteri tipografici e gli altri componenti di terzi inclusi o richiamati restano soggetti alle rispettive licenze.
+2. Algoritmo 1.0 ed evoluzione attuale
 
-5. Legge applicabile
-La presente dichiarazione è regolata dalla legge italiana.
+Davide Briani, Marco Pocaterra e Hiroshi Shirai sono congiuntamente titolari dei diritti sull’algoritmo originario di valutazione progetto-m, versione 1.0 («Algoritmo 1.0»), nei limiti della protezione riconosciuta dalla legge. Tale attribuzione riguarda la versione originaria e le specifiche originali in cui essa ha trovato espressione.
 
-Per richieste di autorizzazione: Davide Briani.
+Il motore attuale si basa sull’Algoritmo 1.0. Davide Briani è titolare esclusivo dei diritti sul codice da lui scritto per implementarlo e sugli apporti originali da lui realizzati nelle successive evoluzioni. Gli elementi protetti della versione 1.0 conservano la loro titolarità congiunta anche quando sono incorporati nel motore attuale. La ripartizione dei diritti segue dunque l’apporto cui si riferisce, anche quando i diversi apporti sono distribuiti in un unico programma.
+
+Le autorizzazioni rilasciate da Davide Briani riguardano i soli diritti dei quali egli può disporre. Per gli atti che richiedono il consenso degli altri contitolari dell’Algoritmo 1.0, tale consenso deve essere acquisito distintamente o risultare da un mandato idoneo. La tutela del software riguarda le sue forme di espressione. Le idee, i principi di funzionamento e i metodi matematici in quanto tali restano fuori dall’esclusiva di diritto d’autore. Le specifiche non pubbliche e il know-how beneficiano della tutela prevista per le informazioni riservate quando ne ricorrono i presupposti.
+
+3. Repository, sito ed esercizio della piattaforma
+
+L’organizzazione GitHub org-j è amministrata da Davide Briani. La collocazione del repository in tale organizzazione, la disponibilità delle credenziali, l’accesso accordato a un collaboratore e la pubblicazione o la gestione del sito da parte di società-j sono circostanze distinte dalla titolarità dei diritti sul software. Nessuna di esse costituisce, di per sé, cessione o licenza.
+
+La medesima riserva di titolarità di Davide Briani vale per il codice originale di sua titolarità del sito istituzionale società-j e degli altri repository dell’organizzazione. Restano efficaci le attribuzioni specifiche, gli accordi di provenienza e le licenze dei componenti di terzi applicabili a ciascun progetto.
+
+4. Autorizzazione d’uso
+
+Chi intende utilizzare il Software deve ottenere la preventiva autorizzazione scritta di Davide Briani, fatti salvi i diritti previsti dalla legge. L’autorizzazione identifica il beneficiario, la versione o i materiali concessi, la finalità, gli ambienti di esercizio e la durata. Entro tale perimetro il beneficiario può eseguire il software e compiere le operazioni tecniche necessarie all’uso consentito. Salvo diversa pattuizione scritta, la licenza è non esclusiva, personale, non trasferibile, non sublicenziabile e revocabile mediante comunicazione scritta.
+
+La consegna di sorgenti o credenziali non amplia l’autorizzazione. La distribuzione a terzi, la messa a disposizione come servizio, l’adattamento, la creazione di opere derivate e l’impiego dei materiali per l’addestramento o la valutazione di sistemi di intelligenza artificiale richiedono un titolo che comprenda specificamente il relativo uso. Alla cessazione della licenza il beneficiario cessa gli usi autorizzati per la sua durata. Restano salvi gli atti consentiti dalla legge, comprese, alle condizioni di legge, le facoltà dell’utilizzatore legittimo in materia di copia di riserva, studio del funzionamento e interoperabilità.
+
+La consultazione delle pagine e l’uso dei servizi messi a disposizione del pubblico sono disciplinati dai Termini d’uso del sito. Per le richieste relative al software il titolare di riferimento è Davide Briani.
+
+5. Dati, banche dati e componenti di terzi
+
+a) Materiali di ricerca storici. I fogli del censimento delle insegne raccolti manualmente da Marco Pocaterra nel gennaio 2026, il documento di ricerca del 2 ottobre 2026 (revisione 3), le liste delle edizioni 2021–2025 e i dati che ne derivano direttamente rimangono soggetti ai rispettivi titoli di provenienza e ad accordi separati. L’inserimento nel repository non ne modifica la titolarità.
+
+b) Raccolte ed elaborazioni proprie. Davide Briani si riserva i diritti a lui spettanti sulla selezione e disposizione originale dei dati e sulle elaborazioni protette da lui realizzate, tra cui gli arricchimenti e le correzioni del censimento, i dataset di esempio e le aggregazioni dell’Osservatorio. I diritti sulla struttura della raccolta, i diritti sui singoli contenuti e l’eventuale diritto del costitutore della banca dati hanno presupposti distinti. Quest’ultimo spetta a chi soddisfa i requisiti di legge relativi all’investimento nel conseguimento, nella verifica o nella presentazione del contenuto. La raccolta automatica di fatti, recapiti pubblici o coordinate non conferisce di per sé un’esclusiva su tali informazioni.
+
+c) Materiali di terzi. Librerie, caratteri tipografici, marchi, fotografie, dati statistici, documenti e altri materiali provenienti da terzi conservano le proprie attribuzioni e condizioni di utilizzo. Le autorizzazioni previste dalle rispettive licenze rimangono efficaci. I diritti già concessi su copie distribuite in precedenza restano disciplinati dai termini applicabili a quelle copie.
+
+6. Legge applicabile e lingua
+
+Le presenti condizioni sono regolate dalla legge italiana, fatte salve le disposizioni inderogabili applicabili. In caso di divergenza tra le versioni linguistiche prevale il testo italiano.
 
 -------------------------------------------------------------------------------
-English translation (the Italian text prevails)
-
+org-j | SOFTWARE LICENCE TERMS AND RESERVATION OF RIGHTS
 Copyright © 2026 Davide Briani. All rights reserved.
 
-1. Ownership. Everything relating to the software in this repository («vibe-next») belongs exclusively to Davide Briani: its conception and concept, design and architecture, specifications, prototypes, source and compiled code, user interfaces and visual design, documentation, tests, scripts, configurations, development, deployment and operating procedures, know-how and every related work of authorship, invention or information, in every present and future version. Davide Briani is its author and holds all intellectual and industrial property rights, economic and moral, to the fullest extent permitted by law.
+1. Proprietary software and ownership
 
-2. No licence. No licence is granted, expressly or by implication. Without Davide Briani's prior written consent it is forbidden to use, copy, reproduce, modify, translate, adapt, decompile, distribute, publish, sublicense, sell or otherwise exploit the software or any part of it, to create derivative works, and to use it to train or evaluate artificial-intelligence systems.
+Davide Briani exclusively reserves the economic rights in the proprietary code of projects in the org-j GitHub organisation that he has created or for which he has acquired those rights. This licence applies to the source and object code of the repository in which it appears and, to the extent protected, its architecture, specifications, interfaces, documentation, tests, scripts and configurations (the “Software”). It includes the code of the società-j corporate website and the progetto-m platform in their respective repositories. Sections 2 and 5(a) apply to projects incorporating the progetto-m materials described there.
 
-3. GitHub organisation and access. The repository being in the GitHub organisation «org-j», held by Davide Briani, and any access granted to collaborators or companies, including società-j, do not transfer or license any right. Any permission to use results only from a written instrument signed by Davide Briani and is revocable unless otherwise agreed in writing.
+Authorship of individual contributions remains governed by law. This licence governs the exercise of the rights that Davide Briani is entitled to license. Its adoption does not constitute an assignment by any other author. Attribution notices and the terms applicable to third-party materials remain in force.
 
-4. Third-party components. Third-party libraries, fonts and other components included or referenced remain subject to their own licences.
+2. Algorithm 1.0 and the current implementation
 
-5. Governing law. This statement is governed by Italian law.
+Davide Briani, Marco Pocaterra and Hiroshi Shirai jointly own the rights in the original progetto-m assessment algorithm, version 1.0 (“Algorithm 1.0”), to the extent protected by law. This attribution covers the original version and the original specifications in which it was expressed.
+
+The current engine is based on Algorithm 1.0. Davide Briani exclusively owns the rights in the code he wrote to implement it and in the original contributions he made to subsequent versions. Protected elements of version 1.0 remain jointly owned when incorporated into the current engine. Ownership therefore follows the relevant contribution even when different contributions are distributed within a single program.
+
+An authorisation issued by Davide Briani covers only rights he is entitled to license. Where an act requires the consent of the other joint owners of Algorithm 1.0, that consent must be obtained separately or under an appropriate mandate. Software copyright protects forms of expression. Ideas, operating principles and mathematical methods as such fall outside that exclusive right. Non-public specifications and know-how benefit from protection for confidential information where the legal requirements are met.
+
+3. Repository, website and platform operations
+
+Davide Briani administers the org-j GitHub organisation. Hosting a repository in that organisation, holding credentials, granting a collaborator access and publishing or operating the site through società-j are distinct from ownership of the software rights. None of these circumstances in itself constitutes an assignment or a licence.
+
+Davide Briani likewise reserves his rights in the original code he owns for the società-j corporate website and the organisation’s other repositories. Specific attributions, agreements governing the origin of rights and third-party component licences applicable to each project remain in effect.
+
+4. Authorisation to use the software
+
+Anyone wishing to use the Software must obtain Davide Briani’s prior written authorisation, subject to rights provided by law. The authorisation identifies the licensee, the version or materials licensed, the purpose, the operating environments and the term. Within that scope the licensee may run the software and carry out the technical operations necessary for the permitted use. Unless otherwise agreed in writing, the licence is non-exclusive, personal to the licensee, non-transferable, non-sublicensable and revocable by written notice.
+
+Delivery of source code or credentials does not extend the authorisation. Third-party distribution, provision as a service, adaptation, creation of derivative works and use of the materials to train or evaluate artificial intelligence systems require a legal basis specifically covering the relevant use. On termination the licensee must cease the uses authorised for the term of the licence. Acts permitted by law remain available, including, subject to the statutory conditions, a lawful user’s rights relating to backup copies, study of the program’s operation and interoperability.
+
+The website Terms of Use govern access to public pages and use of the services offered to the public. Requests concerning the software should be addressed to Davide Briani.
+
+5. Data, databases and third-party components
+
+(a) Historical research materials. The retailer census sheets manually compiled by Marco Pocaterra in January 2026, the research document dated 2 October 2026 (revision 3), the 2021–2025 edition lists and data derived directly from them remain subject to their respective chains of title and separate agreements. Their inclusion in the repository does not alter ownership.
+
+(b) Proprietary collections and processing. Davide Briani reserves the rights to which he is entitled in the original selection and arrangement of data and in the protected works he created, including census enrichment and corrections, sample datasets and Observatory aggregates. Rights in the structure of a collection, rights in individual items and any database maker’s right have distinct requirements. The maker’s right belongs to the party meeting the statutory investment requirements for obtaining, verifying or presenting the contents. Automated collection of facts, public contact details or coordinates does not in itself confer an exclusive right over those items.
+
+(c) Third-party materials. Libraries, fonts, trade marks, photographs, statistical data, documents and other third-party materials retain their respective attributions and terms of use. Permissions granted by their respective licences remain in effect. Rights previously granted in copies already distributed remain governed by the terms applicable to those copies.
+
+6. Governing law and language
+
+Italian law governs these terms, subject to applicable mandatory provisions. The Italian text prevails in the event of any discrepancy between language versions.
