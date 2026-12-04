@@ -1,5 +1,6 @@
 org-j | CONDIZIONI DI LICENZA DEL SOFTWARE E RISERVA DEI DIRITTI
 Copyright © 2026 Davide Briani. Tutti i diritti riservati.
+Versione del 4 dicembre 2026.
 
 1. Software proprietario e titolarità
 
@@ -21,9 +22,15 @@ L’organizzazione GitHub org-j è amministrata da Davide Briani. La collocazion
 
 La medesima riserva di titolarità di Davide Briani vale per il codice originale di sua titolarità del sito istituzionale società-j e degli altri repository dell’organizzazione. Restano efficaci le attribuzioni specifiche, gli accordi di provenienza e le licenze dei componenti di terzi applicabili a ciascun progetto.
 
-4. Autorizzazione d’uso
+4. Autorizzazione d’uso e forma del consenso
 
-Chi intende utilizzare il Software deve ottenere la preventiva autorizzazione scritta di Davide Briani, fatti salvi i diritti previsti dalla legge. L’autorizzazione identifica il beneficiario, la versione o i materiali concessi, la finalità, gli ambienti di esercizio e la durata. Entro tale perimetro il beneficiario può eseguire il software e compiere le operazioni tecniche necessarie all’uso consentito. Salvo diversa pattuizione scritta, la licenza è non esclusiva, personale, non trasferibile, non sublicenziabile e revocabile mediante comunicazione scritta.
+Chi intende utilizzare il Software deve ottenere la preventiva autorizzazione di Davide Briani, fatti salvi i diritti previsti dalla legge.
+
+Davide Briani non intende obbligarsi con dichiarazioni prive della forma seguente. Ogni licenza, autorizzazione, consenso, cessione, rinuncia, proroga o modifica relativa al Software, compresa la modifica del presente articolo, esiste ed è efficace solo se risulta da un contratto scritto firmato da Davide Briani oppure, se da lui autorizzata per iscritto, da progetto-c SA tramite i suoi rappresentanti, con firma autografa, firma elettronica qualificata o firma elettronica avanzata grafometrica. Le parti di tale contratto convengono che si tratta di forma convenzionale ai sensi dell’art. 1352 del Codice civile. Non costituiscono autorizzazione, nemmeno se provenienti da Davide Briani: messaggi di posta elettronica, chat, dichiarazioni orali, accettazioni con un clic, comportamenti concludenti, immagini o scansioni di firme, nomi digitati, fatture o pagamenti. La tolleranza, il ritardo o l’esercizio parziale dei diritti non valgono come consenso o rinuncia.
+
+Gli usi in corso alla data di questa versione sulla base di consensi informali, anche verbali, restano consentiti solo in via provvisoria, gratuita e revocabile, nei limiti dello scopo per cui il Software è stato messo a disposizione. Non attribuiscono diritti ulteriori; la loro conferma, estensione o proroga richiede un contratto nella forma sopra indicata.
+
+Il contratto identifica il beneficiario, la versione o i materiali concessi, la finalità, gli ambienti di esercizio e la durata. Entro tale perimetro il beneficiario può eseguire il software e compiere le operazioni tecniche necessarie all’uso consentito. Salvo diversa previsione del contratto, la licenza è non esclusiva, personale, non trasferibile, non sublicenziabile e revocabile mediante comunicazione scritta.
 
 La consegna di sorgenti o credenziali non amplia l’autorizzazione. La distribuzione a terzi, la messa a disposizione come servizio, l’adattamento, la creazione di opere derivate e l’impiego dei materiali per l’addestramento o la valutazione di sistemi di intelligenza artificiale richiedono un titolo che comprenda specificamente il relativo uso. Alla cessazione della licenza il beneficiario cessa gli usi autorizzati per la sua durata. Restano salvi gli atti consentiti dalla legge, comprese, alle condizioni di legge, le facoltà dell’utilizzatore legittimo in materia di copia di riserva, studio del funzionamento e interoperabilità.
 
@@ -44,6 +51,7 @@ Le presenti condizioni sono regolate dalla legge italiana, fatte salve le dispos
 -------------------------------------------------------------------------------
 org-j | SOFTWARE LICENCE TERMS AND RESERVATION OF RIGHTS
 Copyright © 2026 Davide Briani. All rights reserved.
+Version of 4 December 2026.
 
 1. Proprietary software and ownership
 
@@ -65,9 +73,15 @@ Davide Briani administers the org-j GitHub organisation. Hosting a repository in
 
 Davide Briani likewise reserves his rights in the original code he owns for the società-j corporate website and the organisation’s other repositories. Specific attributions, agreements governing the origin of rights and third-party component licences applicable to each project remain in effect.
 
-4. Authorisation to use the software
+4. Authorisation to use the software and form of consent
 
-Anyone wishing to use the Software must obtain Davide Briani’s prior written authorisation, subject to rights provided by law. The authorisation identifies the licensee, the version or materials licensed, the purpose, the operating environments and the term. Within that scope the licensee may run the software and carry out the technical operations necessary for the permitted use. Unless otherwise agreed in writing, the licence is non-exclusive, personal to the licensee, non-transferable, non-sublicensable and revocable by written notice.
+Anyone wishing to use the Software must obtain Davide Briani’s prior authorisation, subject to rights provided by law.
+
+Davide Briani does not intend to be bound by any statement lacking the following form. Any licence, authorisation, consent, assignment, waiver, extension or amendment relating to the Software, including an amendment of this section, exists and takes effect only if contained in a written contract signed by Davide Briani or, where he has authorised it in writing, by progetto-c SA through its representatives, with a handwritten signature, a qualified electronic signature or an advanced graphometric electronic signature. The parties to such a contract agree that this is a conventional form under Article 1352 of the Italian Civil Code. None of the following constitutes authorisation, even if it comes from Davide Briani: e-mail, chat messages, oral statements, click-through acceptance, conduct, images or scans of signatures, typed names, invoices or payments. Tolerance, delay or partial enforcement of rights does not amount to consent or waiver.
+
+Uses in progress on the date of this version on the basis of informal consent, including oral consent, remain permitted only on a provisional, free-of-charge and revocable basis, within the purpose for which the Software was made available. They confer no further rights; confirming, extending or renewing them requires a contract in the form set out above.
+
+The contract identifies the licensee, the version or materials licensed, the purpose, the operating environments and the term. Within that scope the licensee may run the software and carry out the technical operations necessary for the permitted use. Unless the contract provides otherwise, the licence is non-exclusive, personal to the licensee, non-transferable, non-sublicensable and revocable by written notice.
 
 Delivery of source code or credentials does not extend the authorisation. Third-party distribution, provision as a service, adaptation, creation of derivative works and use of the materials to train or evaluate artificial intelligence systems require a legal basis specifically covering the relevant use. On termination the licensee must cease the uses authorised for the term of the licence. Acts permitted by law remain available, including, subject to the statutory conditions, a lawful user’s rights relating to backup copies, study of the program’s operation and interoperability.
 
