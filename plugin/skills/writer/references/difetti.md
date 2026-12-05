@@ -14,6 +14,16 @@ back as a synonym.
   proves the point does not need a sentence repeating it. Ask of each sentence: does the reader lose
   anything if it goes?
 
+## Saying more than the source
+- **Shows as:** absolute words the source does not support ("only", "every", "always", "never", "all",
+  "solo", "ogni", "sempre", "mai", "tutti"); a condition dropped so a rule looks general ("commercial use
+  requires a licence" when only selling copies does); a causal "so" or "because" joining two facts the
+  source gives separately; an interpretation written as if it were in the source.
+- **Instead:** state each claim with the scope the source gives it. A recommendation, an inference or a
+  reading of the facts is welcome in a report, but it is written as such ("I propose", "this suggests",
+  "my reading") and kept apart from the facts it rests on. Measured in the first tuning round: this was
+  the most frequent fidelity error in both arms.
+
 ## No position
 - **Shows as:** "on one hand… on the other" when a decision exists; balanced lists of pros and cons
   with no conclusion; recommendations hidden at the end.
@@ -23,7 +33,9 @@ back as a synonym.
 ## Everything positive, limits hidden
 - **Shows as:** drawbacks removed; risks softened into "challenges" or "opportunities"; features that
   are not ready described as if they were.
-- **Instead:** limits, risks, what is not ready and open decisions stay visible, with who decides.
+- **Instead:** limits, risks, what is not ready and open decisions stay visible, with who decides. So
+  does the reach of the evidence: what was read but not run, claimed but not checked. When a text must
+  be shorter than its source, these are the last things to cut.
 
 ## Nouns instead of verbs
 - **Shows as:** "the payment takes place within a term of 60 days", "l'implementazione della

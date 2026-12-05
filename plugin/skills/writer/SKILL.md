@@ -44,7 +44,8 @@ Read `references/difetti.md` before writing and the profile for the genre in `re
    `references/generi.md`. It writes one draft and lists what it could not support.
    If the host has no such role, write the draft yourself from the brief and say so.
 4. **Edit in a clean context.** Delegate to the `editor` role (`swissknife:editor` / `swissknife_editor`)
-   with the draft, the brief, the sources, the same two reference paths and an output path. It checks both directions — claims added without support,
+   with the draft, the brief, the sources, the same two reference paths, the absolute path of
+   `scripts/conteggi.py` and an output path. It checks both directions — claims added without support,
    and necessary content lost — and proposes minimal interventions, or none. Apply the ones that hold.
 5. **Observe.** Run `python3 scripts/conteggi.py TEXT.md` and look at the occurrences it lists. They are
    places to read again, not scores: a listed word can be right where it is.

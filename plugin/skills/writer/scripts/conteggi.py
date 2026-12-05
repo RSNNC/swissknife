@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """List occurrences worth reading again in a text, in Italian or English.
 
+"assoluti" lists absolute words to check against the sources (scope, not style).
+
 These are places to look at, not defects and not a score: a listed word can be
 right where it is. Code, URLs, block quotes and quoted passages are skipped.
 """
@@ -28,6 +30,8 @@ PATTERNS = {
                      r"\bsecondo (molti|alcuni|gli esperti)\b", r"\bè (noto|risaputo) che\b", r"\bmolti utenti\b"],
         "firma": [r"\bnon solo\b[^.?!\n]{1,80}\bma anche\b", r"\bnon (è|si tratta di)\b[^.?!\n]{1,60}[,;:]\s*(è|ma)\b",
                   r"\bimmagina\b", r"\bnel mondo (di oggi|odierno|frenetico)\b", r"\bsfida\b"],
+        "assoluti": [r"\bsolo\b", r"\bsoltanto\b", r"\bogni\b", r"\bsempre\b", r"\bmai\b", r"\btutt[ie]\b",
+                     r"\bnessun[oa]?\b", r"\bqualsiasi\b", r"\bqualunque\b", r"\bgarantit[oaie]\b"],
         "calco": [r"\bimpatt(are|a|ano|ato|ando)\b", r"\bfare la differenza\b", r"\bgioca(re|no)? un ruolo\b",
                   r"\bimplementa(re|to|zione)\b", r"\bsupporta(re|to|no)?\b", r"\bva(do|i|nno)? a (vedere|fare|creare)\b",
                   r"\bfocalizzar(si|e)\b", r"\bin termini di\b", r"\bal fine di\b"],
@@ -47,6 +51,8 @@ PATTERNS = {
         "firma": [r"\bnot only\b[^.?!\n]{1,80}\bbut also\b", r"\bit'?s not (just )?\w+[^.?!\n]{0,40}[,;:—-]\s*it'?s\b",
                   r"\bimagine\b", r"\bdelve\b", r"\btapestry\b", r"\blandscape\b", r"\bunlock\b", r"\belevate\b",
                   r"\bnavigat(e|ing) the\b", r"\bin today'?s (fast-paced )?world\b", r"\bjourney\b"],
+        "assoluti": [r"\bonly\b", r"\bevery\b", r"\balways\b", r"\bnever\b", r"\ball\b", r"\bnone\b",
+                     r"\bno one\b", r"\bany\b", r"\bguarantee[sd]?\b", r"\bentirely\b", r"\bcompletely\b"],
         "calco": [],
     },
 }
@@ -115,6 +121,7 @@ def main(argv=None):
     parser.add_argument("text", type=Path)
     parser.add_argument("--lang", choices=sorted(PATTERNS))
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--solo", metavar="CATEGORIA", help="list only one category, e.g. assoluti")
     args = parser.parse_args(argv)
     try:
         raw = args.text.read_text(encoding="utf-8")
@@ -123,6 +130,9 @@ def main(argv=None):
         return 2
     text = plain_text(raw, args.text.suffix.lower())
     result = analyse(text, args.lang or guess_language(text))
+    if args.solo:
+        result["occurrences"] = {k: v for k, v in result["occurrences"].items() if k == args.solo}
+        result["summary"] = {k: v for k, v in result["summary"].items() if k == args.solo}
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0

@@ -72,6 +72,11 @@ class Occurrences(unittest.TestCase):
         self.assertEqual(summary["fiducia"]["count"], 1)
         self.assertEqual(summary["annuncio"]["count"], 1)
 
+    def test_absolute_words_are_listed_for_scope_checks(self):
+        summary = conteggi.analyse("Windows is checked only on CI. Ogni ricordo arriva sempre.", "en")["summary"]
+        self.assertEqual(summary["assoluti"]["count"], 1)
+        self.assertEqual(conteggi.analyse("Ogni ricordo arriva sempre.", "it")["summary"]["assoluti"]["count"], 2)
+
     def test_html_text_only(self):
         raw = "<html><style>.a{}</style><script>var x='in sintesi'</script><p>In sintesi: ok</p></html>"
         self.assertEqual(conteggi.analyse(conteggi.plain_text(raw, ".html"), "it")["summary"]["riassunto"]["count"], 1)

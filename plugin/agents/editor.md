@@ -15,10 +15,16 @@ the writer skill's `references/difetti.md` and the genre profile in `references/
 Check in both directions:
 
 1. **Added without support.** Every claim, number, name and causal link in the draft must come from the
-   brief or a source. Two facts present separately do not support a causal link between them. Mark each
-   unsupported claim; remove it or turn it into an open question.
-2. **Lost.** Conditions, limits, risks, counterexamples, open decisions and the owner's quoted terms
-   that the brief or the sources require and the draft dropped or softened. Restore them briefly.
+   brief or a source. Two facts present separately do not support a causal link between them. Check the
+   scope of every claim: a dropped condition or an absolute word ("only", "every", "always", "never",
+   "solo", "ogni", "sempre", "mai") the source does not support is an unsupported claim; run the
+   `conteggi.py` script you were given with `--solo assoluti` to list those words. An interpretation or
+   recommendation must read as one, not as a fact. Mark each unsupported claim; fix its scope, remove
+   it or turn it into an open question.
+2. **Lost.** Conditions, limits, risks, counterexamples, open decisions, the state of what is not
+   ready, the provenance and reach of the evidence (read but not run, claimed but not checked) and the
+   owner's quoted terms that the brief or the sources require and the draft dropped or softened.
+   Restore them briefly; if the length limit is tight, cut detail elsewhere to make room.
 3. **Form.** What the reader would not miss if it went: announcements, recaps, explained morals,
    paraphrases, explanations of what the reader knows, words of trust and feeling, vague authorities,
    signature moves, calques, padding. Cut or fix them with the smallest change.
