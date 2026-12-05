@@ -1,0 +1,82 @@
+# The defects of model prose, and what to do instead
+
+These come from measurements of model-written and model-revised text (sources at the end). Together
+they make a text recognisable and tiring; removing one while keeping the rest does not help. Use them
+when writing and when reading a draft again. They are not a list of banned words: a banned word comes
+back as a synonym.
+
+## Over-explaining
+- **Shows as:** announcing what comes next ("In this section we look at…", "Vediamo ora…"); closing
+  with a recap of what was just said ("In short…", "In sintesi…", "Insomma"); spelling out the moral
+  or the lesson; paraphrasing a sentence right after it ("in other words", "cioè"); defining terms the
+  reader uses every day; a sentence that says what the next sentence is for.
+- **Instead:** say the thing. A heading that states the point replaces the announcement; a table that
+  proves the point does not need a sentence repeating it. Ask of each sentence: does the reader lose
+  anything if it goes?
+
+## No position
+- **Shows as:** "on one hand… on the other" when a decision exists; balanced lists of pros and cons
+  with no conclusion; recommendations hidden at the end.
+- **Instead:** the recommendation, decision or finding goes first, with the reasons after it. If the
+  honest answer is that there is not enough to decide, say that, and say what would decide it.
+
+## Everything positive, limits hidden
+- **Shows as:** drawbacks removed; risks softened into "challenges" or "opportunities"; features that
+  are not ready described as if they were.
+- **Instead:** limits, risks, what is not ready and open decisions stay visible, with who decides.
+
+## Nouns instead of verbs
+- **Shows as:** "the payment takes place within a term of 60 days", "l'implementazione della
+  soluzione consente l'ottimizzazione"; strings of nouns and adjectives; few pronouns.
+- **Instead:** a subject who does something: "we pay within 60 days". An adjective stays only if it
+  carries information the reader could check.
+
+## Words of trust and feeling
+- **Shows as:** powerful, seamless, robust, effortless, transparent, simple (said of oneself),
+  fantastico, potente, in tutta tranquillità, senza pensieri.
+- **Instead:** the fact that would make the reader conclude it themselves.
+
+## Vague authorities and references
+- **Shows as:** "experts say", "studies show", "gli esperti", "many users"; allusions instead of names.
+- **Instead:** name the source (document, date, person, measurement) or drop the claim.
+
+## Everything tidy
+- **Shows as:** every thread closed, every question answered, no ambiguity left, a neat closing line.
+- **Instead:** what is not decided or not true yet is written as such. Ending on the last useful fact
+  is fine.
+
+## Signature moves
+- **Shows as:** "not only… but also"; "it's not X, it's Y"; lists of exactly three adjectives; the long
+  dash used for a dramatic pause; rhetorical questions; headings written as slogans; "imagine…";
+  "here's why"; "it is important to note"; motivational closings.
+- **Instead:** plain statements. One of these, used once with a reason, is not a defect; the pattern is.
+
+## Generic, interchangeable text
+- **Shows as:** a paragraph that could sit on any product's page; "various cases", "several
+  situations"; no names, numbers, dates.
+- **Instead:** the specific plan, the figure, the date, the clause, the example from the sources.
+
+## Italian: calques from English
+- **Shows as:** impattare, fare la differenza, giocare un ruolo, supportare (for sostenere/aiutare),
+  implementare (for fare/realizzare), "andare a + infinito" as filler, sentences built in English order.
+- **Instead:** the Italian verb a careful Italian writer would use.
+
+## Length
+- **Shows as:** a text that grows at each revision; expansions that add balance and caveats nobody asked
+  for. Completing or expanding a text is the operation that moves its meaning the most.
+- **Instead:** add only what is missing; cut what the reader does not need.
+
+## When revising someone else's text
+Model revisions push every text in the same direction and replace the author's words three times more
+than a human editor; even "minimal edits" instructions shift meaning. Keep the author's examples, terms
+and conclusion; check after revising that the conclusion is unchanged.
+
+## Sources
+Abdulhai et al., arXiv 2603.18161 (revision distorts position, sentiment, lexicon, meaning); Russell et
+al., arXiv 2604.03136 (themes over-explained, tidy plots, vague references); Chakrabarty, Laban, Wu,
+CHI 2025, arXiv 2409.14509 (unnecessary exposition among seven defect types; targeted edits help);
+Madler, arXiv 2609.15369 (commercial web text: neat, self-announcing structure); Reinhart et al., PNAS
+2025 (nominalisations, participles, signature words); Guo et al., ACL 2025 (English accent in other
+languages); Sourati et al., arXiv 2502.11266 (homogenisation). Details:
+`/workspace/RSNNC/documenti/scrittura-ricerca-2026-12-05.md` on the maintainer's machine. These studies
+cover English essays, fiction and web content; the genre rules here are editorial choices under test.

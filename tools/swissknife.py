@@ -19,7 +19,10 @@ from instradamento import profile
 
 MARKER = "# Managed by Swissknife."
 # Whole skill folders copied into each Codex project, refreshed at every launch.
-SHARED_SKILLS = ("design-system-generator",)
+SHARED_SKILLS = ("design-system-generator", "writer")
+# Roles that must follow the session's own model (writer decision, 5/12/2026): no model is
+# fixed in their definition; the coordinator passes its own model when it spawns them.
+SESSION_ROLES = ("writer", "editor")
 SKILL_MARKER = ".managed-by-swissknife"
 # The plugin was called vibe-next until 0.53.x. Its managed files are recognised
 # only by its own markers and removed when a project is prepared again.
@@ -214,7 +217,37 @@ def codex_agents(target, catalog):
         tomllib.loads(rendered)
         files[path] = rendered
         statuses[key] = {**status, "status": "prepared"}
+    import tomllib
+    for source_name in SESSION_ROLES:
+        name = f"swissknife_{source_name}"
+        path = target / ".codex" / "agents" / f"{name}.toml"
+        if path.exists() and not path.read_text().startswith(MARKER):
+            raise RuntimeError(f"{name} already exists and is not managed by Swissknife")
+        source = (ROOT / "plugin" / "agents" / f"{source_name}.md").read_text()
+        instructions = source.split("---", 2)[2].strip()
+        description = re.search(r"(?m)^description: (.+)$", source).group(1)
+        template = (ROOT / "codex" / "agents" / "swissknife_session.toml.in").read_text()
+        rendered = template.replace("__NAME__", name).replace(
+            "__DESCRIPTION__", json.dumps(description, ensure_ascii=False)).replace(
+            "__INSTRUCTIONS__", json.dumps(instructions, ensure_ascii=False))
+        tomllib.loads(rendered)
+        files[path] = rendered
+        statuses[source_name] = {"agent_type": name, "model": "session", "status": "prepared"}
+
     return files, {"managed_by": "swissknife", "runtime": "codex", "roles": statuses}
+
+
+def subagent_model_override(project_config):
+    """A configured default subagent model would replace the session model for session roles."""
+    import tomllib
+    value = (project_config.get("agents") or {}).get("default_subagent_model")
+    if value:
+        return value
+    home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "config.toml"
+    try:
+        return (tomllib.loads(home.read_text()).get("agents") or {}).get("default_subagent_model")
+    except (OSError, ValueError):
+        return None
 
 
 def prepare_codex(target, command):
@@ -236,6 +269,10 @@ def prepare_codex(target, command):
     config_text = config_path.read_text() if config_path.exists() else ""
     import tomllib
     config = tomllib.loads(config_text)
+    fixed = subagent_model_override(config)
+    if fixed:
+        print(f"swissknife: agents.default_subagent_model = {fixed} is set; writer and editor will use it "
+              "instead of the session model unless the coordinator passes its own model at spawn", file=sys.stderr)
     for assignment in profile("codex")["roles"].values():
         if assignment["agent_type"] in config.get("agents", {}):
             raise RuntimeError(f"{assignment['agent_type']} has an explicit project agent configuration; refusing to shadow it")

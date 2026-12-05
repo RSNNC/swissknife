@@ -88,6 +88,14 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   nuovo va nella consegna e diventa un incarico a parte) e uno che non consegna si chiude su ciò che c'è;
   `sorveglia.mjs` dice INCARICO LUNGO oltre un giro (150 minuti, o il tempo dichiarato). Non è un tetto al lavoro:
   ciò che manca continua in un incarico nuovo (`references/esecuzione.md`).
+- **writer** (`plugin/skills/writer`, decisione del 5/12/2026): testi per altri (report, documenti, testi di
+  siti, README, descrizioni) senza i difetti della prosa dei modelli, trattati come insieme. Brief nel filo
+  principale con le parole del proprietario e i percorsi delle fonti; bozza dal ruolo `writer` e revisione nei due
+  versi (aggiunte senza sostegno, omissioni) dal ruolo `editor`, entrambi a contesto pulito e **sul modello della
+  sessione** (in Codex il modello si passa allo spawn). Gli script (`brief_check.py`, `conteggi.py`,
+  `modifiche.py`) segnalano e non bloccano. Testo dell'autore: solo interventi puntuali. Le risposte in chat non
+  passano da writer; altri modelli come giudice solo opzionali. Prima versione da confrontare alla cieca prima di
+  hook o cancelli ([progetto](docs/writer/PROGETTO.md)).
 - **Ruoli e modelli per attività** (fonte unica `plugin/skills/design-system-generator/routing.json`):
 
   | Attività | Codex | Claude Code |

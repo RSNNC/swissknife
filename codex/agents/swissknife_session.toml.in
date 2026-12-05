@@ -1,0 +1,8 @@
+# Managed by Swissknife. Session-model role: no model is fixed here; the coordinator passes its own at spawn.
+name = "__NAME__"
+description = __DESCRIPTION__
+web_search = "disabled"
+developer_instructions = __INSTRUCTIONS__
+
+[agents]
+enabled = false

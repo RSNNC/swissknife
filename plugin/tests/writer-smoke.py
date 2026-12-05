@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""writer skill: brief check, occurrence list, revision description, Codex session roles."""
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS = ROOT / "plugin" / "skills" / "writer" / "scripts"
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+brief = load(SCRIPTS / "brief_check.py", "brief_check")
+conteggi = load(SCRIPTS / "conteggi.py", "conteggi")
+modifiche = load(SCRIPTS / "modifiche.py", "modifiche")
+launcher = load(ROOT / "tools" / "swissknife.py", "swissknife_launcher")
+
+
+class BriefCheck(unittest.TestCase):
+    def test_reports_missing_empty_and_unreadable_without_blocking(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source.md"
+            source.write_text("x")
+            text = (f"## Genre\nreport\n## Lingua\nit\n## Reader\n(…)\n## Goal\nDecide\n"
+                    f"## Sources\n- {source} — data\n- /missing/file.md — gone\n")
+            report = brief.check(text, Path(directory))
+            self.assertIn("position", report["missing"])
+            self.assertIn("facts", report["missing"])
+            self.assertIn("reader", report["empty"])
+            self.assertEqual(report["unreadable_sources"], ["/missing/file.md"])
+            path = Path(directory) / "brief.md"
+            path.write_text(text)
+            self.assertEqual(brief.main([str(path)]), 0)
+
+    def test_notes_a_brief_with_neither_quotes_nor_sources(self):
+        report = brief.check("## Genre\npage\n## Language\nen\n## Reader\nUsers\n## Goal\nSell\n"
+                             "## Position\ninformative: no position\n## Facts\n- Runs on Linux 6\n", Path("."))
+        self.assertFalse(report["missing"] or report["empty"])
+        self.assertTrue(any("paraphrase" in note for note in report["notes"]))
+
+
+class Occurrences(unittest.TestCase):
+    def test_lists_italian_occurrences_and_skips_quotes_code_and_urls(self):
+        text = conteggi.plain_text(
+            "In sintesi, è importante notare che il prodotto è potente.\n"
+            "> In sintesi citata dall'autore\n`in sintesi` https://x.it/in-sintesi\n"
+            "Lui ha detto «in sintesi» e basta. Cioè funziona.\n", ".md")
+        result = conteggi.analyse(text, "it")
+        self.assertEqual(result["summary"]["riassunto"]["count"], 1)
+        self.assertEqual(result["summary"]["annuncio"]["count"], 1)
+        self.assertEqual(result["summary"]["fiducia"]["count"], 1)
+        self.assertEqual(result["summary"]["parafrasi"]["count"], 1)
+
+    def test_plural_suffixes_and_language_guess(self):
+        text = "Le implementazioni e i miglioramenti delle funzionalità sono qui, e non altrove."
+        self.assertEqual(conteggi.guess_language(text), "it")
+        self.assertEqual(conteggi.analyse(text, "it")["summary"]["suffissi_nominali"]["count"], 3)
+
+    def test_english_signature_moves(self):
+        text = "It's not just a tool, it's a seamless journey. Let's dive in."
+        summary = conteggi.analyse(text, "en")["summary"]
+        self.assertGreaterEqual(summary["firma"]["count"], 2)
+        self.assertEqual(summary["fiducia"]["count"], 1)
+        self.assertEqual(summary["annuncio"]["count"], 1)
+
+    def test_html_text_only(self):
+        raw = "<html><style>.a{}</style><script>var x='in sintesi'</script><p>In sintesi: ok</p></html>"
+        self.assertEqual(conteggi.analyse(conteggi.plain_text(raw, ".html"), "it")["summary"]["riassunto"]["count"], 1)
+
+
+class RevisionDescription(unittest.TestCase):
+    def test_flags_negation_and_number_changes_however_small(self):
+        result = modifiche.describe("Il pagamento non avviene entro 60 giorni.", "Il pagamento avviene entro 30 giorni.")
+        flags = {flag for change in result["changes"] for flag in change["flags"]}
+        self.assertEqual(flags, {"negation", "number"})
+        self.assertLess(result["share_changed"], 0.25)
+
+    def test_identical_text_has_no_changes(self):
+        self.assertEqual(modifiche.describe("Uguale.", "Uguale.")["changes"], [])
+
+
+class CodexSessionRoles(unittest.TestCase):
+    def test_writer_and_editor_are_prepared_without_a_fixed_model(self):
+        import tomllib
+        catalog = [{"model": "gpt-6-luna", "defaultReasoningEffort": "medium",
+                    "supportedReasoningEfforts": [{"reasoningEffort": "medium"}]}]
+        with tempfile.TemporaryDirectory() as directory:
+            files, availability = launcher.codex_agents(Path(directory), catalog)
+        rendered = {path.name: text for path, text in files.items() if text}
+        for name in ("swissknife_writer.toml", "swissknife_editor.toml"):
+            data = tomllib.loads(rendered[name])
+            self.assertNotIn("model", data)
+            self.assertTrue(data["developer_instructions"])
+        self.assertEqual(availability["roles"]["writer"]["model"], "session")
+        self.assertIn("writer", launcher.SHARED_SKILLS)
+
+
+if __name__ == "__main__":
+    unittest.main()
