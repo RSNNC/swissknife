@@ -2,7 +2,7 @@
 
 **Status:** maintainer-internal record of the 2026-05-16 from-scratch buildout.
 Not shipped, not loaded into model context, `plugin/` untouched, no commit.
-Companion to `docs/specs/2026-05-16-VIBE-NEXT-dissertation.md` (the base doc);
+Companion to the 2026-05-16 base dissertation (not kept in the repository);
 this records what the buildout *measured*. Decision **A** taken: stop at the
 finding; productionising delivery is engineering, not research — out of this
 cycle. Every claim below is cited to a run or scope-tagged. Negatives carry
@@ -272,4 +272,4 @@ qualunque verdetto di questo progetto.
   hooks.json wiring, NATIVE baseline, adversarial-trigger test.
 - Pointers: memory `project_swissknife_buildout`,
   `feedback_swissknife_explanation_gate`; harness `swissknife/harness/`;
-  base doc `docs/specs/2026-05-16-VIBE-NEXT-dissertation.md`.
+  base doc: the 2026-05-16 dissertation (not kept in the repository).

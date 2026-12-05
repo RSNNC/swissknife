@@ -74,7 +74,7 @@ layer — confirmed correct.)
   empty/error/dark states, and judges it against the **approved design direction**, not its own taste.
 - **User acceptance** — asynchronous, via the **change-request** log; closes the _work_, not the WP.
 
-**Guardians** (deterministic, prototyped in vibe-next): done-gate, read-honesty, stale-edit,
+**Guardians** (deterministic, prototyped in swissknife): done-gate, read-honesty, stale-edit,
 rhetoric-guard, claim-without-search, etc.
 
 > **Non-negotiable, from the research:** the accept-gate is **external and deterministic — never the
@@ -142,7 +142,7 @@ the engine lives **in this repo**, speaking to the IDE only through the contract
   `@reasonance/addon-contract`. _Recommend API-direct first: the loop is ours, every interception point
   is owned (C10), no external-hook fragility._
 - **Step 3 — UI** — the per-chat switch, per-WP progress, change-request log, per-WP spend (design-system).
-- **Step 4 — Guardians, from lab to engine** — vibe-next's honesty checks into the engine,
+- **Step 4 — Guardians, from lab to engine** — swissknife's honesty checks into the engine,
   deterministic-first; per-model-tuned ones only with tuning.
 - **Step 5 — Second transport** — same protocol, same verification suite.
 

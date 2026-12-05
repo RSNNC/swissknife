@@ -247,5 +247,28 @@ class DesignRouting(unittest.TestCase):
         self.assertFalse(launcher.owned_hook(altered, [altered]))
 
 
+    def test_signed_hook_of_a_moved_checkout_is_removed_and_unsigned_foreign_kept(self):
+        import shlex
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "project"
+            moved = shlex.join(["/usr/bin/python3", "/moved-checkout/plugin/scripts/done_gate.py", "--runtime", "codex"])
+            foreign = shlex.join(["/usr/bin/python3", "/other-checkout/plugin/scripts/done_gate.py", "--runtime", "codex"])
+            (target / ".codex").mkdir(parents=True)
+            (target / ".codex/hooks.json").write_text(json.dumps({"hooks": {"Stop": [
+                {"hooks": [{"type": "command", "command": moved,
+                            "statusMessage": "Vibe Next (launcher): acceptance check"}]},
+                {"hooks": [{"type": "command", "command": foreign, "statusMessage": "Someone else"}]}]}}))
+            with patch.object(launcher, "model_catalog", return_value=catalog()):
+                launcher.prepare_codex(target, ["codex"])
+            hooks = json.loads((target / ".codex/hooks.json").read_text())["hooks"]
+            commands = [handler["command"] for group in hooks["Stop"] for handler in group["hooks"]]
+            self.assertNotIn(moved, commands)
+            self.assertIn(foreign, commands)
+            self.assertEqual(commands.count(launcher.codex_stop_command()), 1)
+        signed = shlex.join(["/usr/bin/python3", "/gone/plugin/scripts/done_gate.py", "--runtime", "codex"])
+        self.assertTrue(launcher.owned_hook(signed, [], "Swissknife (launcher): acceptance check"))
+        self.assertFalse(launcher.owned_hook(signed + " && echo user-command", [], "Swissknife (launcher): x"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

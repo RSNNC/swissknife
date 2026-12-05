@@ -148,20 +148,30 @@ def generated_hook_script(command):
     return script
 
 
-def owned_hook(command, recorded):
+# Status messages the launcher writes next to its hooks, now and under the former name.
+LAUNCHER_STATUS_PREFIXES = ("Swissknife (launcher): ", "Vibe Next (launcher): ")
+
+
+def owned_hook(command, recorded, status_message=""):
     script = generated_hook_script(command)
     if script is None:
         return False
     if command in recorded:
         return True
-    # Migrate older launchers that did not record ownership. A matching filename
-    # alone is insufficient: the previous checkout must identify this plugin.
+    # The launcher signs its hooks: the signature still identifies them after the
+    # checkout they point to has been moved or deleted (vibe-next -> swissknife).
+    if isinstance(status_message, str) and status_message.startswith(LAUNCHER_STATUS_PREFIXES):
+        return True
+    # Migrate older launchers that neither recorded nor signed their hooks. A matching
+    # filename alone is insufficient: the previous checkout must identify this plugin.
     manifest = script.parent.parent / ".claude-plugin/plugin.json"
     try:
         data = json.loads(manifest.read_text())
-        return data.get("name") == "swissknife" and data.get("repository", "").removesuffix(".git") == "https://github.com/RSNNC/swissknife"
     except (OSError, ValueError):
         return False
+    repository = data.get("repository", "")
+    return (data.get("name") in ("swissknife", LEGACY_NAME) and isinstance(repository, str)
+            and repository.removesuffix(".git").rsplit("/", 1)[-1] in ("swissknife", LEGACY_NAME))
 
 
 def codex_agents(target, catalog):
@@ -262,7 +272,8 @@ def prepare_codex(target, command):
         kept = []
         for group in groups:
             handlers = [handler for handler in group.get("hooks", []) if
-                        not owned_hook(handler.get("command", ""), recorded)]
+                        not owned_hook(handler.get("command", ""), recorded,
+                                      handler.get("statusMessage", ""))]
             if handlers:
                 kept.append({**group, "hooks": handlers})
         if kept:

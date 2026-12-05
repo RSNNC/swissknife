@@ -92,9 +92,9 @@ experience (§2) or the guarantees (§3), it doesn't exist.
   forever.
 - **Not the multi-model orchestration add-on** (`reasonance-orchestra`, ex issue #4): that routes tasks
   across models / is a general node orchestrator. The framework is **methodology, not routing**.
-- **Not vibe-next.** Vibe-next is the **lab**: the guardians' prototype on Claude Code, where ideas are
-  tried on real cases. The framework is the **product** that inherits only what passed the test. The
-  name "vibe-next" never reaches the user.
+- **Not the rest of swissknife.** The plugin's current components are the **lab**: the guardians'
+  prototype on Claude Code and Codex, where ideas are tried on real cases. The framework is the
+  **product** that inherits only what passed the test.
 - **Not a separate "harness" add-on.** The guardians are **part of the framework** (decided
   2026-07-18): the framework's engine runs them (§4; spec Step 4). They may be **extracted** into a
   standalone quality add-on later — usable in plain chat too — if that value emerges; extracting them
