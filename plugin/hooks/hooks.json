@@ -1,5 +1,5 @@
 {
-  "description": "Vibe Next. Local prompt signals route research, clarification and design work; semantic fallback covers other wording. In bypass mode, permission prompts are reviewed against the task and allowed or denied. No telemetry.",
+  "description": "Swissknife. Local prompt signals route research, clarification and design work; semantic fallback covers other wording. In bypass mode, permission prompts are reviewed against the task and allowed or denied. No telemetry.",
   "hooks": {
     "SessionStart": [
       {
@@ -8,7 +8,7 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" session",
             "timeout": 10,
-            "statusMessage": "Vibe Next: routing rules"
+            "statusMessage": "Swissknife: routing rules"
           }
         ]
       }
@@ -20,7 +20,7 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" prompt",
             "timeout": 15,
-            "statusMessage": "Vibe Next: prompt routing"
+            "statusMessage": "Swissknife: prompt routing"
           }
         ]
       }
@@ -33,7 +33,7 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" tool",
             "timeout": 15,
-            "statusMessage": "Vibe Next: research delegation check"
+            "statusMessage": "Swissknife: research delegation check"
           }
         ]
       }
@@ -45,7 +45,7 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/done-gate.sh\"",
             "timeout": 180,
-            "statusMessage": "Vibe Next: acceptance check"
+            "statusMessage": "Swissknife: acceptance check"
           }
         ]
       }
@@ -57,7 +57,7 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/permission-review.sh\"",
             "timeout": 60,
-            "statusMessage": "Vibe Next: permission review (bypass mode)"
+            "statusMessage": "Swissknife: permission review (bypass mode)"
           }
         ]
       }

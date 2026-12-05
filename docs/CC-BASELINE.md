@@ -1,7 +1,7 @@
-# VIBE NEXT — CC-BASELINE (la "verità di oggi")
+# Swissknife — CC-BASELINE (la "verità di oggi")
 
 **Cos'è.** L'unico doc autorevole del **contratto-hook Claude Code attuale**
-limitato alla superficie che VIBE NEXT spedisce. Nasce dalla regola affinata
+limitato alla superficie che Swissknife spedisce. Nasce dalla regola affinata
 ([[feedback_readmit_not_blind_copy]]): riammettere dal legacy ≠ copiare codice
 datato; serve una baseline aggiornata sola, condivisa, non N audit per-componente.
 RECAP/FINDINGS devono **puntare qui**, non ri-derivare.
@@ -90,7 +90,7 @@ RECAP/FINDINGS devono **puntare qui**, non ri-derivare.
 ## 2. Breaking / novità rilevanti 2.1.108→2.1.143
 
 - **v2.1.139 BREAKING: hook senza accesso terminale diretto.** Verificato
-  `[RUNTIME]`: nessuno script vibe-next usa sequenze-terminale (`\033`/`tput`)
+  `[RUNTIME]`: nessuno script swissknife usa sequenze-terminale (`\033`/`tput`)
   → **NON ci tocca.**
 - v2.1.139 NON-breaking: exec-form `"args"` in hooks.json (gestione path più
   pulita) — nice-to-have, non richiesto.
@@ -127,7 +127,7 @@ pattern deprecati). Opus-free, lettura+ispezione `[RUNTIME-CODE]`.
 che a nudge (Piece 3) mancava → il difetto nudge era **incoerenza per-script
 dentro Feature A**, NON un buco sistemico della baseline. Conferma che
 l'audit livello-implementazione (non solo contratto) è necessario nel processo
-[[feedback-vibe-next-baseline-audit]]. Set spedito ora auditato a ENTRAMBI i
+[[feedback-swissknife-baseline-audit]]. Set spedito ora auditato a ENTRAMBI i
 livelli (contratto + implementazione).
 
 ## 4. Debiti aperti generati da questa baseline

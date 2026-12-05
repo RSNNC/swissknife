@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
 from research_policy import handle, routing_context
 from instradamento import load_routing, markdown, route
 
-spec = importlib.util.spec_from_file_location("design_launcher", ROOT / "tools" / "vibe.py")
+spec = importlib.util.spec_from_file_location("design_launcher", ROOT / "tools" / "swissknife.py")
 launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 
@@ -58,16 +58,16 @@ class DesignRouting(unittest.TestCase):
 
     def test_native_dispatch_uses_the_agreed_models_and_tools(self):
         for runtime, tool, expected in (
-            ("codex", "spawn_agent", {"sources": ("vibe_research", "latest-luna"),
-              "motion": ("vibe_design_visual", "gpt-6.1-terra"),
-              "direction": ("vibe_design_direction", "gpt-6-astra"),
-              "direction-judgment": ("vibe_design_judge", "gpt-6-astra"),
-              "direction-record": ("vibe_design_build", "gpt-6.1-sol")}),
-            ("claude", "Agent", {"sources": ("vibe-next:research", "haiku"),
-              "motion": ("vibe-next:design-visual", "sonnet"),
-              "direction": ("vibe-next:design-direction", "opus"),
-              "direction-judgment": ("vibe-next:design-judge", "opus"),
-              "direction-record": ("vibe-next:design-build", "sonnet")}),
+            ("codex", "spawn_agent", {"sources": ("swissknife_research", "latest-luna"),
+              "motion": ("swissknife_design_visual", "gpt-6.1-terra"),
+              "direction": ("swissknife_design_direction", "gpt-6-astra"),
+              "direction-judgment": ("swissknife_design_judge", "gpt-6-astra"),
+              "direction-record": ("swissknife_design_build", "gpt-6.1-sol")}),
+            ("claude", "Agent", {"sources": ("swissknife:research", "haiku"),
+              "motion": ("swissknife:design-visual", "sonnet"),
+              "direction": ("swissknife:design-direction", "opus"),
+              "direction-judgment": ("swissknife:design-judge", "opus"),
+              "direction-record": ("swissknife:design-build", "sonnet")}),
         ):
             for activity, (role, model) in expected.items():
                 plan = route(runtime, activity)
@@ -112,7 +112,7 @@ class DesignRouting(unittest.TestCase):
             for role, model in (("design-visual", "sonnet"), ("design-direction", "opus"), ("design-judge", "opus"),
                                 ("design-build", "sonnet"), ("design-review", "opus")):
                 for tool in ("Agent", "Task"):
-                    args = {"subagent_type": f"vibe-next:{role}", "model": "haiku", "prompt": "Assigned work",
+                    args = {"subagent_type": f"swissknife:{role}", "model": "haiku", "prompt": "Assigned work",
                             "description": "Scoped activity", "run_in_background": False}
                     output = handle({"tool_name": tool, "tool_input": args}, "claude", "tool")["hookSpecificOutput"]
                     self.assertEqual(output["updatedInput"], {**args, "model": model})
@@ -123,24 +123,24 @@ class DesignRouting(unittest.TestCase):
 
     def test_alias_override_cannot_silently_change_a_design_model(self):
         with patch.dict(os.environ, {"ANTHROPIC_DEFAULT_SONNET_MODEL": "different-model"}, clear=True):
-            result = handle({"tool_name": "Agent", "tool_input": {"subagent_type": "vibe-next:design-visual"}}, "claude", "tool")
+            result = handle({"tool_name": "Agent", "tool_input": {"subagent_type": "swissknife:design-visual"}}, "claude", "tool")
             self.assertEqual(result["hookSpecificOutput"]["permissionDecision"], "deny")
             self.assertIsNone(handle({"tool_name": "Agent", "tool_input": {
-                "subagent_type": "vibe-next:research", "model": "haiku"}}, "claude", "tool"))
+                "subagent_type": "swissknife:research", "model": "haiku"}}, "claude", "tool"))
 
     def test_source_search_stays_with_collection_and_workers_do_not_get_coordinator_rules(self):
-        for role in ("vibe-next:design-visual", "vibe-next:design-direction", "vibe-next:design-judge",
-                     "vibe-next:design-build", "vibe-next:design-review"):
+        for role in ("swissknife:design-visual", "swissknife:design-direction", "swissknife:design-judge",
+                     "swissknife:design-build", "swissknife:design-review"):
             result = handle({"agent_type": role, "tool_name": "WebSearch", "tool_input": {}}, "claude", "tool")
             self.assertEqual(result["hookSpecificOutput"]["permissionDecision"], "deny")
             self.assertIsNone(handle({"agent_type": role}, "claude", "session"))
             self.assertIsNone(handle({"agent_type": role, "prompt": "analizza il design system"}, "claude", "prompt"))
-        self.assertIn("vibe_design_visual", routing_context("codex"))
-        for runtime, direction, judge in (("codex", "vibe_design_direction", "vibe_design_judge"),
-                                          ("claude", "vibe-next:design-direction", "vibe-next:design-judge")):
+        self.assertIn("swissknife_design_visual", routing_context("codex"))
+        for runtime, direction, judge in (("codex", "swissknife_design_direction", "swissknife_design_judge"),
+                                          ("claude", "swissknife:design-direction", "swissknife:design-judge")):
             self.assertIn(f"direction: '{direction}'", routing_context(runtime))
             self.assertIn(f"judge: '{judge}'", routing_context(runtime))
-        self.assertNotIn("vibe-next:design-visual", routing_context("codex"))
+        self.assertNotIn("swissknife:design-visual", routing_context("codex"))
 
     def test_codex_prepares_exact_models_without_changing_main_or_permissions(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -154,7 +154,7 @@ class DesignRouting(unittest.TestCase):
             self.assertEqual(first, {p.name: p.read_text() for p in (target / ".codex/agents").glob("*.toml")})
             for role, model in (("visual", "gpt-6.1-terra"), ("direction", "gpt-6-astra"), ("judge", "gpt-6-astra"),
                                 ("build", "gpt-6.1-sol"), ("review", "gpt-6-astra")):
-                agent = tomllib.loads(first[f"vibe_design_{role}.toml"])
+                agent = tomllib.loads(first[f"swissknife_design_{role}.toml"])
                 self.assertEqual(agent["model"], model)
                 self.assertEqual(agent["model_reasoning_effort"], "medium")
                 self.assertEqual(agent["web_search"], "disabled")
@@ -175,8 +175,8 @@ class DesignRouting(unittest.TestCase):
                               "supportedReasoningEfforts": [{"reasoningEffort": "medium"}]})
             with patch.object(launcher, "model_catalog", return_value=available):
                 launcher.prepare_codex(target, ["codex"])
-            self.assertFalse((target / ".codex/agents/vibe_design_visual.toml").exists())
-            status = json.loads((target / ".codex/vibe-design-routing.json").read_text())["roles"]
+            self.assertFalse((target / ".codex/agents/swissknife_design_visual.toml").exists())
+            status = json.loads((target / ".codex/swissknife-design-routing.json").read_text())["roles"]
             self.assertEqual(status["visual"]["status"], "unavailable")
             self.assertEqual(status["visual"]["model"], "gpt-6.1-terra")
             self.assertEqual(status["build"]["status"], "prepared")
@@ -191,7 +191,7 @@ class DesignRouting(unittest.TestCase):
                 models[1]["supportedReasoningEfforts"] = [{"reasoningEffort": "low"}]
             with tempfile.TemporaryDirectory() as directory:
                 files, report = launcher.codex_agents(Path(directory), models)
-                self.assertIsNone(files[Path(directory) / ".codex/agents/vibe_design_visual.toml"])
+                self.assertIsNone(files[Path(directory) / ".codex/agents/swissknife_design_visual.toml"])
                 self.assertEqual(report["roles"]["visual"]["status"], "unavailable")
 
     def test_foreign_design_role_and_explicit_project_role_are_preserved(self):
@@ -199,11 +199,11 @@ class DesignRouting(unittest.TestCase):
             with tempfile.TemporaryDirectory() as directory:
                 target = Path(directory)
                 if variant == "file":
-                    path = target / ".codex/agents/vibe_design_visual.toml"
-                    contents = 'name = "vibe_design_visual"\nmodel = "custom"\n'
+                    path = target / ".codex/agents/swissknife_design_visual.toml"
+                    contents = 'name = "swissknife_design_visual"\nmodel = "custom"\n'
                 else:
                     path = target / ".codex/config.toml"
-                    contents = '[agents.vibe_design_visual]\nconfig_file = "my-agent.toml"\n'
+                    contents = '[agents.swissknife_design_visual]\nconfig_file = "my-agent.toml"\n'
                 path.parent.mkdir(parents=True)
                 path.write_text(contents)
                 with patch.object(launcher, "model_catalog", return_value=catalog()):
@@ -211,7 +211,7 @@ class DesignRouting(unittest.TestCase):
                         launcher.prepare_codex(target, ["codex"])
                 self.assertEqual(path.read_text(), contents)
                 self.assertFalse((target / "AGENTS.md").exists())
-                self.assertFalse((target / ".codex/vibe-design-routing.json").exists())
+                self.assertFalse((target / ".codex/swissknife-design-routing.json").exists())
 
     def test_launcher_migration_removes_old_owned_hooks_and_preserves_foreign_commands(self):
         import shlex
@@ -220,7 +220,7 @@ class DesignRouting(unittest.TestCase):
             old = Path(directory) / "old-checkout"
             manifest = old / "plugin/.claude-plugin/plugin.json"
             manifest.parent.mkdir(parents=True)
-            manifest.write_text(json.dumps({"name": "vibe-next", "repository": "https://github.com/org-j/vibe-next"}))
+            manifest.write_text(json.dumps({"name": "swissknife", "repository": "https://github.com/RSNNC/swissknife"}))
             old_prompt = shlex.join([sys.executable, str(old / "plugin/scripts/research_policy.py"),
                                      "--runtime", "codex", "--event", "prompt"])
             foreign = shlex.join([sys.executable, str(Path(directory) / "foreign/plugin/scripts/research_policy.py"),
@@ -235,7 +235,7 @@ class DesignRouting(unittest.TestCase):
             self.assertNotIn(old_prompt, commands)
             self.assertIn(foreign, commands)
             self.assertEqual(commands.count(launcher.codex_prompt_command()), 1)
-            state = json.loads((target / ".codex/vibe-design-routing.json").read_text())
+            state = json.loads((target / ".codex/swissknife-design-routing.json").read_text())
             self.assertEqual(state["hook_commands"], [launcher.codex_prompt_command(), launcher.codex_stop_command()])
 
     def test_recorded_hook_survives_source_removal_but_not_extra_shell_commands(self):

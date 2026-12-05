@@ -1,6 +1,6 @@
-# Rifondazione di VIBE NEXT
+# Rifondazione di Swissknife
 
-VIBE NEXT va rivalutato a partire dai risultati che deve produrre: fornire evidenze utili prima delle decisioni e rendere visibile l'esito dei controlli del progetto. La ricerca deve essere sempre delegata: Haiku latest su Claude Code, Luna latest su Codex. Gli altri componenti vanno rivalutati rispetto alle capacità native dell'ambiente in cui girano.
+Swissknife va rivalutato a partire dai risultati che deve produrre: fornire evidenze utili prima delle decisioni e rendere visibile l'esito dei controlli del progetto. La ricerca deve essere sempre delegata: Haiku latest su Claude Code, Luna latest su Codex. Gli altri componenti vanno rivalutati rispetto alle capacità native dell'ambiente in cui girano.
 
 **Stato:** proposta di rifondazione, avviata su richiesta dell'utente. La delega obbligatoria della ricerca a Haiku latest su Claude Code e Luna latest su Codex è una decisione dell'utente del 2026-10-12, descritta nel [requisito research](RESEARCH-MODEL-POLICY-2026-10-12.md). Non richiede telemetria, benchmark o test per decidere se mantenerla. Le altre disposizioni restano raccomandazioni. La prima fase è applicata localmente: detector bocciati e vecchio routing rimossi, ricerca obbligatoria configurata per i due runtime. Su richiesta dell’utente del 2026-10-13, v0.35.1 elimina anche tutta la telemetria del plugin, senza sostituirla con un recorder locale. Il 2026-10-13, dopo il chiarimento finale dell’utente, v0.37.0 usa instradamento ibrido: segnali locali riconosciuti da UserPromptSubmit, istruzioni solo nel turno pertinente e supporto semantico per altre formulazioni. Le ricerche broad/worldwide richiedono filoni e query distinti su Haiku/Luna latest; i chiarimenti caricano direttamente la guida didattica sulla risposta precedente. La selezione della skill non è necessaria sul percorso riconosciuto. Nessuna telemetria o guida didattica a ogni sessione. Gli hook Claude sono sei; Codex ha un handler sul prompt; le utility rimaste attendono la revisione successiva.
 
@@ -20,20 +20,20 @@ Snapshot del 2026-10-12: 10 issue disponibili, di cui 9 aggregatori di telemetri
 
 | Issue | Commenti totali | Successivi al dossier | Risultato del triage |
 |---|---:|---:|---|
-| [Explanation gate 70](https://github.com/org-j/vibe-next/issues/70) | 546 | 191 | Letti tutti i 105 estratti `anomaly`: 102 mostrano contenuto sostanziale, 3 solo un preambolo. Gli 86 `complied` misurano i marcatori. 70 risposte complete allineate tramite hash; nessun conteggio certifica qualità o correttezza. |
-| [Claim without search 71](https://github.com/org-j/vibe-next/issues/71) | 47 | 17 | 11 falsi positivi verificati tramite hash della risposta e trace: 7 notifiche, 2 riepiloghi, 2 versioni locali. Restano 6 candidati falsi positivi senza trace. Quattro worker collegati sono `vibe-next:research` su Haiku con attività web osservata. |
-| [Read honesty 72](https://github.com/org-j/vibe-next/issues/72) | 30 | 24 | 12 diagnosi riprodotte dal codice di produzione: 11 falsi positivi, uno indeterminato. Otto fra gli 11 non sono dichiarazioni di lettura, tre hanno letture tramite Bash. Altri 12 commenti restano indeterminati senza trace. |
-| [Stale edit 73](https://github.com/org-j/vibe-next/issues/73) | 89 | 0 | Nessun nuovo commento nella finestra; il silenzio non prova da solo inutilità o prevenzione. |
-| [Auto pull 74](https://github.com/org-j/vibe-next/issues/74) | 20 | 0 | Aggregatore chiuso, storico da conservare. |
-| [Stale edit 75](https://github.com/org-j/vibe-next/issues/75) | 14 | 0 | Include il triage manuale del deployment gap del 2026-06-11. |
-| [Model router 76](https://github.com/org-j/vibe-next/issues/76) | 1.125 | 838 | Tutti i nuovi commenti sono `force`, senza nuovi `trigger_outcome`. Il modello originale registrato è assente in 736 casi, `opus` in 16 e `sonnet` in 86; il contratto è aggiunto in tutti gli 838. Questi numeri non dimostrano risparmio o beneficio. |
-| [Rhetoric guard 77](https://github.com/org-j/vibe-next/issues/77) | 29 | 16 | Un `gap_found` con blocco il 2026-07-28; gli altri 15 nuovi commenti sono `checked_clean`. La descrizione storica «mai bloccato» è superata. |
-| [Auto pull 78](https://github.com/org-j/vibe-next/issues/78) | 47 | 37 | Nuovi esiti: 17 scelta opzione 1, 5 scelta opzione 2, 6 risposte fuori opzioni, 9 etichette `auto_pull_executed`. Il predicato conta qualsiasi comando che inizia con `git `, non un pull riuscito. Le scelte e le etichette non provano il risultato della sincronizzazione. |
-| [Versioni aggiornate 79](https://github.com/org-j/vibe-next/issues/79) | 0 | 0 | Richiesta manuale da riportare nei requisiti della rifondazione. |
+| [Explanation gate 70](https://github.com/RSNNC/swissknife/issues/70) | 546 | 191 | Letti tutti i 105 estratti `anomaly`: 102 mostrano contenuto sostanziale, 3 solo un preambolo. Gli 86 `complied` misurano i marcatori. 70 risposte complete allineate tramite hash; nessun conteggio certifica qualità o correttezza. |
+| [Claim without search 71](https://github.com/RSNNC/swissknife/issues/71) | 47 | 17 | 11 falsi positivi verificati tramite hash della risposta e trace: 7 notifiche, 2 riepiloghi, 2 versioni locali. Restano 6 candidati falsi positivi senza trace. Quattro worker collegati sono `swissknife:research` su Haiku con attività web osservata. |
+| [Read honesty 72](https://github.com/RSNNC/swissknife/issues/72) | 30 | 24 | 12 diagnosi riprodotte dal codice di produzione: 11 falsi positivi, uno indeterminato. Otto fra gli 11 non sono dichiarazioni di lettura, tre hanno letture tramite Bash. Altri 12 commenti restano indeterminati senza trace. |
+| [Stale edit 73](https://github.com/RSNNC/swissknife/issues/73) | 89 | 0 | Nessun nuovo commento nella finestra; il silenzio non prova da solo inutilità o prevenzione. |
+| [Auto pull 74](https://github.com/RSNNC/swissknife/issues/74) | 20 | 0 | Aggregatore chiuso, storico da conservare. |
+| [Stale edit 75](https://github.com/RSNNC/swissknife/issues/75) | 14 | 0 | Include il triage manuale del deployment gap del 2026-06-11. |
+| [Model router 76](https://github.com/RSNNC/swissknife/issues/76) | 1.125 | 838 | Tutti i nuovi commenti sono `force`, senza nuovi `trigger_outcome`. Il modello originale registrato è assente in 736 casi, `opus` in 16 e `sonnet` in 86; il contratto è aggiunto in tutti gli 838. Questi numeri non dimostrano risparmio o beneficio. |
+| [Rhetoric guard 77](https://github.com/RSNNC/swissknife/issues/77) | 29 | 16 | Un `gap_found` con blocco il 2026-07-28; gli altri 15 nuovi commenti sono `checked_clean`. La descrizione storica «mai bloccato» è superata. |
+| [Auto pull 78](https://github.com/RSNNC/swissknife/issues/78) | 47 | 37 | Nuovi esiti: 17 scelta opzione 1, 5 scelta opzione 2, 6 risposte fuori opzioni, 9 etichette `auto_pull_executed`. Il predicato conta qualsiasi comando che inizia con `git `, non un pull riuscito. Le scelte e le etichette non provano il risultato della sincronizzazione. |
+| [Versioni aggiornate 79](https://github.com/RSNNC/swissknife/issues/79) | 0 | 0 | Richiesta manuale da riportare nei requisiti della rifondazione. |
 
-Il [blocco del rhetoric guard](https://github.com/org-j/vibe-next/issues/77#issuecomment-5104358415) riporta zero tool di verifica e cue di concessione, ma nessun testo RAW: non è ancora un vero positivo convalidato. La sua esistenza corregge l'assenza storica di fire senza dimostrare da sola utilità.
+Il [blocco del rhetoric guard](https://github.com/RSNNC/swissknife/issues/77#issuecomment-5104358415) riporta zero tool di verifica e cue di concessione, ma nessun testo RAW: non è ancora un vero positivo convalidato. La sua esistenza corregge l'assenza storica di fire senza dimostrare da sola utilità.
 
-La [issue 79](https://github.com/org-j/vibe-next/issues/79) richiede l'uso delle versioni aggiornate dei modelli configurati e propone di verificare versione CLI e routing API, con un requisito collegato all'avvio di Reasonance. Il bisogno va conservato separatamente da `model-guard`, da una riscrittura globale del router e dalla soluzione proposta per Reasonance. Modello richiesto, modello effettivo e politica di aggiornamento saranno verificati sul primo ambiente scelto; aggiornare un altro progetto non è parte di questa fase.
+La [issue 79](https://github.com/RSNNC/swissknife/issues/79) richiede l'uso delle versioni aggiornate dei modelli configurati e propone di verificare versione CLI e routing API, con un requisito collegato all'avvio di Reasonance. Il bisogno va conservato separatamente da `model-guard`, da una riscrittura globale del router e dalla soluzione proposta per Reasonance. Modello richiesto, modello effettivo e politica di aggiornamento saranno verificati sul primo ambiente scelto; aggiornare un altro progetto non è parte di questa fase.
 
 Le evidenze aggregate dello snapshot sono in `docs/evidence/github-telemetry-2026-10-12.json`; la classificazione dei 1.123 commenti recenti è in `docs/evidence/github-triage-2026-10-12.json`. La copia integrale dei corpi e commenti e i contesti dei transcript selezionati sono locali in `.vibe/analysis/`, gitignored. Il triage usa il livello di evidenza realmente disponibile: eventi meccanici e metriche di formato non diventano errori del modello. I casi irrisolti rimangono tali; i 1.947 commenti storici non sono dichiarati tutti convalidati.
 
@@ -69,7 +69,7 @@ Conservare questi risultati non implica riutilizzare gli script attuali.
 | `research` | Conservare e rendere obbligatorio | Decisione esplicita dell'utente: Haiku latest su Claude Code, Luna latest su Codex, aggiornandosi alle nuove release della famiglia. Nessun confronto con ricerca nativa o telemetria come condizione di mantenimento. |
 | `research-sweep` | Sostituire il suggerimento con l'instradamento della ricerca | Le richieste esplicite di ricerca vengono perse; notifiche interne possono attivarlo. Una richiesta reale deve avviare il ricercatore del runtime, senza affidarsi al suggerimento attuale. |
 | `done-gate` | Conservare il principio e sostituire le parti fragili | Candidato centrale. Correggere copertura delle modifiche, confini del turno ed esito rosso dopo il primo tentativo. |
-| `vibe-health` | Rimosso | Heartbeat e dashboard ritirati nella prima fase. La decisione del 2026-10-13 esclude un nuovo sottosistema di telemetria. |
+| `swissknife-health` | Rimosso | Heartbeat e dashboard ritirati nella prima fase. La decisione del 2026-10-13 esclude un nuovo sottosistema di telemetria. |
 | Telemetry recorder e composer | Rimossi in v0.35.1 | Decisione esplicita dell’utente del 2026-10-13: eliminare raccolta e invii a GitHub. Rimossi anche Stop recorder auto-pull, stato dedicato e test relativi. Nessun recorder sostitutivo. |
 | `model-router` STRIP | Rivalutare per ambiente | Proteggere solo i propri ruoli dove il runtime ne mostra il bisogno. In Codex il modello del custom agent ha già precedenza secondo la documentazione attuale. |
 | `model-router` FORCE | Escludere dal primo rilascio | La forzatura indiscriminata sovrascrive scelte intenzionali e agenti altrui. Eventuali politiche future saranno esplicite e circoscritte. |
@@ -191,7 +191,7 @@ revisione di acceptance e Git opzionale. Le vecchie implementazioni e i relativi
 test sono conservati in `docs/archive/components-2026-10-13/`, fuori dal plugin.
 
 Acceptance è ora condiviso fra Claude e Codex e opt-in per progetto attraverso
-`.vibe-next/check.cmd` (compatibilità con `.claude/done-gate.cmd`). Il controllo
+`.swissknife/check.cmd` (compatibilità con `.claude/done-gate.cmd`). Il controllo
 viene eseguito a ogni Stop principale del progetto configurato, senza dedurre le
 modifiche da Edit o dalla forma del transcript. Un fallimento chiede un tentativo
 di correzione; un secondo esito irrisolto termina con `continue:false` e un

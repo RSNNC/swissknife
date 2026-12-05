@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 
 const PASSO = path.join(path.dirname(fileURLToPath(import.meta.url)), 'passo.mjs');
 const radice = fs.mkdtempSync(path.join(os.tmpdir(), 'passo-test-'));
-const BASE = path.join(radice, 'posti'), env = {...process.env, METODO_POSTI: BASE, VIBE_PSI_CPU: '100', VIBE_PSI_MEMORIA: '100', VIBE_REGISTRO_POSTI: path.join(radice, 'registro')};
+const BASE = path.join(radice, 'posti'), env = {...process.env, METODO_POSTI: BASE, SWISSKNIFE_PSI_CPU: '100', SWISSKNIFE_PSI_MEMORIA: '100', SWISSKNIFE_REGISTRO_POSTI: path.join(radice, 'registro')};
 delete env.PASSO_PROPRIETARIO; delete env.PASSO_LIMITE_PROCESSI;
 let n = 0;
 const prova = (nome, fn) => { fn(); console.log(`ok ${++n} ${nome}`); };

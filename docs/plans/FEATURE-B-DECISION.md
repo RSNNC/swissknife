@@ -8,7 +8,7 @@
 
 ## Dati verificati dal primo planner (replay rieseguito in fase di planning, 2026-06-11)
 
-Corpus: transcript reali in `/home/dev/.claude/projects/-workspace-vibe-next/` — cresciuto rispetto all'audit:
+Corpus: transcript reali in `/home/dev/.claude/projects/-workspace-RSNNC-swissknife/` — cresciuto rispetto all'audit:
 - **131** prompt freschi totali (erano 91 all'audit); **0** matchano le `PUSHBACK_CUES` attuali (inerzia confermata).
 - **10** turni con concessione nell'assistant turn seguente (erano 9); **tutti e 10** soppressi dallo scudo-citazioni whole-turn (`detect.py:86`).
 - **3** concessioni a zero tool di verifica: `50f319cf:73`, `9147faec:54`, `df993cb2:348`.

@@ -11,7 +11,7 @@ Hooks today have exactly two powers: **veto** (PreToolUse `permissionDecision: d
 We built a deterministic model router as a Claude Code plugin (v0.16.0–v0.19.0, all runtime-verified on Claude Code 2.1.172):
 
 - **Routing itself is fully deterministic today** — this part works and needs nothing: role agents with frontmatter-pinned models (`planner.md` → opus, `executor.md` → sonnet) plus a PreToolUse hook that strips any explicit `model` param via `updatedInput` (probes confirmed: `updatedInput` replaces wholesale; an omitted `model` falls back to the agent frontmatter; an explicit param outranks frontmatter — the hook closes that escape hatch).
-- **Initiation is not deterministic and cannot be**: when the user asks for planning in natural language, a UserPromptSubmit hook injects a directive ("spawn `vibe-next:planner` BEFORE answering") and a Stop hook blocks the turn ONCE (loop-guarded via `stop_hook_active`) if no planner spawn is observed, recording the outcome either way.
+- **Initiation is not deterministic and cannot be**: when the user asks for planning in natural language, a UserPromptSubmit hook injects a directive ("spawn `swissknife:planner` BEFORE answering") and a Stop hook blocks the turn ONCE (loop-guarded via `stop_hook_active`) if no planner spawn is observed, recording the outcome either way.
 
 Live telemetry of that enforcement loop (check-rate, both outcomes recorded):
 - happy path: directive followed, `outcome=complied`;
@@ -30,7 +30,7 @@ Add an event-appropriate hook output field, e.g. for UserPromptSubmit:
     "requiredToolCalls": [
       {
         "name": "Agent",
-        "input": { "subagent_type": "vibe-next:planner", "prompt": "<goal>", "description": "Plan the change" }
+        "input": { "subagent_type": "swissknife:planner", "prompt": "<goal>", "description": "Plan the change" }
       }
     ]
   }

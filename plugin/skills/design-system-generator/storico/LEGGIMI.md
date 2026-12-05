@@ -189,7 +189,7 @@ confronto restano 28, 20 e 19 siti. Nel 2026 ci sono anche i 29 meccanismi delle
 diventano confrontabili quando ci sarà una seconda edizione con le visite. La parola gigante, che dalle foto non si
 contava, si confronta fra gli anni come testo gigante misurato (`scheda-da-foto.md`, «Il testo gigante, misurato»).
 
-Le prove (cataloghi, misure, foto, schede, tarature e lo script che scrive le edizioni) sono in vibe-next,
+Le prove (cataloghi, misure, foto, schede, tarature e lo script che scrive le edizioni) sono in swissknife,
 `docs/evidence/design-system-generator/storico/`: `costruisci-edizioni.py` riscrive le tre edizioni da quei materiali,
 `calibrazione/archivio-contro-vivo.py` e `calibrazione/accordo-letture.py` rifanno le tarature. Le lacune sono in ogni
 edizione e in fondo a `MAPPA.md`.

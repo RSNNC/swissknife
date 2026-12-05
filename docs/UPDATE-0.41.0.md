@@ -1,4 +1,4 @@
-# Vibe next 0.41.0: il repertorio dei meccanismi, la visita con i gesti e la misura del movimento
+# Swissknife 0.41.0: il repertorio dei meccanismi, la visita con i gesti e la misura del movimento
 
 > Per la skill design-system-generator, le indicazioni su esempi, profili e repertori sono superate dalla
 > [decisione di agnosticità del 7 novembre 2026](DESIGN-SYSTEM-AGNOSTICO.md). Il testo seguente resta storico.
@@ -135,9 +135,9 @@ riapre a metà, come risponde a un gesto. «Sì, va bene quel confine: parti da 
 - **Le lacune del repertorio** (3D, gesto diretto, suono e vibrazione) restano lacune finché un progetto non le
   studia e il proprietario non le approva.
 - **Il codice viene da un repository privato di un'altra organizzazione** (`progetto-a/design-system`) ed entra in
-  `org-j/vibe-next`, privato anche lui. Con il push lo vede chi vede vibe-next.
+  `RSNNC/swissknife`, privato anche lui. Con il push lo vede chi vede swissknife.
 
 ## Aggiornare
 
-`claude plugin update vibe-next@vibe-next` e riavvia Claude. Con Codex, `tools/vibe.py codex` rinnova la copia della
+`claude plugin update swissknife@swissknife` e riavvia Claude. Con Codex, `tools/swissknife.py codex` rinnova la copia della
 skill a ogni avvio.

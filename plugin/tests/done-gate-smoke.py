@@ -23,7 +23,7 @@ class DoneGate(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory(prefix="gate project with spaces ")
         self.addCleanup(self.directory.cleanup)
         self.cwd = Path(self.directory.name)
-        self.config = self.cwd / ".vibe-next/check.cmd"
+        self.config = self.cwd / ".swissknife/check.cmd"
 
     def declare(self, command):
         self.config.parent.mkdir(exist_ok=True)
@@ -31,7 +31,7 @@ class DoneGate(unittest.TestCase):
 
     def hook(self, runtime="claude", **fields):
         environment = dict(os.environ)
-        environment.pop("VIBE_DONE_GATE_DISABLE", None)
+        environment.pop("SWISSKNIFE_DONE_GATE_DISABLE", None)
         result = subprocess.run([sys.executable, str(SCRIPT), "--runtime", runtime],
                                 input=json.dumps({"cwd": str(self.cwd), **fields}),
                                 text=True, capture_output=True, env=environment,
@@ -40,6 +40,14 @@ class DoneGate(unittest.TestCase):
 
     def test_undeclared_check_is_silent(self):
         self.assertIsNone(self.hook())
+
+    def test_check_declared_under_the_former_name_still_runs(self):
+        former = self.cwd / ".vibe-next/check.cmd"
+        former.parent.mkdir()
+        former.write_text("exit 4", encoding="utf-8")
+        result = self.hook()
+        self.assertEqual(result["decision"], "block")
+        self.assertIn("failed: exit 4", result["reason"])
 
     def test_shell_edits_and_missing_transcript_do_not_bypass_check(self):
         subprocess.run(["bash", "-c", 'echo broken > "source file.txt"'],
@@ -104,8 +112,8 @@ class DoneGate(unittest.TestCase):
 
     def test_workers_and_explicit_disable_are_silent(self):
         self.declare("false")
-        self.assertIsNone(self.hook(agent_type="vibe_research"))
-        with patch.dict(os.environ, {"VIBE_DONE_GATE_DISABLE": "1"}):
+        self.assertIsNone(self.hook(agent_type="swissknife_research"))
+        with patch.dict(os.environ, {"SWISSKNIFE_DONE_GATE_DISABLE": "1"}):
             self.assertIsNone(gate.handle({"cwd": str(self.cwd)}))
 
 

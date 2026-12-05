@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare, validate and publish a versioned Vibe Next release."""
+"""Prepare, validate and publish a versioned Swissknife release."""
 import argparse
 import json
 import re
@@ -10,8 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = "plugin/.claude-plugin/plugin.json"
 MARKETPLACE = ".claude-plugin/marketplace.json"
-REPOSITORY = "org-j/vibe-next"
-RUNTIME_PATHS = ["plugin", "codex", "tools/vibe.py", "tools/update.py", MARKETPLACE]
+REPOSITORY = "RSNNC/swissknife"
+RUNTIME_PATHS = ["plugin", "codex", "tools/swissknife.py", "tools/update.py", MARKETPLACE]
 
 
 def run(*args, cwd=ROOT, check=True):
@@ -27,9 +27,9 @@ def semver(value):
 def manifests(root=ROOT):
     plugin = json.loads((root / PLUGIN).read_text())
     marketplace = json.loads((root / MARKETPLACE).read_text())
-    entries = [entry for entry in marketplace["plugins"] if entry.get("name") == "vibe-next"]
-    if len(entries) != 1 or plugin.get("name") != "vibe-next":
-        raise ValueError("Expected exactly one vibe-next plugin and marketplace entry")
+    entries = [entry for entry in marketplace["plugins"] if entry.get("name") == "swissknife"]
+    if len(entries) != 1 or plugin.get("name") != "swissknife":
+        raise ValueError("Expected exactly one swissknife plugin and marketplace entry")
     version = plugin.get("version")
     semver(version)
     if entries[0].get("version") != version:
@@ -87,7 +87,7 @@ def publish(root=ROOT):
             raise ValueError(f"{tag} already identifies different release content; bump the version")
     else:
         commit = head
-        run("git", "tag", "-a", tag, "-m", f"Vibe Next {version}", commit, cwd=root)
+        run("git", "tag", "-a", tag, "-m", f"Swissknife {version}", commit, cwd=root)
         run("git", "push", "origin", f"refs/tags/{tag}", cwd=root)
     existing = run("gh", "release", "view", tag, "--repo", REPOSITORY,
                    "--json", "url,isDraft,isPrerelease", cwd=root, check=False)
@@ -100,7 +100,7 @@ def publish(root=ROOT):
     if "release not found" not in existing.stderr.lower() and "404" not in existing.stderr:
         raise RuntimeError(existing.stderr.strip() or "Cannot check existing GitHub release")
     url = run("gh", "release", "create", tag, "--repo", REPOSITORY, "--verify-tag",
-              "--target", commit, "--title", f"Vibe Next {version}",
+              "--target", commit, "--title", f"Swissknife {version}",
               "--notes-file", str(root / "docs" / "releases" / f"{tag}.md"), cwd=root).stdout.strip()
     # Advance distribution only after publication; never force or roll it back.
     run("git", "push", "origin", f"{commit}:refs/heads/stable", cwd=root)
@@ -125,7 +125,7 @@ def main():
         else:
             print(publish())
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
-        print(f"vibe-next release: {getattr(error, 'stderr', None) or error}", file=sys.stderr)
+        print(f"swissknife release: {getattr(error, 'stderr', None) or error}", file=sys.stderr)
         return 1
     return 0
 

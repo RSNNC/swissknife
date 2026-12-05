@@ -65,7 +65,7 @@ def advance_origin(writer, name="upstream"):
 def run_detect(work, root):
     env = dict(os.environ)
     env["TMPDIR"] = root
-    env.pop("VIBE_AUTOPULL_DISABLE", None)
+    env.pop("SWISSKNIFE_AUTOPULL_DISABLE", None)
     hook_input = json.dumps({
         "session_id": "apmsmoke", "cwd": work, "source": "startup",
         "hook_event_name": "SessionStart",

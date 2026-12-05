@@ -133,7 +133,7 @@ export async function build(configFile) {
     throw Error('contratto: versione 1, comando argv e output non vuoti richiesti');
   const root = fs.realpathSync(path.resolve(path.dirname(configPath), cfg.radice || '.'));
   const outputs = cfg.output.map(p => path.resolve(root, p));
-  const state = path.resolve(root, cfg.stato || '.vibe-build');
+  const state = path.resolve(root, cfg.stato || '.swissknife-build');
   if (outputs.some(p => p === root || !inside(p, root) || inside(state, p) || inside(p, state)) || state === root)
     throw Error('output dentro la radice, separati dallo stato e dalla radice stessa');
   if (outputs.some(p => inside(configPath, p)) || inside(configPath, state)) throw Error('contratto escluso dagli input');

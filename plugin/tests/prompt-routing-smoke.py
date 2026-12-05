@@ -42,10 +42,10 @@ class PromptRouting(unittest.TestCase):
                            "explain in simpler terms", "what does retention mean?"]:
                 with self.subTest(runtime=runtime, prompt=prompt):
                     context = hook(runtime, {"prompt": prompt})
-                    self.assertIn("[vibe-next explanation: matched]", context)
+                    self.assertIn("[swissknife explanation: matched]", context)
                     self.assertIn("most recent assistant reply", context)
                     self.assertIn("prerequisite concepts", context)
-                    self.assertNotIn("[vibe-next research: matched]", context)
+                    self.assertNotIn("[swissknife research: matched]", context)
 
     def test_broad_worldwide_research_requires_distinct_queries_and_workers(self):
         for runtime, family in [("claude", "Haiku"), ("codex", "Luna")]:
@@ -64,7 +64,7 @@ class PromptRouting(unittest.TestCase):
                    'Aggiungi il trigger "spiegami"', "Aggiungi ‘non ho capito’ ai trigger",
                    "Non fare una ricerca sul web", "Don't do research", "Do not explain this",
                    "Non voglio che tu fai una ricerca", "Modifica research.md ed explain.py",
-                   "Aggiorna vibe-explain e research-policy.py", "Research-policy.py va aggiornato",
+                   "Aggiorna swissknife-explain e research-policy.py", "Research-policy.py va aggiornato",
                    '> non ho capito\nAggiorna la lista.', '```\nexplain this\n```',
                    '<task-notification>fai una ricerca</task-notification>']
         for runtime in ["claude", "codex"]:
@@ -79,14 +79,14 @@ class PromptRouting(unittest.TestCase):
                    "controlla su tutti i device", "manca l'animazione", "rendilo più elegante",
                    "Fammi il design system completo", "Fix the layout on mobile",
                    "the button looks off", "Rifai la UI della dashboard", "make it more elegant"]
-        for runtime, load in [("claude", "Skill tool (vibe-next:design-system-generator)"),
+        for runtime, load in [("claude", "Skill tool (swissknife:design-system-generator)"),
                               ("codex", ".agents/skills/design-system-generator/SKILL.md")]:
             for prompt in prompts:
                 with self.subTest(runtime=runtime, prompt=prompt):
                     context = hook(runtime, {"prompt": prompt})
-                    self.assertIn("[vibe-next design: matched]", context)
+                    self.assertIn("[swissknife design: matched]", context)
                     self.assertIn(load, context)
-                    self.assertNotIn("[vibe-next research: matched]", context)
+                    self.assertNotIn("[swissknife research: matched]", context)
 
     def test_design_signal_ignores_file_names_quotes_negations_and_other_work(self):
         for prompt in ["Modifica button.js e layout.py", "Aggiorna `layout.css`", "Run the tests",
@@ -94,14 +94,14 @@ class PromptRouting(unittest.TestCase):
                        'Aggiungi il trigger "popup"', "Pusha la nuova versione", "Implementa il form"]:
             with self.subTest(prompt=prompt):
                 self.assertFalse(classify_prompt(prompt)["design"])
-                self.assertNotIn("[vibe-next design: matched]", hook("claude", {"prompt": prompt}))
+                self.assertNotIn("[swissknife design: matched]", hook("claude", {"prompt": prompt}))
         self.assertEqual(hook("claude", {"prompt": "sistema il layout", "agent_type": "worker"}), "")
         self.assertEqual(hook("claude", {"prompt": "<task-notification>sistema il layout</task-notification>"}), "")
 
     def test_design_and_research_can_be_requested_together_and_fallback_names_the_skill(self):
         context = hook("claude", {"prompt": "Fai una ricerca sui vincitori Webby e poi rifai il layout"})
-        self.assertIn("[vibe-next research: matched]", context)
-        self.assertIn("[vibe-next design: matched]", context)
+        self.assertIn("[swissknife research: matched]", context)
+        self.assertIn("[swissknife design: matched]", context)
         for runtime in ["claude", "codex"]:
             self.assertIn("design-system-generator", routing_context(runtime))
 
@@ -116,8 +116,8 @@ class PromptRouting(unittest.TestCase):
         for prompt in ["Non ho capito. Fai una ricerca sul web worldwide e spiegami meglio",
                        "Look up xyz worldwide and explain it in simpler terms"]:
             context = hook("codex", {"prompt": prompt})
-            self.assertIn("[vibe-next research: matched]", context)
-            self.assertIn("[vibe-next explanation: matched]", context)
+            self.assertIn("[swissknife research: matched]", context)
+            self.assertIn("[swissknife explanation: matched]", context)
         self.assertFalse(classify_prompt("Do research on xyz, not worldwide")["wide"])
 
     def test_unlisted_wording_retains_semantic_fallback_without_per_prompt_injection(self):

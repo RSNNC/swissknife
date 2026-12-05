@@ -13,7 +13,7 @@
       "status": "completed",
       "workers": [
         {
-          "role": "vibe-next:research",
+          "role": "swissknife:research",
           "response_models": [
             "claude-haiku-5-5"
           ],
@@ -22,7 +22,7 @@
           ]
         },
         {
-          "role": "vibe-next:research",
+          "role": "swissknife:research",
           "response_models": [
             "claude-haiku-5-5"
           ],
@@ -37,7 +37,7 @@
       "status": "completed",
       "workers": [
         {
-          "role": "vibe_research",
+          "role": "swissknife_research",
           "response_models": [
             "gpt-6-luna"
           ],
@@ -47,7 +47,7 @@
           ]
         },
         {
-          "role": "vibe_research",
+          "role": "swissknife_research",
           "response_models": [
             "gpt-6-luna"
           ],
@@ -62,7 +62,7 @@
   },
   "correction_from_initial_probe": "Coordinator-only wording was added after an initial Codex worker delegated again. Final parallel workers performed source gathering directly.",
   "claude_default_settings": {
-    "loaded_plugin": "vibe-next@inline",
+    "loaded_plugin": "swissknife@inline",
     "version": "0.35.0",
     "research_spawn_observed": true,
     "result": "success",
@@ -75,7 +75,7 @@
     "Natural-language intent is interpreted by the main model; hooks do not themselves create agents.",
     "Latest model selection is refreshed when launching the current CLI; an existing session requires restart to adopt a new release.",
     "Native hosted search and Claude WebSearch/WebFetch protections do not form a universal shell/MCP network boundary.",
-    "Global installed plugin copies were not updated; launch the local implementation through tools/vibe.py."
+    "Global installed plugin copies were not updated; launch the local implementation through tools/swissknife.py."
   ],
   "github_telemetry_sent": false,
   "commit_or_push": false

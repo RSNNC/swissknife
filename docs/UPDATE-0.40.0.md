@@ -1,4 +1,4 @@
-# Vibe next 0.40.0: lo storico delle tendenze Webby, 2024–2026
+# Swissknife 0.40.0: lo storico delle tendenze Webby, 2024–2026
 
 Promemoria del 2026-10-25. Le decisioni di [0.38.0](UPDATE-0.38.0.md) e [0.39.0](UPDATE-0.39.0.md) restano valide;
 questa versione cambia solo la skill `design-system-generator` e le sue prove.

@@ -42,6 +42,6 @@ previste, revisione visiva anticipata e integrazione finale; nessun tetto di tem
 Gli script `profili-test.mjs`, `storico-test.mjs`, `confronto-test.mjs`, `direzione-test.mjs`, `coda-test.mjs`, `sorveglia-test.mjs`,
 `qa-test.mjs`, `movimento-test.mjs`, `gesti-test.mjs` e `piano-test.mjs` verificano gli strumenti e i casi di errore. Le valutazioni del comportamento della skill sono in `evals/`.
 
-La sorgente è `plugin/skills/design-system-generator` in Vibe Next. Claude usa la skill del plugin;
-il launcher Codex `tools/vibe.py codex --cwd …` prepara la copia gestita nel progetto. Modificare il checkout
+La sorgente è `plugin/skills/design-system-generator` in Swissknife. Claude usa la skill del plugin;
+il launcher Codex `tools/swissknife.py codex --cwd …` prepara la copia gestita nel progetto. Modificare il checkout
 non aggiorna la cache di un plugin installato o le istruzioni già caricate in una sessione.

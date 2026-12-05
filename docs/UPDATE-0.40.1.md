@@ -1,4 +1,4 @@
-# Vibe next 0.40.1: le schede dalle foto rimisurate contro la visita con i gesti
+# Swissknife 0.40.1: le schede dalle foto rimisurate contro la visita con i gesti
 
 Promemoria del 2026-10-25. Corregge lo storico di [0.40.0](UPDATE-0.40.0.md); niente cambia fuori dalla skill
 `design-system-generator`.

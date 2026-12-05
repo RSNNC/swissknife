@@ -14,15 +14,15 @@
 
 > **[EMENDAMENTO maintainer 2026-06-12]** Con A, B, E shippate, C e D sono **posposte**: prima (1) si fixa quello che non funziona ma deve funzionare (coda audit residua sotto, più il contratto del planner), poi (2) si lavora il filone modelli fable/opus/sonnet/haiku (perimetro da definire — vedi sezione dedicata). Nessuna feature nuova prima di questi due passi.
 >
-> **Direzione di lungo periodo (maintainer, 2026-06-12)**: rendere vibe-next installabile da chiunque; a quel punto la telemetria verso questo repo va SPENTA di default (il modello di consenso "consent-by-installation" vale solo finché installatore = maintainer). Ogni design nuovo deve restare compatibile con questo switch.
+> **Direzione di lungo periodo (maintainer, 2026-06-12)**: rendere swissknife installabile da chiunque; a quel punto la telemetria verso questo repo va SPENTA di default (il modello di consenso "consent-by-installation" vale solo finché installatore = maintainer). Ogni design nuovo deve restare compatibile con questo switch.
 
 ---
 
-## Feature A — Heartbeat dei detector + `/vibe-health`
+## Feature A — Heartbeat dei detector + `/swissknife-health`
 
 **Stato**: SHIPPED v0.18.0
 
-**Cosa**: ogni detector lascia un marker locale "sono girato / ero armato" anche quando non scatta; una skill `/vibe-health` riporta per-detector: ultima esecuzione, ultimo fire, versione, kill-switch attivi, installed-vs-repo.
+**Cosa**: ogni detector lascia un marker locale "sono girato / ero armato" anche quando non scatta; una skill `/swissknife-health` riporta per-detector: ultima esecuzione, ultimo fire, versione, kill-switch attivi, installed-vs-repo.
 
 **Evidenza a monte**: model-guard strutturalmente muto per 12 giorni (regex fable-blind, fix `d857a03`) senza che nulla potesse dirlo — "il silenzio non è diagnostico" è il finding trasversale dell'audit. Stessa malattia upstream: issue CC 2026-06-11 "Background subagents die silently", "Glob/Grep silently skip symlinks".
 
@@ -30,7 +30,7 @@
 
 **Prerequisiti**: nessuno. **Gate**: 5-parti (Worth-Analysis leggera: è infrastruttura di osservabilità, non detector).
 
-**Accettazione**: con un detector volutamente rotto (es. regex sbagliata in un branch di test), `/vibe-health` lo segnala entro la prima sessione; overhead per-evento ≤ scrittura di 1 file locale.
+**Accettazione**: con un detector volutamente rotto (es. regex sbagliata in un branch di test), `/swissknife-health` lo segnala entro la prima sessione; overhead per-evento ≤ scrittura di 1 file locale.
 
 ---
 

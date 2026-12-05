@@ -1,4 +1,4 @@
-# VIBE NEXT — Buildout Findings (verbale)
+# Swissknife — Buildout Findings (verbale)
 
 **Status:** maintainer-internal record of the 2026-05-16 from-scratch buildout.
 Not shipped, not loaded into model context, `plugin/` untouched, no commit.
@@ -10,9 +10,9 @@ equal weight to the positive (dissertation §6 discipline).
 
 ---
 
-## 1. What was built (the instrument — VIBE NEXT is, first, this)
+## 1. What was built (the instrument — Swissknife is, first, this)
 
-`vibe-next/harness/`, each piece built then verified by running it:
+`swissknife/harness/`, each piece built then verified by running it:
 
 - **measure.sh** — ON/OFF cost A/B (reuse of frozen `tests/net-token-baseline/
   run-ab.sh`), generalised; task-mode produces a real code artifact per run.
@@ -106,7 +106,7 @@ to **SUPPORTED within the stated recinto**.
   `cd /tmp`). Naive whitespace first-2-tokens → garbage keys → latent
   false-nudge (the precision-class failure that disables a hook, §8 / the
   meta-lesson). The header had *declared* the "first-2-tokens" seam as a
-  known residual; dogfood proved it non-benign. Fixed in `vibe-next/` (legacy
+  known residual; dogfood proved it non-benign. Fixed in `swissknife/` (legacy
   frozen): shlex tokenization + last-simple-command-segment + fixed stop-list,
   zero inference. Re-D4-precision PASS (corpus extended with the dogfood
   garbage as 0-nudge fixtures + a compound positive `cd worker && terraform
@@ -138,7 +138,7 @@ to **SUPPORTED within the stated recinto**.
   chain. KEEP-confirmed (tail-risk preventers + fail-safe pairs +
   user-ratified borderlines): scope-guard, pre-tool-security,
   sed-source-guard+edit-fail-track, read-before-edit, post-edit-lint,
-  failure-loop-detect+failure-reset. Net: 12 → 10 wired. VIBE NEXT
+  failure-loop-detect+failure-reset. Net: 12 → 10 wired. Swissknife
   post-reckoning is honestly a "tail-risk preventer pack + 1 pending-live
   nudge fix + 1 dormant consumer", NOT an always-on quality layer.
   Removed scripts stay in the repo (negatives/dormants), re-cablable only
@@ -155,9 +155,9 @@ to **SUPPORTED within the stated recinto**.
   (the model knows #11447/#1669/#28240 from training, the skill description
   primed memory recall, not on-demand fetch — gh-call observed 0/12).
 
-  **v2 (synthetic issues on org-j/vibe-framework#1-4 created post-cutoff,
+  **v2 (synthetic issues on RSNNC/vibe-framework#1-4 created post-cutoff,
   closed post-bench with d4-bench-fixture label, history preserved; cwd =
-  real repo `/workspace/VIBE_FRAMEWORK`; prompt reformulated exploratory):**
+  real repo `/workspace/SWISSKNIFE_FRAMEWORK`; prompt reformulated exploratory):**
   arm-niente 0.611 / arm-skill 0.833 / arm-hook 0.639. Latency niente
   181.9s, skill 55.9s, hook 30.9s. Verdict §9 letter = FAIL_REGIME (C1
   0.611 vs ≤0.60 borderline; C2 +0.222 vs ≥0.30 borderline; C3 PASS skill
@@ -179,10 +179,10 @@ to **SUPPORTED within the stated recinto**.
   (confound 5 §4b.bis: arm-niente sale da 0.19 v1 a 0.611 v2 per
   inferenza-da-codice).
 
-  **Bench artifacts** (committed `e7ec52f`): `vibe-next/vibe-next-exp-skill/`
-  + `vibe-next/vibe-next-exp-hook/` + `vibe-next/harness/d4-skill-*` +
-  `vibe-next/harness/.runs/runs-{niente,skill,hook}.jsonl` (36 v2) +
-  `vibe-next/harness/.bench/verdict.{json,md}` + plugin-state-pre.txt.
+  **Bench artifacts** (committed `e7ec52f`): `swissknife/swissknife-exp-skill/`
+  + `swissknife/swissknife-exp-hook/` + `swissknife/harness/d4-skill-*` +
+  `swissknife/harness/.runs/runs-{niente,skill,hook}.jsonl` (36 v2) +
+  `swissknife/harness/.bench/verdict.{json,md}` + plugin-state-pre.txt.
 - **LIVE hook bilancio of session 6 itself, grep-from-transcript
   (2026-05-20, `e7ec52f`).** Sessione di 732 eventi, ~6h dogfood
   effettiva. Estratto i blocchi-hook letterali dal transcript JSONL
@@ -217,17 +217,17 @@ to **SUPPORTED within the stated recinto**.
   hook**. È una regola METHODOLOGY (rule 9 trasversale, sezione
   "Regole trasversali"). Vive nel system prompt / nel training /
   nella disciplina dell'assistente, non in nessuno script di
-  `vibe-next/plugin/`. **Se rimuovi VIBE NEXT plugin interamente,
+  `swissknife/plugin/`. **Se rimuovi Swissknife plugin interamente,
   RHETORIC-GUARD continua a funzionare** perché è disciplina,
   non codice. Implicazione: il valore più replicabilmente catturato
-  dal "progetto VIBE NEXT" in questa sessione è METODOLOGICO, non
+  dal "progetto Swissknife" in questa sessione è METODOLOGICO, non
   pluginabile.
 
   **Bound del bilancio**: 1 sessione, 1 maintainer, ~6h, task-mix
   meta-research (atypically codice-heavy con molti rm/gh-create/path-
   juggling). Non universalizzabile. Ma è la **traccia più rigorosa
   esistente** sul comportamento empirico degli hook always-on di
-  vibe-next v0.6.0: grep-da-transcript, non auto-report. Conferma e
+  swissknife v0.6.0: grep-da-transcript, non auto-report. Conferma e
   rafforza il 4° HEADROOM-NULL dalla dogfood-triage v0.6.0 (2026-05-19)
   con dati più strutturati. La forma "always-on quality layer" è
   net-negativa anche su utente esperto in single-session dogfood.
@@ -253,7 +253,7 @@ ma §2 knowledge-novel-as-text RESTA INTATTO non-testato-da-questo-banco).
 Plus LIVE hook bilancio of the session itself: 8 hook fires, 7 false-block
 + 1 true-positive (read-before-edit catching the assistant). Plus the
 meta-finding: **RHETORIC-GUARD non è un hook**, è disciplina METHODOLOGY —
-il valore più replicabile del "progetto VIBE NEXT" in sessione è metodologico,
+il valore più replicabile del "progetto Swissknife" in sessione è metodologico,
 non pluginabile. Plus 5 confound del rig comportamentale registrati in
 METHODOLOGY §4b.bis e il principio nuovo *"il rig deve emulare il regime
 di sessione reale, non un'astrazione purificata"*. Plus la critica di
@@ -270,6 +270,6 @@ qualunque verdetto di questo progetto.
 - Deferred (engineering, not research; needs no further experiment to be
   recognised as such): robust delivery (trigger quality or retrieval), real
   hooks.json wiring, NATIVE baseline, adversarial-trigger test.
-- Pointers: memory `project_vibe_next_buildout`,
-  `feedback_vibe_next_explanation_gate`; harness `vibe-next/harness/`;
+- Pointers: memory `project_swissknife_buildout`,
+  `feedback_swissknife_explanation_gate`; harness `swissknife/harness/`;
   base doc `docs/specs/2026-05-16-VIBE-NEXT-dissertation.md`.

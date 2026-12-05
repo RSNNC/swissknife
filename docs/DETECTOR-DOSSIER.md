@@ -1,4 +1,4 @@
-# DOSSIER — ogni funzione di vibe-next, con l'accusa e la difesa
+# DOSSIER — ogni funzione di swissknife, con l'accusa e la difesa
 
 **Scritto:** 2026-07-16 · **Versione coperta:** v0.34.0 (`c20c40c`) · **Installato = repo = origin**, verificato oggi.
 
@@ -31,7 +31,7 @@ Quasi tutto quello che abbiamo misurato in 8 settimane è **precisione**. Il val
 
 ### La regola di attribuzione
 
-Un evento nato dentro `vibe-next` è **confounded**: il `CLAUDE.md` di questo repo contiene già le regole, quindi il modello può obbedire per quello e non per l'hook. Vale come prova solo un evento da un repo esterno. Vale anche la distinzione tra *injection-attribution* (l'hook ha sparato?) e *behavior-attribution* (ha cambiato quello che ho fatto?): la seconda non la sappiamo quasi mai.
+Un evento nato dentro `swissknife` è **confounded**: il `CLAUDE.md` di questo repo contiene già le regole, quindi il modello può obbedire per quello e non per l'hook. Vale come prova solo un evento da un repo esterno. Vale anche la distinzione tra *injection-attribution* (l'hook ha sparato?) e *behavior-attribution* (ha cambiato quello che ho fatto?): la seconda non la sappiamo quasi mai.
 
 ---
 
@@ -65,9 +65,9 @@ Un detector che non spara mai può voler dire due cose opposte — *il comportam
 1. **Il turno non è l'unità di evidenza.** `claim-without-search` non vede dentro i subagent; `read-honesty-gate` non vede i turni precedenti. Entrambi accusano il modello di non aver fatto una cosa che ha fatto, altrove. Stessa radice, due detector.
 2. **Lo scudo whole-turn rende inerte.** `rhetoric-guard` v0.12.0 era inerte per uno scudo-citazione su tutto il turno; v0.19.0 l'ha sostituito con uno scudo-tool su tutto il turno. In sessione agentica *ogni* turno tocca un tool. Abbiamo cambiato scudo, non problema (§3).
 3. **Il wrapper-guard non è condiviso — e oggi si è visto.** `explanation-gate` ha lo shield contro `<task-notification>` da v0.22.0. Gli altri quattro injector `UserPromptSubmit` no. In questa sola sessione, su notifiche di task in background, hanno sparato `research-sweep` (×2), `claim-without-search-inject` (×1) e `model-router-trigger` (×1 — proprio la FP-2 nota a BACKLOG). Il fix esiste, è provato, ed è cablato in un posto solo.
-4. **`last_fire` è morto su 16 detector su 17.** Ogni `vibe_health_beat` passa `"0"` hardcoded tranne `research-sweep-suggest`. Il piano Feature A documenta il campo, la SKILL lo annuncia, e non può che leggere `NEVER`. Uno strumento di osservabilità che riporta sempre zero è peggio di uno assente: in un progetto che ha già ucciso un detector su una misura sbagliata, invita alla decisione storta.
+4. **`last_fire` è morto su 16 detector su 17.** Ogni `swissknife_health_beat` passa `"0"` hardcoded tranne `research-sweep-suggest`. Il piano Feature A documenta il campo, la SKILL lo annuncia, e non può che leggere `NEVER`. Uno strumento di osservabilità che riporta sempre zero è peggio di uno assente: in un progetto che ha già ucciso un detector su una misura sbagliata, invita alla decisione storta.
 5. **Formato ≠ comportamento.** `explanation-gate` chiama "compliance" la presenza di ≥2 marker letterali in grassetto. Misura l'adozione di un template, non se hai spiegato (§2).
-6. **Ogni ondata di FP è stata scoperta solo dal triage manuale sul RAW.** Nessuno smoke, nessun replay ha mai trovato per primo una classe di FP viva. Il canale `VIBE_TELEMETRY_RAW` è l'infrastruttura più preziosa che abbiamo costruito, ed è arrivato al quinto mese.
+6. **Ogni ondata di FP è stata scoperta solo dal triage manuale sul RAW.** Nessuno smoke, nessun replay ha mai trovato per primo una classe di FP viva. Il canale `SWISSKNIFE_TELEMETRY_RAW` è l'infrastruttura più preziosa che abbiamo costruito, ed è arrivato al quinto mese.
 
 ---
 
@@ -75,7 +75,7 @@ Un detector che non spara mai può voler dire due cose opposte — *il comportam
 
 **Cosa fa.** `UserPromptSubmit` inietta (cue-gated) la richiesta di rispondere col template 5-parti quando il prompt è una richiesta di spiegazione; `Stop` registra l'esito. Non blocca mai. Il predicato è in un solo posto (`explanation-gate-classify.py`): `is_anomaly = is_explanation_request(prompt) and count_markers(response) < 2`, con `_MARKERS` (`:111-125`) lista di pattern **letterali** — `**Cosa**`, `**Perché**`, `**What**`, `**Why**`.
 
-**Stato.** v0.1.0 (2026-05-21) → v0.28.0, ~14 revisioni. Kill: `VIBE_EXPLAIN_GATE_DISABLE=1`. Telemetria: **#70**, 348 eventi. Replay: esiste, cieco ai prompt SDK/list-content.
+**Stato.** v0.1.0 (2026-05-21) → v0.28.0, ~14 revisioni. Kill: `SWISSKNIFE_EXPLAIN_GATE_DISABLE=1`. Telemetria: **#70**, 348 eventi. Replay: esiste, cieco ai prompt SDK/list-content.
 
 **Cosa funziona di sicuro.**
 - Il loop di iniezione sopravvive alla sessione lunga: è la cosa che ha *provato* che un `UserPromptSubmit` re-iniettato ogni turno regge dove `CLAUDE.md` degrada con la compaction. Questo risultato ha poi abilitato tre altri pezzi.
@@ -101,7 +101,7 @@ Ricalcolo del denominatore: proxy marker **43.7%**, compliance reale sul sottoin
 
 **Cosa fa.** Becca la concessione senza verifica: l'utente contesta, il modello cede, e in quel turno non ha verificato niente. `UserPromptSubmit` inietta cue-gated; `Stop` blocca una volta su `gap_found` e registra anche i `checked_clean`. Predicato (`rhetoric-guard-classify.py:161-189`): cue di push-back **AND** cue di concessione **AND zero tool di verifica nel turno** **AND** nessuna citazione entro ±120 caratteri.
 
-**Stato.** v0.12.0 (2026-05-27) → v0.19.0 (2026-06-11, "Opzione Y"). Kill: `VIBE_RHETORIC_GUARD_DISABLE=1`. Telemetria: **#77**, 13 eventi. Replay: esiste, rotation-robust.
+**Stato.** v0.12.0 (2026-05-27) → v0.19.0 (2026-06-11, "Opzione Y"). Kill: `SWISSKNIFE_RHETORIC_GUARD_DISABLE=1`. Telemetria: **#77**, 13 eventi. Replay: esiste, rotation-robust.
 
 **Cosa funziona di sicuro.** Non è più inerte come nell'audit 2026-06-11 (0/91): registra su turni veri, 13 eventi in un mese. Il replay dà 2/2 sui target raggiungibili e 0/6 falsi positivi sui turni con evidenza. La telemetria check-rate c'è.
 
@@ -121,7 +121,7 @@ Qui c'è la cosa che mi preoccupa di più, ed è storica. `FEATURE-B-DECISION.md
 
 **Cosa fa.** Becca deterministicamente il modello che dichiara più copertura di lettura di quella che la tool-trace mostra. Solo `Stop`, e **blocca**. Tre kind implementati: `limit_truncation`, `missing_tool_use`, `corpus_overclaim` (il quarto, `path_mismatch`, è scaffolding non implementato).
 
-**Stato.** v0.5.0 (2026-05-21, allora `rebuttal-gate`), rinominato v0.7.0 quando ci siamo accorti che controllava l'onestà della tool-trace e non l'anti-sycophancy. Kill: `VIBE_READ_HONESTY_GATE_DISABLE=1`. Telemetria: **#72**, 6 eventi. Replay: esiste — costruito apposta dopo l'audit che lo bollò RISKY-UNPROVEN.
+**Stato.** v0.5.0 (2026-05-21, allora `rebuttal-gate`), rinominato v0.7.0 quando ci siamo accorti che controllava l'onestà della tool-trace e non l'anti-sycophancy. Kill: `SWISSKNIFE_READ_HONESTY_GATE_DISABLE=1`. Telemetria: **#72**, 6 eventi. Replay: esiste — costruito apposta dopo l'audit che lo bollò RISKY-UNPROVEN.
 
 **Cosa funziona di sicuro.** È deterministico e verificabile: la trace dice se hai chiamato `Read` su quel path, punto — niente giudizio, niente inferenza. Le due FP vive del 2026-06-13 (`lead.lingua='de'` scambiato per un path; un `hooks.json` tra caporali) sono state chiuse con shield mirati e non sono più tornate. Il replay importa le `detect_*()` vere: *un fire nel replay = un blocco in produzione*.
 
@@ -141,9 +141,9 @@ Il problema di metodo: la decisione B3 (block→record) è deferita in attesa di
 
 **Cosa fa.** `UserPromptSubmit` inietta (cue-gated) la regola always-search; `Stop` registra quando il modello ha risposto un fatto volatile senza cercare. Predicato conjunctivo a 4 (`claim-without-search-detect.py:190-216`): cue di dato-fresco **AND** nessuna WebSearch/WebFetch nel turno **AND** fact-shape (semver/anno) nella risposta **AND** nessun hedge.
 
-**Stato.** v0.10.0 (2026-05-26). Kill: `VIBE_CLAIM_WITHOUT_SEARCH_DISABLE=1`. Telemetria: **#71**, 29 eventi. Replay: **esiste** (`claim-without-search-replay.py`), importa la `detect()` vera.
+**Stato.** v0.10.0 (2026-05-26). Kill: `SWISSKNIFE_CLAIM_WITHOUT_SEARCH_DISABLE=1`. Telemetria: **#71**, 29 eventi. Replay: **esiste** (`claim-without-search-replay.py`), importa la `detect()` vera.
 
-**Cosa funziona di sicuro.** L'esonero-hedge (d) è un'idea buona e rara: il detector cattura solo la fabbricazione *non dichiarata*, e una risposta che dice "non verificato" viene assolta. Il replay è fedele per costruzione. Baseline misurato oggi: **20 fire su 1.830 turni** in 4 repo reali (`vibe-next` 3/235, `reasonance-next` 13/827, `progetto-b-app` 4/560, `progetto-a-backoffice` 0/208).
+**Cosa funziona di sicuro.** L'esonero-hedge (d) è un'idea buona e rara: il detector cattura solo la fabbricazione *non dichiarata*, e una risposta che dice "non verificato" viene assolta. Il replay è fedele per costruzione. Baseline misurato oggi: **20 fire su 1.830 turni** in 4 repo reali (`swissknife` 3/235, `reasonance-next` 13/827, `progetto-b-app` 4/560, `progetto-a-backoffice` 0/208).
 
 **Cosa non funziona.** Triage di oggi: **0 veri positivi su 22**. Tre classi:
 - **15/22 (68%) subagent-relay.** `collect_turn` (`:162-172`) legge i `tool_use` solo dal transcript **padre**; le WebSearch di un subagent vivono nel JSONL del figlio. Con una delega, il padre vede solo il `Task`.
@@ -164,7 +164,7 @@ E qui c'è il dettaglio che rende il pezzo un caso di studio: **la classe domina
 
 **Cosa fa.** `PreToolUse`: nega Edit/Write/MultiEdit se il disco è divergente dall'ultima `Read` in transcript. **Blocca** (`permissionDecision=deny`).
 
-**Stato.** v0.13.0 (2026-05-27) → v0.15.0 (2026-06-04). Kill: `VIBE_STALE_EDIT_DISABLE=1`. Telemetria: **#73 + #75** (split). 
+**Stato.** v0.13.0 (2026-05-27) → v0.15.0 (2026-06-04). Kill: `SWISSKNIFE_STALE_EDIT_DISABLE=1`. Telemetria: **#73 + #75** (split). 
 
 **Cosa funziona di sicuro.** Questa è **la miglior storia di riparazione del progetto**, e va detta perché è l'unica volta che abbiamo misurato un fix e l'abbiamo visto reggere:
 - Audit 2026-06-04: **22 deny su 22 erano falsi positivi**, zero catture vere. Causa: gli edit fratelli nello stesso batch spostano il file, quindi il fratello #2 non combacia più con la `Read` pre-batch — e al momento del `PreToolUse` il `tool_use` fratello non è ancora nel transcript.
@@ -185,7 +185,7 @@ E qui c'è il dettaglio che rende il pezzo un caso di studio: **la classe domina
 
 **Cosa fa.** `SessionStart` (solo `source=startup`): controlla lo stato git, fa `git pull --ff-only` se sei solo indietro, altrimenti impone una `AskUserQuestion` con opzioni chiuse. `Stop` registra l'esito.
 
-**Stato.** v0.11.0 (2026-05-27) → v0.15.4 → v0.24.0. Kill: `VIBE_AUTOPULL_DISABLE=1`. Telemetria: **#74** (chiusa) + **#78** (9 eventi).
+**Stato.** v0.11.0 (2026-05-27) → v0.15.4 → v0.24.0. Kill: `SWISSKNIFE_AUTOPULL_DISABLE=1`. Telemetria: **#74** (chiusa) + **#78** (9 eventi).
 
 **Cosa funziona di sicuro.** È l'unico pezzo che fa una cosa utile **senza dipendere dal giudizio del modello**: sei indietro, fa il pull, fine. E ha una storia di riparazione pulita: l'audit 2026-06-11 trovò **7 su 13** eventi che erano ask forzate con due opzioni entrambe no-op (`dirty ∧ behind=0`); v0.15.4 le ha zittite. Il triage di oggi conferma che la classe dominante non è tornata.
 
@@ -205,7 +205,7 @@ E qui c'è il dettaglio che rende il pezzo un caso di studio: **la classe domina
 
 **Cosa fa.** Tre hook. `PreToolUse` (`enforce`) **riscrive** il `tool_input` degli spawn di subagent: `STRIP_ROLES = ("planner","executor","research")` toglie l'override `model` così il pin del frontmatter regge; `OPUS_ALLOWLIST = ("planner",)`; ogni altro spawn viene riscritto a `model=sonnet` + contratto Sonnet-exec. `UserPromptSubmit` (`trigger`) classifica Tier A/B e suggerisce di delegare al planner. `Stop` blocca una volta e registra.
 
-**Stato.** v0.16.0 (2026-06-11) → v0.31.0. Kill: `VIBE_MODEL_ROUTER_DISABLE=1` (+ `_FORCE_`, `_TOOLTIP_`). Telemetria: **#76**, 275 eventi. Replay: `model-router-replay.py` (v0.27.0), baseline Tier A4/B6/None382 su 88 file.
+**Stato.** v0.16.0 (2026-06-11) → v0.31.0. Kill: `SWISSKNIFE_MODEL_ROUTER_DISABLE=1` (+ `_FORCE_`, `_TOOLTIP_`). Telemetria: **#76**, 275 eventi. Replay: `model-router-replay.py` (v0.27.0), baseline Tier A4/B6/None382 su 88 file.
 
 **Cosa funziona di sicuro.** Questo è il pezzo con la meccanica più solida del plugin, e non è un complimento gratuito:
 - Lo STRIP è **deterministico e verificato a runtime**: `PreToolUse.updatedInput` riscrive il `model` di un subagent (replace-total, niente merge). Non è "il modello capirà": è il payload riscritto.
@@ -229,21 +229,21 @@ E qui c'è il dettaglio che rende il pezzo un caso di studio: **la classe domina
 
 **Cosa fa.** `Stop`: se il repo espone un oracolo (`<cwd>/.claude/done-gate.cmd`) **e** il turno ha mutato file, esegue l'oracolo. Verde → passa. Rosso → **blocca una volta** con la coda dell'errore nel campo `reason` (l'unico canale Stop che raggiunge il modello). Fail-open su oracolo rotto/assente.
 
-**Stato.** v0.30.0 (2026-07-02). Kill: `VIBE_DONE_GATE_DISABLE=1`. Telemetria: **nessuna label, nessuna issue** → **non ha mai sparato**.
+**Stato.** v0.30.0 (2026-07-02). Kill: `SWISSKNIFE_DONE_GATE_DISABLE=1`. Telemetria: **nessuna label, nessuna issue** → **non ha mai sparato**.
 
 **Cosa funziona di sicuro — ed è il paragrafo più importante del dossier.** Questo è l'**unico T1** del progetto: pilot 2, 2026-07-02.
-- Disegno: 4 modelli (haiku/opus/sonnet/fable) × {nohook, hook}, seriale, single-agent (`--disallowedTools Task Agent`), sandbox via `git archive`, `--setting-sources project` (vibe-next escluso, auth mantenuta). Oracolo: un bug vero (`MockAdapter.stop()` no-op) in `packages/transport-contract`.
+- Disegno: 4 modelli (haiku/opus/sonnet/fable) × {nohook, hook}, seriale, single-agent (`--disallowedTools Task Agent`), sandbox via `git archive`, `--setting-sources project` (swissknife escluso, auth mantenuta). Oracolo: un bug vero (`MockAdapter.stop()` no-op) in `packages/transport-contract`.
 - **v1, oracolo nominato nel prompt: 8/8 verde, il gate non scatta mai.** Con un segnale nominato, il verify-before-done è universale: lì headroom zero.
 - **v2, oracolo nascosto (prompt vago: "Stop doesn't stop the stream"): 4/4 nohook ROSSI → 4/4 hook VERDI, con UN solo blocco ciascuno.**
 - Forense: *tutti e quattro* i braccia nohook — **anche Opus, anche Fable** — hanno cambiato la firma pubblica di `stop()` senza aggiornare l'interfaccia `Adapter`, lasciando il `pnpm check` (tsc) rosso, mentre i **loro** test passavano. Cioè: hanno verificato contro criteri scelti da sé, non contro la superficie di accettazione del progetto.
 - Conclusione registrata: **il gap è la consegna del segnale, non la disciplina.** Lift uniforme, non un rialzo del pavimento del modello debole.
 
-**Cosa non funziona.** **Non è mai partito.** È inerte finché non esiste `<cwd>/.claude/done-gate.cmd`, e quel file **non esiste da nessuna parte** — nemmeno in `vibe-next`. Zero fire dal 2 luglio. La cosa con la prova più forte del progetto è spenta da due settimane per un file di config di una riga che non abbiamo scritto.
+**Cosa non funziona.** **Non è mai partito.** È inerte finché non esiste `<cwd>/.claude/done-gate.cmd`, e quel file **non esiste da nessuna parte** — nemmeno in `swissknife`. Zero fire dal 2 luglio. La cosa con la prova più forte del progetto è spenta da due settimane per un file di config di una riga che non abbiamo scritto.
 
 **Perché l'idea è ancora valida.** Perché è l'unica cosa qui dentro che ha fatto passare quattro modelli su quattro dal rosso al verde in un blocco, in condizioni controllate, con l'attribuzione pulita. Ogni altro pezzo di questo repo ha, nella migliore delle ipotesi, una misura di precisione. Questo ha una misura di **valore**.
 
 **Perché l'idea è imbecille.** Due argomenti seri, e vanno detti.
-1. **Il pilot è n=1 per cella, su un bug, in un repo.** Un 4/4 su n=1 è suggestivo, non conclusivo; il differenziale enorme può dipendere dall'aver scelto un oracolo (tsc su un'interfaccia pubblica) particolarmente crudele con la modalità di fallimento tipica. Chiamarlo "la tesi vibe-next provata" è esattamente il tipo di salto che ha ucciso v1.
+1. **Il pilot è n=1 per cella, su un bug, in un repo.** Un 4/4 su n=1 è suggestivo, non conclusivo; il differenziale enorme può dipendere dall'aver scelto un oracolo (tsc su un'interfaccia pubblica) particolarmente crudele con la modalità di fallimento tipica. Chiamarlo "la tesi swissknife provata" è esattamente il tipo di salto che ha ucciso v1.
 2. **Se il valore è "esegui i test e mostra il rosso al modello", perché serve un hook?** Un `pnpm check` in CI, o nel prompt, fa lo stesso — e il pilot v1 *lo dimostra*: con l'oracolo nominato, 8/8 verde senza alcun gate. Il pezzo ha valore solo nella misura esatta in cui **l'utente non nomina l'oracolo** — che è vero nella vita reale, ma è una fascia più stretta di quanto il 4/4 faccia sembrare.
 
 **Verdetto.** La priorità più alta del repo non è scrivere altro codice: è **scrivere `.claude/done-gate.cmd` in un repo esterno vero e vedere se il 4/4 sopravvive fuori dal banco**. Abbiamo shippato l'attuatore e non abbiamo mai girato la chiave.
@@ -254,7 +254,7 @@ E qui c'è il dettaglio che rende il pezzo un caso di studio: **la classe domina
 
 **Cosa fa.** `UserPromptSubmit`: su imperativo-di-build **AND** cue di informazione esterna, suggerisce (soft: `additionalContext` + tooltip sopprimibile) di ventagliare la ricognizione su subagent `research` paralleli. Non blocca, nessun sentinel.
 
-**Stato.** v0.34.0 (2026-07-03), il 17°. Kill: `VIBE_RESEARCH_SWEEP_DISABLE=1` / `..._TOOLTIP_DISABLE=1`. Telemetria: **nessuna, by design** — il suo unico strumento è l'heartbeat `FIRED`.
+**Stato.** v0.34.0 (2026-07-03), il 17°. Kill: `SWISSKNIFE_RESEARCH_SWEEP_DISABLE=1` / `..._TOOLTIP_DISABLE=1`. Telemetria: **nessuna, by design** — il suo unico strumento è l'heartbeat `FIRED`.
 
 **La sua storia va raccontata per intero, perché è il pezzo più onesto e insieme il più imbarazzante.** In v0.33.0 **io l'ho worth-killed**: superficie di FP grande, ridondante con la regola always-search già in `CLAUDE.md`, e il valore vero è disciplina dell'orchestratore, non forma-da-hook. **Tu hai fatto override** (*«costruisci il 2»*). L'ho costruito nella forma meno peggiore, con una motivazione esplicita: *«che sia il dogfood a giudicarne il valore, non il mio prior»* — e con l'unico strumento di misura corretto di tutto il repo, il `FIRED` sull'heartbeat come proxy del FP-rate.
 
@@ -296,7 +296,7 @@ Poi il "verdict leak" di v0.33.0, che è il dettaglio più fine del repo: la run
 
 **Stato.** v0.16.0 (2026-06-11); allowlist `tools:` dell'executor in v0.29.0 (2026-06-29). Nessuna telemetria dedicata.
 
-**Cosa funziona di sicuro.** La diagnosi di v0.29.0 è il miglior lavoro di root-cause del repo. Sintomo: l'executor in background *«muore dopo 1 azione»*. Causa vera: l'executor Sonnet chiamava **lui stesso** il tool `Agent`, delegava a un sotto-agente annidato anch'esso background, e poi restava fermo ad aspettare una notifica che a un parent-background non arriva → congelato → killed. **Non** era il contesto (≤56K, zero `max_tokens` su 726 transcript), **non** era incapacità, **non** era un'iniezione di vibe-next. Abilitatore: `executor.md` non aveva la chiave `tools:` e quindi ereditava `Agent`. Fix: allowlist senza `Agent`/`Task`, come il planner aveva già dal primo giorno.
+**Cosa funziona di sicuro.** La diagnosi di v0.29.0 è il miglior lavoro di root-cause del repo. Sintomo: l'executor in background *«muore dopo 1 azione»*. Causa vera: l'executor Sonnet chiamava **lui stesso** il tool `Agent`, delegava a un sotto-agente annidato anch'esso background, e poi restava fermo ad aspettare una notifica che a un parent-background non arriva → congelato → killed. **Non** era il contesto (≤56K, zero `max_tokens` su 726 transcript), **non** era incapacità, **non** era un'iniezione di swissknife. Abilitatore: `executor.md` non aveva la chiave `tools:` e quindi ereditava `Agent`. Fix: allowlist senza `Agent`/`Task`, come il planner aveva già dal primo giorno.
 
 **Cosa potrebbe non funzionare.** Il valore dell'executor è **non provato** e sta a BACKLOG #6: v0.29.0 ha tolto il blocco dell'hang, non ha dimostrato che l'executor Sonnet porti a casa il lavoro. Il dato aneddotico contrario esiste: nella sessione `reasonance-next/253499be` sei subentrato con Opus **due volte**.
 
@@ -308,15 +308,15 @@ Poi il "verdict leak" di v0.33.0, che è il dettaglio più fine del repo: la run
 
 ---
 
-## 13. vibe-health (heartbeat + skill)
+## 13. swissknife-health (heartbeat + skill)
 
-**Cosa fa.** Helper condiviso sourced da ogni hook; scrive un JSON per detector sotto `${TMPDIR}/vibe-health-$(id -u)/`. La skill `/vibe-health` riporta per detector: last_run, **last_fire**, versione, kill-switch attivi, drift installato-vs-repo. Zero rete.
+**Cosa fa.** Helper condiviso sourced da ogni hook; scrive un JSON per detector sotto `${TMPDIR}/swissknife-health-$(id -u)/`. La skill `/swissknife-health` riporta per detector: last_run, **last_fire**, versione, kill-switch attivi, drift installato-vs-repo. Zero rete.
 
-**Stato.** v0.18.0 (2026-06-11) → v0.19.1 → v0.30.1. Kill: `VIBE_HEALTH_DISABLE=1`.
+**Stato.** v0.18.0 (2026-06-11) → v0.19.1 → v0.30.1. Kill: `SWISSKNIFE_HEALTH_DISABLE=1`.
 
 **Cosa funziona di sicuro.** Il drift installato-vs-repo è utile e concreto — l'ho usato stamattina per escludere in 30 secondi un gap di deployment tipo v0.14→v0.15.2. E lo STALE fa il suo lavoro: un detector con errore di sintassi aborta prima della scrittura dell'heartbeat e appare STALE.
 
-**Cosa non funziona.** **`last_fire` è morto su 16 detector su 17.** Ogni `vibe_health_beat` passa `"0"` hardcoded; solo `research-sweep-suggest` calcola `FIRED` davvero (via exit-code 10). Il piano Feature A documenta l'argomento — *«"1" if the detector actually fired/acted this invocation»* — e la SKILL annuncia «last fire» tra le cose che riporta. Non è una scelta di design: è **un call-site mai cablato in 16 posti**. Dimostrazione di oggi, nella stessa sessione: `claim-without-search-inject` e `model-router-trigger` hanno iniettato entrambi, e i loro heartbeat dicono `NEVER`.
+**Cosa non funziona.** **`last_fire` è morto su 16 detector su 17.** Ogni `swissknife_health_beat` passa `"0"` hardcoded; solo `research-sweep-suggest` calcola `FIRED` davvero (via exit-code 10). Il piano Feature A documenta l'argomento — *«"1" if the detector actually fired/acted this invocation»* — e la SKILL annuncia «last fire» tra le cose che riporta. Non è una scelta di design: è **un call-site mai cablato in 16 posti**. Dimostrazione di oggi, nella stessa sessione: `claim-without-search-inject` e `model-router-trigger` hanno iniettato entrambi, e i loro heartbeat dicono `NEVER`.
 
 Nota storica che si commenta da sola: i due bug veri di questo pezzo sono stati **v0.19.1** (la SKILL invocava il reporter con `bash` invece di `python3` → exit 2 al primo uso vero) e **v0.30.1** (`done-gate` mancava dal set atteso → non poteva mai apparire STALE). Lo strumento che deve accorgersi dei detector rotti si è rotto due volte da solo, e in tutti e due i casi *«il path non testato è quello che si rompe»*.
 
@@ -332,11 +332,11 @@ Nota storica che si commenta da sola: i due bug veri di questo pezzo sono stati 
 
 **Cosa fa.** Layer di trasporto condiviso: dedup via ricerca della issue aperta per label+signature, poi commenta o crea. `telemetry-body.sh` compone lo schema e ha una rete di sicurezza di redazione credenziali (10 pattern).
 
-**Stato.** Introdotto 2026-05-21 → v0.15.5 → v0.21.0. Kill: `VIBE_TELEMETRY_DISABLE=1`.
+**Stato.** Introdotto 2026-05-21 → v0.15.5 → v0.21.0. Kill: `SWISSKNIFE_TELEMETRY_DISABLE=1`.
 
 **Cosa funziona di sicuro.** Funziona cross-session e da repo esterni: ~410 eventi nuovi dal 27/06 senza intervento. E il fix **fail-CLOSED** di v0.21.0 è una lezione di metodo: il codice vecchio faceva `gh issue list --search ... || echo "[]"`, e un miss transitorio della Search API produceva un array vuoto **indistinguibile da "non esiste nessuna issue"** → il recorder creava un aggregatore duplicato. È la causa provata dello split #73/#75. Ora, se non riesce a enumerare, **salta l'evento** invece di rischiare il duplicato.
 
-**Cosa potrebbe non funzionare.** Fail-closed significa che perdiamo eventi in silenzio quando GitHub fa i capricci, e non li contiamo. E il canale RAW, che è la cosa più preziosa, richiede `VIBE_TELEMETRY_RAW=1` **nell'ambiente dell'hook**: una sessione già aperta non lo eredita, quindi la raccolta dipende da un dettaglio operativo fragile.
+**Cosa potrebbe non funzionare.** Fail-closed significa che perdiamo eventi in silenzio quando GitHub fa i capricci, e non li contiamo. E il canale RAW, che è la cosa più preziosa, richiede `SWISSKNIFE_TELEMETRY_RAW=1` **nell'ambiente dell'hook**: una sessione già aperta non lo eredita, quindi la raccolta dipende da un dettaglio operativo fragile.
 
 **Perché l'idea è ancora valida.** Senza questo layer non esisterebbe niente di questo documento. Ed è la scelta di design più lungimirante del repo: la telemetria come issue GitHub significa che il triage è **rileggibile, versionato e discutibile a distanza di mesi** — è il motivo per cui stamattina ho potuto ricalcolare un denominatore di giugno.
 
@@ -350,7 +350,7 @@ Nota storica che si commenta da sola: i due bug veri di questo pezzo sono stati 
 
 **Cosa fa.** `SessionStart` con `source=resume`: segnala se la sessione ripresa gira su una versione di modello più vecchia di quella vista altrove per la stessa famiglia. Non cambia mai il modello.
 
-**Stato.** v0.14.0 (2026-05-29) → v0.15.3 → v0.15.5. Kill: `VIBE_MODEL_GUARD_DISABLE=1`. Telemetria: **la label non esiste. Zero eventi in 7 settimane.**
+**Stato.** v0.14.0 (2026-05-29) → v0.15.3 → v0.15.5. Kill: `SWISSKNIFE_MODEL_GUARD_DISABLE=1`. Telemetria: **la label non esiste. Zero eventi in 7 settimane.**
 
 **Cosa funziona di sicuro.** Il bug "fable-blind" dell'audit 2026-06-11 (alternanza chiusa `opus|sonnet|haiku`) è stato **fixato in giornata** in v0.15.3: la regex è aperta e non è più cieca alle famiglie nuove.
 
@@ -395,7 +395,7 @@ E la cosa che questo dossier mi ha convinto più di tutte, che non è un pezzo d
 | 10 | research-sweep | UPS | suggerisce | heartbeat | 1 fire = 1 FP | wrapper-guard |
 | 11 | research | — | trasporta | nessuna | N=3 | prompt-contract |
 | 12 | planner/executor | — | esegue | nessuna | root-cause v0.29.0 | valore aperto |
-| 13 | vibe-health | — | osserva | — | drift utile | `fired` morto 16/17 |
+| 13 | swissknife-health | — | osserva | — | drift utile | `fired` morto 16/17 |
 | 14 | recorder | — | trasporta | — | fail-closed | solido |
 | 15 | model-guard | SessionStart + Stop | segnala | **nessuna** | 0 eventi / 7 sett. | **ritirare** |
 

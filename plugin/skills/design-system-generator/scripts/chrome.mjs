@@ -20,8 +20,8 @@
 //
 // I posti di visita possono avere un Chrome ciascuno (Chrome 2, 3, …, fino a MAX_CHROME in lib/ambiente.mjs): li accende
 // il server Chrome MCP della sessione al primo uso del posto e li spegne quando nessun posto li usa più (accesi a mano con
-// «avvia --chrome=N», senza posti si rispengono dopo un minuto e mezzo). Variabili: VIBE_CHROME_DIR (cartella di profilo e stato), VIBE_CHROME_PORTA (automatica nei
-// container, altrimenti 9339; i Chrome successivi usano le porte seguenti), VIBE_CHROME (il Chrome da usare, se non è
+// «avvia --chrome=N», senza posti si rispengono dopo un minuto e mezzo). Variabili: SWISSKNIFE_CHROME_DIR (cartella di profilo e stato), SWISSKNIFE_CHROME_PORTA (automatica nei
+// container, altrimenti 9339; i Chrome successivi usano le porte seguenti), SWISSKNIFE_CHROME (il Chrome da usare, se non è
 // al posto solito).
 import {spawn, spawnSync} from 'node:child_process';
 import {closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync} from 'node:fs';
@@ -36,14 +36,14 @@ import {uscitaAudio} from './lib/comune.mjs';
 // La versione di Chrome MCP è fissata: cambia con una versione del plugin, dopo averla provata.
 export const MCP_VERSIONE = '1.13.0';
 export const PORTA = 9339;
-export const SINK = 'vibe_next';
+export const SINK = 'swissknife';
 // La radice del plugin (scripts → design-system-generator → skills → plugin).
 const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 // k: il Chrome (0 il primo). Profilo e stato sono di ciascuno; audio, registri e schede in comune.
 export const cartelle = (env = process.env, k = 0) => {
   const base = baseChrome(env), n = k ? `-${k + 1}` : '';
-  return {base, profilo: join(base, 'profilo' + n), giro: join(base, 'audio'), stato: join(base, `stato${n}.json`), registro: join(base, 'registro'), schede: join(base, 'schede'), mcp: join(env.VIBE_CHROME_DIR ? base : cacheChrome, 'mcp')};
+  return {base, profilo: join(base, 'profilo' + n), giro: join(base, 'audio'), stato: join(base, `stato${n}.json`), registro: join(base, 'registro'), schede: join(base, 'schede'), mcp: join(env.SWISSKNIFE_CHROME_DIR ? base : cacheChrome, 'mcp')};
 };
 export const porta = portaChrome;
 // L'uscita audio virtuale di ciascun Chrome: con due visite insieme, la registrazione di una non deve contenere l'altra
@@ -55,9 +55,9 @@ export function trova(nome, {env = process.env, esiste = existsSync} = {}) {
 }
 
 // Solo Google Chrome: Chrome MCP lavora con Chrome e con Chrome for Testing, non con Chromium. Chrome for Testing si
-// indica con VIBE_CHROME.
+// indica con SWISSKNIFE_CHROME.
 export function trovaChrome({env = process.env, piattaforma = process.platform, esiste = existsSync} = {}) {
-  if (env.VIBE_CHROME) return esiste(env.VIBE_CHROME) ? env.VIBE_CHROME : null;
+  if (env.SWISSKNIFE_CHROME) return esiste(env.SWISSKNIFE_CHROME) ? env.SWISSKNIFE_CHROME : null;
   const posti = piattaforma === 'darwin' ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
     : piattaforma === 'linux' ? ['/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/opt/google/chrome/chrome'] : [];
   return posti.find(p => esiste(p)) || null;
@@ -175,7 +175,7 @@ function stampaStato(st) {
   console.log(`Grafica: ${st.grafica === 'vera' ? 'scheda grafica' : 'in software (niente /dev/dri): le scene 3D si muovono a pochi fotogrammi al secondo'}`);
   console.log(`ffmpeg: ${st.ffmpeg || 'manca'}`);
   console.log(`Chrome MCP ${st.mcp.versione}: ${st.mcp.locale ? 'installato' : st.mcp.npx ? 'si scarica con npx al primo avvio' : 'MANCA npx'}`);
-  if (st.acceso) console.log(`Acceso: ${st.acceso.browser} sulla porta ${st.acceso.porta}${st.acceso.nostro ? `, dal ${st.acceso.dal}; schermo ${st.acceso.schermo?.tipo}, audio ${st.acceso.audio?.tipo}` : ' — NON è il Chrome della skill: la porta è di un altro programma (cambiala con VIBE_CHROME_PORTA, per tutti)'}`);
+  if (st.acceso) console.log(`Acceso: ${st.acceso.browser} sulla porta ${st.acceso.porta}${st.acceso.nostro ? `, dal ${st.acceso.dal}; schermo ${st.acceso.schermo?.tipo}, audio ${st.acceso.audio?.tipo}` : ' — NON è il Chrome della skill: la porta è di un altro programma (cambiala con SWISSKNIFE_CHROME_PORTA, per tutti)'}`);
   else console.log(`Acceso: no (porta ${st.porta}) → node chrome.mjs avvia`);
   for (const a of st.altri || []) console.log(`Acceso anche il Chrome ${a.chrome} per i posti di visita, sulla porta ${a.porta}, dal ${a.dal}`);
   const m = mancanze(st);
@@ -208,7 +208,7 @@ async function prepara() {
       if (serveChrome && process.arch !== 'x64') { console.log('Google Chrome per Linux esiste solo per x86-64: su questa macchina le visite con Chrome MCP non si possono fare'); return 2; }
       let deb = null;
       if (serveChrome) {
-        deb = join(mkdtempSync(join(tmpdir(), 'vibe-chrome-')), 'google-chrome-stable_current_amd64.deb');
+        deb = join(mkdtempSync(join(tmpdir(), 'swissknife-chrome-')), 'google-chrome-stable_current_amd64.deb');
         console.log('Scarico Google Chrome dal sito di Google…');
         const r = spawnSync('curl', ['-fsSL', '-o', deb, 'https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb'], {stdio: 'inherit'});
         if (r.status !== 0) { console.log('Download di Google Chrome fallito'); return 2; }
@@ -231,7 +231,7 @@ async function prepara() {
     if (!st.chrome) { console.log('Installa Google Chrome: https://www.google.com/chrome/ (oppure: brew install --cask google-chrome)'); esito = 2; }
     if (!st.ffmpeg) console.log('Per registrare il suono e leggere i video serve ffmpeg: brew install ffmpeg');
   } else {
-    console.log('Su questo sistema la skill non prepara il browser: installa Google Chrome e indicalo con VIBE_CHROME'); esito = 2;
+    console.log('Su questo sistema la skill non prepara il browser: installa Google Chrome e indicalo con SWISSKNIFE_CHROME'); esito = 2;
   }
   if (!st.mcp.locale) {
     console.log(`Installo Chrome MCP ${MCP_VERSIONE} in ${c.mcp}`);
@@ -268,7 +268,7 @@ async function avvia(args) {
   const gia = await versioneAccesa(p);
   if (gia) {
     if (s.porta === p && delProfilo(s.chrome?.pid, c.profilo)) { console.log(`Già acceso: ${gia.Browser} sulla porta ${p} (schermo ${s.schermo?.tipo}, audio ${s.audio?.tipo})`); return 0; }
-    console.log(`La porta ${p} è già di un altro programma (${gia.Browser || 'sconosciuto'}): non è ${nome}. Scegli con VIBE_CHROME_PORTA una porta libera per le sessioni di questo browser`);
+    console.log(`La porta ${p} è già di un altro programma (${gia.Browser || 'sconosciuto'}): non è ${nome}. Scegli con SWISSKNIFE_CHROME_PORTA una porta libera per le sessioni di questo browser`);
     return 2;
   }
   if (s.porta && s.porta !== p && delProfilo(s.chrome?.pid, c.profilo)) {
@@ -412,7 +412,7 @@ function righe(flusso, ricevi) {
 // collega subito anche la prima volta, senza rete. Claude, se un server non si collega entro 30 s, lo tiene per guasto
 // circa un quarto d'ora (visto il 17/11), e un primo download con npx può durare di più. Senza copia valida tutto
 // passa così com'è al server vero.
-export const ID_INIZIO = 'vibe-next-inizio';
+export const ID_INIZIO = 'swissknife-inizio';
 export const FILE_COPIA = fileURLToPath(new URL('./lib/chrome-mcp.json', import.meta.url));
 
 // Come il server vero sceglie il protocollo: quello chiesto se lo conosce, altrimenti il suo più recente.
@@ -471,9 +471,9 @@ export function unisciElenchi(parti, selezionata = 0) {
 // richieste non arrivano al cliente.
 // avviaServer(k) avvia il server Chrome MCP del Chrome k; instrada(contesto) dà il Chrome del posto con quel nome (0 se
 // non c'è); preparaChrome(k), per k > 0, accende quel Chrome e risolve null, oppure il motivo per cui non si accende.
-export const ID_CHIUDI = 'vibe-next-chiudi';
-export const ID_ELENCO = 'vibe-next-elenco';
-export const ID_DOMANDA = 'vibe-next-domanda';
+export const ID_CHIUDI = 'swissknife-chiudi';
+export const ID_ELENCO = 'swissknife-elenco';
+export const ID_DOMANDA = 'swissknife-domanda';
 export function intermediario({entrata, uscita, avviaServer, copia = null, verifica, schede = null, instrada = () => 0, preparaChrome = null, esci = () => {}}) {
   let inizio = null, livello = null, chiusure = 0, elenchi = 0, domande = 0, selezionata = 0;
   const figli = new Map();          // k → {k, proc, collegato, attesa}
@@ -542,7 +542,7 @@ export function intermediario({entrata, uscita, avviaServer, copia = null, verif
     manda(r);
   }
   function raccolto(m, k) {
-    const n = Number(/^vibe-next-elenco-(\d+)-/.exec(m.id)?.[1]), x = raccolte.get(n);
+    const n = Number(/^swissknife-elenco-(\d+)-/.exec(m.id)?.[1]), x = raccolte.get(n);
     if (!x || !x.attesi.has(k)) return;
     const t = rinumera(testo(m), k, m.result?.isError);
     if (!m.result?.isError && schede?.registro.aggiorna(t, k)) schede.salva();
@@ -683,8 +683,8 @@ function mcp(args) {
   const s = serverMcp({cartella: c.mcp});
   const avviaServer = k => spawn(s.comando, [...s.argomenti, ...argomentiMcp({porta: porta(process.env, k), progetto})],
     {stdio: ['pipe', 'pipe', 'inherit'], env: {...process.env, CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS: '1'}});
-  // VIBE_CHROME_TRACCIA=<file>: scrive ogni messaggio che passa, per capire un collegamento che non riesce.
-  const traccia = process.env.VIBE_CHROME_TRACCIA, nota = (verso, d) => { if (traccia) try { writeFileSync(traccia, `${new Date().toISOString()} ${verso} ${String(d).trim()}\n`, {flag: 'a'}); } catch {} };
+  // SWISSKNIFE_CHROME_TRACCIA=<file>: scrive ogni messaggio che passa, per capire un collegamento che non riesce.
+  const traccia = process.env.SWISSKNIFE_CHROME_TRACCIA, nota = (verso, d) => { if (traccia) try { writeFileSync(traccia, `${new Date().toISOString()} ${verso} ${String(d).trim()}\n`, {flag: 'a'}); } catch {} };
   if (traccia) process.stdin.on('data', d => nota('←', d));
   const uscita = traccia ? {write: d => { nota('→', d); return process.stdout.write(d); }} : process.stdout;
   const verifica = inContainer ? () => accesoChrome(0) : null;
@@ -757,7 +757,7 @@ async function copia() {
   await new Promise((ok, no) => {
     const t = setTimeout(() => no(new Error('il server non risponde')), 30000);
     righe(f.stdout, m => { risposte[m.id] = m.result; if (risposte[1] && risposte[2]) { clearTimeout(t); ok(); } });
-    f.stdin.write(JSON.stringify({jsonrpc: '2.0', id: 1, method: 'initialize', params: {protocolVersion: recente, capabilities: {}, clientInfo: {name: 'vibe-next', version: MCP_VERSIONE}}}) + '\n');
+    f.stdin.write(JSON.stringify({jsonrpc: '2.0', id: 1, method: 'initialize', params: {protocolVersion: recente, capabilities: {}, clientInfo: {name: 'swissknife', version: MCP_VERSIONE}}}) + '\n');
     f.stdin.write(JSON.stringify({jsonrpc: '2.0', method: 'notifications/initialized'}) + '\n');
     f.stdin.write(JSON.stringify({jsonrpc: '2.0', id: 2, method: 'tools/list'}) + '\n');
   });

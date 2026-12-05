@@ -1,15 +1,15 @@
-# BACKLOG — vibe-next (single recall point)
+# BACKLOG — swissknife (single recall point)
 
 **Last updated:** 2026-06-29 · **Repo+origin:** `0de5ea7` (v0.29.0)
-**Deploy:** v0.28.0 + v0.29.0 are **PUSHED but NOT yet deployed** → run `/plugin update` + `/reload-plugins`, then `/vibe-health` to confirm installed=repo (the executor `tools:` allowlist needs a fresh session to take effect).
+**Deploy:** v0.28.0 + v0.29.0 are **PUSHED but NOT yet deployed** → run `/plugin update` + `/reload-plugins`, then `/swissknife-health` to confirm installed=repo (the executor `tools:` allowlist needs a fresh session to take effect).
 **How to resume:** open THIS file. Background/why lives in memory `project_model_router_session_2026-06-27`, `project_telemetry_check_2026-06-15`, `project_session_2026-06-29_brevity_shield`, `project_executor_nested_agent_hang`; the explanation-gate tracker is `MASTER-SPEC-explanation-gate-2026-06-20.md`.
 
-**Governing rules (apply to EVERY code item below — `/CLAUDE.md`):** explanation-gate **5-parti → explicit user OK → build default-OFF/narrowing → tests + replay on the real corpus → version bump + changelog → (separate, explicit) push → deploy → `/vibe-health` match.** One piece at a time. No Fable. Flag-don't-fix out of scope.
+**Governing rules (apply to EVERY code item below — `/CLAUDE.md`):** explanation-gate **5-parti → explicit user OK → build default-OFF/narrowing → tests + replay on the real corpus → version bump + changelog → (separate, explicit) push → deploy → `/swissknife-health` match.** One piece at a time. No Fable. Flag-don't-fix out of scope.
 
 ---
 
 ## ✅ DONE (don't re-litigate)
-- **v0.29.0** executor anti-delegation: `executor.md` gains a `tools:` allowlist (Read/Edit/Write/Bash/Grep/Glob) that **excludes Agent/Task** → the executor physically can't spawn nested agents. Root cause of the live "executor morto dopo 1 sola azione / si pianta" bug (session `reasonance-next/253499be`): the Sonnet executor (launched async/background) self-delegated to a nested background agent then went idle waiting for a notification a background parent never gets → hung → killed. NOT context (≤56K ctx, 0 max_tokens over 726 transcripts), NOT incapacity, NOT a vibe-next injection (classify `(None,None)`). +manifest regression guard. **PUSHED `0de5ea7`.**
+- **v0.29.0** executor anti-delegation: `executor.md` gains a `tools:` allowlist (Read/Edit/Write/Bash/Grep/Glob) that **excludes Agent/Task** → the executor physically can't spawn nested agents. Root cause of the live "executor morto dopo 1 sola azione / si pianta" bug (session `reasonance-next/253499be`): the Sonnet executor (launched async/background) self-delegated to a nested background agent then went idle waiting for a notification a background parent never gets → hung → killed. NOT context (≤56K ctx, 0 max_tokens over 726 transcripts), NOT incapacity, NOT a swissknife injection (classify `(None,None)`). +manifest regression guard. **PUSHED `0de5ea7`.**
 - **v0.28.0** explanation-gate brevity-shield (`_BREVITY`): one-word/yes-no prompts are no longer explanation-requests; HARD-only (soft "in breve"/"briefly" stays in). Kills live #70 FP "What is 2+2? Answer in one word."→"Four." (28/06). Proven on the real strings; suite 19/19. **PUSHED `eb36052`.**
 - **v0.24.0–v0.27.0** #74 auto-pull-main split; force-Sonnet + Sonnet-exec contract (validated live); planner tooltip (validated live); `model-router-replay.py` harness (baseline Tier A4/B6/None382 over 88 files).
 - B compliance denominator read: **~41% external** ("compliance, not value") → keep-measuring band.
@@ -62,4 +62,4 @@
 ---
 
 ## Suggested order
-After **deploy + `/vibe-health`** of v0.28.0/v0.29.0: watch **#6** (executor — does it now carry work, or do you still take over?). Code queue: **1** (model-router cue-precision) → **2** (replay list-content) → then **4** (Tier-B broaden) once you answer the cue list. Items 5,7,8,9,10 await their decision/data.
+After **deploy + `/swissknife-health`** of v0.28.0/v0.29.0: watch **#6** (executor — does it now carry work, or do you still take over?). Code queue: **1** (model-router cue-precision) → **2** (replay list-content) → then **4** (Tier-B broaden) once you answer the cue list. Items 5,7,8,9,10 await their decision/data.

@@ -57,7 +57,7 @@ def run_case(name, *, cmd_file, mutate, stop_active=False, mutate_path=None,
     })
     env = dict(os.environ)
     env["TMPDIR"] = tmp  # isolate the sentinel per case (unless reuse_tmp)
-    env.pop("VIBE_DONE_GATE_DISABLE", None)
+    env.pop("SWISSKNIFE_DONE_GATE_DISABLE", None)
     env.update(env_extra or {})
     r = subprocess.run(["bash", SCRIPT], input=payload, capture_output=True,
                        text=True, env=env, timeout=150)
@@ -121,7 +121,7 @@ def main():
 
     # 10. kill switch -> inert even on red
     run_case("kill switch -> silent", cmd_file="exit 1", mutate=True,
-             env_extra={"VIBE_DONE_GATE_DISABLE": "1"}, expect_block=False)
+             env_extra={"SWISSKNIFE_DONE_GATE_DISABLE": "1"}, expect_block=False)
 
     # 11. block reason carries the output tail + command
     tmp = tempfile.mkdtemp(prefix="done-gate-smoke-")

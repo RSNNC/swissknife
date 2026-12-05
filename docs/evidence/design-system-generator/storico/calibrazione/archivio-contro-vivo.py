@@ -5,7 +5,7 @@ Uso: python3 archivio-contro-vivo.py   →   archivio-contro-vivo-2026.json acca
 import json, os, subprocess, statistics, tempfile
 QUI = os.path.dirname(os.path.abspath(__file__))
 ANNO = os.path.join(QUI, '..', '2026')
-STORICO = '/workspace/vibe-next/plugin/skills/design-system-generator/scripts/storico.mjs'
+STORICO = '/workspace/RSNNC/swissknife/plugin/skills/design-system-generator/scripts/storico.mjs'
 leggi = lambda p: json.load(open(p, encoding='utf-8'))
 
 siti = [s for s in leggi(os.path.join(ANNO, 'siti.json')) if s.get('gruppo') == 'sito' and s.get('qualita') != 'rotta']
@@ -41,7 +41,7 @@ for v in vivo['misure']:
 schede = []
 dv, da = os.path.join(ANNO, 'schede'), os.path.join(ANNO, 'schede-archivio')
 if os.path.isdir(da):
-    affidabili = list(leggi('/workspace/vibe-next/plugin/skills/design-system-generator/storico/calibrazione.json')['affidabili'])
+    affidabili = list(leggi('/workspace/RSNNC/swissknife/plugin/skills/design-system-generator/storico/calibrazione.json')['affidabili'])
     for id in affidabili:
         c = {'si_si': 0, 'no_no': 0, 'si_vivo_no_archivio': [], 'si_archivio_no_vivo': [], 'non_si_vede_in_uno': 0}
         for n in comuni:

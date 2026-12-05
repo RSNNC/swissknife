@@ -9,15 +9,15 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location("vibe_release", ROOT / "tools/release.py")
+spec = importlib.util.spec_from_file_location("swissknife_release", ROOT / "tools/release.py")
 release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 
 
 def fixture(root, version="0.41.0"):
-    for relative, value in ((release.PLUGIN, {"name": "vibe-next", "version": version}),
+    for relative, value in ((release.PLUGIN, {"name": "swissknife", "version": version}),
                             (release.MARKETPLACE, {"plugins": [{"name": "foreign", "version": "1.0.0"},
-                              {"name": "vibe-next", "version": version}]})):
+                              {"name": "swissknife", "version": version}]})):
         path = root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(value))
@@ -45,7 +45,7 @@ class Release(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing release notes"):
                 release.validate(root)
             plugin = root / release.PLUGIN
-            plugin.write_text(json.dumps({"name": "vibe-next", "version": "0.42.0"}))
+            plugin.write_text(json.dumps({"name": "swissknife", "version": "0.42.0"}))
             with self.assertRaisesRegex(ValueError, "versions differ"):
                 release.validate(root)
 

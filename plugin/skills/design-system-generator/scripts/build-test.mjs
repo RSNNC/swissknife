@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from './build.mjs';
 
 const tool = fileURLToPath(new URL('./build.mjs', import.meta.url));
-const base = fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-build-t4-'));
+const base = fs.mkdtempSync(path.join(os.tmpdir(), 'swissknife-build-t4-'));
 let cases = 0;
 function fixture(name) {
   const root = path.join(base, name);
@@ -17,7 +17,7 @@ function fixture(name) {
   fs.writeFileSync(path.join(root, 'compile.mjs'), `
     import fs from 'node:fs';
     fs.mkdirSync('dist', {recursive:true});
-    const count = '.vibe-build/count';
+    const count = '.swissknife-build/count';
     fs.writeFileSync(count, String(Number(fs.existsSync(count) ? fs.readFileSync(count) : 0) + 1));
     fs.writeFileSync('dist/started', 'yes');
     if (process.env.BUILD_PAUSE) await new Promise(r => setTimeout(r, 300));
@@ -29,7 +29,7 @@ function fixture(name) {
   const config = path.join(root, 'build.config.json');
   const save = () => fs.writeFileSync(config, JSON.stringify(cfg));
   save();
-  return {root, cfg, config, save, count: () => Number(fs.readFileSync(path.join(root, '.vibe-build/count')))};
+  return {root, cfg, config, save, count: () => Number(fs.readFileSync(path.join(root, '.swissknife-build/count')))};
 }
 function run(f, env = {}) {
   return new Promise((resolve, reject) => {
@@ -136,7 +136,7 @@ await check('wrapper interrotto: il compilatore mantiene il lock e la richiesta 
   const f = fixture('interrupted-owner');
   fs.writeFileSync(path.join(f.root, 'compile.mjs'), `
     import fs from 'node:fs';
-    const state = '.vibe-build/';
+    const state = '.swissknife-build/';
     if (fs.existsSync(state + 'active')) process.exit(8);
     fs.writeFileSync(state + 'active', '');
     if (!fs.existsSync(state + 'interrupted')) {

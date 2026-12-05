@@ -100,7 +100,7 @@ Rust process-lifecycle A3 (cargo build weight).
 **Harness (reuse, all levers runtime-verified in pilots 1–2):**
 - sandbox: `git archive <pin>` (tracked files only, no `.git`), secrets strip, hardlinked
   node_modules from a template, `( cd sandbox && claude ... )` — MUST cd (pilot-1 bug #1).
-- `--setting-sources project` (auth kept, vibe-next OFF; `--bare` BREAKS OAuth — do not use).
+- `--setting-sources project` (auth kept, swissknife OFF; `--bare` BREAKS OAuth — do not use).
 - `--disallowedTools Task Agent` (single-agent purity — pilot-1 bug #2; residual haiku in
   modelUsage at ~20 out-tokens = session-title side-call, cosmetic).
 - serial runs only (rate-limit hygiene, ab-collect lesson).

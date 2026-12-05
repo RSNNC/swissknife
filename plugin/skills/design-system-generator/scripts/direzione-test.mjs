@@ -70,7 +70,7 @@ prova('copertura del confronto: ogni comune, variante e peculiarità ha una deci
   assert.equal(errori(d, {confronto: c}), '');
 });
 prova('file non valido e uso della riga di comando', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'vibe-direzione-')), script = join(dirname(fileURLToPath(import.meta.url)), 'controlla-direzione.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'swissknife-direzione-')), script = join(dirname(fileURLToPath(import.meta.url)), 'controlla-direzione.mjs');
   const corri = (...a) => spawnSync(process.execPath, [script, ...a], {encoding: 'utf8'});
   writeFileSync(join(dir, 'ok.json'), JSON.stringify(base())); assert.equal(corri(join(dir, 'ok.json')).status, 0);
   const r = base(); r.decisioni[1].adattamento = 'la mediana del campione'; writeFileSync(join(dir, 'riv.json'), JSON.stringify(r)); assert.equal(corri(join(dir, 'riv.json')).status, 1);

@@ -1,0 +1,51 @@
+RELEASE NOTICE: SANSEVIERIA FAIR LICENSE 1.0
+
+Project name: swissknife (add-on for Reasonance and plugin for Claude Code and Codex)
+Release/version: from version 0.54.0
+Official repository: https://github.com/RSNNC/swissknife
+Release date: 2026-12-05
+
+Steward (section 1): Davide Briani
+Unambiguous identifier: GitHub account brianidavide
+(https://github.com/brianidavide)
+Licensing and legal notices contact:
+116493713+brianidavide@users.noreply.github.com
+
+Applicable software licence: SANSEVIERIA Fair License 1.0
+Full licence text supplied as: LICENSE
+Later versions (section 15): ENABLED
+
+The SANSEVIERIA Fair License is published under the name SANSEVIERIA.
+Publishing the licence text does not, by itself, make its publisher a
+Licensor, Steward or party under this License.
+
+Acceptance: the full licence text is available before acceptance in a form you
+can keep. After receiving this notice, you accept the SANSEVIERIA Fair License
+1.0 under its section 9 if you rely on it to modify, distribute or otherwise
+make available the covered software, enable External Network Use of it, or use
+it in a Commercial Offering. Viewing the code or merely receiving a
+copy is not acceptance.
+
+Covered files/components: all files in this repository.
+Source location for this release: https://github.com/RSNNC/swissknife
+Build and installation instructions: README.md and docs/RELEASING.md
+
+Copyright notices:
+Copyright © 2026 Davide Briani
+
+Third-party components and separate licences:
+- None at the date of this notice. Any third-party material added later keeps
+  its own licence and must be listed here with its licence file.
+
+Contribution terms: this NOTICE. Every Contribution must be submitted with the
+model assent below, recorded in the pull request or in the commit message that
+submits it.
+
+Model assent for contributions (section 6), to be recorded with each submission:
+  I intentionally submit the identified Contribution under the SANSEVIERIA
+  Fair License 1.0, whose complete text has been provided to me. I have the
+  authority to make its copyright and patent grants. I expressly agree to the
+  limited authority of the Steward named in this notice under section 7
+  and, as later versions are enabled for this Project, under section 15.
+  I understand that these authorities are personal to that Steward and end
+  or are suspended as provided in section 7.

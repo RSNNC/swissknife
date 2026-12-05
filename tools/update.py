@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native Vibe Next installation/update entry point for both hosts."""
+"""Native Swissknife installation/update entry point for both hosts."""
 import runpy
 import sys
 from pathlib import Path

@@ -1,4 +1,4 @@
-# Vibe next 0.39.0: la skill design-system-generator
+# Swissknife 0.39.0: la skill design-system-generator
 
 > Per la skill design-system-generator, le indicazioni su esempi, profili e repertori sono superate dalla
 > [decisione di agnosticità del 7 novembre 2026](DESIGN-SYSTEM-AGNOSTICO.md). Il testo seguente resta storico.
@@ -8,7 +8,7 @@ aggiunge una skill e non cambia ricerca, spiegazioni, acceptance o hook.
 
 ## Decisioni del proprietario (2026-10-25)
 
-- La copia principale della skill sta in vibe-next, perché la usa in ogni progetto: «è qualcosa che userei per
+- La copia principale della skill sta in swissknife, perché la usa in ogni progetto: «è qualcosa che userei per
   qualunque progetto e mi piace sia a portata di mano». Le copie nei progetti (`progetto-a/design-system/skills/metodo-progetto-a`,
   la copia modificata da Codex in `progetto-l:/metodo-progetto-a`) non sono più la fonte.
 - Si chiama **design-system-generator**, non più `metodo-progetto-a`: «altrimenti ci si confonde».
@@ -39,24 +39,24 @@ research) di invocare la skill».
   componenti, animazioni, transizioni, icone, design system, «su tutti i device», «più elegante»…). Non scatta sui
   nomi di file (`button.js`), sul testo fra virgolette, sulle negazioni («non toccare l'interfaccia») né sulle
   notifiche interne. Quando scatta, l'hook del prompt aggiunge l'istruzione di caricare la skill: con lo strumento
-  Skill su Claude Code (`vibe-next:design-system-generator`), leggendo `.agents/skills/design-system-generator/SKILL.md`
+  Skill su Claude Code (`swissknife:design-system-generator`), leggendo `.agents/skills/design-system-generator/SKILL.md`
   su Codex.
 - **Parte del modello**: decide se il lavoro riguarda davvero qualcosa che le persone vedono o toccano, e copre le
   formulazioni che il riconoscitore non conosce grazie alla regola caricata all'avvio della sessione (Claude) e nel
   blocco gestito di `AGENTS.md` (Codex). La descrizione della skill resta anche per la scelta nativa.
 - **Prova dal vivo** (25/10/2026): con lo stesso prompt («sistema l'impaginazione di index.html: la colonna a destra mi
   sembra vuota…») Claude Code ha caricato la skill come primo strumento e letto i presidi; Codex, lanciato con
-  `tools/vibe.py codex`, ha scritto «Uso la skill design-system-generator» e ha letto `SKILL.md` e i presidi. Le
+  `tools/swissknife.py codex`, ha scritto «Uso la skill design-system-generator» e ha letto `SKILL.md` e i presidi. Le
   prove automatiche sono in `plugin/tests/prompt-routing-smoke.py` (controprova: spento il riconoscitore, 21 casi
   falliscono).
 
 ## Come arriva
 
-- Claude Code: con il plugin la skill c'è in ogni progetto (`vibe-next:design-system-generator`) e si carica solo
-  quando serve. Con un'installazione da marketplace: `claude plugin update vibe-next@vibe-next` e riavvio; con il
-  launcher (`tools/vibe.py claude`) il plugin è già quello del checkout.
-- Codex: `tools/vibe.py codex --cwd …` copia la cartella intera in `.agents/skills/design-system-generator/` del
-  progetto, con il segno `.managed-by-vibe-next`, e la rinnova a ogni avvio. Una copia senza quel segno non viene
+- Claude Code: con il plugin la skill c'è in ogni progetto (`swissknife:design-system-generator`) e si carica solo
+  quando serve. Con un'installazione da marketplace: `claude plugin update swissknife@swissknife` e riavvio; con il
+  launcher (`tools/swissknife.py claude`) il plugin è già quello del checkout.
+- Codex: `tools/swissknife.py codex --cwd …` copia la cartella intera in `.agents/skills/design-system-generator/` del
+  progetto, con il segno `.managed-by-swissknife`, e la rinnova a ogni avvio. Una copia senza quel segno non viene
   sovrascritta: il launcher si ferma e lo dice.
 
 ## Verifiche

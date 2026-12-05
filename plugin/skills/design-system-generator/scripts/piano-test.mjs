@@ -10,7 +10,7 @@ import {test} from 'node:test';
 import {canonico, controllaPiano, fotografaCaso, identitaCaso} from './controlla-piano.mjs';
 
 const script = join(dirname(fileURLToPath(import.meta.url)), 'controlla-piano.mjs');
-const radice = mkdtempSync(join(tmpdir(), 'vibe-piano-test-'));
+const radice = mkdtempSync(join(tmpdir(), 'swissknife-piano-test-'));
 let numero = 0;
 function esempio() {
   const baseDir = join(radice, String(++numero));

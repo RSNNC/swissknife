@@ -1,4 +1,4 @@
-# VIBE NEXT — METHODOLOGY (il processo decisionale, autorevole)
+# Swissknife — METHODOLOGY (il processo decisionale, autorevole)
 
 **Cos'è.** Il processo con cui si decide **se** un componente entra in VIBE
 NEXT. Auto-contenuto (non dipende dalla memory dell'assistente). Le memory
@@ -105,13 +105,13 @@ latenza si riportano. **Misura-latenza obbligatoria** (ha pescato difetti
 che il solo controllo-correttezza mancava).
 
 > **Dominio di validità del D4 (2026-05-21, hard — emendamento dopo la
-> critica utente sessione 6 + diff legacy/vibe-next).** D4 ha un confine
+> critica utente sessione 6 + diff legacy/swissknife).** D4 ha un confine
 > stretto. **Dentro** il confine il banco produce verdetti affidabili.
 > **Fuori** il confine il banco produce verdetti che la dogfood reale
 > contraddice — e fidarsi del verdetto sintetico in quel regime ha già
 > ucciso almeno un componente che l'esperienza reale considerava utile
 > (`read-discipline` D4-FAIL recall su corpus sintetico, non cablato in
-> vibe-next, ma comportamento "force-full-read" percepito utile in
+> swissknife, ma comportamento "force-full-read" percepito utile in
 > legacy dove era wired su `PreToolUse Read`).
 >
 > **D4 risponde bene** (resta lo strumento giusto):
@@ -251,7 +251,7 @@ esplicito. Push **solo** su ok esplicito (default: lavoro locale).
 ## Regole trasversali (sempre attive, non negoziabili)
 
 - **Costruito ≠ promosso.** **Default-OFF / default-vuoto.**
-- **Legacy `plugin/` e `tests/` congelati.** Riparazioni nella copia vibe-next.
+- **Legacy `plugin/` e `tests/` congelati.** Riparazioni nella copia swissknife.
 - **Flag-don't-fix.** Fuori mandato: si segnala e si CHIEDE, non si corregge
   di nascosto. Eccezione: fix già fatti+verificati+migliorativi.
 - **Verifica, non assumere** (Filter-6). Mai fidarsi della fonte-vendor per

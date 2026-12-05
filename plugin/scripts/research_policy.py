@@ -10,8 +10,8 @@ from prompt_signals import classify_prompt, design_context, explanation_context,
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / DESIGN_SKILL / "scripts"))
 from instradamento import profile
 
-CLAUDE_ROLE = "vibe-next:research"
-CODEX_ROLE = "vibe_research"
+CLAUDE_ROLE = "swissknife:research"
+CODEX_ROLE = "swissknife_research"
 
 
 def fresh_context(runtime):
@@ -26,7 +26,7 @@ def design_routing_context(runtime):
     assignments = "; ".join(f"{key}: '{roles[key]['agent_type']}' ({roles[key]['model']})"
                             for key in ("visual", "direction", "judge", "build", "review"))
     return (
-        "[vibe-next design execution] When design-system-generator applies, source gathering stays "
+        "[swissknife design execution] When design-system-generator applies, source gathering stays "
         "with the research role; delegate visual visits/analysis, the idea, its rendered direction and "
         "the look of the full page in the chosen one, their judgment against the references, "
         "completion/build and scoped escalation "
@@ -66,12 +66,12 @@ def routing_context(runtime):
     role = CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE
     family = "Haiku" if runtime == "claude" else "Luna"
     return (
-        "[vibe-next routing] Main conversation: source gathering for requested information research, "
+        "[swissknife routing] Main conversation: source gathering for requested information research, "
         f"including research inside a larger task, MUST delegate to '{role}' on latest "
         f"{family}. Broad/worldwide research needs distinct queries across multiple "
         "workers of that same role. Wait for evidence; keep judgment here. If unavailable, "
         "report it; never substitute another model. Recognize requests beyond the local "
-        "hook's phrase list. For unmatched clarification requests, use vibe-explain to "
+        "hook's phrase list. For unmatched clarification requests, use swissknife-explain to "
         "teach the previous reply's concepts. Quotes, negations and notifications are "
         f"not requests. Inside '{role}', collect evidence directly; do not spawn agents. "
         "For work on anything people see or touch (UI, UX, layout, components, motion, visual QA, "
@@ -89,7 +89,7 @@ def prompt_context(data, runtime):
         role = CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE
         family = "Haiku" if runtime == "claude" else "Luna"
         parts.append(
-            "[vibe-next research: matched] This turn requests information research. "
+            "[swissknife research: matched] This turn requests information research. "
             f"You MUST delegate source gathering to '{role}' on latest {family}, "
             "including source gathering inside a larger task. Every source-gathering worker "
             "uses that role/model. Wait for evidence before answering. If the role or "
@@ -103,7 +103,7 @@ def prompt_context(data, runtime):
         )
         if signals["wide"]:
             parts.append(
-                "[vibe-next research scope: broad] Main conversation only: split the topic into at least three "
+                "[swissknife research scope: broad] Main conversation only: split the topic into at least three "
                 "distinct research briefs with different search queries, unless the user "
                 "specified another count. Cover the requested geographic scope and "
                 "independent sources. Assign each brief to a separate instance of the "
@@ -196,13 +196,13 @@ def main():
             raise ValueError("Expected an object")
     except (ValueError, TypeError):
         if options.event == "tool":
-            print("vibe-next: invalid research hook input", file=sys.stderr)
+            print("swissknife: invalid research hook input", file=sys.stderr)
             return 2
         return 0
     try:
         runtime = resolve_runtime(options.runtime)
     except ValueError as error:
-        print(f"vibe-next: {error}", file=sys.stderr)
+        print(f"swissknife: {error}", file=sys.stderr)
         return 2
     result = handle(data, runtime, options.event)
     if result is not None:

@@ -1,4 +1,4 @@
-# Vibe Next 0.42.3: decisioni e stato degli aggiornamenti
+# Swissknife 0.42.3: decisioni e stato degli aggiornamenti
 
 Promemoria salvato su richiesta dell'utente l'8 novembre 2026. Per design system,
 instradamento dei modelli e aggiornamenti, queste decisioni prevalgono sulle note
@@ -35,7 +35,7 @@ benchmark. Fable è escluso; per Claude l'escalation massima prevista è Opus.
 
 | Attività | Codex | Claude Code |
 |---|---|---|
-| Raccolta delle fonti | Luna latest, ruolo `vibe_research` | Haiku latest, ruolo `vibe-next:research` |
+| Raccolta delle fonti | Luna latest, ruolo `swissknife_research` | Haiku latest, ruolo `swissknife:research` |
 | Visite, analisi visiva e motion, visual QA | GPT-6.1 Terra | Sonnet |
 | Sintesi, progettazione, codice e verifiche tecniche | GPT-6.1 Sol | Sonnet |
 | Problema complesso ancora irrisolto, con evidenze | GPT-6 Astra | Opus |
@@ -57,7 +57,7 @@ tabelle per host in `references/esecuzione*.md` della skill.
 - Le installazioni aggiornabili seguono il marketplace Git sul canale `stable`.
   Checkout, versione dichiarata, release e cache installata sono verifiche distinte.
 - Codex usa un aggiornamento esplicitamente abilitato nell'hook `SessionStart`,
-  tramite il gestore nativo. Claude Code usa `extraKnownMarketplaces.vibe-next.autoUpdate`
+  tramite il gestore nativo. Claude Code usa `extraKnownMarketplaces.swissknife.autoUpdate`
   e il proprio meccanismo nativo. Il refresh aggiorna sia catalogo sia plugin.
 - La migrazione da `main` a `stable` conserva l'installazione. Su Codex modifica
   il ref tramite l'API nativa di configurazione; su Claude allinea la sorgente
@@ -68,15 +68,15 @@ tabelle per host in `references/esecuzione*.md` della skill.
 
 ## Stato verificato l'8 novembre 2026
 
-- [Release v0.42.3](https://github.com/org-j/vibe-next/releases/tag/v0.42.3),
+- [Release v0.42.3](https://github.com/RSNNC/swissknife/releases/tag/v0.42.3),
   commit `5d51a3293e334297722e32277dce84e01471d240`, pubblicato su `main`.
-- [CI riuscita](https://github.com/org-j/vibe-next/actions/runs/42473719386);
+- [CI riuscita](https://github.com/RSNNC/swissknife/actions/runs/42473719386);
   tag e ramo `stable` puntano allo stesso commit.
 - In questo ambiente Codex è installata la cache `0.42.3`, verificata rispetto al
   marketplace. L'aggiornamento automatico è abilitato in
-  `~/.config/vibe-next/updates.json`. Correzione successiva: «abilitato» non
+  `~/.config/swissknife/updates.json`. Correzione successiva: «abilitato» non
   significava «approvato». Codex esegue solo gli hook approvati, e dopo
-  l'installazione quelli di Vibe Next risultavano modificati o non approvati.
+  l'installazione quelli di Swissknife risultavano modificati o non approvati.
   Sono stati approvati e la loro esecuzione è stata verificata in una sessione
   Codex reale (`codex exec`).
 - Codex lega l'approvazione all'impronta dell'intero plugin, quindi ogni release
@@ -84,7 +84,7 @@ tabelle per host in `references/esecuzione*.md` della skill.
   Correzione del 9/11/2026: Codex aggiorna da solo il marketplace prima che giri
   l'hook del plugin, quindi il rinnovo automatico non avviene; dalla 0.43.1 si
   riapprova una volta per release ([RELEASING](RELEASING.md)).
-- Nel progetto `/workspace/vibe-next` sono preparati i quattro ruoli Codex. I due
+- Nel progetto `/workspace/RSNNC/swissknife` sono preparati i quattro ruoli Codex. I due
   hook del launcher in `.codex/hooks.json` replicano quelli del plugin: restano
   non approvati, così prompt e controllo finale non girano due volte.
 - Claude Code: anche qui l'aggiornamento automatico è abilitato, con sorgente Git

@@ -1,6 +1,6 @@
 {
   "fetched_on": "2026-10-12",
-  "repository": "org-j/vibe-next",
+  "repository": "RSNNC/swissknife",
   "issue_count": 10,
   "downloaded_comment_count": 1947,
   "post_dossier_cutoff": "2026-07-16T23:59:59Z",
@@ -43,7 +43,7 @@
         "0.34.0": 260
       },
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/70"
+      "url": "https://github.com/RSNNC/swissknife/issues/70"
     },
     {
       "number": 71,
@@ -70,7 +70,7 @@
         "0.34.0": 35
       },
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/71",
+      "url": "https://github.com/RSNNC/swissknife/issues/71",
       "recent_gap_types": {
         "claim_without_search": 17
       }
@@ -96,7 +96,7 @@
         "0.34.0": 25
       },
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/72",
+      "url": "https://github.com/RSNNC/swissknife/issues/72",
       "recent_gap_types": {
         "corpus_overclaim": 22,
         "missing_tool_use": 3
@@ -118,7 +118,7 @@
         "0.14.0": 60
       },
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/73"
+      "url": "https://github.com/RSNNC/swissknife/issues/73"
     },
     {
       "number": 74,
@@ -145,7 +145,7 @@
         "0.23.1": 2
       },
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/74"
+      "url": "https://github.com/RSNNC/swissknife/issues/74"
     },
     {
       "number": 75,
@@ -163,7 +163,7 @@
         "unknown": 1
       },
       "nonstandard_count": 1,
-      "url": "https://github.com/org-j/vibe-next/issues/75"
+      "url": "https://github.com/RSNNC/swissknife/issues/75"
     },
     {
       "number": 76,
@@ -192,7 +192,7 @@
         "0.34.0": 1020
       },
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/76",
+      "url": "https://github.com/RSNNC/swissknife/issues/76",
       "recent_original_model": {
         "-": 736,
         "opus": 16,
@@ -226,7 +226,7 @@
         "0.34.0": 19
       },
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/77"
+      "url": "https://github.com/RSNNC/swissknife/issues/77"
     },
     {
       "number": 78,
@@ -257,7 +257,7 @@
         "0.34.0": 45
       },
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/78"
+      "url": "https://github.com/RSNNC/swissknife/issues/78"
     },
     {
       "number": 79,
@@ -270,12 +270,12 @@
       "raw_comments": 0,
       "versions": {},
       "nonstandard_count": 0,
-      "url": "https://github.com/org-j/vibe-next/issues/79"
+      "url": "https://github.com/RSNNC/swissknife/issues/79"
     }
   ],
   "rhetoric_gap_events": [
     {
-      "url": "https://github.com/org-j/vibe-next/issues/77#issuecomment-5104358415",
+      "url": "https://github.com/RSNNC/swissknife/issues/77#issuecomment-5104358415",
       "created_at": "2026-07-28T12:50:13Z",
       "outcome": "gap_found",
       "block_fired": true
@@ -283,7 +283,7 @@
   ],
   "manual_request": {
     "issue": 79,
-    "url": "https://github.com/org-j/vibe-next/issues/79",
+    "url": "https://github.com/RSNNC/swissknife/issues/79",
     "summary": "Use up-to-date configured model versions; investigate CLI freshness and API routing, with a related Reasonance startup requirement."
   },
   "review_scope": {
@@ -333,7 +333,7 @@
         "exact_response_hash_matches": 11,
         "linked_workers": 7,
         "workers_with_non_error_web_results": 6,
-        "vibe_next_research_workers_on_haiku": 4
+        "swissknife_research_workers_on_haiku": 4
       },
       "read_honesty": {
         "matching_local_transcripts": 12,

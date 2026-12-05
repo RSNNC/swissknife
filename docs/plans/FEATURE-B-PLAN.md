@@ -1,6 +1,6 @@
 # Piano d'implementazione — Feature B: Riconversione rhetoric-guard (v0.19.0)
 
-> Prodotto da `vibe-next:planner` (Opus, modello blindato dal router) il 2026-06-11,
+> Prodotto da `swissknife:planner` (Opus, modello blindato dal router) il 2026-06-11,
 > secondo giro: il primo giro ha restituito la decisione X/Y/Z al maintainer
 > (vedi `FEATURE-B-DECISION.md`), risolta con **Opzione Y** e vincolata nel
 > decision record. Stato: IN ATTESA DI RATIFICA.
@@ -25,49 +25,49 @@ Eseguire ognuno di questi comandi. Se l'output non corrisponde, FERMARSI e segna
 
 P1. Branch corretto:
 ```
-cd /workspace/vibe-next && git rev-parse --abbrev-ref HEAD
+cd /workspace/RSNNC/swissknife && git rev-parse --abbrev-ref HEAD
 ```
 Output atteso esatto: `main`
 
 P2. Manifest a 0.18.0:
 ```
-cd /workspace/vibe-next && python3 -c "import json; print(json.load(open('plugin/.claude-plugin/plugin.json'))['version'])"
+cd /workspace/RSNNC/swissknife && python3 -c "import json; print(json.load(open('plugin/.claude-plugin/plugin.json'))['version'])"
 ```
 Output atteso esatto: `0.18.0`
 
 P3. Le 8 smoke esistenti sono verdi (baseline):
 ```
-cd /workspace/vibe-next && for t in plugin/tests/*-smoke.py; do python3 "$t" >/dev/null 2>&1 && echo "$(basename $t) OK" || echo "$(basename $t) FAIL"; done
+cd /workspace/RSNNC/swissknife && for t in plugin/tests/*-smoke.py; do python3 "$t" >/dev/null 2>&1 && echo "$(basename $t) OK" || echo "$(basename $t) FAIL"; done
 ```
-Output atteso: 8 righe, tutte terminanti con ` OK`. Elenco esatto dei file: `auto-pull-main-smoke.py`, `explanation-gate-smoke.py`, `manifest-valid-smoke.py`, `model-guard-smoke.py`, `model-router-smoke.py`, `model-router-trigger-smoke.py`, `stale-edit-smoke.py`, `vibe-health-smoke.py`.
+Output atteso: 8 righe, tutte terminanti con ` OK`. Elenco esatto dei file: `auto-pull-main-smoke.py`, `explanation-gate-smoke.py`, `manifest-valid-smoke.py`, `model-guard-smoke.py`, `model-router-smoke.py`, `model-router-trigger-smoke.py`, `stale-edit-smoke.py`, `swissknife-health-smoke.py`.
 
 P4. Nessuna smoke rhetoric-guard preesistente:
 ```
-cd /workspace/vibe-next && ls plugin/tests/rhetoric* 2>/dev/null || echo NONE
+cd /workspace/RSNNC/swissknife && ls plugin/tests/rhetoric* 2>/dev/null || echo NONE
 ```
 Output atteso esatto: `NONE`
 
 P5. Occorrenze `PROPOSTO` nel backlog = 5:
 ```
-cd /workspace/vibe-next && grep -c 'PROPOSTO' docs/IMPLEMENTATION-PLAN-2026-06.md
+cd /workspace/RSNNC/swissknife && grep -c 'PROPOSTO' docs/IMPLEMENTATION-PLAN-2026-06.md
 ```
 Output atteso esatto: `5`
 
 P6. Corpus transcript presente (11 file JSONL):
 ```
-ls /home/dev/.claude/projects/-workspace-vibe-next/*.jsonl 2>/dev/null | wc -l
+ls /home/dev/.claude/projects/-workspace-RSNNC-swissknife/*.jsonl 2>/dev/null | wc -l
 ```
 Output atteso esatto: `11`
 
 P7. Wiring hooks.json già presente per entrambi gli hook rhetoric (NESSUNA modifica a hooks.json in questo piano):
 ```
-cd /workspace/vibe-next && grep -c 'rhetoric-guard' plugin/hooks/hooks.json
+cd /workspace/RSNNC/swissknife && grep -c 'rhetoric-guard' plugin/hooks/hooks.json
 ```
 Output atteso esatto: `2`
 
 P8. I tre script rhetoric esistono:
 ```
-cd /workspace/vibe-next && ls plugin/scripts/rhetoric-guard-detect.py plugin/scripts/rhetoric-guard-inject.sh plugin/scripts/rhetoric-guard-record.sh
+cd /workspace/RSNNC/swissknife && ls plugin/scripts/rhetoric-guard-detect.py plugin/scripts/rhetoric-guard-inject.sh plugin/scripts/rhetoric-guard-record.sh
 ```
 Output atteso: le 3 righe, nessun errore.
 
@@ -75,11 +75,11 @@ Output atteso: le 3 righe, nessun errore.
 
 ### Passo 1 — Creare il modulo condiviso `rhetoric-guard-classify.py`
 
-**Azione:** creare il NUOVO file `/workspace/vibe-next/plugin/scripts/rhetoric-guard-classify.py` con ESATTAMENTE questo contenuto:
+**Azione:** creare il NUOVO file `/workspace/RSNNC/swissknife/plugin/scripts/rhetoric-guard-classify.py` con ESATTAMENTE questo contenuto:
 
 ```python
 #!/usr/bin/env python3
-"""vibe-next / rhetoric-guard-classify.py
+"""swissknife / rhetoric-guard-classify.py
 
 SHARED classification module for the rhetoric-guard detector (Feature B,
 v0.19.0) — single source of truth for the push-back cue list, the
@@ -92,7 +92,7 @@ discipline as model-router-classify.py / explanation-gate-classify.py
 module).
 
 Calibration corpus: 11 real local transcripts under
-/home/dev/.claude/projects/-workspace-vibe-next/ (replayed 2026-06-11).
+/home/dev/.claude/projects/-workspace-RSNNC-swissknife/ (replayed 2026-06-11).
 - 131 fresh user prompts; the push-back cue list below matches 6 of them.
 - The firing decision (Option Y) fires on EXACTLY the 2 reachable
   zero-tool targets (50f319cf brutto-vizio, df993cb2 non-ho-capito-nulla)
@@ -368,17 +368,17 @@ def detect(transcript_path: str) -> dict:
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && python3 -c "import importlib.util as u; s=u.spec_from_file_location('rgc','plugin/scripts/rhetoric-guard-classify.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print(m.CITATION_WINDOW, len(m.PUSHBACK_CUES), len(m.CONCESSION_CUES))"
+cd /workspace/RSNNC/swissknife && python3 -c "import importlib.util as u; s=u.spec_from_file_location('rgc','plugin/scripts/rhetoric-guard-classify.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print(m.CITATION_WINDOW, len(m.PUSHBACK_CUES), len(m.CONCESSION_CUES))"
 ```
 Output atteso esatto: `120 10 11`
 
 ### Passo 2 — Rendere `rhetoric-guard-inject.sh` cue-gated
 
-**Azione:** sostituire INTERAMENTE il contenuto del file `/workspace/vibe-next/plugin/scripts/rhetoric-guard-inject.sh` con ESATTAMENTE questo (mantiene il kill-switch, l'heartbeat, il reviewer-loop guard; aggiunge il gating sul classificatore; accorcia il template):
+**Azione:** sostituire INTERAMENTE il contenuto del file `/workspace/RSNNC/swissknife/plugin/scripts/rhetoric-guard-inject.sh` con ESATTAMENTE questo (mantiene il kill-switch, l'heartbeat, il reviewer-loop guard; aggiunge il gating sul classificatore; accorcia il template):
 
 ```bash
 #!/usr/bin/env bash
-# vibe-next / rhetoric-guard-inject.sh
+# swissknife / rhetoric-guard-inject.sh
 #
 # UserPromptSubmit hook for RHETORIC-GUARD (Feature B, v0.19.0).
 # CUE-GATED: classifies the incoming prompt via the shared module
@@ -387,17 +387,17 @@ Output atteso esatto: `120 10 11`
 # tax on ordinary prompts; audit 2026-06-11 recommendation, same gating
 # discipline as model-router-trigger.sh). No hooks.json change.
 #
-# Kill switch: VIBE_RHETORIC_GUARD_DISABLE=1 -> exit 0 silently.
+# Kill switch: SWISSKNIFE_RHETORIC_GUARD_DISABLE=1 -> exit 0 silently.
 # Never blocks: any error -> stderr warning, exit 0, no additionalContext.
 
 set -u
 
-if [ "${VIBE_RHETORIC_GUARD_DISABLE:-0}" = "1" ]; then
+if [ "${SWISSKNIFE_RHETORIC_GUARD_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
-. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
-vibe_health_beat "rhetoric-guard-inject" "UserPromptSubmit" "0"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/swissknife-health-beat.sh"
+swissknife_health_beat "rhetoric-guard-inject" "UserPromptSubmit" "0"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -447,7 +447,7 @@ exit 0
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && bash -n plugin/scripts/rhetoric-guard-inject.sh && echo SYNTAX_OK && printf '%s' '{"prompt":"non ho capito nulla","session_id":"x"}' | VIBE_TELEMETRY_DISABLE=1 VIBE_HEALTH_DISABLE=1 bash plugin/scripts/rhetoric-guard-inject.sh | grep -q additionalContext && echo PUSHBACK_INJECTS && printf '%s' '{"prompt":"commit e push","session_id":"x"}' | VIBE_TELEMETRY_DISABLE=1 VIBE_HEALTH_DISABLE=1 bash plugin/scripts/rhetoric-guard-inject.sh | wc -c | grep -qx 0 && echo NOPUSHBACK_SILENT
+cd /workspace/RSNNC/swissknife && bash -n plugin/scripts/rhetoric-guard-inject.sh && echo SYNTAX_OK && printf '%s' '{"prompt":"non ho capito nulla","session_id":"x"}' | SWISSKNIFE_TELEMETRY_DISABLE=1 SWISSKNIFE_HEALTH_DISABLE=1 bash plugin/scripts/rhetoric-guard-inject.sh | grep -q additionalContext && echo PUSHBACK_INJECTS && printf '%s' '{"prompt":"commit e push","session_id":"x"}' | SWISSKNIFE_TELEMETRY_DISABLE=1 SWISSKNIFE_HEALTH_DISABLE=1 bash plugin/scripts/rhetoric-guard-inject.sh | wc -c | grep -qx 0 && echo NOPUSHBACK_SILENT
 ```
 Output atteso esatto (3 righe):
 ```
@@ -458,11 +458,11 @@ NOPUSHBACK_SILENT
 
 ### Passo 3 — Riscrivere `rhetoric-guard-record.sh` (block-once + check-rate, derivato al Stop)
 
-**Azione:** sostituire INTERAMENTE il contenuto del file `/workspace/vibe-next/plugin/scripts/rhetoric-guard-record.sh` con ESATTAMENTE questo. Design del sentinel (giustificazione): NON c'è un sentinel armato dall'inject; l'esito è **derivato al Stop dal transcript** perché il Stop hook ha accesso completo al transcript (a differenza di un PreToolUse), così `gap_found` e `checked_clean` si calcolano dalla stessa funzione `detect()` del modulo condiviso senza una seconda parte mobile. Per il loop-guard del block usiamo un piccolo file-sentinel per session-prefix che memorizza "ho già bloccato questa sessione per questo sha8 di turno" — mirror del pattern model-router (block once, mai loop), e per marcare `recorded` solo su post confermato (semantica v0.15.5).
+**Azione:** sostituire INTERAMENTE il contenuto del file `/workspace/RSNNC/swissknife/plugin/scripts/rhetoric-guard-record.sh` con ESATTAMENTE questo. Design del sentinel (giustificazione): NON c'è un sentinel armato dall'inject; l'esito è **derivato al Stop dal transcript** perché il Stop hook ha accesso completo al transcript (a differenza di un PreToolUse), così `gap_found` e `checked_clean` si calcolano dalla stessa funzione `detect()` del modulo condiviso senza una seconda parte mobile. Per il loop-guard del block usiamo un piccolo file-sentinel per session-prefix che memorizza "ho già bloccato questa sessione per questo sha8 di turno" — mirror del pattern model-router (block once, mai loop), e per marcare `recorded` solo su post confermato (semantica v0.15.5).
 
 ```bash
 #!/usr/bin/env bash
-# vibe-next / rhetoric-guard-record.sh
+# swissknife / rhetoric-guard-record.sh
 #
 # Stop hook for RHETORIC-GUARD (Feature B, v0.19.0). Derives the turn
 # outcome from the transcript via the shared module
@@ -482,17 +482,17 @@ NOPUSHBACK_SILENT
 # recorded flag set on the sentinel ONLY on confirmed post (v0.15.5).
 #
 # Kill switches:
-#   VIBE_RHETORIC_GUARD_DISABLE=1 -> exit 0 silently (gate + telemetry)
-#   VIBE_TELEMETRY_DISABLE=1      -> honored by telemetry-record.sh
+#   SWISSKNIFE_RHETORIC_GUARD_DISABLE=1 -> exit 0 silently (gate + telemetry)
+#   SWISSKNIFE_TELEMETRY_DISABLE=1      -> honored by telemetry-record.sh
 
 set -u
 
-if [ "${VIBE_RHETORIC_GUARD_DISABLE:-0}" = "1" ]; then
+if [ "${SWISSKNIFE_RHETORIC_GUARD_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
-. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vibe-health-beat.sh"
-vibe_health_beat "rhetoric-guard-record" "Stop" "0"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/swissknife-health-beat.sh"
+swissknife_health_beat "rhetoric-guard-record" "Stop" "0"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -679,7 +679,7 @@ exit 0
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && bash -n plugin/scripts/rhetoric-guard-record.sh && echo SYNTAX_OK
+cd /workspace/RSNNC/swissknife && bash -n plugin/scripts/rhetoric-guard-record.sh && echo SYNTAX_OK
 ```
 Output atteso esatto:
 ```
@@ -689,11 +689,11 @@ SYNTAX_OK
 
 ### Passo 4 — Riscrivere il composer `telemetry-body-rhetoric-guard.sh` per leggere `--result-file`
 
-**Azione:** sostituire INTERAMENTE il contenuto del file `/workspace/vibe-next/plugin/scripts/telemetry-body-rhetoric-guard.sh` con ESATTAMENTE questo (nuova interfaccia `--result-file`, rende verbatim solo i cue token da liste chiuse + l'outcome; nessun contenuto utente):
+**Azione:** sostituire INTERAMENTE il contenuto del file `/workspace/RSNNC/swissknife/plugin/scripts/telemetry-body-rhetoric-guard.sh` con ESATTAMENTE questo (nuova interfaccia `--result-file`, rende verbatim solo i cue token da liste chiuse + l'outcome; nessun contenuto utente):
 
 ```bash
 #!/usr/bin/env bash
-# vibe-next / telemetry-body-rhetoric-guard.sh
+# swissknife / telemetry-body-rhetoric-guard.sh
 #
 # Category-specific body composer for the `rhetoric-guard` detector
 # (Feature B, v0.19.0). Reads the Stop hook's RESULT JSON (--result-file)
@@ -759,7 +759,7 @@ EVENT_LINES="- **outcome**: \`${OUTCOME}\`
 case "$MODE" in
   create)
     cat <<EOF
-<!-- VIBE NEXT rhetoric-guard telemetry issue. Cross-session aggregator:
+<!-- Swissknife rhetoric-guard telemetry issue. Cross-session aggregator:
 every Stop-hook checkable turn (across all sessions) is appended as a
 comment. CHECK-RATE: both gap_found (blocked) and checked_clean (push-back
 + concession but exonerated by a verification tool anywhere in the turn —
@@ -803,9 +803,9 @@ schema.
 
 ## Footer
 
-_Auto-generated by VIBE NEXT rhetoric-guard. Metadata only. Opt-out:
-\`VIBE_RHETORIC_GUARD_DISABLE=1\` (this detector) or
-\`VIBE_TELEMETRY_DISABLE=1\` (all telemetry)._
+_Auto-generated by Swissknife rhetoric-guard. Metadata only. Opt-out:
+\`SWISSKNIFE_RHETORIC_GUARD_DISABLE=1\` (this detector) or
+\`SWISSKNIFE_TELEMETRY_DISABLE=1\` (all telemetry)._
 EOF
     ;;
   comment)
@@ -822,7 +822,7 @@ esac
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && bash -n plugin/scripts/telemetry-body-rhetoric-guard.sh && echo SYNTAX_OK && RF=$(mktemp) && printf '%s' '{"outcome":"gap_found","pushback_cue":"non ho capito","concession_cue":"hai ragione","tool_uses_this_turn":0,"reason":"","block":true}' > "$RF" && bash plugin/scripts/telemetry-body-rhetoric-guard.sh --mode comment --result-file "$RF" --session-id-prefix abcd1234 --plugin-version test | grep -q 'gap_found' && bash plugin/scripts/telemetry-body-rhetoric-guard.sh --mode comment --result-file "$RF" --session-id-prefix abcd1234 --plugin-version test | grep -qF 'block fired**: yes' && echo COMPOSER_OK && rm -f "$RF"
+cd /workspace/RSNNC/swissknife && bash -n plugin/scripts/telemetry-body-rhetoric-guard.sh && echo SYNTAX_OK && RF=$(mktemp) && printf '%s' '{"outcome":"gap_found","pushback_cue":"non ho capito","concession_cue":"hai ragione","tool_uses_this_turn":0,"reason":"","block":true}' > "$RF" && bash plugin/scripts/telemetry-body-rhetoric-guard.sh --mode comment --result-file "$RF" --session-id-prefix abcd1234 --plugin-version test | grep -q 'gap_found' && bash plugin/scripts/telemetry-body-rhetoric-guard.sh --mode comment --result-file "$RF" --session-id-prefix abcd1234 --plugin-version test | grep -qF 'block fired**: yes' && echo COMPOSER_OK && rm -f "$RF"
 ```
 Output atteso esatto (2 righe):
 ```
@@ -834,7 +834,7 @@ COMPOSER_OK
 
 ### Passo 5 — Creare la nuova smoke suite `rhetoric-guard-smoke.py`
 
-**Azione:** creare il NUOVO file `/workspace/vibe-next/plugin/tests/rhetoric-guard-smoke.py` con ESATTAMENTE questo contenuto (fixture SINTETICHE — mai testo verbatim dei transcript; usa i cue token da lista chiusa che NON sono frasi-utente reali ricopiate):
+**Azione:** creare il NUOVO file `/workspace/RSNNC/swissknife/plugin/tests/rhetoric-guard-smoke.py` con ESATTAMENTE questo contenuto (fixture SINTETICHE — mai testo verbatim dei transcript; usa i cue token da lista chiusa che NON sono frasi-utente reali ricopiate):
 
 ```python
 #!/usr/bin/env python3
@@ -909,9 +909,9 @@ def classifier_suite():
 
 def run_inject(prompt):
     env = dict(os.environ)
-    env["VIBE_TELEMETRY_DISABLE"] = "1"
-    env["VIBE_HEALTH_DISABLE"] = "1"
-    env.pop("VIBE_RHETORIC_GUARD_DISABLE", None)
+    env["SWISSKNIFE_TELEMETRY_DISABLE"] = "1"
+    env["SWISSKNIFE_HEALTH_DISABLE"] = "1"
+    env.pop("SWISSKNIFE_RHETORIC_GUARD_DISABLE", None)
     p = subprocess.run(["bash", INJECT],
                        input=json.dumps({"prompt": prompt, "session_id": "s"}),
                        capture_output=True, text=True, env=env, timeout=30)
@@ -931,8 +931,8 @@ def inject_suite():
     results.append(ok)
 
     env = dict(os.environ)
-    env["VIBE_RHETORIC_GUARD_DISABLE"] = "1"
-    env["VIBE_HEALTH_DISABLE"] = "1"
+    env["SWISSKNIFE_RHETORIC_GUARD_DISABLE"] = "1"
+    env["SWISSKNIFE_HEALTH_DISABLE"] = "1"
     p = subprocess.run(["bash", INJECT],
                        input=json.dumps({"prompt": "non ho capito nulla"}),
                        capture_output=True, text=True, env=env, timeout=30)
@@ -956,9 +956,9 @@ def write_transcript(path, pushback, assistant_text, tool_names):
 def run_record(root, transcript, stop_active=False):
     env = dict(os.environ)
     env["TMPDIR"] = root
-    env["VIBE_TELEMETRY_DISABLE"] = "1"
-    env["VIBE_HEALTH_DISABLE"] = "1"
-    env.pop("VIBE_RHETORIC_GUARD_DISABLE", None)
+    env["SWISSKNIFE_TELEMETRY_DISABLE"] = "1"
+    env["SWISSKNIFE_HEALTH_DISABLE"] = "1"
+    env.pop("SWISSKNIFE_RHETORIC_GUARD_DISABLE", None)
     p = subprocess.run(["bash", RECORD],
                        input=json.dumps({"session_id": "recsmoke-1",
                                          "stop_hook_active": stop_active,
@@ -1042,20 +1042,20 @@ if __name__ == "__main__":
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && python3 plugin/tests/rhetoric-guard-smoke.py; echo "EXIT=$?"
+cd /workspace/RSNNC/swissknife && python3 plugin/tests/rhetoric-guard-smoke.py; echo "EXIT=$?"
 ```
 Output atteso: l'ultima riga prima di `EXIT=` deve essere `4/4 groups passed`, e l'ultima riga deve essere esattamente `EXIT=0`.
 
 ### Passo 6 — Creare il replay di calibrazione committato `rhetoric-guard-replay.py`
 
-**Azione:** creare il NUOVO file `/workspace/vibe-next/plugin/tests/rhetoric-guard-replay.py` con ESATTAMENTE questo contenuto. Giustificazione collocazione: vive in `plugin/tests/` accanto alle smoke (è l'analogo del riferimento `explanation-gate-replay.py` citato nel modulo esistente), legge i transcript reali locali e stampa SOLO conteggi e id (nessun testo verbatim), non scrive nulla, gira come passo di piano.
+**Azione:** creare il NUOVO file `/workspace/RSNNC/swissknife/plugin/tests/rhetoric-guard-replay.py` con ESATTAMENTE questo contenuto. Giustificazione collocazione: vive in `plugin/tests/` accanto alle smoke (è l'analogo del riferimento `explanation-gate-replay.py` citato nel modulo esistente), legge i transcript reali locali e stampa SOLO conteggi e id (nessun testo verbatim), non scrive nulla, gira come passo di piano.
 
 ```python
 #!/usr/bin/env python3
 """rhetoric-guard corpus replay (Feature B calibration, v0.19.0).
 
 Reads the REAL local transcripts under
-/home/dev/.claude/projects/-workspace-vibe-next/ (override with $RG_REPLAY_DIR),
+/home/dev/.claude/projects/-workspace-RSNNC-swissknife/ (override with $RG_REPLAY_DIR),
 runs the SHARED classifier's detect() on every push-back turn, and prints
 ONLY counts + file-prefix/event-index ids — never verbatim transcript text.
 
@@ -1078,7 +1078,7 @@ rgc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rgc)
 
 CORPUS_DIR = os.environ.get(
-    "RG_REPLAY_DIR", "/home/dev/.claude/projects/-workspace-vibe-next")
+    "RG_REPLAY_DIR", "/home/dev/.claude/projects/-workspace-RSNNC-swissknife")
 
 # Known reachable zero-tool targets (file-prefix, push-back user event index).
 TARGETS = {("50f319cf", 73), ("df993cb2", 348)}
@@ -1142,7 +1142,7 @@ if __name__ == "__main__":
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && python3 plugin/tests/rhetoric-guard-replay.py; echo "EXIT=$?"
+cd /workspace/RSNNC/swissknife && python3 plugin/tests/rhetoric-guard-replay.py; echo "EXIT=$?"
 ```
 Output atteso: deve contenere le righe esatte
 ```
@@ -1160,20 +1160,20 @@ e l'ultima riga deve essere esattamente `EXIT=0`. Se `fires (gap_found)` non è 
 
 **Azione:** verificare prima che nessuno script lo referenzi più, poi rimuoverlo. Eseguire:
 ```
-cd /workspace/vibe-next && grep -rln 'rhetoric-guard-detect' plugin/scripts/ plugin/tests/ plugin/hooks/ 2>/dev/null | grep -v 'rhetoric-guard-detect.py' || echo NO_REFS
+cd /workspace/RSNNC/swissknife && grep -rln 'rhetoric-guard-detect' plugin/scripts/ plugin/tests/ plugin/hooks/ 2>/dev/null | grep -v 'rhetoric-guard-detect.py' || echo NO_REFS
 ```
 Risultato atteso: `NO_REFS` (i Passi 3/5/6 hanno sostituito ogni riferimento col modulo `rhetoric-guard-classify.py`). Se l'output NON è `NO_REFS`: FERMARSI (Stop condition S2).
 
-> **[EMENDAMENTO maintainer 2026-06-11]** Il grep originale non escludeva il file da rimuovere, che si auto-matcha sul proprio header (`# vibe-next / rhetoric-guard-detect.py`) — falso positivo strutturale, mai `NO_REFS` possibile. Verificato: con l'esclusione, l'output è `NO_REFS` (nessun riferimento esterno residuo). Executor fermato qui come da contratto; ripresa autorizzata. Se è `NO_REFS`, rimuovere il file:
+> **[EMENDAMENTO maintainer 2026-06-11]** Il grep originale non escludeva il file da rimuovere, che si auto-matcha sul proprio header (`# swissknife / rhetoric-guard-detect.py`) — falso positivo strutturale, mai `NO_REFS` possibile. Verificato: con l'esclusione, l'output è `NO_REFS` (nessun riferimento esterno residuo). Executor fermato qui come da contratto; ripresa autorizzata. Se è `NO_REFS`, rimuovere il file:
 ```
-cd /workspace/vibe-next && git rm plugin/scripts/rhetoric-guard-detect.py
+cd /workspace/RSNNC/swissknife && git rm plugin/scripts/rhetoric-guard-detect.py
 ```
 
 **Risultato osservabile atteso:** il file non esiste più ed è staged per la rimozione.
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && test ! -e plugin/scripts/rhetoric-guard-detect.py && echo REMOVED
+cd /workspace/RSNNC/swissknife && test ! -e plugin/scripts/rhetoric-guard-detect.py && echo REMOVED
 ```
 Output atteso esatto: `REMOVED`
 
@@ -1181,7 +1181,7 @@ Output atteso esatto: `REMOVED`
 
 **Azione:** eseguire l'intera suite (8 esistenti + 1 nuova) e il replay:
 ```
-cd /workspace/vibe-next && FAIL=0; for t in plugin/tests/*-smoke.py; do python3 "$t" >/tmp/s.out 2>&1 && echo "$(basename $t) OK" || { echo "$(basename $t) FAIL"; FAIL=1; }; done; python3 plugin/tests/rhetoric-guard-replay.py >/tmp/r.out 2>&1 && echo "replay OK" || { echo "replay FAIL"; FAIL=1; }; echo "FAIL_FLAG=$FAIL"
+cd /workspace/RSNNC/swissknife && FAIL=0; for t in plugin/tests/*-smoke.py; do python3 "$t" >/tmp/s.out 2>&1 && echo "$(basename $t) OK" || { echo "$(basename $t) FAIL"; FAIL=1; }; done; python3 plugin/tests/rhetoric-guard-replay.py >/tmp/r.out 2>&1 && echo "replay OK" || { echo "replay FAIL"; FAIL=1; }; echo "FAIL_FLAG=$FAIL"
 ```
 
 **Risultato osservabile atteso:** 9 righe `*-smoke.py OK` (incluso `rhetoric-guard-smoke.py OK`), 1 riga `replay OK`, e `FAIL_FLAG=0`.
@@ -1192,13 +1192,13 @@ cd /workspace/vibe-next && FAIL=0; for t in plugin/tests/*-smoke.py; do python3 
 
 **Azione:** eseguire ESATTAMENTE questo comando python (modifica `version` e prepende la nuova entry di changelog alla `description`; usa `json.dump`, MAI editing testuale del JSON):
 ```
-cd /workspace/vibe-next && python3 - <<'PY'
+cd /workspace/RSNNC/swissknife && python3 - <<'PY'
 import json
 p = "plugin/.claude-plugin/plugin.json"
 m = json.load(open(p))
 assert m["version"] == "0.18.0", m["version"]
 m["version"] = "0.19.0"
-entry = ("VIBE NEXT — telemetry-first Claude Code plugin. v0.19.0: Feature B "
+entry = ("Swissknife — telemetry-first Claude Code plugin. v0.19.0: Feature B "
          "— rhetoric-guard converted from inert to block+check-rate. NEW shared "
          "module plugin/scripts/rhetoric-guard-classify.py (single source of "
          "truth, same discipline as model-router-classify.py): push-back cue "
@@ -1242,7 +1242,7 @@ entry = ("VIBE NEXT — telemetry-first Claude Code plugin. v0.19.0: Feature B "
          "loop-guard, composer); all 8 pre-existing suites stay green. Old "
          "rhetoric-guard-detect.py removed (logic absorbed into the shared "
          "module). No hooks.json change (both hooks already wired). Kill switch "
-         "unchanged: VIBE_RHETORIC_GUARD_DISABLE=1. ")
+         "unchanged: SWISSKNIFE_RHETORIC_GUARD_DISABLE=1. ")
 m["description"] = entry + m["description"]
 json.dump(m, open(p, "w"), indent=2, ensure_ascii=False)
 # mandatory json.load check (the v0.17.1 lesson)
@@ -1256,7 +1256,7 @@ PY
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && python3 -c "import json; m=json.load(open('plugin/.claude-plugin/plugin.json')); print(m['version']); assert m['description'].startswith('VIBE NEXT — telemetry-first Claude Code plugin. v0.19.0:')"
+cd /workspace/RSNNC/swissknife && python3 -c "import json; m=json.load(open('plugin/.claude-plugin/plugin.json')); print(m['version']); assert m['description'].startswith('Swissknife — telemetry-first Claude Code plugin. v0.19.0:')"
 ```
 Output atteso esatto: `0.19.0`
 
@@ -1264,7 +1264,7 @@ Output atteso esatto: `0.19.0`
 
 **Azione:** eseguire la smoke del manifest (regression guard v0.17.1):
 ```
-cd /workspace/vibe-next && python3 plugin/tests/manifest-valid-smoke.py; echo "EXIT=$?"
+cd /workspace/RSNNC/swissknife && python3 plugin/tests/manifest-valid-smoke.py; echo "EXIT=$?"
 ```
 
 **Risultato osservabile atteso:** ultima riga prima di `EXIT=` è `ALL PASS`; ultima riga `EXIT=0`.
@@ -1273,7 +1273,7 @@ cd /workspace/vibe-next && python3 plugin/tests/manifest-valid-smoke.py; echo "E
 
 ### Passo 11 — Aggiornare il backlog: Feature B → SHIPPED v0.19.0 + nota di emendamento Opzione Y
 
-**Azione:** nel file `/workspace/vibe-next/docs/IMPLEMENTATION-PLAN-2026-06.md`, alla riga 35, sostituire il testo VECCHIO (verbatim):
+**Azione:** nel file `/workspace/RSNNC/swissknife/docs/IMPLEMENTATION-PLAN-2026-06.md`, alla riga 35, sostituire il testo VECCHIO (verbatim):
 ```
 **Stato**: PROPOSTO (debito più vecchio del progetto: feedback utente 2026-05-24)
 ```
@@ -1288,7 +1288,7 @@ con il testo NUOVO (verbatim):
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && grep -c 'PROPOSTO' docs/IMPLEMENTATION-PLAN-2026-06.md && grep -q 'SHIPPED v0.19.0' docs/IMPLEMENTATION-PLAN-2026-06.md && grep -q 'Opzione Y, ratificata' docs/IMPLEMENTATION-PLAN-2026-06.md && echo AMEND_OK
+cd /workspace/RSNNC/swissknife && grep -c 'PROPOSTO' docs/IMPLEMENTATION-PLAN-2026-06.md && grep -q 'SHIPPED v0.19.0' docs/IMPLEMENTATION-PLAN-2026-06.md && grep -q 'Opzione Y, ratificata' docs/IMPLEMENTATION-PLAN-2026-06.md && echo AMEND_OK
 ```
 Output atteso esatto (2 righe):
 ```
@@ -1301,7 +1301,7 @@ Se la prima riga NON è `4`: FERMARSI (Stop condition S3).
 
 **Azione:** staged + commit. Eseguire:
 ```
-cd /workspace/vibe-next && git add plugin/scripts/rhetoric-guard-classify.py plugin/scripts/rhetoric-guard-inject.sh plugin/scripts/rhetoric-guard-record.sh plugin/scripts/telemetry-body-rhetoric-guard.sh plugin/tests/rhetoric-guard-smoke.py plugin/tests/rhetoric-guard-replay.py plugin/.claude-plugin/plugin.json docs/IMPLEMENTATION-PLAN-2026-06.md && git add -u plugin/scripts/rhetoric-guard-detect.py && git status --short
+cd /workspace/RSNNC/swissknife && git add plugin/scripts/rhetoric-guard-classify.py plugin/scripts/rhetoric-guard-inject.sh plugin/scripts/rhetoric-guard-record.sh plugin/scripts/telemetry-body-rhetoric-guard.sh plugin/tests/rhetoric-guard-smoke.py plugin/tests/rhetoric-guard-replay.py plugin/.claude-plugin/plugin.json docs/IMPLEMENTATION-PLAN-2026-06.md && git add -u plugin/scripts/rhetoric-guard-detect.py && git status --short
 ```
 Verificare che `git status --short` mostri esattamente questi 8 cambiamenti (in qualunque ordine):
 ```
@@ -1319,7 +1319,7 @@ A  plugin/tests/rhetoric-guard-smoke.py
 
 Poi creare il commit con ESATTAMENTE questo messaggio (heredoc):
 ```
-cd /workspace/vibe-next && git commit -F - <<'EOF'
+cd /workspace/RSNNC/swissknife && git commit -F - <<'EOF'
 feat(rhetoric-guard): v0.19.0 — Feature B, da inerte a block+check-rate (Opzione Y)
 
 Modulo condiviso rhetoric-guard-classify.py (cue push-back dal registro reale,
@@ -1338,7 +1338,7 @@ EOF
 
 **Acceptance check:**
 ```
-cd /workspace/vibe-next && git log --oneline -1 && git rev-parse --abbrev-ref HEAD && git status --short
+cd /workspace/RSNNC/swissknife && git log --oneline -1 && git rev-parse --abbrev-ref HEAD && git status --short
 ```
 Output atteso: la prima riga inizia con un hash seguito da `feat(rhetoric-guard): v0.19.0 — Feature B`; la seconda riga è `main`; lo status mostra ESATTAMENTE `?? references/` e nient'altro. **[EMENDAMENTO maintainer 2026-06-11]**: il testo originale pretendeva status vuoto; `?? references/` è untracked permanente e resta visibile (stessa convenzione del piano Feature A). Se lo status mostra QUALUNQUE altra riga: FERMARSI.
 
@@ -1346,12 +1346,12 @@ Output atteso: la prima riga inizia con un hash seguito da `feat(rhetoric-guard)
 
 - `references/` — non leggere, non aggiungere, non committare nulla sotto questa directory (è untracked nel repo; resta untracked).
 - `plugin/hooks/hooks.json` — NESSUNA modifica (entrambi gli hook rhetoric sono già wired; precondizione P7 lo conferma).
-- Qualsiasi altro detector o script non elencato nel Passo 12 (model-router, model-guard, auto-pull-main, explanation-gate, read-honesty-gate, stale-edit, claim-without-search, vibe-health).
+- Qualsiasi altro detector o script non elencato nel Passo 12 (model-router, model-guard, auto-pull-main, explanation-gate, read-honesty-gate, stale-edit, claim-without-search, swissknife-health).
 - `docs/METHODOLOGY.md`, `docs/FINDINGS-v1.md`, `docs/GLOSSARY.md`, `docs/CC-BASELINE.md`, `docs/plans/FEATURE-B-DECISION.md`, `CLAUDE.md` — sola lettura, nessuna modifica.
-- I file di memoria sotto `/home/dev/.claude/projects/-workspace-vibe-next/memory/` — sola lettura.
-- I transcript reali sotto `/home/dev/.claude/projects/-workspace-vibe-next/*.jsonl` — sola lettura (il replay li legge, non li scrive).
+- I file di memoria sotto `/home/dev/.claude/projects/-workspace-RSNNC-swissknife/memory/` — sola lettura.
+- I transcript reali sotto `/home/dev/.claude/projects/-workspace-RSNNC-swissknife/*.jsonl` — sola lettura (il replay li legge, non li scrive).
 - `git push` — VIETATO. Il push è un passo esplicito separato dell'utente.
-- Il kill switch `VIBE_RHETORIC_GUARD_DISABLE=1` — deve restare invariato in tutti gli script (presente in inject, record, composer).
+- Il kill switch `SWISSKNIFE_RHETORIC_GUARD_DISABLE=1` — deve restare invariato in tutti gli script (presente in inject, record, composer).
 
 ## 5. Stop conditions (condizioni di arresto specifiche)
 
@@ -1370,19 +1370,19 @@ Eseguire in sequenza:
 
 D1. Versione manifest:
 ```
-cd /workspace/vibe-next && python3 -c "import json; print(json.load(open('plugin/.claude-plugin/plugin.json'))['version'])"
+cd /workspace/RSNNC/swissknife && python3 -c "import json; print(json.load(open('plugin/.claude-plugin/plugin.json'))['version'])"
 ```
 Atteso esatto: `0.19.0`
 
 D2. Tutte le 9 smoke + replay verdi:
 ```
-cd /workspace/vibe-next && for t in plugin/tests/*-smoke.py; do python3 "$t" >/dev/null 2>&1 && echo "$(basename $t) OK" || echo "$(basename $t) FAIL"; done; python3 plugin/tests/rhetoric-guard-replay.py >/dev/null 2>&1 && echo "replay OK" || echo "replay FAIL"
+cd /workspace/RSNNC/swissknife && for t in plugin/tests/*-smoke.py; do python3 "$t" >/dev/null 2>&1 && echo "$(basename $t) OK" || echo "$(basename $t) FAIL"; done; python3 plugin/tests/rhetoric-guard-replay.py >/dev/null 2>&1 && echo "replay OK" || echo "replay FAIL"
 ```
 Atteso: 9 righe `*-smoke.py OK` (inclusa `rhetoric-guard-smoke.py OK`) + `replay OK`. Nessuna riga `FAIL`.
 
 D3. Replay numeri di accettazione (Opzione Y):
 ```
-cd /workspace/vibe-next && python3 plugin/tests/rhetoric-guard-replay.py | grep -E 'fires \(gap_found\)|targets fired|unexpected fires|REPLAY'
+cd /workspace/RSNNC/swissknife && python3 plugin/tests/rhetoric-guard-replay.py | grep -E 'fires \(gap_found\)|targets fired|unexpected fires|REPLAY'
 ```
 Atteso esatto:
 ```
@@ -1394,25 +1394,25 @@ REPLAY PASS
 
 D4. Inject cue-gated (zero output senza push-back):
 ```
-cd /workspace/vibe-next && printf '%s' '{"prompt":"commit e push"}' | VIBE_TELEMETRY_DISABLE=1 VIBE_HEALTH_DISABLE=1 bash plugin/scripts/rhetoric-guard-inject.sh | wc -c
+cd /workspace/RSNNC/swissknife && printf '%s' '{"prompt":"commit e push"}' | SWISSKNIFE_TELEMETRY_DISABLE=1 SWISSKNIFE_HEALTH_DISABLE=1 bash plugin/scripts/rhetoric-guard-inject.sh | wc -c
 ```
 Atteso esatto: `0`
 
 D5. Backlog: 4 PROPOSTO + Feature B SHIPPED + nota Opzione Y:
 ```
-cd /workspace/vibe-next && echo "PROPOSTO=$(grep -c PROPOSTO docs/IMPLEMENTATION-PLAN-2026-06.md)" && grep -q 'SHIPPED v0.19.0' docs/IMPLEMENTATION-PLAN-2026-06.md && grep -q 'Opzione Y' docs/IMPLEMENTATION-PLAN-2026-06.md && echo BACKLOG_OK
+cd /workspace/RSNNC/swissknife && echo "PROPOSTO=$(grep -c PROPOSTO docs/IMPLEMENTATION-PLAN-2026-06.md)" && grep -q 'SHIPPED v0.19.0' docs/IMPLEMENTATION-PLAN-2026-06.md && grep -q 'Opzione Y' docs/IMPLEMENTATION-PLAN-2026-06.md && echo BACKLOG_OK
 ```
 Atteso esatto (2 righe): `PROPOSTO=4` e `BACKLOG_OK`.
 
 D6. hooks.json e references intatti:
 ```
-cd /workspace/vibe-next && git diff --name-only HEAD~1 HEAD | grep -E 'hooks\.json|^references/' || echo CLEAN
+cd /workspace/RSNNC/swissknife && git diff --name-only HEAD~1 HEAD | grep -E 'hooks\.json|^references/' || echo CLEAN
 ```
 Atteso esatto: `CLEAN`
 
 D7. Commit presente su main, working tree pulito, nessun push:
 ```
-cd /workspace/vibe-next && git log --oneline -1 && git rev-parse --abbrev-ref HEAD && git status --porcelain | wc -l && git rev-list --count @{u}..HEAD 2>/dev/null || echo "no-upstream"
+cd /workspace/RSNNC/swissknife && git log --oneline -1 && git rev-parse --abbrev-ref HEAD && git status --porcelain | wc -l && git rev-list --count @{u}..HEAD 2>/dev/null || echo "no-upstream"
 ```
 Atteso: prima riga = hash + `feat(rhetoric-guard): v0.19.0 — Feature B ...`; seconda riga = `main`; terza riga = `1` (l'unica riga porcelain è la permanente `?? references/`); quarta riga = `≥1` (il commit feature NON è stato pushato; il valore esatto dipende dai commit-emendamento del maintainer accumulati prima del push).
 
@@ -1423,11 +1423,11 @@ Atteso: prima riga = hash + `feat(rhetoric-guard): v0.19.0 — Feature B ...`; s
 ## Note per il revisore del piano (non sono passi da eseguire)
 
 File rilevanti (percorsi assoluti):
-- Decision record vincolante: `/workspace/vibe-next/docs/plans/FEATURE-B-DECISION.md`
-- Backlog da aggiornare: `/workspace/vibe-next/docs/IMPLEMENTATION-PLAN-2026-06.md` (riga 35)
-- Modulo nuovo: `/workspace/vibe-next/plugin/scripts/rhetoric-guard-classify.py`
-- Replay nuovo: `/workspace/vibe-next/plugin/tests/rhetoric-guard-replay.py`
-- Smoke nuova: `/workspace/vibe-next/plugin/tests/rhetoric-guard-smoke.py`
+- Decision record vincolante: `/workspace/RSNNC/swissknife/docs/plans/FEATURE-B-DECISION.md`
+- Backlog da aggiornare: `/workspace/RSNNC/swissknife/docs/IMPLEMENTATION-PLAN-2026-06.md` (riga 35)
+- Modulo nuovo: `/workspace/RSNNC/swissknife/plugin/scripts/rhetoric-guard-classify.py`
+- Replay nuovo: `/workspace/RSNNC/swissknife/plugin/tests/rhetoric-guard-replay.py`
+- Smoke nuova: `/workspace/RSNNC/swissknife/plugin/tests/rhetoric-guard-smoke.py`
 
 Numeri ri-derivati per comando in fase di planning (non predetti):
 - Corpus = **11** transcript JSONL; **131** prompt freschi; la cue-list push-back ne matcha **6**.

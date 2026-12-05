@@ -5,7 +5,7 @@
  "campione": {
   "progetti_unici": 49,
   "descrizione": "Gruppi di mestiere dei siti (Features & Design, Mobile Features & Design) e delle app (App Features), Webby Winner e People's Voice. Il confronto fra le edizioni si fa sui siti; le app solo nelle categorie.",
-  "chi_ha_raccolto": "ricercatori vibe-next:research (Haiku) per i cataloghi; misure, foto e schede il 25/10/2026",
+  "chi_ha_raccolto": "ricercatori swissknife:research (Haiku) per i cataloghi; misure, foto e schede il 25/10/2026",
   "misura": "20 siti dei gruppi di mestiere dei siti (Features & Design, Mobile Features & Design) su 31: quelli con una copia d'archivio non rotta e presa fra un anno prima e 90 giorni dopo l'annuncio dei vincitori (storico/LEGGIMI.md)"
  },
  "metodi": [
@@ -297,7 +297,7 @@
    "siti": 3,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "video-nella-pagina",
@@ -308,7 +308,7 @@
    "siti": 13,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "sfocatura-dietro",
@@ -319,7 +319,7 @@
    "siti": 5,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "fusione-dei-livelli",
@@ -330,7 +330,7 @@
    "siti": 6,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "gradienti",
@@ -342,7 +342,7 @@
    "siti": 7,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "ombre-morbide",
@@ -353,7 +353,7 @@
    "siti": 0,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "pezzi-fermi-mentre-scorri",
@@ -365,7 +365,7 @@
    "siti": 16,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "azione-ferma-in-basso-al-telefono",
@@ -377,7 +377,7 @@
    "siti": 1,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "animazioni-legate-allo-scorrimento",
@@ -389,7 +389,7 @@
    "siti": 5,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "view-transitions",
@@ -401,7 +401,7 @@
    "siti": 3,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "animazioni-lottie",
@@ -413,7 +413,7 @@
    "siti": 2,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "scorrimento-morbido-con-libreria",
@@ -425,7 +425,7 @@
    "siti": 5,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "gsap",
@@ -437,7 +437,7 @@
    "siti": 1,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "animazioni-continue",
@@ -448,7 +448,7 @@
    "siti": 7,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "regole-movimento-ridotto",
@@ -460,7 +460,7 @@
    "siti": 10,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "pulsanti-a-pillola",
@@ -471,7 +471,7 @@
    "siti": 5,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "tema-scuro",
@@ -482,7 +482,7 @@
    "siti": 9,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "testo-gigante",
@@ -494,7 +494,7 @@
    "siti": 4,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "fondo-pagina-caldo",
@@ -505,7 +505,7 @@
    "siti": 2,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "icone-piene",
@@ -517,7 +517,7 @@
    "siti": 13,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "icone-a-linea",
@@ -529,7 +529,7 @@
    "siti": 2,
    "campione": 20,
    "rilevato": "misura-vincitori-archivio",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   }
  ],
  "misure": [
@@ -543,7 +543,7 @@
    "q3": 425,
    "campione": 20,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "titolo-h1-computer",
@@ -555,7 +555,7 @@
    "q3": 85,
    "campione": 16,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "titolo-h1-telefono",
@@ -567,7 +567,7 @@
    "q3": 49.3,
    "campione": 16,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "testo-breve-piu-grande",
@@ -579,7 +579,7 @@
    "q3": 138.3,
    "campione": 20,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "corpo-del-testo",
@@ -591,7 +591,7 @@
    "q3": 20.8,
    "campione": 18,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "famiglie-di-caratteri",
@@ -603,7 +603,7 @@
    "q3": 3.3,
    "campione": 20,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "raggio-dei-pulsanti",
@@ -615,7 +615,7 @@
    "q3": 5,
    "campione": 8,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure",
    "avvertenza": "dall'archivio è poco affidabile: sugli stessi 8 siti del 2026 archivio e vivo coincidono entro il 15% solo in 5 (mediana 5.0 contro 5.0 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
   },
   {
@@ -628,7 +628,7 @@
    "q3": 19.5,
    "campione": 18,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure",
    "avvertenza": "dall'archivio è poco affidabile: sugli stessi 16 siti del 2026 archivio e vivo coincidono entro il 15% solo in 6 (mediana 0.0 contro 0.0 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
   },
   {
@@ -641,7 +641,7 @@
    "q3": 49.5,
    "campione": 14,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure"
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure"
   },
   {
    "id": "larghezza-del-testo",
@@ -653,7 +653,7 @@
    "q3": 510.5,
    "campione": 18,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure",
    "avvertenza": "dall'archivio è poco affidabile: sugli stessi 14 siti del 2026 archivio e vivo coincidono entro il 15% solo in 9 (mediana 363.5 contro 469.5 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
   },
   {
@@ -666,7 +666,7 @@
    "q3": 3,
    "campione": 20,
    "metodo": "misura-vincitori-archivio: mediana per sito, poi mediana e quartili fra i siti (interpolazione lineare)",
-   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/vibe-next/docs/evidence/design-system-generator/storico/2025/misure",
+   "fonte": "misura-vincitori.mjs, 20 siti del gruppo «sito», /workspace/RSNNC/swissknife/docs/evidence/design-system-generator/storico/2025/misure",
    "avvertenza": "dall'archivio è poco affidabile: sugli stessi 19 siti del 2026 archivio e vivo coincidono entro il 15% solo in 10 (mediana 1 contro 1 dal vivo). Il cambiamento fra le edizioni non si legge come tendenza"
   }
  ],

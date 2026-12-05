@@ -46,7 +46,7 @@ prova('formati ammessi: elenco, riferimento singolo, oggetto con riferimenti', (
   assert.match(controllaOsservazioni({}).errori[0], /non vuoti/);
 });
 prova('riga di comando --controlla: 2 con errori, 1 con avvisi, 0 pulito', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'vibe-osservazioni-')), script = join(dirname(fileURLToPath(import.meta.url)), 'confronta-riferimenti.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'swissknife-osservazioni-')), script = join(dirname(fileURLToPath(import.meta.url)), 'confronta-riferimenti.mjs');
   const corri = (...a) => spawnSync(process.execPath, [script, ...a], {encoding: 'utf8'});
   const scrivi = (nome, v) => { writeFileSync(join(dir, nome), JSON.stringify(v)); return join(dir, nome); };
   assert.equal(corri('--controlla', scrivi('ok.json', input.riferimenti[0])).status, 0);

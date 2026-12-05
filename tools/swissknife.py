@@ -17,10 +17,46 @@ from research_models import latest_luna, model_catalog, metadata_session
 from research_policy import routing_context
 from instradamento import profile
 
-MARKER = "# Managed by VIBE NEXT."
+MARKER = "# Managed by Swissknife."
 # Whole skill folders copied into each Codex project, refreshed at every launch.
 SHARED_SKILLS = ("design-system-generator",)
-SKILL_MARKER = ".managed-by-vibe-next"
+SKILL_MARKER = ".managed-by-swissknife"
+# The plugin was called vibe-next until 0.53.x. Its managed files are recognised
+# only by its own markers and removed when a project is prepared again.
+LEGACY_NAME = "vibe-next"
+LEGACY_MARKER = "# Managed by VIBE NEXT."
+LEGACY_SKILL_MARKER = ".managed-by-vibe-next"
+
+
+def legacy_codex_files(target):
+    """Former managed files: (paths to delete, recorded hook commands, folders to delete)."""
+    paths, hooks, folders = [], [], []
+    for path in sorted((target / ".codex" / "agents").glob("vibe_*.toml")):
+        if path.read_text().startswith(LEGACY_MARKER):
+            paths.append(path)
+    routing = target / ".codex" / "vibe-design-routing.json"
+    if routing.exists():
+        try:
+            data = json.loads(routing.read_text())
+        except ValueError:
+            data = None
+        if isinstance(data, dict) and data.get("managed_by") == LEGACY_NAME:
+            paths.append(routing)
+            hooks = [command for command in data.get("hook_commands", []) if isinstance(command, str)]
+    explain = target / ".agents" / "skills" / "vibe-explain"
+    if (explain / "SKILL.md").exists() and "<!-- Managed by VIBE NEXT. -->" in (explain / "SKILL.md").read_text():
+        folders.append(explain)
+    return paths, hooks, folders
+
+
+def without_legacy_guidance(guidance):
+    for name in ("research", "explanations"):
+        start, end = f"<!-- {LEGACY_NAME} {name} start -->", f"<!-- {LEGACY_NAME} {name} end -->"
+        if start in guidance and end in guidance:
+            before, remainder = guidance.split(start, 1)
+            _, after = remainder.split(end, 1)
+            guidance = before.rstrip() + after
+    return guidance
 
 
 def codex_prompt_command():
@@ -45,7 +81,7 @@ def codex_hook_trust(command, target):
                      and h.get("sourcePath") == str(target / ".codex" / "hooks.json")]
             if len(found) != 1 or (owned_command == codex_prompt_command()
                                    and not found[0].get("enabled")):
-                raise RuntimeError("A VIBE hook is missing or disabled; no session started")
+                raise RuntimeError("A Swissknife hook is missing or disabled; no session started")
             # Native disabling of optional acceptance remains an explicit choice.
             matches.extend(hook for hook in found if hook.get("enabled"))
         config = request(3, "config/read", {"cwd": str(target), "includeLayers": True})
@@ -71,11 +107,11 @@ def codex_hook_trust(command, target):
 
 
 def managed_guidance(guidance, name, context):
-    start = f"<!-- vibe-next {name} start -->"
-    end = f"<!-- vibe-next {name} end -->"
+    start = f"<!-- swissknife {name} start -->"
+    end = f"<!-- swissknife {name} end -->"
     if start in guidance:
         if end not in guidance:
-            raise RuntimeError(f"Incomplete existing VIBE NEXT {name} guidance block")
+            raise RuntimeError(f"Incomplete existing Swissknife {name} guidance block")
         before, remainder = guidance.split(start, 1)
         _, after = remainder.split(end, 1)
         guidance = before.rstrip() + after
@@ -123,7 +159,7 @@ def owned_hook(command, recorded):
     manifest = script.parent.parent / ".claude-plugin/plugin.json"
     try:
         data = json.loads(manifest.read_text())
-        return data.get("name") == "vibe-next" and data.get("repository", "").removesuffix(".git") == "https://github.com/org-j/vibe-next"
+        return data.get("name") == "swissknife" and data.get("repository", "").removesuffix(".git") == "https://github.com/RSNNC/swissknife"
     except (OSError, ValueError):
         return False
 
@@ -135,7 +171,7 @@ def codex_agents(target, catalog):
         name = assignment["agent_type"]
         path = target / ".codex" / "agents" / f"{name}.toml"
         if path.exists() and not path.read_text().startswith(MARKER):
-            raise RuntimeError(f"{name} already exists and is not managed by VIBE NEXT")
+            raise RuntimeError(f"{name} already exists and is not managed by Swissknife")
         model = latest_luna(catalog) if key == "collect" else assignment["model"]
         info = next((item for item in catalog if item.get("model") == model and not item.get("hidden")), None)
         effort = (info or {}).get("defaultReasoningEffort") if key == "collect" else assignment["effort"]
@@ -153,13 +189,13 @@ def codex_agents(target, catalog):
         source = (ROOT / "plugin" / "agents" / f"{assignment['source']}.md").read_text()
         instructions = source.split("---", 2)[2].strip()
         if key == "collect":
-            template = (ROOT / "codex" / "agents" / "vibe_research.toml.in").read_text()
+            template = (ROOT / "codex" / "agents" / "swissknife_research.toml.in").read_text()
             rendered = template.replace("__LATEST_LUNA__", model).replace(
                 "__REASONING_EFFORT__", effort).replace(
                 "__RESEARCH_INSTRUCTIONS__", json.dumps(instructions, ensure_ascii=False))
         else:
             description = re.search(r"(?m)^description: (.+)$", source).group(1)
-            template = (ROOT / "codex" / "agents" / "vibe_design.toml.in").read_text()
+            template = (ROOT / "codex" / "agents" / "swissknife_design.toml.in").read_text()
             rendered = template.replace("__NAME__", name).replace("__MODEL__", model).replace(
                 "__REASONING_EFFORT__", effort).replace(
                 "__DESCRIPTION__", json.dumps(description, ensure_ascii=False)).replace(
@@ -168,20 +204,22 @@ def codex_agents(target, catalog):
         tomllib.loads(rendered)
         files[path] = rendered
         statuses[key] = {**status, "status": "prepared"}
-    return files, {"managed_by": "vibe-next", "runtime": "codex", "roles": statuses}
+    return files, {"managed_by": "swissknife", "runtime": "codex", "roles": statuses}
 
 
 def prepare_codex(target, command):
     catalog = model_catalog(command, cwd=target)
     agents, availability = codex_agents(target, catalog)
     model = availability["roles"]["collect"]["model"]
-    availability_path = target / ".codex" / "vibe-design-routing.json"
+    availability_path = target / ".codex" / "swissknife-design-routing.json"
     previous = json.loads(availability_path.read_text()) if availability_path.exists() else {}
-    if availability_path.exists() and (not isinstance(previous, dict) or previous.get("managed_by") != "vibe-next"):
-        raise RuntimeError("vibe-design-routing.json already exists and is not managed by VIBE NEXT")
+    if availability_path.exists() and (not isinstance(previous, dict) or previous.get("managed_by") != "swissknife"):
+        raise RuntimeError("swissknife-design-routing.json already exists and is not managed by Swissknife")
     recorded = previous.get("hook_commands", [])
     if not isinstance(recorded, list) or not all(isinstance(command, str) for command in recorded):
         raise RuntimeError("Invalid managed hook command inventory")
+    legacy_paths, legacy_hooks, legacy_folders = legacy_codex_files(target)
+    recorded = recorded + legacy_hooks
     # Project defaults are inherited; the research role explicitly enables web
     # search in its own configuration. A CLI-wide override would affect children.
     config_path = target / ".codex" / "config.toml"
@@ -206,17 +244,18 @@ def prepare_codex(target, command):
         raise RuntimeError("Updating web_search would change unrelated project settings")
     guidance_path = target / "AGENTS.md"
     guidance = guidance_path.read_text() if guidance_path.exists() else "# Project instructions\n"
+    guidance = without_legacy_guidance(guidance)
     guidance = managed_guidance(guidance, "research", routing_context("codex"))
     # Migrate the former always-loaded explanation policy to an on-demand skill.
     guidance = managed_guidance(guidance, "explanations", None)
-    skill = target / ".agents" / "skills" / "vibe-explain" / "SKILL.md"
-    skill_text = (ROOT / "plugin" / "skills" / "vibe-explain" / "SKILL.md").read_text()
-    if skill.exists() and "<!-- Managed by VIBE NEXT. -->" not in skill.read_text():
-        raise RuntimeError("vibe-explain already exists and is not managed by VIBE NEXT")
+    skill = target / ".agents" / "skills" / "swissknife-explain" / "SKILL.md"
+    skill_text = (ROOT / "plugin" / "skills" / "swissknife-explain" / "SKILL.md").read_text()
+    if skill.exists() and "<!-- Managed by Swissknife. -->" not in skill.read_text():
+        raise RuntimeError("swissknife-explain already exists and is not managed by Swissknife")
     for name in SHARED_SKILLS:
         folder = target / ".agents" / "skills" / name
-        if folder.exists() and not (folder / SKILL_MARKER).exists():
-            raise RuntimeError(f"{name} already exists and is not managed by VIBE NEXT")
+        if folder.exists() and not ((folder / SKILL_MARKER).exists() or (folder / LEGACY_SKILL_MARKER).exists()):
+            raise RuntimeError(f"{name} already exists and is not managed by Swissknife")
     hooks_path = target / ".codex" / "hooks.json"
     hooks = json.loads(hooks_path.read_text()) if hooks_path.exists() else {"hooks": {}}
     for event, groups in list(hooks.get("hooks", {}).items()):
@@ -232,13 +271,17 @@ def prepare_codex(target, command):
             hooks["hooks"].pop(event)
     hooks.setdefault("hooks", {}).setdefault("UserPromptSubmit", []).append({"hooks": [{
         "type": "command", "command": codex_prompt_command(), "timeout": 10,
-        "statusMessage": "Vibe Next (launcher): prompt routing",
+        "statusMessage": "Swissknife (launcher): prompt routing",
     }]})
     hooks["hooks"].setdefault("Stop", []).append({"hooks": [{
         "type": "command", "command": codex_stop_command(), "timeout": 135,
-        "statusMessage": "Vibe Next (launcher): acceptance check",
+        "statusMessage": "Swissknife (launcher): acceptance check",
     }]})
     availability["hook_commands"] = [codex_prompt_command(), codex_stop_command()]
+    for path in legacy_paths:
+        path.unlink(missing_ok=True)
+    for folder in legacy_folders:
+        shutil.rmtree(folder)
     for path, agent_text in agents.items():
         if agent_text is None:
             path.unlink(missing_ok=True)
@@ -257,11 +300,11 @@ def prepare_codex(target, command):
 
 def copy_skill(source: Path, destination: Path) -> None:
     """Replace a managed skill folder with a fresh copy; the marker records the source."""
-    staging = destination.with_name(destination.name + ".vibe-next-new")
+    staging = destination.with_name(destination.name + ".swissknife-new")
     if staging.exists():
         shutil.rmtree(staging)
     shutil.copytree(source, staging, ignore=shutil.ignore_patterns("__pycache__"))
-    (staging / SKILL_MARKER).write_text(f"Managed by VIBE NEXT. Source: {source}\n")
+    (staging / SKILL_MARKER).write_text(f"Managed by Swissknife. Source: {source}\n")
     if destination.exists():
         shutil.rmtree(destination)
     staging.rename(destination)
@@ -288,12 +331,12 @@ def main():
             # Scope project trust to this invocation, preserving user config.
             command += ["-c", 'projects={' + json.dumps(str(target)) + '={trust_level="trusted"}}']
             model = prepare_codex(target, command)
-            print(f"vibe-next researcher: {model}", file=sys.stderr)
-            availability = json.loads((target / ".codex" / "vibe-design-routing.json").read_text())
+            print(f"swissknife researcher: {model}", file=sys.stderr)
+            availability = json.loads((target / ".codex" / "swissknife-design-routing.json").read_text())
             for key, entry in availability["roles"].items():
                 if key != "collect":
                     detail = entry.get("reason", entry["model"])
-                    print(f"vibe-next {entry['agent_type']}: {entry['status']} ({detail})", file=sys.stderr)
+                    print(f"swissknife {entry['agent_type']}: {entry['status']} ({detail})", file=sys.stderr)
         else:
             if any(os.environ.get(key) for key in (
                 "ANTHROPIC_DEFAULT_HAIKU_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL",
@@ -311,7 +354,7 @@ def main():
         os.execvp(command[0], [*command, *extra])
     except (OSError, RuntimeError, ValueError) as error:
         # Metadata errors never trigger a parent-model fallback.
-        print(f"vibe-next: {error}", file=sys.stderr)
+        print(f"swissknife: {error}", file=sys.stderr)
         return 1
 
 

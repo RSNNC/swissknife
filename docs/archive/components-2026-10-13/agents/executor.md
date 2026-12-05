@@ -1,6 +1,6 @@
 ---
 name: executor
-description: Executes an implementation plan produced by the planner, step by step, literally. Always runs on Sonnet — the model is pinned in this frontmatter and the vibe-next model-router hook strips any per-call override. Pass the full plan text in the prompt.
+description: Executes an implementation plan produced by the planner, step by step, literally. Always runs on Sonnet — the model is pinned in this frontmatter and the swissknife model-router hook strips any per-call override. Pass the full plan text in the prompt.
 model: sonnet
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---

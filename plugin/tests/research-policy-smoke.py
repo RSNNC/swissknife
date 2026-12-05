@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
 from research_models import latest_luna
 
-spec = importlib.util.spec_from_file_location("vibe_launcher", ROOT / "tools" / "vibe.py")
+spec = importlib.util.spec_from_file_location("swissknife_launcher", ROOT / "tools" / "swissknife.py")
 launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 
@@ -55,7 +55,7 @@ class ResearchPolicy(unittest.TestCase):
 
     def test_all_parallel_research_spawns_are_protected_and_fields_preserved(self):
         for requested in [None, "opus", "sonnet", "haiku"]:
-            args = {"subagent_type": "vibe-next:research", "prompt": "Find sources",
+            args = {"subagent_type": "swissknife:research", "prompt": "Find sources",
                     "run_in_background": True, "description": "Independent slice"}
             if requested:
                 args["model"] = requested
@@ -73,7 +73,7 @@ class ResearchPolicy(unittest.TestCase):
             main = hook("tool", {"tool_name": tool, "tool_input": {"query": "current docs"}})
             self.assertEqual(main["hookSpecificOutput"]["permissionDecision"], "deny")
             self.assertIsNone(hook("tool", {"tool_name": tool, "tool_input": {},
-                                            "agent_type": "vibe-next:research"}))
+                                            "agent_type": "swissknife:research"}))
 
     def test_future_luna_generation_wins_and_hidden_models_are_excluded(self):
         models = [{"model": "gpt-5.6-luna"}, {"model": "gpt-6-luna"},
@@ -90,8 +90,8 @@ class ResearchPolicy(unittest.TestCase):
             target = Path(directory)
             (target / "AGENTS.md").write_text(
                 "# Existing guidance\nPreserve the API contract.\n\n"
-                "<!-- vibe-next explanations start -->\nOld always-on explanation guide.\n"
-                "<!-- vibe-next explanations end -->\n")
+                "<!-- swissknife explanations start -->\nOld always-on explanation guide.\n"
+                "<!-- swissknife explanations end -->\n")
             (target / ".codex").mkdir()
             (target / ".codex" / "config.toml").write_text('model = "gpt-6.1-sol"\nweb_search = "cached"\n[agents]\nmax_concurrent_threads_per_session = 3\n')
             (target / ".codex" / "hooks.json").write_text(json.dumps({"hooks": {
@@ -101,7 +101,7 @@ class ResearchPolicy(unittest.TestCase):
             for model in ["gpt-6-luna", "gpt-6.1-luna"]:
                 with patch.object(launcher, "model_catalog", return_value=catalog(model)):
                     self.assertEqual(launcher.prepare_codex(target, ["codex"]), model)
-            agent = tomllib.loads((target / ".codex" / "agents" / "vibe_research.toml").read_text())
+            agent = tomllib.loads((target / ".codex" / "agents" / "swissknife_research.toml").read_text())
             config = tomllib.loads((target / ".codex" / "config.toml").read_text())
             self.assertEqual(agent["model"], "gpt-6.1-luna")
             self.assertEqual(agent["web_search"], "live")
@@ -111,11 +111,11 @@ class ResearchPolicy(unittest.TestCase):
             self.assertEqual(config["agents"]["max_concurrent_threads_per_session"], 3)
             guidance = (target / "AGENTS.md").read_text()
             self.assertIn("Preserve the API contract.", guidance)
-            self.assertEqual(guidance.count("<!-- vibe-next research start -->"), 1)
-            self.assertNotIn("<!-- vibe-next explanations start -->", guidance)
+            self.assertEqual(guidance.count("<!-- swissknife research start -->"), 1)
+            self.assertNotIn("<!-- swissknife explanations start -->", guidance)
             self.assertNotIn("Old always-on explanation guide.", guidance)
-            self.assertEqual((target / ".agents" / "skills" / "vibe-explain" / "SKILL.md").read_text(),
-                             (ROOT / "plugin" / "skills" / "vibe-explain" / "SKILL.md").read_text())
+            self.assertEqual((target / ".agents" / "skills" / "swissknife-explain" / "SKILL.md").read_text(),
+                             (ROOT / "plugin" / "skills" / "swissknife-explain" / "SKILL.md").read_text())
             shared = target / ".agents" / "skills" / "design-system-generator"
             self.assertEqual((shared / "SKILL.md").read_text(),
                              (ROOT / "plugin" / "skills" / "design-system-generator" / "SKILL.md").read_text())
@@ -133,15 +133,54 @@ class ResearchPolicy(unittest.TestCase):
             # Codex lists hooks by statusMessage ("Unnamed hook" without it): owned hooks are named.
             owned = {h["command"]: h.get("statusMessage") for event in ("UserPromptSubmit", "Stop")
                      for group in hooks[event] for h in group["hooks"]}
-            self.assertEqual(owned[launcher.codex_prompt_command()], "Vibe Next (launcher): prompt routing")
-            self.assertEqual(owned[launcher.codex_stop_command()], "Vibe Next (launcher): acceptance check")
+            self.assertEqual(owned[launcher.codex_prompt_command()], "Swissknife (launcher): prompt routing")
+            self.assertEqual(owned[launcher.codex_stop_command()], "Swissknife (launcher): acceptance check")
+
+    def test_files_managed_under_the_former_name_are_migrated(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            old_hook = "python3 /old/checkout/plugin/scripts/research_policy.py --runtime codex --event prompt"
+            (target / "AGENTS.md").write_text(
+                "# Existing guidance\nKeep me.\n\n<!-- vibe-next research start -->\nOld routing.\n"
+                "<!-- vibe-next research end -->\n")
+            agents = target / ".codex" / "agents"
+            agents.mkdir(parents=True)
+            (agents / "vibe_research.toml").write_text("# Managed by VIBE NEXT. Old.\nname = \"vibe_research\"\n")
+            (agents / "vibe_mine.toml").write_text('name = "vibe_mine"\n')
+            (target / ".codex" / "vibe-design-routing.json").write_text(json.dumps(
+                {"managed_by": "vibe-next", "runtime": "codex", "roles": {}, "hook_commands": [old_hook]}))
+            (target / ".codex" / "hooks.json").write_text(json.dumps({"hooks": {"UserPromptSubmit": [
+                {"hooks": [{"type": "command", "command": old_hook}]},
+                {"hooks": [{"type": "command", "command": "echo foreign-prompt"}]}]}}))
+            old_skill = target / ".agents" / "skills" / "vibe-explain"
+            old_skill.mkdir(parents=True)
+            (old_skill / "SKILL.md").write_text("---\nname: vibe-explain\n---\n<!-- Managed by VIBE NEXT. -->\n")
+            shared = target / ".agents" / "skills" / "design-system-generator"
+            shared.mkdir()
+            (shared / launcher.LEGACY_SKILL_MARKER).write_text("old\n")
+            with patch.object(launcher, "model_catalog", return_value=catalog()):
+                launcher.prepare_codex(target, ["codex"])
+            guidance = (target / "AGENTS.md").read_text()
+            self.assertIn("Keep me.", guidance)
+            self.assertNotIn("vibe-next research", guidance)
+            self.assertNotIn("Old routing.", guidance)
+            self.assertFalse((agents / "vibe_research.toml").exists())
+            self.assertTrue((agents / "vibe_mine.toml").exists())
+            self.assertTrue((agents / "swissknife_research.toml").exists())
+            self.assertFalse((target / ".codex" / "vibe-design-routing.json").exists())
+            self.assertFalse(old_skill.exists())
+            self.assertTrue((shared / launcher.SKILL_MARKER).exists())
+            prompts = [h["command"] for group in json.loads((target / ".codex" / "hooks.json").read_text())
+                       ["hooks"]["UserPromptSubmit"] for h in group["hooks"]]
+            self.assertNotIn(old_hook, prompts)
+            self.assertIn("echo foreign-prompt", prompts)
 
     def test_unmanaged_research_role_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
-            path = target / ".codex" / "agents" / "vibe_research.toml"
+            path = target / ".codex" / "agents" / "swissknife_research.toml"
             path.parent.mkdir(parents=True)
-            path.write_text('name = "vibe_research"\nmodel = "custom"\n')
+            path.write_text('name = "swissknife_research"\nmodel = "custom"\n')
             with patch.object(launcher, "model_catalog", return_value=catalog()):
                 with self.assertRaises(RuntimeError):
                     launcher.prepare_codex(target, ["codex"])
@@ -150,7 +189,7 @@ class ResearchPolicy(unittest.TestCase):
     def test_unmanaged_explanation_skill_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
-            path = target / ".agents" / "skills" / "vibe-explain" / "SKILL.md"
+            path = target / ".agents" / "skills" / "swissknife-explain" / "SKILL.md"
             path.parent.mkdir(parents=True)
             path.write_text("Existing project skill.\n")
             with patch.object(launcher, "model_catalog", return_value=catalog()):

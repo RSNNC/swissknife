@@ -7,7 +7,7 @@ import {spawn} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {pianoFoto, linguaCompatibile} from './foto.mjs';
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vibe-foto-t5-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'swissknife-foto-t5-'));
 const tool = fileURLToPath(new URL('./foto.mjs', import.meta.url));
 const configFile = path.join(root, 'metodo.config.mjs');
 const basic = {lingua: 'it-IT', pagine: [{nome: 'home', url: 'it.html'}],

@@ -27,7 +27,7 @@ from pathlib import Path
 
 REVIEWER_MODEL = "sonnet"  # latest Sonnet alias: a safety judgment on actions Claude Code flagged
 REVIEW_TIMEOUT = 50        # seconds; the hook itself has 60 in hooks.json
-NESTED = "VIBE_PERMISSION_REVIEW"
+NESTED = "SWISSKNIFE_PERMISSION_REVIEW"
 
 SYSTEM = """You review one permission request for Claude Code on behalf of a user who runs it in
 bypassPermissions mode: they chose not to be asked, so your decision replaces theirs. Claude Code
@@ -193,12 +193,12 @@ def handle(data, host, reviewer=review):
     try:
         verdict = reviewer(data, *context(*sources(data)))
     except Exception as error:  # the review failed: deny rather than leave the prompt waiting
-        return deny(f"vibe-next could not review this permission prompt ({type(error).__name__}), so it denied it: "
+        return deny(f"swissknife could not review this permission prompt ({type(error).__name__}), so it denied it: "
                     f"in bypass mode nobody would answer it. {guidance}")
     if verdict["decision"] == "allow":
         return {"hookSpecificOutput": {"hookEventName": "PermissionRequest", "decision": {"behavior": "allow"}}}
     safer = str(verdict.get("safer") or "").strip()
-    return deny(f"vibe-next reviewed this permission prompt against your task and denied it: "
+    return deny(f"swissknife reviewed this permission prompt against your task and denied it: "
                 f"{str(verdict.get('reason') or 'no reason given').strip()}"
                 f"{' Safer alternative: ' + safer if safer else ''} {guidance}")
 

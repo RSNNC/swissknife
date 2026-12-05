@@ -11,10 +11,10 @@ import {lavoriDa, stima, discendenti} from './coda.mjs';
 let n = 0;
 const prova = async (nome, fn) => { await fn(); console.log(`ok ${++n} ${nome}`); };
 const script = join(dirname(fileURLToPath(import.meta.url)), 'coda.mjs');
-const dir = mkdtempSync(join(tmpdir(), 'vibe-coda-'));
-process.env.VIBE_REGISTRO_POSTI = join(dir, 'registro');
-process.env.VIBE_PSI_CPU = '100';
-process.env.VIBE_PSI_MEMORIA = '100'; // i casi temporizzati della coda isolano il carico esterno; posti-test verifica il PSI
+const dir = mkdtempSync(join(tmpdir(), 'swissknife-coda-'));
+process.env.SWISSKNIFE_REGISTRO_POSTI = join(dir, 'registro');
+process.env.SWISSKNIFE_PSI_CPU = '100';
+process.env.SWISSKNIFE_PSI_MEMORIA = '100'; // i casi temporizzati della coda isolano il carico esterno; posti-test verifica il PSI
 const nodo = codice => [process.execPath, '-e', codice];
 const scrivi = (nome, lavori) => { writeFileSync(join(dir, nome), JSON.stringify({versione: 1, lavori})); return join(dir, nome); };
 const corri = (...a) => spawnSync(process.execPath, [script, ...a], {encoding: 'utf8', cwd: dir, env: {...process.env, PASSO_PROPRIETARIO: ''}});
@@ -80,7 +80,7 @@ await prova('senza lavori in corso la pressione non ferma la coda: parte un lavo
   const f = scrivi('pressione.json', [{id: 'p1', comando: nodo('')}, {id: 'p2', comando: nodo('')}]);
   // una soglia minima: qualunque pressione sulla macchina respinge, come una macchina carica per lavoro che il registro non vede
   const r = spawnSync(process.execPath, [script, f, '--corsa=pressione'], {encoding: 'utf8', cwd: dir,
-    env: {...process.env, PASSO_PROPRIETARIO: '', VIBE_PSI_CPU: '0.000001', VIBE_PSI_MEMORIA: '0.000001'}});
+    env: {...process.env, PASSO_PROPRIETARIO: '', SWISSKNIFE_PSI_CPU: '0.000001', SWISSKNIFE_PSI_MEMORIA: '0.000001'}});
   const psi = readFileSync('/proc/pressure/cpu', 'utf8');
   if (/some avg10=0\.00 avg60=0\.00/.test(psi)) return; // macchina senza alcuna pressione: il caso non si può provare qui
   assert.equal(r.status, 0, r.stdout + r.stderr);

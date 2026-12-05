@@ -1,25 +1,20 @@
-# CLAUDE.md — Vibe Next
+# CLAUDE.md — Swissknife
 
 Questo file comanda per tutto il repository, anche per Codex (`AGENTS.md` rimanda qui). Le decisioni
 datate sono dell'utente e prevalgono su note storiche, piani e memorie incompatibili.
 
-## Identità e direzione (decisione dell'8/11/2026)
+## Identità e direzione (decisione del 5/12/2026)
 
-- **Oggi Reasonance non c'entra con vibe-next.** Il lavoro di Reasonance (aggiornamenti propri,
-  schermate, routing delle sue API) non va nelle issue, nei documenti o nei piani di vibe-next, né le
-  cose di vibe-next vanno spostate su Reasonance. Un progetto che usa il plugin (per esempio il
-  workspace REASONANCE) è un utente come gli altri.
-- **In futuro** vibe-next diventerà uno degli **add-on** di Reasonance e **resterà installabile da
-  solo** come plugin delle CLI: Claude Code, Codex e altre future.
-- **Nuovo nome**: `reasonance-sidekick` o `reasonance-wingman`, da decidere insieme
-  ([#80](https://github.com/org-j/vibe-next/issues/80)).
-- **Organizzazione e licenza**: il repository passerà all'organizzazione GitHub RSNNC, legata a
-  SANSEVIERIA OÜ (come legarla è da decidere), con la licenza dei progetti SANSEVIERIA, la
-  SANSEVIERIA License 1.0, applicata con la procedura aziendale
-  ([#81](https://github.com/org-j/vibe-next/issues/81)). Fino ad allora vale l'attuale `LICENSE`.
-- Nuovo nome, trasferimento e licenza si fanno insieme all'utente, con una sola migrazione delle
-  installazioni: cambiano id del plugin e registrazioni del marketplace, e la licenza è un atto legale.
-  Questa decisione supera il piano storico «reasonance-framework» (luglio 2026).
+- **Si chiama swissknife** ed è il **primo add-on di Reasonance**, nell'organizzazione GitHub RSNNC
+  (`RSNNC/swissknife`). Fino alla 0.53.x si chiamava vibe-next: id del plugin, ruoli, skill, variabili
+  d'ambiente e file gestiti sono cambiati con la 0.54.0, e il lanciatore Codex trasloca da solo i file che il
+  vecchio nome aveva scritto nei progetti.
+- **Resta installabile da solo** come plugin delle CLI: Claude Code, Codex e altre future. Oggi è un plugin;
+  diventare un add-on vero, con il contratto degli add-on di Reasonance, è lavoro da fare dopo.
+- **Il framework di Reasonance** (metodo safe-Ralph + Praxis, prima in `RSNNC/reasonance-framework`, ora
+  archiviata) è una parte futura di swissknife: la descrizione è in [`docs/framework/`](docs/framework/), le
+  sue issue sono qui (#87-#90 aperte).
+- **Licenza:** SANSEVIERIA Fair License 1.0, titolare Davide Briani (`LICENSE`, `NOTICE`). Nessuna società.
 
 ## Che cosa fa il plugin
 
@@ -27,8 +22,8 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
 
 - **Ricerca delegata** (decisione del 12/10/2026, obbligatoria, senza esperimenti per decidere se
   tenerla). La raccolta di informazioni richiesta in qualunque punto di un prompt va al ruolo di
-  ricerca: latest Haiku in Claude Code (`vibe-next:research`), latest Luna in Codex
-  (`vibe_research`). Le ricerche ampie ricevono incarichi e query distinti sullo stesso ruolo. Ogni URL
+  ricerca: latest Haiku in Claude Code (`swissknife:research`), latest Luna in Codex
+  (`swissknife_research`). Le ricerche ampie ricevono incarichi e query distinti sullo stesso ruolo. Ogni URL
   trovato viene aperto, oppure registrato come lacuna di accesso; il ruolo restituisce l'inventario
   completo per URL più una sintesi. Il giudizio e la risposta finale restano all'agente principale.
 - **Instradamento dei prompt.** `plugin/scripts/prompt_signals.py` riconosce in locale, in italiano e
@@ -37,7 +32,7 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   prompt normali restano silenziosi. `SessionStart` (Claude) e il blocco generato in `AGENTS.md`
   (Codex) coprono le altre formulazioni. Riconoscere i segnali noti è deterministico; capire le
   formulazioni nuove, pianificare query, delegare e spiegare restano lavoro del modello.
-- **Spiegazioni**: le richieste di chiarimento caricano `vibe-explain` e insegnano definizioni e
+- **Spiegazioni**: le richieste di chiarimento caricano `swissknife-explain` e insegnano definizioni e
   prerequisiti della risposta precedente.
 - **Design system** (`plugin/skills/design-system-generator`, decisione del 25/10/2026 sull'attivazione).
   Agnostico rispetto a marchi, stili e soluzioni di altri progetti: nessuna estetica ereditata, neppure
@@ -115,10 +110,10 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   sessione: consentita se serve allo scopo e resta nel suo perimetro, negata con un'alternativa sicura
   altrimenti; se la revisione fallisce, negata. Nelle altre modalità decide l'utente; Codex invariato.
   `permissions.denyInsteadOfPrompting` non si usa: nega soltanto, e in tutte le modalità.
-- **Controllo di accettazione** facoltativo: `.vibe-next/check.cmd` (o `.claude/done-gate.cmd`).
+- **Controllo di accettazione** facoltativo: `.swissknife/check.cmd` (o `.claude/done-gate.cmd`).
   Allo Stop principale gira il controllo dichiarato; un fallimento chiede una correzione, un secondo
   fallimento chiude con un esito visibile; un esito positivo non riapre la conversazione.
-- **Launcher**: `python3 tools/vibe.py claude` o `python3 tools/vibe.py codex`, con la CLI pubblicata
+- **Launcher**: `python3 tools/swissknife.py claude` o `python3 tools/swissknife.py codex`, con la CLI pubblicata
   corrente; per Codex legge il catalogo nativo dei modelli e prepara i ruoli.
 - **Git**: solo su richiesta, con `python3 tools/git-status.py [--fetch]`.
 
@@ -161,7 +156,7 @@ vecchio done-gate) stanno in `docs/archive/components-2026-10-13/`, fuori dal pl
 - A verde (test, lint e formattazione, prove dal vivo viste) → commit → fase successiva.
 - Un solo manutentore: commit semantici e lineari su `main`, niente rami di funzionalità né PR. Il push
   è un passo esplicito, solo su autorizzazione.
-- Le modifiche al runtime (`plugin/`, `codex/`, `tools/vibe.py`, `tools/update.py`, marketplace)
+- Le modifiche al runtime (`plugin/`, `codex/`, `tools/swissknife.py`, `tools/update.py`, marketplace)
   richiedono una nuova versione: `python3 tools/release.py prepare <versione> --notes <file>` aggiorna
   i due manifest e aggiunge `docs/releases/v<versione>.md`; `python3 tools/release.py check` controlla.
 - Ogni push su `main` fa girare la CI; con i controlli verdi pubblica tag e GitHub Release, poi avanza
@@ -179,9 +174,9 @@ python3 tools/update.py <claude|codex> --status
 
 Claude Code usa l'aggiornamento automatico nativo del marketplace. Codex aggiorna da solo i marketplace
 Git a ogni avvio (non si disattiva) e lega l'approvazione degli hook al contenuto del plugin: dopo ogni
-versione gli hook di Vibe Next vanno riapprovati una volta, con `/hooks` e `t` oppure con
+versione gli hook di Swissknife vanno riapprovati una volta, con `/hooks` e `t` oppure con
 `python3 tools/update.py codex`. Un hook del plugin non può farlo da sé, perché arriva già cambiato
-(verificato il 9/11/2026). Gli hook hanno un nome che inizia con «Vibe Next», per riconoscerli. Le nuove
+(verificato il 9/11/2026). Gli hook hanno un nome che inizia con «Swissknife», per riconoscerli. Le nuove
 istruzioni valgono da una nuova sessione (in Claude anche con `/reload-plugins`). Comandi completi:
 [RELEASING](docs/RELEASING.md).
 

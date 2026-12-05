@@ -30,7 +30,7 @@ class FakeNative:
         source_file = root / "plugin/.claude-plugin/plugin.json"
         source_file.parent.mkdir(parents=True)
         source_file.write_text(json.dumps({"version": "0.42.0"}))
-        cached = str(self.cache_root / "plugins/cache/vibe-next/vibe-next/0.42.0/hooks/hooks.json")
+        cached = str(self.cache_root / "plugins/cache/swissknife/swissknife/0.42.0/hooks/hooks.json")
         # A release changes the plugin fingerprint: owned hooks become modified
         # or, when new, untrusted. Foreign and project hooks must stay untouched.
         self.hooks = [
@@ -49,9 +49,9 @@ class FakeNative:
         def request(request_id, method, params):
             self.calls.append((method, params))
             if method == "config/read":
-                return {"config": {"marketplaces": {"vibe-next": {"source_type": self.source,
+                return {"config": {"marketplaces": {"swissknife": {"source_type": self.source,
                         "source": self.repository, "ref": self.ref}}},
-                        "origins": {"marketplaces.vibe-next.ref": self.origin},
+                        "origins": {"marketplaces.swissknife.ref": self.origin},
                         "layers": [{"name": {"type": "user", "file": str(self.root / "config.toml"), "profile": None},
                                     "version": "snapshot"}]}
             if method == "hooks/list":
@@ -76,10 +76,10 @@ class FakeNative:
         self.calls.append(args)
         if args[:3] == ("plugin", "marketplace", "add"):
             if self.source == "git" and self.ref != update.CHANNEL:
-                raise RuntimeError("marketplace 'vibe-next' is already added from a different source")
+                raise RuntimeError("marketplace 'swissknife' is already added from a different source")
             self.source, self.ref = "git", update.CHANNEL
         if args[:3] == ("plugin", "marketplace", "list"):
-            return {"marketplaces": [{"name": "vibe-next", "root": str(self.root),
+            return {"marketplaces": [{"name": "swissknife", "root": str(self.root),
                     "marketplaceSource": {"sourceType": self.source, "source": update.REPOSITORY if self.source == "git" else "/user/local"}}]}
         if args[:2] == ("plugin", "list"):
             entries = [{"pluginId": update.SELECTOR, "version": self.version, "installed": True,
@@ -88,7 +88,7 @@ class FakeNative:
         if args[:2] == ("plugin", "add"):
             self.installed = True
             self.version = "0.42.0"
-            cached = self.cache_root / "plugins/cache/vibe-next/vibe-next/0.42.0"
+            cached = self.cache_root / "plugins/cache/swissknife/swissknife/0.42.0"
             shutil.copytree(self.root / "plugin", cached, dirs_exist_ok=True)
             if self.corrupt:
                 (cached / ".claude-plugin/plugin.json").write_text("{}")
@@ -102,7 +102,7 @@ class Updates(unittest.TestCase):
             result = update.update_codex(native, cache_root=native.cache_root)
             self.assertEqual(result["status"], "updated")
             self.assertEqual(result["version"], "0.42.0")
-            self.assertIn(("plugin", "marketplace", "upgrade", "vibe-next", "--json"), native.calls)
+            self.assertIn(("plugin", "marketplace", "upgrade", "swissknife", "--json"), native.calls)
             self.assertIn(("plugin", "add", update.SELECTOR, "--json"), native.calls)
 
     def test_codex_update_renews_trust_only_for_verified_plugin_hooks(self):
@@ -170,17 +170,17 @@ class Updates(unittest.TestCase):
             self.assertEqual(data["model"], original["model"])
             self.assertEqual(data["permissions"], original["permissions"])
             self.assertEqual(data["extraKnownMarketplaces"]["foreign"], {"autoUpdate": False})
-            self.assertTrue(data["extraKnownMarketplaces"]["vibe-next"]["autoUpdate"])
-            self.assertEqual(data["extraKnownMarketplaces"]["vibe-next"]["source"]["ref"], "stable")
-            self.assertEqual(data["extraKnownMarketplaces"]["vibe-next"]["source"]["source"], "git")
+            self.assertTrue(data["extraKnownMarketplaces"]["swissknife"]["autoUpdate"])
+            self.assertEqual(data["extraKnownMarketplaces"]["swissknife"]["source"]["ref"], "stable")
+            self.assertEqual(data["extraKnownMarketplaces"]["swissknife"]["source"]["source"], "git")
             update.claude_auto_update(False, path)
-            self.assertFalse(json.loads(path.read_text())["extraKnownMarketplaces"]["vibe-next"]["autoUpdate"])
+            self.assertFalse(json.loads(path.read_text())["extraKnownMarketplaces"]["swissknife"]["autoUpdate"])
 
     def test_claude_refresh_updates_catalog_and_plugin_separately(self):
         with tempfile.TemporaryDirectory() as directory:
             native = FakeNative(Path(directory))
             update.update_claude(native)
-            self.assertEqual(native.calls, [("plugin", "marketplace", "update", "vibe-next"),
+            self.assertEqual(native.calls, [("plugin", "marketplace", "update", "swissknife"),
                                             ("plugin", "update", update.SELECTOR)])
 
     def test_installation_selects_the_released_channel_in_each_native_host(self):
@@ -196,14 +196,14 @@ class Updates(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "settings.json"
             original = {"model": "user-model", "enabledPlugins": {"foreign@other": True, update.SELECTOR: True},
-                        "extraKnownMarketplaces": {"vibe-next": {"source": {"source": "github",
-                            "repo": "org-j/vibe-next", "ref": "main"}, "autoUpdate": False}}}
+                        "extraKnownMarketplaces": {"swissknife": {"source": {"source": "github",
+                            "repo": "RSNNC/swissknife", "ref": "main"}, "autoUpdate": False}}}
             path.write_text(json.dumps(original))
             native = FakeNative(Path(directory))
             run = native.run
             def require_declared_source(*args, **kwargs):
                 if args[:3] == ("plugin", "marketplace", "add"):
-                    declared = json.loads(path.read_text())["extraKnownMarketplaces"]["vibe-next"]["source"]
+                    declared = json.loads(path.read_text())["extraKnownMarketplaces"]["swissknife"]["source"]
                     if declared != {"source": "git", "url": update.REPOSITORY, "ref": "stable"}:
                         raise RuntimeError("marketplace source doesn't match extraKnownMarketplaces")
                 return run(*args, **kwargs)
@@ -212,7 +212,7 @@ class Updates(unittest.TestCase):
             data = json.loads(path.read_text())
             self.assertEqual(data["model"], original["model"])
             self.assertEqual(data["enabledPlugins"], original["enabledPlugins"])
-            self.assertFalse(data["extraKnownMarketplaces"]["vibe-next"]["autoUpdate"])
+            self.assertFalse(data["extraKnownMarketplaces"]["swissknife"]["autoUpdate"])
             self.assertIn(("plugin", "update", update.SELECTOR), native.calls)
 
     def test_existing_git_channel_migrates_without_removing_marketplace_or_plugin(self):
@@ -222,7 +222,7 @@ class Updates(unittest.TestCase):
             self.assertEqual(native.ref, "stable")
             writes = [call[1] for call in native.calls if call[0] == "config/value/write"
                       and call[1]["keyPath"].startswith("marketplaces.")]
-            self.assertEqual(writes, [{"keyPath": "marketplaces.vibe-next.ref", "value": "stable",
+            self.assertEqual(writes, [{"keyPath": "marketplaces.swissknife.ref", "value": "stable",
                 "mergeStrategy": "replace", "filePath": str(native.root / "config.toml"), "expectedVersion": "snapshot"}])
             self.assertFalse(any(args[:3] in (("plugin", "marketplace", "add"), ("plugin", "marketplace", "remove"))
                                  for args in native.calls))
@@ -256,13 +256,13 @@ class Updates(unittest.TestCase):
 
     def test_no_startup_updater_and_every_hook_is_named(self):
         # Codex upgrades Git marketplaces itself before plugin hooks run, so a plugin updater
-        # hook could never renew trust; names identify Vibe Next in /hooks and while running.
+        # hook could never renew trust; names identify Swissknife in /hooks and while running.
         hooks = json.loads((ROOT / "plugin/hooks/hooks.json").read_text())["hooks"]
         handlers = [h for groups in hooks.values() for group in groups for h in group["hooks"]]
         self.assertFalse(any("plugin-update" in h["command"] for h in handlers))
         self.assertFalse((ROOT / "plugin/scripts/plugin-update.sh").exists())
         names = [h.get("statusMessage", "") for h in handlers]
-        self.assertTrue(all(name.startswith("Vibe Next: ") for name in names), names)
+        self.assertTrue(all(name.startswith("Swissknife: ") for name in names), names)
         self.assertEqual(len(set(names)), len(names))
 
     def run_main(self, *argv, settings_data=None):

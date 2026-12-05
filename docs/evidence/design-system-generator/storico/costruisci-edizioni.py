@@ -6,7 +6,7 @@
 Uso: python3 costruisci-edizioni.py   (scrive nella cartella storico/edizioni della skill)"""
 import json, os, subprocess
 QUI = os.path.dirname(os.path.abspath(__file__))
-SKILL = '/workspace/vibe-next/plugin/skills/design-system-generator'
+SKILL = '/workspace/RSNNC/swissknife/plugin/skills/design-system-generator'
 ED = os.path.join(SKILL, 'storico', 'edizioni')
 leggi = lambda p: json.load(open(p, encoding='utf-8'))
 
@@ -151,7 +151,7 @@ for anno, consultato, extra in ((2025, '2026-10-25', APP25_SENZA), (2024, '2026-
     assert 'VERIFICARE' not in perche, f'data del {anno} da verificare'
     base = {'consultato': consultato, 'fonte': f'winners.webbyawards.com (galleria con ?years={2026 - anno}) e le schede dei vincitori; siti misurati dalla copia della Wayback Machine più vicina al {data}, {perche}',
             'campione': {'progetti_unici': progetti_unici(anno), 'descrizione': 'Gruppi di mestiere dei siti (Features & Design, Mobile Features & Design) e delle app (App Features), Webby Winner e People\'s Voice. Il confronto fra le edizioni si fa sui siti; le app solo nelle categorie.',
-                         'chi_ha_raccolto': 'ricercatori vibe-next:research (Haiku) per i cataloghi; misure, foto e schede il 25/10/2026'},
+                         'chi_ha_raccolto': 'ricercatori swissknife:research (Haiku) per i cataloghi; misure, foto e schede il 25/10/2026'},
             'categorie': categorie_da_cataloghi(anno, extra), 'tendenze': []}
     ed, foto = costruisci(anno, 'misure', extra, base)
     ed['metodi_descritti'] = {'schede-da-foto': SCHEDE_DESCRITTE.format(data=data),

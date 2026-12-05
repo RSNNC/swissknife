@@ -26,7 +26,7 @@ cross-riga" + controlli.
 ## Worth-Analysis (7 punti)
 
 1. **Serve a Claude Code?** Indirettamente: il corpus v2 è lo strumento che
-   decide se una skill di review multi-lente in vibe-next ha valore misurabile
+   decide se una skill di review multi-lente in swissknife ha valore misurabile
    (H2 variante 2) o va chiusa. In-domain D4 per METHODOLOGY §4 (oracolo
    pre-validato su corpus).
 2. **Serve all'utente?** Sì: decide con misura, non a giudizio, se la perdita

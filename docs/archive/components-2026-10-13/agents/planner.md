@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Produces an implementation plan for a multi-step code change. Always runs on Opus — the model is pinned in this frontmatter and the vibe-next model-router hook strips any per-call override, so planning never silently degrades to a cheaper model. Give it the goal and the repo context; it returns a numbered, executor-ready plan.
+description: Produces an implementation plan for a multi-step code change. Always runs on Opus — the model is pinned in this frontmatter and the swissknife model-router hook strips any per-call override, so planning never silently degrades to a cheaper model. Give it the goal and the repo context; it returns a numbered, executor-ready plan.
 model: opus
 tools: Read, Grep, Glob, Bash
 ---

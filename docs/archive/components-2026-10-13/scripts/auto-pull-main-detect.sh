@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# vibe-next / auto-pull-main-detect.sh
+# swissknife / auto-pull-main-detect.sh
 #
 # SessionStart hook for AUTO-PULL-MAIN. At the start of a fresh session
 # in a git repository:
@@ -21,7 +21,7 @@
 # or resume — the user is already in flow there and a menu would surprise).
 # Subagent filter: skipped if agent_type is set.
 #
-# Kill switch: VIBE_AUTOPULL_DISABLE=1 -> exit 0 silently.
+# Kill switch: SWISSKNIFE_AUTOPULL_DISABLE=1 -> exit 0 silently.
 #
 # Contract: never blocks. Never modifies working tree. Network failure,
 # missing remote, missing default branch, non-git cwd -> exit 0 silently
@@ -33,7 +33,7 @@
 
 set -u
 
-if [ "${VIBE_AUTOPULL_DISABLE:-0}" = "1" ]; then
+if [ "${SWISSKNIFE_AUTOPULL_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
@@ -176,7 +176,7 @@ python3 - "$DIRECTIVE_FILE" <<PY 2>/dev/null
 import json, sys
 directive = open(sys.argv[1], "r", encoding="utf-8", errors="replace").read()
 ctx_lines = [
-    "[vibe-next auto-pull-main] Git state at session start:",
+    "[swissknife auto-pull-main] Git state at session start:",
     f"- case: ${CASE}",
     f"- on default branch: " + ("yes" if "${CURRENT_BRANCH}" == "${DEFAULT_BRANCH}" else "no"),
     f"- working tree dirty: ${DIRTY}",

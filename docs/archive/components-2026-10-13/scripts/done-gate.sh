@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# vibe-next / done-gate.sh
+# swissknife / done-gate.sh
 #
 # Stop hook DONE-GATE (v0.30.0) — deterministic signal delivery, the
 # mechanism class validated by pilots 2-3 (2026-07-02): under a hidden
@@ -24,11 +24,11 @@
 #   Single-block per turn-chain: stop_hook_active==true never re-blocks
 #   (CC anti-loop contract, runtime-verified 2026-07-02 probe V3).
 #
-# Kill switch: VIBE_DONE_GATE_DISABLE=1.
+# Kill switch: SWISSKNIFE_DONE_GATE_DISABLE=1.
 
 set -u
 
-if [ "${VIBE_DONE_GATE_DISABLE:-0}" = "1" ]; then
+if [ "${SWISSKNIFE_DONE_GATE_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 
@@ -150,7 +150,7 @@ tail = "\n".join(tail.splitlines()[-40:])[-2000:]
 print(json.dumps({
     "decision": "block",
     "reason": (
-        "[vibe-next done-gate] This turn edited project files but the "
+        "[swissknife done-gate] This turn edited project files but the "
         f"project check failed: `{cmd}` exited {rc}.\n"
         "--- check output (tail) ---\n" + tail + "\n---\n"
         "Fix the failures and re-run the check before ending the turn. "

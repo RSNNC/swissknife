@@ -92,11 +92,11 @@ def design_context(runtime):
     plugin_root = os.environ.get("PLUGIN_ROOT")
     skill_path = (Path(plugin_root) / "skills" / DESIGN_SKILL / "SKILL.md" if plugin_root else
                   Path(".agents") / "skills" / DESIGN_SKILL / "SKILL.md")
-    load = (f"load the '{DESIGN_SKILL}' skill with the Skill tool (vibe-next:{DESIGN_SKILL})"
+    load = (f"load the '{DESIGN_SKILL}' skill with the Skill tool (swissknife:{DESIGN_SKILL})"
             if runtime == "claude" else
             f"read {skill_path} and follow it")
     return (
-        "[vibe-next design: matched] This turn mentions interfaces or design. If the work concerns "
+        "[swissknife design: matched] This turn mentions interfaces or design. If the work concerns "
         f"something people see or touch (pages, apps, components, layout, motion, visual QA, a design system), "
         f"{load} before acting, then follow the project's own rules first. If the words only name code or "
         "a file unrelated to an interface, ignore this note."
@@ -104,13 +104,13 @@ def design_context(runtime):
 
 
 def explanation_context():
-    source = Path(__file__).resolve().parents[1] / "skills" / "vibe-explain" / "SKILL.md"
+    source = Path(__file__).resolve().parents[1] / "skills" / "swissknife-explain" / "SKILL.md"
     body = source.read_text().split("---", 2)[2].strip()
     return (
-        "[vibe-next explanation: matched] This turn requests clarification. "
+        "[swissknife explanation: matched] This turn requests clarification. "
         "Explain the most recent assistant reply in this conversation, unless the user "
         "explicitly names another subject. Give a detailed teaching explanation: "
         "introduce unfamiliar terms and prerequisite concepts before relying on them. "
         "The guidance below is already loaded; no skill selection or extra agent is needed.\n\n"
-        + body.replace("<!-- Managed by VIBE NEXT. -->", "").strip()
+        + body.replace("<!-- Managed by Swissknife. -->", "").strip()
     )

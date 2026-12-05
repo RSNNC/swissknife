@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# vibe-next / stale-edit-detect.sh
+# swissknife / stale-edit-detect.sh
 #
 # PreToolUse hook for STALE-EDIT. Fires BEFORE Edit / Write / MultiEdit
 # executes. Walks the current session transcript backward to find the
@@ -36,11 +36,11 @@
 # Contract:
 #   - Pure bash + python3 stdlib.
 #   - Conservative (FN > FP): any uncertainty -> allow (no deny output).
-#   - Kill switch: VIBE_STALE_EDIT_DISABLE=1 -> exit 0 silently.
+#   - Kill switch: SWISSKNIFE_STALE_EDIT_DISABLE=1 -> exit 0 silently.
 
 set -u
 
-if [ "${VIBE_STALE_EDIT_DISABLE:-0}" = "1" ]; then
+if [ "${SWISSKNIFE_STALE_EDIT_DISABLE:-0}" = "1" ]; then
   exit 0
 fi
 

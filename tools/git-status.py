@@ -44,7 +44,7 @@ def main():
             print("Remote refs are local; use --fetch to refresh them.")
         return 0
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
-        print(f"vibe-next Git status: {error}", file=sys.stderr)
+        print(f"swissknife Git status: {error}", file=sys.stderr)
         return 1
 
 

@@ -18,10 +18,12 @@ def terminal(message):
 
 
 def check_command(cwd):
-    current = cwd / ".vibe-next" / "check.cmd"
+    current = cwd / ".swissknife" / "check.cmd"
+    renamed = cwd / ".vibe-next" / "check.cmd"  # the plugin's name until 0.53.x
     legacy = cwd / ".claude" / "done-gate.cmd"
-    if current.exists():
-        return current.read_text(encoding="utf-8"), current
+    for path in (current, renamed):
+        if path.exists():
+            return path.read_text(encoding="utf-8"), path
     if legacy.exists():
         # Keep the existing first non-comment line convention for old projects.
         lines = legacy.read_text(encoding="utf-8").splitlines()
@@ -54,10 +56,10 @@ def run_check(command, cwd, timeout):
 
 
 def handle(data, timeout=CHECK_TIMEOUT):
-    if os.environ.get("VIBE_DONE_GATE_DISABLE") == "1" or data.get("agent_type"):
+    if os.environ.get("SWISSKNIFE_DONE_GATE_DISABLE") == "1" or data.get("agent_type"):
         return None
     if not isinstance(data.get("cwd"), str) or not data["cwd"]:
-        return terminal("[vibe-next check: not executed] Missing project directory.")
+        return terminal("[swissknife check: not executed] Missing project directory.")
     cwd = Path(data["cwd"]).resolve()
     try:
         command, config = check_command(cwd)
@@ -65,19 +67,19 @@ def handle(data, timeout=CHECK_TIMEOUT):
             return None  # Explicitly opt-in: no declared check means no hook output.
         if not any(line.strip() and not line.lstrip().startswith("#")
                    for line in command.splitlines()):
-            return terminal(f"[vibe-next check: not executed] Empty command in {config}.")
+            return terminal(f"[swissknife check: not executed] Empty command in {config}.")
         rc, timed_out, tail = run_check(command, cwd, timeout)
     except (OSError, UnicodeError) as error:
-        return terminal(f"[vibe-next check: not executed] {error}")
+        return terminal(f"[swissknife check: not executed] {error}")
     if rc == 0 and not timed_out:
-        return {"systemMessage": f"[vibe-next check: passed] {config} exited 0."}
+        return {"systemMessage": f"[swissknife check: passed] {config} exited 0."}
     if timed_out:
         status = f"not completed: exceeded {timeout}s"
     elif rc in (126, 127):
         status = f"not executed successfully: command unavailable (exit {rc})"
     else:
         status = f"failed: exit {rc}"
-    message = f"[vibe-next check: {status}] {config}\n{tail}"
+    message = f"[swissknife check: {status}] {config}\n{tail}"
     if data.get("stop_hook_active"):
         return terminal(message + "\nThe project check remains unresolved; work is not verified.")
     return {"decision": "block", "reason": message +
@@ -95,7 +97,7 @@ def main():
         if not isinstance(data, dict):
             raise ValueError("Expected an object")
     except (ValueError, TypeError):
-        print(json.dumps(terminal("[vibe-next check: not executed] Invalid hook input.")))
+        print(json.dumps(terminal("[swissknife check: not executed] Invalid hook input.")))
         return 0
     result = handle(data)
     if result is not None:

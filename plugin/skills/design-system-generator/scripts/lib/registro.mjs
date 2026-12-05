@@ -7,7 +7,7 @@ import {randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {COSTO, COSTO_CHROME, MEMORIA_MINIMA_MB, QUOTA_CPU, decidi, limiti} from './posti.mjs';
 
-const base = () => process.env.VIBE_REGISTRO_POSTI || path.join(os.homedir(), '.cache', 'vibe-next', 'posti');
+const base = () => process.env.SWISSKNIFE_REGISTRO_POSTI || path.join(os.homedir(), '.cache', 'swissknife', 'posti');
 export const cartellaRegistro = base;
 export const SCADENZA_MS = 60000;
 export const BATTITO_MS = 5000;
@@ -72,12 +72,12 @@ function swapRecente(pagine) {
 //   portato ad esempio da Android lmkd (5% su 10 s) e il limite a cui systemd-oomd uccide (60% per 30 s). Con 8 GB di
 //   swap occupati il lavoro normale stava al 3% (massimo 14% su 10 s, 8% sul minuto); il 2% della 0.48.0 avrebbe
 //   respinto un posto nel 56% dei campioni.
-// VIBE_PSI_CPU e VIBE_PSI_MEMORIA cambiano le soglie, in percentuale.
+// SWISSKNIFE_PSI_CPU e SWISSKNIFE_PSI_MEMORIA cambiano le soglie, in percentuale.
 export const SOGLIE_PSI = {cpu: 20, memoria: 10};
 export function pressioneAlta(p, env = process.env) {
   const motivi = [];
   for (const [segnale, nome] of [['cpu', 'CPU'], ['memoria', 'MEMORIA']]) {
-    const chiave = 'VIBE_PSI_' + nome, soglia = Number(env[chiave] || SOGLIE_PSI[segnale]);
+    const chiave = 'SWISSKNIFE_PSI_' + nome, soglia = Number(env[chiave] || SOGLIE_PSI[segnale]);
     if (!(soglia > 0 && soglia <= 100)) throw new Error(chiave + ' deve essere una percentuale fra 0 (escluso) e 100');
     const dieci = p[segnale], minuto = p[segnale + '60'], conMinuto = Number.isFinite(minuto);
     if (!Number.isFinite(dieci) || dieci < soglia || (conMinuto && minuto < soglia)) continue;

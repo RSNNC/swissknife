@@ -37,7 +37,7 @@ Scripts: `scratchpad/pilot_run.sh`, `pilot_all2.sh`. Runs serial (rate-limit hyg
 
 ### Two harness bugs the pilot caught BEFORE the full-N (its whole point)
 
-1. **No `cd` into sandbox** → first run audited `/workspace/vibe-next` (the harness cwd), not the
+1. **No `cd` into sandbox** → first run audited `/workspace/RSNNC/swissknife` (the harness cwd), not the
    sandbox. Fix: `( cd "$SBX" && claude ... )`.
 2. **Subagents defaulted to Haiku** → with fan-out, "Opus/Sonnet/Fable" runs were orchestrator +
    Haiku workers (`modelUsage` showed two models). Fix: `--disallowedTools Task Agent` → single-agent,
@@ -46,7 +46,7 @@ Scripts: `scratchpad/pilot_run.sh`, `pilot_all2.sh`. Runs serial (rate-limit hyg
 
 ### Setup levers learned
 - `--bare` **breaks OAuth** ("Not logged in") → unusable with subscription auth.
-- `--setting-sources project` = auth kept + **user-level vibe-next plugin excluded** (hooks OFF). This
+- `--setting-sources project` = auth kept + **user-level swissknife plugin excluded** (hooks OFF). This
   is the clean "measure without the rule" lever (avoids the [[project_plugin_value_attribution_criterion]] confound).
 - `switchModelsOnFlag` already false + no `--fallback-model` → verified no silent Fable→Opus swap.
 
@@ -81,7 +81,7 @@ lowered grounding** (a strategy effect, not a model trait).
 - **No measurable Fable advantage over Opus here.** Fable was the slowest/most verbose (500s, 18
   findings) without being more correct than Opus (324s, 13 findings, and Opus caught a render bug Fable
   missed). Verbosity ≠ value.
-- Directly informs "switch to Fable to improve vibe-next": on this evidence Fable is a strong **peer** of
+- Directly informs "switch to Fable to improve swissknife": on this evidence Fable is a strong **peer** of
   Opus, not measurably better at this kind of work. Switching is fine; the data does not predict a gain.
 - **Sharpened, testable hypothesis:** the verify/calibrate/mark-uncertainty discipline is a strong-model
   trait absent in the cheap model → a distilled deterministic hook, if it has value, should **raise the
@@ -112,7 +112,7 @@ Prefer something exercising the build→verify→iterate loop (closest to the ex
 sandbox. Metric = oracle pass/fail + turns-to-green + did-it-verify-before-declaring-done. Report the
 per-model delta (hook − no-hook). Reuse the pilot-1 harness (`--setting-sources project`,
 `--disallowedTools Task Agent`, git-archive sandbox); for the WITH-hook arm, load ONLY the candidate hook
-(not full vibe-next).
+(not full swissknife).
 
 **Guardrail (unchanged):** ONE behavior, ONE task, measure per-model delta. This is NOT "distill
 everything" — that path is falsified here (the always-on layer was HEADROOM-NULL in v1; the injector was
@@ -170,7 +170,7 @@ Diff + typecheck forensics (decisive):
 the project's full acceptance surface (existing interface contract + typecheck).** All four, Fable and Opus
 included, shipped an interface-breaking change and declared done. A deterministic acceptance-gate delivering the
 project's signal closed the gap in one iteration, **uniformly across the ladder** — lift for everyone, not a
-weak-model floor-raise. This is the vibe-next thesis (deterministic scaffolding over model discretion) with its
+weak-model floor-raise. This is the swissknife thesis (deterministic scaffolding over model discretion) with its
 first controlled measurement.
 
 Refinements to the pilot-1 hypothesis:

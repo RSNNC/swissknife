@@ -1,4 +1,4 @@
-# Vibe next 0.40.3: hook condivisi fra Claude Code e Codex
+# Swissknife 0.40.3: hook condivisi fra Claude Code e Codex
 
 Promemoria salvato su richiesta dell'utente il 2026-10-27. Integra le decisioni e
 i comandi di [0.38.0](UPDATE-0.38.0.md) e la skill aggiunta in
@@ -6,8 +6,8 @@ i comandi di [0.38.0](UPDATE-0.38.0.md) e la skill aggiunta in
 
 ## Correzione pubblicata
 
-Un solo plugin serve entrambi gli ambienti. Research usa `vibe-next:research` su
-Haiku in Claude Code e `vibe_research` su Luna in Codex, secondo la politica latest
+Un solo plugin serve entrambi gli ambienti. Research usa `swissknife:research` su
+Haiku in Claude Code e `swissknife_research` su Luna in Codex, secondo la politica latest
 già stabilita. Non occorrono due plugin separati.
 
 Lo script degli hook forzava `--runtime claude` anche quando il plugin era caricato
@@ -43,9 +43,9 @@ il problema della scelta Haiku/Luna. Usa comunque l'ingresso degli hook corretto
 Aggiornare l'installazione del plugin e aprire una nuova sessione. Modificare il
 checkout non aggiorna la cache del plugin installato né cancella le istruzioni
 già caricate nella conversazione. Per un'installazione marketplace Claude:
-`claude plugin update vibe-next@vibe-next`, poi riavvio.
+`claude plugin update swissknife@swissknife`, poi riavvio.
 
-Su Codex resta necessario il launcher `python3 tools/vibe.py codex --cwd /percorso/del/progetto`
+Su Codex resta necessario il launcher `python3 tools/swissknife.py codex --cwd /percorso/del/progetto`
 per preparare il ruolo nativo Luna dal catalogo disponibile. La sola installazione
 di hook e skill non svolge questa preparazione. Per l'uso da checkout aggiornare
 con `git pull --ff-only` e avviare il launcher dell'ambiente desiderato, come

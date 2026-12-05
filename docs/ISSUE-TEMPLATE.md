@@ -9,7 +9,7 @@ generano Markdown direttamente, passano campi key=value al composer.
 ## Modo `create` — body full per issue nuove
 
 ```
-<!-- VIBE NEXT auto-generated telemetry issue. Do not edit the section markers. -->
+<!-- Swissknife auto-generated telemetry issue. Do not edit the section markers. -->
 
 ## Header
 - Category, Signature, First seen, Plugin version

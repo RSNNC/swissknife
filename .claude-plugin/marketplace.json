@@ -1,23 +1,23 @@
 {
-  "name": "vibe-next",
+  "name": "swissknife",
   "owner": {
-    "name": "org-j",
-    "email": "org-j@users.noreply.github.com"
+    "name": "Davide Briani",
+    "email": "116493713+brianidavide@users.noreply.github.com"
   },
   "metadata": {
     "description": "Hybrid prompt routing for research and teaching explanations."
   },
   "plugins": [
     {
-      "name": "vibe-next",
+      "name": "swissknife",
       "source": "./plugin",
       "description": "Hybrid research and teaching: latest Haiku/Luna researchers extract every result URL; local prompt signals and semantic fallback; opt-in project acceptance; no telemetry.",
       "author": {
-        "name": "org-j"
+        "name": "Davide Briani"
       },
-      "homepage": "https://github.com/org-j/vibe-next",
-      "repository": "https://github.com/org-j/vibe-next",
-      "license": "Proprietary",
+      "homepage": "https://github.com/RSNNC/swissknife",
+      "repository": "https://github.com/RSNNC/swissknife",
+      "license": "SEE LICENSE IN LICENSE",
       "keywords": [
         "research",
         "haiku",
@@ -30,7 +30,7 @@
         "research",
         "model-routing"
       ],
-      "version": "0.53.1"
+      "version": "0.54.0"
     }
   ]
 }

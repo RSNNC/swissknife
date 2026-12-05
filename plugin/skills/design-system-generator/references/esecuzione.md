@@ -26,15 +26,15 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
 
 ## Preparazione e disponibilità
 
-- **Codex:** il launcher Vibe Next prepara `vibe_research`, `vibe_design_visual`, `vibe_design_direction`,
-  `vibe_design_judge`, `vibe_design_build` e `vibe_design_review` in `.codex/agents/`, verificando i modelli nel
+- **Codex:** il launcher Swissknife prepara `swissknife_research`, `swissknife_design_visual`, `swissknife_design_direction`,
+  `swissknife_design_judge`, `swissknife_design_build` e `swissknife_design_review` in `.codex/agents/`, verificando i modelli nel
   catalogo nativo. La raccolta segue latest
-  Luna; gli altri modelli sono quelli espliciti della tabella. Il riepilogo `.codex/vibe-design-routing.json`
+  Luna; gli altri modelli sono quelli espliciti della tabella. Il riepilogo `.codex/swissknife-design-routing.json`
   indica ruoli preparati e indisponibili; non è un log di esecuzione. La sola installazione della skill non
-  crea ruoli nativi. Usa `python3 <checkout-vibe-next>/tools/vibe.py codex --cwd <progetto> --prepare-only`
+  crea ruoli nativi. Usa `python3 <checkout-swissknife>/tools/swissknife.py codex --cwd <progetto> --prepare-only`
   per prepararli, poi una nuova sessione. Verifica che i ruoli compaiano davvero negli strumenti della sessione.
-- **Claude Code:** il plugin distribuisce i subagenti `vibe-next:research`, `vibe-next:design-visual`,
-  `vibe-next:design-direction`, `vibe-next:design-judge`, `vibe-next:design-build` e `vibe-next:design-review`.
+- **Claude Code:** il plugin distribuisce i subagenti `swissknife:research`, `swissknife:design-visual`,
+  `swissknife:design-direction`, `swissknife:design-judge`, `swissknife:design-build` e `swissknife:design-review`.
   Frontmatter e hook applicano gli alias della tabella; il frontmatter fissa anche il livello di ragionamento.
 - **Chi decide, chi giudica, chi esegue.** Il modello più forte sta dove si decide l'idea e dove si giudica, che
   sono poco volume e pesano su tutto; il modello economico con più ragionamento sta dove si visita e si costruisce.
@@ -192,8 +192,8 @@ Prima di visite in parallelo o di matrici di prove misura la macchina una volta 
 processi e costo reale di un browser per motore, e indica quanti browser per motore reggono insieme. Il numero
 dei worker o dei lavori paralleli viene da lì, non da una stima: uno solo lascia ferma la macchina, troppi la fanno
 cadere. Le matrici lunghe le esegue `coda.mjs` (`prove.md`), una coda sola che ammette un lavoro alla volta secondo
-le risorse correnti. I progetti della stessa macchina usano il registro in `~/.cache/vibe-next/posti`.
-Se le home sono separate, configura `VIBE_REGISTRO_POSTI` sullo stesso volume locale per tutti i progetti.
+le risorse correnti. I progetti della stessa macchina usano il registro in `~/.cache/swissknife/posti`.
+Se le home sono separate, configura `SWISSKNIFE_REGISTRO_POSTI` sullo stesso volume locale per tutti i progetti.
 Un posto senza rinnovo scade dopo 60 secondi. Il registro considera la memoria disponibile, i limiti
 del container, i processori già prenotati e la pressione CPU e memoria. Con swap in uscita e stallo di memoria tiene libero anche il costo in memoria del prossimo lavoro.
 Un posto su un Chrome già acceso costa una scheda (60 thread e 400 MB); uno che fa accendere un Chrome in più costa
@@ -202,7 +202,7 @@ chi dice il proprio consumo (`passo.mjs`, `coda.mjs`) prenota ciò che gli manca
 5 minuti e poi niente, perché ciò che usano è già nei processi e nella memoria letti dal sistema.
 La pressione (PSI, CPU «some» e memoria «full») ferma un posto solo se supera la soglia sia nella media degli ultimi
 10 secondi sia in quella dell'ultimo minuto: 20% per la CPU, 10% per la memoria. Da dove vengono è scritto in
-`scripts/lib/registro.mjs`; `VIBE_PSI_CPU` e `VIBE_PSI_MEMORIA` le cambiano. Per ritararle, confronta sulla macchina i
+`scripts/lib/registro.mjs`; `SWISSKNIFE_PSI_CPU` e `SWISSKNIFE_PSI_MEMORIA` le cambiano. Per ritararle, confronta sulla macchina i
 tempi dello stesso comando e il PSI stampato da `capacita.mjs` a ogni aumento di carico.
 Senza lavori in corso `coda.mjs` non resta ferma per la pressione o per le prenotazioni degli altri: parte un lavoro
 solo, se processi e memoria veri lo reggono.

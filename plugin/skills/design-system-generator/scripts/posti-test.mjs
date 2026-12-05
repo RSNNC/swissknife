@@ -120,8 +120,8 @@ try {
     assert.equal(vivo({pid: 777, avvio: '1'}, proc), false);
     assert.equal(vivo(null, proc), false);
   });
-  process.env.VIBE_REGISTRO_POSTI = path.join(radice, 'condivisi');
-  delete process.env.VIBE_PSI_CPU; delete process.env.VIBE_PSI_MEMORIA;
+  process.env.SWISSKNIFE_REGISTRO_POSTI = path.join(radice, 'condivisi');
+  delete process.env.SWISSKNIFE_PSI_CPU; delete process.env.SWISSKNIFE_PSI_MEMORIA;
   const macchina = {cpu: 8, processi: null, liberaMB: 8000, pressione: {cpu: 0, memoria: 0, swapOut: null}, ambiti: ['a']};
   const visita = {tipo: 'chrome', chi: 'visita', chrome: 'rete:porta'};
   prova('PSI e swap: mancanti restano sconosciuti, i valori reali si leggono distinti', () => {
@@ -148,11 +148,11 @@ try {
       ['il carico normale del 19/11 (4,8% e 3,2%)', {cpu: 4.83, cpu60: 4.1, memoria: 3.17, memoria60: 3.2}]]) {
       const r = prenota(visita, con(p)); assert.ok(r.id, nome + ': ' + r.motivi); rilascia(r.id);
     }
-    assert.throws(() => pressioneAlta({cpu: 1}, {VIBE_PSI_CPU: '0'}), /VIBE_PSI_CPU/);
-    assert.deepEqual(pressioneAlta({cpu: 6, cpu60: 6}, {VIBE_PSI_CPU: '5'}).length, 1, 'la soglia si cambia con la variabile');
+    assert.throws(() => pressioneAlta({cpu: 1}, {SWISSKNIFE_PSI_CPU: '0'}), /SWISSKNIFE_PSI_CPU/);
+    assert.deepEqual(pressioneAlta({cpu: 6, cpu60: 6}, {SWISSKNIFE_PSI_CPU: '5'}).length, 1, 'la soglia si cambia con la variabile');
     const misura = () => ({...macchina, liberaMB: 2600, pressione: {cpu: 0, memoria: 1, swapOut: 200, swapMB: 2000}});
     const r = prenota(visita, misura); assert.ok(r.id); rilascia(r.id);
-    fs.writeFileSync(path.join(process.env.VIBE_REGISTRO_POSTI, '.swap'), JSON.stringify({ora: Date.now()-8000, pagine: 180}));
+    fs.writeFileSync(path.join(process.env.SWISSKNIFE_REGISTRO_POSTI, '.swap'), JSON.stringify({ora: Date.now()-8000, pagine: 180}));
     assert.match(prenota(visita, misura).motivi.join(), /swap in uscita/);
   });
   prova('prenotazioni CPU e ripresa esclusiva valgono anche prima che salga il carico', () => {
@@ -178,7 +178,7 @@ try {
   prova('un battito scaduto libera il posto; un vecchio segno non può rinnovare o liberare il sostituto', () => {
     const [a,b] = ammessi.map(r => r.id);
     const vecchio = new Date(Date.now() - SCADENZA_MS - 1);
-    fs.utimesSync(path.join(process.env.VIBE_REGISTRO_POSTI, a), vecchio, vecchio);
+    fs.utimesSync(path.join(process.env.SWISSKNIFE_REGISTRO_POSTI, a), vecchio, vecchio);
     assert.equal(rinnova(a), false);
     const c = prenota(visita, () => macchina); assert.ok(c.id);
     rilascia(a); assert.equal(rinnova(c.id), true); assert.equal(occupazione().length, 2);
@@ -190,7 +190,7 @@ try {
     const presi = [], prendi = (m = () => macchina, extra = {}) => { const r = prenota({tipo: 'chrome', chi: 'v' + presi.length, chrome: c, costo: COSTO_SCHEDA, ...extra}, m); if (r.id) presi.push(r.id); return r; };
     assert.equal(prendi().chrome, 'r:1');
     const secondo = prendi(); assert.equal(secondo.chrome, 'r:2', 'il secondo worker ha un Chrome suo');
-    const voce = JSON.parse(fs.readFileSync(path.join(process.env.VIBE_REGISTRO_POSTI, secondo.id), 'utf8'));
+    const voce = JSON.parse(fs.readFileSync(path.join(process.env.SWISSKNIFE_REGISTRO_POSTI, secondo.id), 'utf8'));
     assert.deepEqual(voce.costo, {thread: COSTO_SCHEDA.thread + COSTO_CHROME.thread, memoriaMB: COSTO_SCHEDA.memoriaMB + COSTO_CHROME.memoriaMB});
     // Senza memoria per accendere un altro Chrome (2,9 GB liberi: la riserva, una scheda, ma non un browser) si divide
     const stretta = () => ({...macchina, liberaMB: 1536 + COSTO_SCHEDA.memoriaMB + 400});
@@ -207,13 +207,13 @@ try {
   });
   prova('chi consuma: i processi sommati per nome e le schede ferme senza posto', () => {
     const chrome = path.join(radice, 'chrome'); fs.mkdirSync(path.join(chrome, 'schede'), {recursive: true});
-    process.env.VIBE_CHROME_DIR = chrome;
+    process.env.SWISSKNIFE_CHROME_DIR = chrome;
     fs.writeFileSync(path.join(chrome, 'schede', `${process.pid}.json`), JSON.stringify({pagine: [
       {id: 1, url: 'about:blank', ultimo: 0}, {id: 7, url: 'https://3d/', contesto: 'ricerca', ultimo: 0}, {id: 8, url: 'https://x/', ultimo: Date.now()}]}));
     const righe = chiConsuma({ps: () => ' 150.0 300000 01:00 chrome\n 120.0 200000 01:00 chrome\n 99.0 4000 00:00 ps\n 5.0 1000 00:10 bash\n'});
     assert.match(righe[0], /chrome 270% in 2 processi \(488 MB\)/); assert.doesNotMatch(righe[0], /ps|bash/);
     assert.match(righe[1], /schede aperte nel Chrome della skill: 3, di cui 1 senza un posto attivo e ferme/);
-    delete process.env.VIBE_CHROME_DIR;
+    delete process.env.SWISSKNIFE_CHROME_DIR;
   });
   console.log(`${n} prove dei posti passate`);
 } finally { fs.rmSync(radice, {recursive: true, force: true}); }

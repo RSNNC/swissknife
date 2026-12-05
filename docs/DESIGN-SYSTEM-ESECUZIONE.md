@@ -14,12 +14,12 @@ gli strumenti nativi per eseguirla. Non è un runner API separato e non avvia au
 
 | Attività | Codex | Claude Code |
 |---|---|---|
-| Raccolta fonti e metadati | `vibe_research`, latest Luna | `vibe-next:research`, Haiku |
-| Visita, analisi visiva e motion, visual QA | `vibe_design_visual`, GPT-6.1 Terra | `vibe-next:design-visual`, Sonnet |
-| Idea, direzioni rese in movimento, aspetto della pagina intera nella direzione scelta e sue correzioni | `vibe_design_direction`, GPT-6 Astra | `vibe-next:design-direction`, Opus |
-| Giudizio a coppie accanto ai riferimenti e secondo sguardo dopo le correzioni | `vibe_design_judge`, GPT-6 Astra | `vibe-next:design-judge`, Opus |
-| Sintesi, completamento del percorso, costruzione, codice e controlli | `vibe_design_build`, GPT-6.1 Sol | `vibe-next:design-build`, Sonnet (xhigh) |
-| Problema complesso irrisolto e motivato | `vibe_design_review`, GPT-6 Astra | `vibe-next:design-review`, Opus |
+| Raccolta fonti e metadati | `swissknife_research`, latest Luna | `swissknife:research`, Haiku |
+| Visita, analisi visiva e motion, visual QA | `swissknife_design_visual`, GPT-6.1 Terra | `swissknife:design-visual`, Sonnet |
+| Idea, direzioni rese in movimento, aspetto della pagina intera nella direzione scelta e sue correzioni | `swissknife_design_direction`, GPT-6 Astra | `swissknife:design-direction`, Opus |
+| Giudizio a coppie accanto ai riferimenti e secondo sguardo dopo le correzioni | `swissknife_design_judge`, GPT-6 Astra | `swissknife:design-judge`, Opus |
+| Sintesi, completamento del percorso, costruzione, codice e controlli | `swissknife_design_build`, GPT-6.1 Sol | `swissknife:design-build`, Sonnet (xhigh) |
+| Problema complesso irrisolto e motivato | `swissknife_design_review`, GPT-6 Astra | `swissknife:design-review`, Opus |
 
 Aggiornamento del 13 novembre 2026 (decisione del proprietario): i modelli si assegnano per scopo. Il modello più
 forte decide l'idea e giudica, perché è poco volume e pesa su tutto; il modello economico con più ragionamento visita
@@ -34,11 +34,11 @@ qualitativa fra modelli o di risparmio: i livelli si confermano con una prova su
 ## Preparazione e limiti
 
 Claude distribuisce i ruoli in `plugin/agents/`; il tool hook applica il modello della tabella soltanto ai
-ruoli di Vibe Next, conservando gli altri argomenti e le normali verifiche dei permessi. I tool MCP sono
+ruoli di Swissknife, conservando gli altri argomenti e le normali verifiche dei permessi. I tool MCP sono
 ereditati dal contesto dell'host; disponibilità e limiti del browser vanno verificati prima di delegare.
 
 Il launcher Codex interroga il catalogo nativo senza avviare un turno, prepara i ruoli disponibili e
-`.codex/vibe-design-routing.json`, e rinnova la skill e le istruzioni gestite. Un modello design mancante o
+`.codex/swissknife-design-routing.json`, e rinnova la skill e le istruzioni gestite. Un modello design mancante o
 un effort non supportato rende indisponibile quel ruolo, senza sostituirlo. Una vecchia definizione gestita
 non più valida viene rimossa. Ruoli e configurazioni dell'utente non vengono sovrascritti o nascosti.
 La ricerca continua a richiedere Luna; la mancanza di quel modello ferma la preparazione come prima.

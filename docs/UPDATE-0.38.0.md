@@ -1,4 +1,4 @@
-# Vibe next 0.38.0 decisioni e aggiornamento
+# Swissknife 0.38.0 decisioni e aggiornamento
 
 Promemoria salvato su richiesta dell'utente il 2026-10-13, condiviso fra Codex e
 Claude Code. Questo file conserva le decisioni della rifondazione e i comandi
@@ -19,7 +19,7 @@ per usare la versione corrente; non introduce aggiornamenti automatici di memori
 - Spiegazione su richiesta, ad esempio "non ho capito" o "spiegami meglio":
   il principale chiarisce la risposta precedente introducendo termini,
   prerequisiti ed esempi. Nessun agente aggiuntivo per spiegare.
-- Acceptance opzionale: `.vibe-next/check.cmd`, con compatibilità per
+- Acceptance opzionale: `.swissknife/check.cmd`, con compatibilità per
   `.claude/done-gate.cmd`. Esito visibile, un tentativo di correzione e arresto
   esplicito se il controllo resta irrisolto. Nessun salvataggio di eventi.
 - Telemetria rimossa. Planner/executor, stale-edit e vecchio auto-pull sono
@@ -36,18 +36,18 @@ Servono Git, Python 3.11 o successivo, Node/npm e accesso autenticato a Codex.
 Da un terminale:
 
 ```bash
-git clone https://github.com/org-j/vibe-next.git ~/vibe-next
+git clone https://github.com/RSNNC/swissknife.git ~/swissknife
 npx --yes @openai/codex@latest login
-python3 ~/vibe-next/tools/vibe.py codex --cwd /percorso/del/progetto
+python3 ~/swissknife/tools/swissknife.py codex --cwd /percorso/del/progetto
 ```
 
 Se la repo è già clonata, usa il suo percorso e aggiorna come indicato sotto.
 `--cwd` identifica il progetto su cui lavorare, che può essere diverso dalla
-repo di vibe-next. Il launcher aggiorna la CLI e seleziona Luna dal catalogo
+repo di swissknife. Il launcher aggiorna la CLI e seleziona Luna dal catalogo
 nativo senza modificare il modello principale scelto dall'utente.
 
-Al primo avvio prepara nel progetto il ricercatore `.codex/agents/vibe_research.toml`,
-gli hook `.codex/hooks.json`, la skill `.agents/skills/vibe-explain/SKILL.md`,
+Al primo avvio prepara nel progetto il ricercatore `.codex/agents/swissknife_research.toml`,
+gli hook `.codex/hooks.json`, la skill `.agents/skills/swissknife-explain/SKILL.md`,
 il blocco di coordinamento in `AGENTS.md` e la configurazione web del principale.
 Conserva le impostazioni estranee e abilita il web nel ricercatore. L'avvio affida
 solo alle definizioni dei propri hook la fiducia necessaria per quell'invocazione.
@@ -55,7 +55,7 @@ solo alle definizioni dei propri hook la fiducia necessaria per quell'invocazion
 Questa versione si usa tramite il launcher CLI. Per preparare soltanto i file:
 
 ```bash
-python3 ~/vibe-next/tools/vibe.py codex --cwd /percorso/del/progetto --prepare-only
+python3 ~/swissknife/tools/swissknife.py codex --cwd /percorso/del/progetto --prepare-only
 ```
 
 Se avvii poi Codex direttamente, rivedi e autorizza gli hook tramite `/hooks`.
@@ -67,19 +67,19 @@ diventano attive in una nuova sessione nel progetto preparato.
 Aggiorna il checkout che usi per il launcher e avvia una nuova sessione:
 
 ```bash
-git -C ~/vibe-next pull --ff-only
-python3 ~/vibe-next/tools/vibe.py codex --cwd /percorso/del/progetto
+git -C ~/swissknife pull --ff-only
+python3 ~/swissknife/tools/swissknife.py codex --cwd /percorso/del/progetto
 ```
 
 Su Claude Code usa lo stesso checkout aggiornato:
 
 ```bash
-python3 ~/vibe-next/tools/vibe.py claude --cwd /percorso/del/progetto
+python3 ~/swissknife/tools/swissknife.py claude --cwd /percorso/del/progetto
 ```
 
 Il percorso Claude carica il plugin locale tramite `--plugin-dir`. Se usi invece
 una precedente installazione da marketplace, aggiorna quell'installazione con
-`claude plugin update vibe-next@vibe-next` e riavvia Claude. Il percorso completo
+`claude plugin update swissknife@swissknife` e riavvia Claude. Il percorso completo
 Codex e la risoluzione latest documentati qui sono forniti dal launcher.
 
 ## Verifiche e limiti attuali

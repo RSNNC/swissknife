@@ -82,7 +82,7 @@ try:
     check("chrome.mjs exists", os.path.isfile(os.path.join(PLUGIN_ROOT, script)))
     check("Codex approves the chrome tools without prompting", chrome.get("default_tools_approval_mode") == "approve")
     check("Codex forwards the skill's Chrome variables",
-          {"VIBE_CHROME_DIR", "VIBE_CHROME_PORTA"} <= set(chrome.get("env_vars") or []))
+          {"SWISSKNIFE_CHROME_DIR", "SWISSKNIFE_CHROME_PORTA"} <= set(chrome.get("env_vars") or []))
 except Exception as e:
     check(".mcp.json parses", False, str(e))
 

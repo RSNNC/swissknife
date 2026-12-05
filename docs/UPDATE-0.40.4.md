@@ -1,4 +1,4 @@
-# Vibe next 0.40.4: i riferimenti della skill pubblicati e le prove visibili nel catalogo
+# Swissknife 0.40.4: i riferimenti della skill pubblicati e le prove visibili nel catalogo
 
 Promemoria del 2026-10-31. Segue [0.40.2](UPDATE-0.40.2.md) per la skill `design-system-generator`; niente cambia fuori
 dalla skill, salvo una riga di `.gitignore`.
@@ -34,4 +34,4 @@ dalla skill, salvo una riga di `.gitignore`.
 
 ## Aggiornare
 
-`claude plugin update vibe-next@vibe-next` e riavvia Claude.
+`claude plugin update swissknife@swissknife` e riavvia Claude.

@@ -75,7 +75,7 @@ gli si inchina.
 
 ## 3. SBLOCCO ARCHITETTURALE — best-of-both via asse-evento + asse-verifica
 
-Verificato sui doc: ~30 eventi-hook esistono; vibe-next ne usa 4 (SessionStart,
+Verificato sui doc: ~30 eventi-hook esistono; swissknife ne usa 4 (SessionStart,
 PreToolUse, UserPromptSubmit, Stop). **`PostToolUse` può iniettare `additionalContext`
 "next to the tool result"** (anche PreToolUse: +`updatedInput`; Stop/SubagentStop: sì).
 
@@ -217,7 +217,7 @@ Ognuno richiede **gate 5-parti** prima di toccare codice. Default-OFF alla nasci
   (a) clean-room di test a CLAUDE.md spento via `--plugin-dir` *(raccomandato)*;
   (b) rimuoverlo davvero dal repo *(serve conferma esplicita)*. **Aperta.**
 - **D-privacy**: ~~testo grezzo vs puntatore vs hash-only~~ **RISOLTA 2026-06-13** via
-  ragionamento 5-D (B4): scelta = **snippet capped (~200 char) dietro `VIBE_TELEMETRY_RAW`,
+  ragionamento 5-D (B4): scelta = **snippet capped (~200 char) dietro `SWISSKNIFE_TELEMETRY_RAW`,
   default-OFF in codice + opt-in maintainer + strippato dal pubblico** (il pubblico spedisce
   telemetria OFF). Né testo-grezzo-sempre (viola default-OFF), né puntatore-orfano. Il
   safety-net credenziali gira comunque su tutto il body.
@@ -307,7 +307,7 @@ Ordine sensato per dipendenze, non per importanza. **Track 0 sblocca tutto.**
   basso danno, triage umano). NON costruito.
 - **B3** P-block→record (read-honesty); dipende da B4. **SBLOCCATO** (B4 fatto), ancora aperto.
 - **B4** P-triage (telemetria triagiabile) → risolve **D-privacy**. **FATTO 2026-06-13**
-  (commit pending). `VIBE_TELEMETRY_RAW=1` (default-OFF) aggiunge snippet capped: claim/
+  (commit pending). `SWISSKNIFE_TELEMETRY_RAW=1` (default-OFF) aggiunge snippet capped: claim/
   evidence in read-honesty, response in claim-without-search (distingue fabbricazione da
   hedge / verifica-locale = classe B2b). Telemetria invariata a env spento (hash-only).
   Test `telemetry-raw-cases.sh` 8/8. Design da ragionamento 5-D (vedi D-privacy §8).

@@ -1,4 +1,4 @@
-# VIBE NEXT — Vocabolario comune (a prova di stupido)
+# Swissknife — Vocabolario comune (a prova di stupido)
 
 Questo documento esiste perché stavamo parlando lingue diverse. Niente termini
 non spiegati. Esempi presi da cose che hai già visto in questa sessione.
@@ -70,12 +70,12 @@ un MCP.
 
 È un **banco di prova** (in inglese: *harness*). Uno strumento da officina, che
 usi **tu manutentore**, offline, per decidere quali hook meritano di entrare in
-VIBE NEXT.
+Swissknife.
 
 - **Non** viene spedito agli utenti.
 - **Non** gira nella sessione di nessun utente.
 - **Non** è caricato nel modello.
-- Vive in `vibe-next/harness/`, stessa categoria della cartella `tests/`.
+- Vive in `swissknife/harness/`, stessa categoria della cartella `tests/`.
 
 **Analogia:** è la centralina del meccanico che mette un motore al banco e
 misura quanto consuma. La centralina non è un pezzo dell'auto. Serve a decidere

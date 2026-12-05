@@ -34,8 +34,8 @@ più nemmeno Playwright senza finestra: resta per le misure (sotto). Con lo stes
    Nei container Linux il profilo, lo stato e l'audio vivono nel loro spazio temporaneo; la porta
    mostrata da `stato` distingue i browser anche quando condividono la rete. Il pacchetto MCP
    installato nella home resta condiviso.
-3. Controlla che la sessione abbia gli strumenti di Chrome MCP: in Claude Code `mcp__plugin_vibe-next_chrome__*`
-   (server `plugin:vibe-next:chrome`), in Codex quelli del server `chrome`. Se mancano, il server non si è collegato:
+3. Controlla che la sessione abbia gli strumenti di Chrome MCP: in Claude Code `mcp__plugin_swissknife_chrome__*`
+   (server `plugin:swissknife:chrome`), in Codex quelli del server `chrome`. Se mancano, il server non si è collegato:
    Claude lo tiene per guasto circa un quarto d'ora; in una sessione interattiva si riconnette da `/mcp`, altrimenti
    serve una sessione nuova. Non si ripiega su Playwright: si dice al proprietario.
 4. Scrivi in `STATO.md` versione di Chrome, schermo, audio e grafica come li stampa `stato`. Con la grafica in software

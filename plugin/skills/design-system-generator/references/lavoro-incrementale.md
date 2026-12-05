@@ -108,7 +108,7 @@ Esempio di `build.config.json` nella radice del progetto (argv, senza shell):
   "radice": ".",
   "comando": ["npm", "run", "build"],
   "output": ["dist"],
-  "stato": ".vibe-build",
+  "stato": ".swissknife-build",
   "dipendenzeEsterne": [],
   "inputCompleti": false,
   "outputCompleti": false,

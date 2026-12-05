@@ -16,7 +16,7 @@ HOOKS = json.loads((PLUGIN / "hooks/hooks.json").read_text())["hooks"]
 def environment(runtime=None):
     env = {key: value for key, value in os.environ.items()
            if not key.startswith(("CODEX_", "CLAUDE_", "ANTHROPIC_", "PLUGIN_"))}
-    env.pop("VIBE_DONE_GATE_DISABLE", None)
+    env.pop("SWISSKNIFE_DONE_GATE_DISABLE", None)
     if runtime:
         env["CLAUDE_PLUGIN_ROOT"] = str(PLUGIN)
     if runtime == "codex":
@@ -42,8 +42,8 @@ def context(result):
 class PortableHooks(unittest.TestCase):
     def test_same_manifest_routes_session_and_prompt_to_each_hosts_researcher(self):
         for runtime, role, family, other in (
-            ("claude", "vibe-next:research", "Haiku", "Luna"),
-            ("codex", "vibe_research", "Luna", "Haiku"),
+            ("claude", "swissknife:research", "Haiku", "Luna"),
+            ("codex", "swissknife_research", "Luna", "Haiku"),
         ):
             for event, payload in (("SessionStart", {}),
                                    ("UserPromptSubmit", {"prompt": "Fai una ricerca sul web"})):
@@ -84,15 +84,15 @@ class PortableHooks(unittest.TestCase):
         env["ANTHROPIC_DEFAULT_HAIKU_MODEL"] = "foreign-provider-setting"
         for payload in (
             {"tool_name": "WebSearch", "tool_input": {"query": "sources"}},
-            {"tool_name": "Agent", "tool_input": {"subagent_type": "vibe-next:research"}},
-            {"tool_name": "spawn_agent", "tool_input": {"agent_type": "vibe_research"}},
+            {"tool_name": "Agent", "tool_input": {"subagent_type": "swissknife:research"}},
+            {"tool_name": "spawn_agent", "tool_input": {"agent_type": "swissknife_research"}},
         ):
             result = run_hook("PreToolUse", payload, env)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, "")
 
     def test_research_workers_do_not_receive_coordinator_instructions(self):
-        for runtime, role in (("claude", "vibe-next:research"), ("codex", "vibe_research")):
+        for runtime, role in (("claude", "swissknife:research"), ("codex", "swissknife_research")):
             for event in ("SessionStart", "UserPromptSubmit"):
                 result = run_hook(event, {"agent_type": role, "prompt": "Research sources"},
                                   environment(runtime))
@@ -108,7 +108,7 @@ class PortableHooks(unittest.TestCase):
 
     def test_stop_checks_work_through_the_same_manifest_in_both_hosts(self):
         with tempfile.TemporaryDirectory(prefix="portable hook project ") as directory:
-            config = Path(directory) / ".vibe-next/check.cmd"
+            config = Path(directory) / ".swissknife/check.cmd"
             config.parent.mkdir()
             for runtime in ("claude", "codex"):
                 for command, expected in (("true", "passed"), ("exit 3", "failed: exit 3")):

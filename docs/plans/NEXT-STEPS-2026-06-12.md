@@ -10,7 +10,7 @@
   modelli × 5 task × 3 reps × 2 passaggi — verdetto registrato nella memoria
   di progetto. In sintesi: il pass-2 recupera solo i miss da varianza di
   sampling, non i punti ciechi sistematici; gli unmatched ~raddoppiano a ogni
-  passaggio. Nessuna feature vibe-next ne discende.
+  passaggio. Nessuna feature swissknife ne discende.
 - Analisi per-bug (`report-missed.py`): il discriminante fable-vs-resto è
   concentrato in UN bug (`t1-naive-aware`, classe "stato latente cross-riga").
 - Due design pronti e committati (`2298893`), NON eseguiti.
@@ -28,7 +28,7 @@ Sessione dedicata. Documenti: `docs/plans/DESIGN-CORPUS-LATENT-STATE.md` e
 Dopo il 22/06 questo passo diventa impossibile: se il 20/06 non è fatto,
 scavalca qualunque altra cosa.
 
-### Passo 2 — LIBERO: coda audit vibe-next (ore, evidenza già pronta)
+### Passo 2 — LIBERO: coda audit swissknife (ore, evidenza già pronta)
 Da `project_hooks_audit_2026-06-11`, voci ancora aperte, ognuna col suo gate:
 - `claim-without-search`: rimirare sul lato claim ("ho cercato" senza tool
   web) o uccidere;
@@ -53,7 +53,7 @@ soffitti (con oracolo+retry i modelli si equivalgono: 36/36, 36/36, 18/18).
 ## Dipendenze in una riga
 
 Passo 1 → Passo 4 (rigida). Passi 2 e 3 indipendenti da tutto: se il Passo 1
-slitta, vibe-next non si ferma.
+slitta, swissknife non si ferma.
 
 ## Falsificate — NON riproporre
 

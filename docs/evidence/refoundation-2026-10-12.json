@@ -66,14 +66,14 @@
         "status": "passed"
       },
       {
-        "name": "vibe-health-smoke",
+        "name": "swissknife-health-smoke",
         "status": "passed"
       }
     ],
     "shell_syntax_files": 32,
     "python_syntax_files": 38,
     "syntax_failures": 0,
-    "recorder_test_note": "The recorder regression uses its own gh stub; VIBE_TELEMETRY_DISABLE was unset for the successful rerun."
+    "recorder_test_note": "The recorder regression uses its own gh stub; SWISSKNIFE_TELEMETRY_DISABLE was unset for the successful rerun."
   },
   "additional_cases": [
     {

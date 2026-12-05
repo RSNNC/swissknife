@@ -1,5 +1,5 @@
-# Managed by VIBE NEXT. Generated from the current native model catalog.
-name = "vibe_research"
+# Managed by Swissknife. Generated from the current native model catalog.
+name = "swissknife_research"
 description = "Gather sources for any requested information research, including research inside mixed tasks. All parallel research workers use this role on latest Luna."
 model = "__LATEST_LUNA__"
 model_reasoning_effort = "__REASONING_EFFORT__"

@@ -1,9 +1,9 @@
 ---
-name: vibe-explain
+name: swissknife-explain
 description: Teach unfamiliar concepts when the user asks for clarification of a previous reply, such as "non ho capito" or "I don't understand". Explain definitions, prerequisites and examples. Exclude quoted or negated requests.
 ---
 
-<!-- Managed by VIBE NEXT. -->
+<!-- Managed by Swissknife. -->
 
 Help the user understand and learn the concept they asked about. Apply this
 guidance to that explanation, not to every subsequent reply.

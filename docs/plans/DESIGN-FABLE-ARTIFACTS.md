@@ -55,7 +55,7 @@ potrà usarli. Dopo il 22 giugno gli artefatti fable non sono più generabili.
    (ambiguità di scopo, di vincolo, di priorità) → l'artefatto interessante è
    come il modello esplicita assunzioni e domande di chiarimento.
 4. **plan-for-executor (2, nuovi):** brief conformi al contratto a 6 sezioni
-   del planner vibe-next (`plugin/agents/planner.md`) → permette in futuro il
+   del planner swissknife (`plugin/agents/planner.md`) → permette in futuro il
    confronto "fable come planner" vs opus-planner sugli stessi brief, ed
    eventualmente la misura a valle (piano eseguito da executor fisso su task
    con oracolo).

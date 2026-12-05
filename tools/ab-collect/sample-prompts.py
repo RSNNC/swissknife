@@ -35,7 +35,7 @@ PROJECTS_DIR = os.path.join(HOME, ".claude", "projects")
 # Project-dir substrings excluded by default (client / confidential / probe
 # scratch). Matched case-insensitively against the decoded project path.
 DEFAULT_EXCLUDE = [
-    "progetto-i", "legal", "client", "progetto-a", "progetto-j", "erp",
+    "progetto-i", "legal", "client", "progetto-a", "erp",
     "progetto-f", "progetto-f", "progetto-g", "progetto-h", "progetto-c",
     "-probe", "progetto-k",
 ]

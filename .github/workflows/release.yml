@@ -64,7 +64,7 @@ jobs:
       - name: Test screenshot language and viewport matrix in Chromium
         run: |
           set -euo pipefail
-          deps="$RUNNER_TEMP/vibe-photo-test"
+          deps="$RUNNER_TEMP/swissknife-photo-test"
           npm install --prefix "$deps" --no-save playwright@1.64.1
           "$deps/node_modules/.bin/playwright" install --with-deps chromium
           PLAYWRIGHT="$deps/node_modules/playwright/index.mjs" node plugin/skills/design-system-generator/scripts/foto-test.mjs

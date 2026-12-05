@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update only Vibe Next through each host's native plugin manager."""
+"""Update only Swissknife through each host's native plugin manager."""
 import argparse
 import contextlib
 import json
@@ -10,11 +10,11 @@ import tempfile
 import time
 from pathlib import Path
 
-REPOSITORY = "https://github.com/org-j/vibe-next.git"
+REPOSITORY = "https://github.com/RSNNC/swissknife.git"
 CHANNEL = "stable"
-SELECTOR = "vibe-next@vibe-next"
-SETTINGS = Path.home() / ".config" / "vibe-next" / "updates.json"
-CODEX_UPDATES = ("Codex upgrades the Vibe Next Git marketplace by itself at every session start; "
+SELECTOR = "swissknife@swissknife"
+SETTINGS = Path.home() / ".config" / "swissknife" / "updates.json"
+CODEX_UPDATES = ("Codex upgrades the Swissknife Git marketplace by itself at every session start; "
                  "after a release, approve the changed hooks once in /hooks (t trusts all) or run "
                  "python3 tools/update.py codex")
 
@@ -23,7 +23,7 @@ def read_settings(path=None):
     path = path or SETTINGS
     data = json.loads(path.read_text()) if path.exists() else {}
     if not isinstance(data, dict):
-        raise ValueError("Vibe Next update settings must be an object")
+        raise ValueError("Swissknife update settings must be an object")
     return data
 
 
@@ -51,13 +51,13 @@ def update_lock(path):
             try:
                 msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
             except OSError:
-                raise RuntimeError("Another Vibe Next update is running") from None
+                raise RuntimeError("Another Swissknife update is running") from None
         else:
             import fcntl
             try:
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
-                raise RuntimeError("Another Vibe Next update is running") from None
+                raise RuntimeError("Another Swissknife update is running") from None
         try:
             yield
         finally:
@@ -96,19 +96,19 @@ class Native:
 
 def same_repository(source):
     return str(source).removesuffix(".git").rstrip("/") in {
-        REPOSITORY.removesuffix(".git"), "git@github.com:org-j/vibe-next", "org-j/vibe-next"}
+        REPOSITORY.removesuffix(".git"), "git@github.com:RSNNC/swissknife", "RSNNC/swissknife"}
 
 
 def codex_marketplace(native):
     entries = native.run("plugin", "marketplace", "list", "--json", as_json=True)["marketplaces"]
-    matches = [item for item in entries if item.get("name") == "vibe-next"]
+    matches = [item for item in entries if item.get("name") == "swissknife"]
     if len(matches) != 1:
-        raise RuntimeError("Vibe Next Git marketplace is not configured; run tools/update.py codex --enable-auto")
+        raise RuntimeError("Swissknife Git marketplace is not configured; run tools/update.py codex --enable-auto")
     return matches[0]
 
 
 def codex_installed(native):
-    entries = native.run("plugin", "list", "--marketplace", "vibe-next", "--json", as_json=True)["installed"]
+    entries = native.run("plugin", "list", "--marketplace", "swissknife", "--json", as_json=True)["installed"]
     matches = [entry for entry in entries if entry.get("pluginId") == SELECTOR]
     return matches[0] if len(matches) == 1 else None
 
@@ -116,36 +116,36 @@ def codex_installed(native):
 def codex_channel(native, *, configure=False):
     with native.codex_metadata() as request:
         snapshot = request(2, "config/read", {"includeLayers": True})
-        entry = snapshot["config"].get("marketplaces", {}).get("vibe-next", {})
+        entry = snapshot["config"].get("marketplaces", {}).get("swissknife", {})
         if entry.get("source_type") == "git":
             if not same_repository(entry.get("source")):
-                raise RuntimeError("Vibe Next marketplace source was changed; leaving it intact")
+                raise RuntimeError("Swissknife marketplace source was changed; leaving it intact")
             if entry.get("ref") == CHANNEL:
                 return
             if not configure:
-                raise RuntimeError("Vibe Next marketplace does not follow stable; run tools/update.py codex --enable-auto")
+                raise RuntimeError("Swissknife marketplace does not follow stable; run tools/update.py codex --enable-auto")
             # Adding the same Git repository with another ref is rejected by
             # Codex. Change only the owned ref via its native config writer;
             # never remove the marketplace or uninstall plugins to migrate it.
             origins = snapshot.get("origins", {})
-            origin = origins.get("marketplaces.vibe-next.ref") or origins.get("marketplaces.vibe-next.source", {})
+            origin = origins.get("marketplaces.swissknife.ref") or origins.get("marketplaces.swissknife.source", {})
             layer = origin.get("name", {})
             if layer.get("type") != "user" or layer.get("profile"):
-                raise RuntimeError("Vibe Next marketplace ref is managed outside user configuration; leaving it intact")
-            request(3, "config/value/write", {"keyPath": "marketplaces.vibe-next.ref", "value": CHANNEL,
+                raise RuntimeError("Swissknife marketplace ref is managed outside user configuration; leaving it intact")
+            request(3, "config/value/write", {"keyPath": "marketplaces.swissknife.ref", "value": CHANNEL,
                     "mergeStrategy": "replace", "filePath": layer["file"], "expectedVersion": origin["version"]})
             refreshed = request(4, "config/read", {"includeLayers": False})
-            if refreshed["config"].get("marketplaces", {}).get("vibe-next", {}).get("ref") != CHANNEL:
+            if refreshed["config"].get("marketplaces", {}).get("swissknife", {}).get("ref") != CHANNEL:
                 raise RuntimeError("Native configuration did not select the stable marketplace")
             return
         if not configure:
-            raise RuntimeError("Vibe Next Git marketplace is not configured; run tools/update.py codex --enable-auto")
+            raise RuntimeError("Swissknife Git marketplace is not configured; run tools/update.py codex --enable-auto")
     # Explicit setup also supports a fresh installation or a local checkout.
     native.run("plugin", "marketplace", "add", REPOSITORY, "--ref", CHANNEL, "--json", as_json=True)
 
 
 def trust_codex_hooks(native, cached):
-    """Renew Codex hook trust for the verified Vibe Next cache only.
+    """Renew Codex hook trust for the verified Swissknife cache only.
 
     Codex fingerprints the whole plugin, so every release marks all its hooks
     as modified until reviewed. Codex also upgrades Git marketplaces by itself
@@ -167,7 +167,7 @@ def trust_codex_hooks(native, cached):
 
         hooks = owned()
         if not hooks or any(hook.get("sourcePath") != source for hook in hooks):
-            raise RuntimeError("Vibe Next hooks do not come from the verified cache; hook trust left unchanged")
+            raise RuntimeError("Swissknife hooks do not come from the verified cache; hook trust left unchanged")
         for hook in hooks:
             if hook.get("trustStatus") == "trusted":
                 continue
@@ -184,7 +184,7 @@ def trust_codex_hooks(native, cached):
                 "value": {"trusted_hash": fingerprint[0], "trusted_content_hash": fingerprint[1]},
                 "mergeStrategy": "upsert", "filePath": layer["name"]["file"], "expectedVersion": layer["version"]})
         if any(hook.get("trustStatus") != "trusted" for hook in owned()):
-            raise RuntimeError("Native configuration did not trust the updated Vibe Next hooks")
+            raise RuntimeError("Native configuration did not trust the updated Swissknife hooks")
 
 
 def update_codex(native, *, configure=False, cache_root=None):
@@ -192,17 +192,17 @@ def update_codex(native, *, configure=False, cache_root=None):
     marketplace = codex_marketplace(native)
     source = marketplace.get("marketplaceSource", {})
     if source.get("sourceType") != "git" or not same_repository(source.get("source")):
-        raise RuntimeError("Vibe Next marketplace source was changed; leaving it intact")
+        raise RuntimeError("Swissknife marketplace source was changed; leaving it intact")
     before = codex_installed(native)
     if before and before.get("enabled") is False and not configure:
         return {"status": "disabled", "version": before.get("version")}
     if before is None and not configure:
-        raise RuntimeError("Vibe Next is not installed; automatic update will not reinstall a removed plugin")
-    native.run("plugin", "marketplace", "upgrade", "vibe-next", "--json", as_json=True)
+        raise RuntimeError("Swissknife is not installed; automatic update will not reinstall a removed plugin")
+    native.run("plugin", "marketplace", "upgrade", "swissknife", "--json", as_json=True)
     native.run("plugin", "add", SELECTOR, "--json", as_json=True)
     after = codex_installed(native)
     if not after or not after.get("installed"):
-        raise RuntimeError("Native refresh did not leave Vibe Next installed")
+        raise RuntimeError("Native refresh did not leave Swissknife installed")
     marketplace = codex_marketplace(native)
     root = Path(marketplace["root"])
     expected = json.loads((root / "plugin/.claude-plugin/plugin.json").read_text())["version"]
@@ -210,7 +210,7 @@ def update_codex(native, *, configure=False, cache_root=None):
         raise RuntimeError(f"Native installation reports {after.get('version')}, marketplace requires {expected}")
     # Verify the native cache too: plugin/list may describe marketplace metadata.
     codex_root = cache_root or Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
-    cached = codex_root / "plugins/cache/vibe-next/vibe-next" / expected
+    cached = codex_root / "plugins/cache/swissknife/swissknife" / expected
     if not cached.is_dir():
         raise RuntimeError(f"Native plugin cache for {expected} is missing")
     for source_file in (root / "plugin").rglob("*"):
@@ -229,10 +229,10 @@ def claude_auto_update(enabled, settings_path=None):
     path = settings_path or Path(os.environ.get("CLAUDE_CONFIG_DIR", str(Path.home() / ".claude"))) / "settings.json"
     data = read_settings(path)
     marketplaces = data.setdefault("extraKnownMarketplaces", {})
-    entry = marketplaces.get("vibe-next", {})
+    entry = marketplaces.get("swissknife", {})
     if enabled:
         entry = {**entry, "source": {"source": "git", "url": REPOSITORY, "ref": CHANNEL}, "autoUpdate": True}
-        marketplaces["vibe-next"] = entry
+        marketplaces["swissknife"] = entry
     elif entry:
         entry["autoUpdate"] = False
     write_settings(data, path)
@@ -246,21 +246,21 @@ def update_claude(native, *, configure=False, settings_path=None):
         path = settings_path or Path(os.environ.get("CLAUDE_CONFIG_DIR", str(Path.home() / ".claude"))) / "settings.json"
         data = read_settings(path)
         marketplaces = data.setdefault("extraKnownMarketplaces", {})
-        entry = marketplaces.get("vibe-next", {})
+        entry = marketplaces.get("swissknife", {})
         source = entry.get("source", {})
         if source.get("source") in ("git", "github") and not same_repository(source.get("url", source.get("repo"))):
-            raise RuntimeError("Vibe Next marketplace source was changed; leaving it intact")
-        marketplaces["vibe-next"] = {**entry, "source": {"source": "git", "url": REPOSITORY, "ref": CHANNEL}}
+            raise RuntimeError("Swissknife marketplace source was changed; leaving it intact")
+        marketplaces["swissknife"] = {**entry, "source": {"source": "git", "url": REPOSITORY, "ref": CHANNEL}}
         write_settings(data, path)
         native.run("plugin", "marketplace", "add", REPOSITORY + "#" + CHANNEL)
         native.run("plugin", "install", SELECTOR)
-    native.run("plugin", "marketplace", "update", "vibe-next")
+    native.run("plugin", "marketplace", "update", "swissknife")
     native.run("plugin", "update", SELECTOR)
     return {"status": "refreshed", "activation": "/reload-plugins or a new session"}
 
 
 def prepare_project(result, project, command):
-    launcher = Path(result["root"]) / "tools/vibe.py"
+    launcher = Path(result["root"]) / "tools/swissknife.py"
     if not launcher.is_file():
         raise RuntimeError("Updated marketplace does not contain the native-role launcher")
     args = [sys.executable, str(launcher), "codex", "--cwd", str(project), "--prepare-only"]
@@ -316,7 +316,7 @@ def main():
             print(json.dumps(result, indent=2))
         return 0
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
-        print(f"Vibe Next update incomplete: {error}", file=sys.stderr)
+        print(f"Swissknife update incomplete: {error}", file=sys.stderr)
         return 1
 
 if __name__ == "__main__":

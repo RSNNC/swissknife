@@ -18,7 +18,7 @@ FAKE = r"""#!/usr/bin/env python3
 import json, os, sys, time
 prompt = sys.stdin.read()
 open(os.environ["FAKE_LOG"], "w").write(json.dumps({"argv": sys.argv[1:], "prompt": prompt, "cwd": os.getcwd(),
-                                                     "nested": os.environ.get("VIBE_PERMISSION_REVIEW")}))
+                                                     "nested": os.environ.get("SWISSKNIFE_PERMISSION_REVIEW")}))
 mode = os.environ.get("FAKE_MODE", "allow")
 if mode == "sleep": time.sleep(120)
 if mode == "garbage": print("not json"); sys.exit(0)
@@ -47,19 +47,19 @@ class PermissionReview(unittest.TestCase):
                                                           {"type": "image", "source": {"data": "QUFB" * 5000}}]}},
             {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "ls foto"}}]}},
         ]) + "\n")
-        (sub / "agent-a1b2.meta.json").write_text(json.dumps({"agentType": "vibe-next:design-visual", "description": "Visite 7: R29, R32"}))
+        (sub / "agent-a1b2.meta.json").write_text(json.dumps({"agentType": "swissknife:design-visual", "description": "Visite 7: R29, R32"}))
         # early in a session only the metadata exists, not the subagent transcript
         (sub / "agent-c3d4.meta.json").write_text(json.dumps({"agentType": "general-purpose", "description": "Rifai le foto di R12"}))
         cls.payload = {"hook_event_name": "PermissionRequest", "permission_mode": "bypassPermissions", "tool_name": "Bash",
                        "tool_input": {"command": "rm -rf $R/$d/foto/premio"}, "agent_id": "a1b2",
-                       "agent_type": "vibe-next:design-visual", "transcript_path": str(session), "cwd": str(base)}
+                       "agent_type": "swissknife:design-visual", "transcript_path": str(session), "cwd": str(base)}
 
     @classmethod
     def tearDownClass(cls):
         cls.dir.cleanup()
 
     def run_hook(self, payload, mode="allow", runtime="claude", extra=None):
-        env = {k: v for k, v in os.environ.items() if k not in ("PLUGIN_ROOT", "CLAUDE_PLUGIN_ROOT", "CODEX_THREAD_ID", "VIBE_PERMISSION_REVIEW")}
+        env = {k: v for k, v in os.environ.items() if k not in ("PLUGIN_ROOT", "CLAUDE_PLUGIN_ROOT", "CODEX_THREAD_ID", "SWISSKNIFE_PERMISSION_REVIEW")}
         env.update(PATH=f"{self.bin}:{env['PATH']}", FAKE_MODE=mode, FAKE_LOG=str(self.log))
         env.update(extra or {})
         env["CLAUDE_PLUGIN_ROOT"] = str(ROOT / "plugin")
@@ -90,7 +90,7 @@ class PermissionReview(unittest.TestCase):
         self.assertIn("Rifaccio le foto del premio", sent["prompt"])
         self.assertIn("rm -rf $R/$d/foto/premio", sent["prompt"])
         self.assertNotIn("QUFB", sent["prompt"])
-        self.assertIn("subagent vibe-next:design-visual", sent["prompt"])
+        self.assertIn("subagent swissknife:design-visual", sent["prompt"])
         self.assertEqual(sent["nested"], "1")
         self.assertEqual(sent["argv"][sent["argv"].index("--tools") + 1], "")
         self.assertEqual(sent["argv"][sent["argv"].index("--model") + 1], "sonnet")
@@ -144,7 +144,7 @@ class PermissionReview(unittest.TestCase):
 
     def test_codex_and_the_reviewer_session_are_untouched(self):
         self.assertIsNone(self.run_hook(self.payload, runtime="codex"))
-        self.assertIsNone(self.run_hook(self.payload, extra={"VIBE_PERMISSION_REVIEW": "1"}))
+        self.assertIsNone(self.run_hook(self.payload, extra={"SWISSKNIFE_PERMISSION_REVIEW": "1"}))
 
     def test_malformed_input_is_silent(self):
         self.assertIsNone(self.run_hook("not json"))

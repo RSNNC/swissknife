@@ -49,8 +49,8 @@ await prova('server MCP: quello installato se è la versione fissata, altrimenti
 await prova('Chrome: solo Google Chrome, al posto solito o indicato; Chromium non conta', () => {
   assert.equal(trovaChrome({env: {}, piattaforma: 'linux', esiste: solo('/usr/bin/google-chrome-stable')}), '/usr/bin/google-chrome-stable');
   assert.equal(trovaChrome({env: {}, piattaforma: 'linux', esiste: solo('/usr/bin/chromium')}), null);
-  assert.equal(trovaChrome({env: {VIBE_CHROME: '/cft/chrome'}, piattaforma: 'linux', esiste: solo('/cft/chrome')}), '/cft/chrome');
-  assert.equal(trovaChrome({env: {VIBE_CHROME: '/manca'}, piattaforma: 'linux', esiste: niente}), null);
+  assert.equal(trovaChrome({env: {SWISSKNIFE_CHROME: '/cft/chrome'}, piattaforma: 'linux', esiste: solo('/cft/chrome')}), '/cft/chrome');
+  assert.equal(trovaChrome({env: {SWISSKNIFE_CHROME: '/manca'}, piattaforma: 'linux', esiste: niente}), null);
   assert.match(trovaChrome({env: {}, piattaforma: 'darwin', esiste: () => true}), /Google Chrome\.app/);
 });
 
@@ -82,8 +82,8 @@ await prova('la copia delle risposte di Chrome MCP è della versione fissata e s
 });
 
 await prova('gli strumenti usano l\'uscita audio virtuale del Chrome della skill solo se è accesa e manca un\'uscita vera', () => {
-  const stato = JSON.stringify({audio: {tipo: 'virtuale', server: 'unix:/c/audio/pulse/native', sink: 'vibe_next'}});
-  const env = {VIBE_CHROME_DIR: '/c'}, leggi = f => { assert.equal(f, '/c/stato.json'); return stato; };
+  const stato = JSON.stringify({audio: {tipo: 'virtuale', server: 'unix:/c/audio/pulse/native', sink: 'swissknife'}});
+  const env = {SWISSKNIFE_CHROME_DIR: '/c'}, leggi = f => { assert.equal(f, '/c/stato.json'); return stato; };
   assert.equal(audioDellaSkill({env, esiste: solo('/c/audio/pulse/native'), leggi}), 'unix:/c/audio/pulse/native');
   assert.equal(audioDellaSkill({env, esiste: niente, leggi}), null, 'spenta: la presa non c\'è più');
   assert.equal(audioDellaSkill({env, esiste: () => true, leggi: () => JSON.stringify({spento: 'ieri'})}), null);
@@ -340,7 +340,7 @@ await prova('più Chrome: new_page va al Chrome del posto, le chiamate seguono i
   assert.equal(c.i.chiudi(c.registro.daChiudere(new Set())), 1); await passa();
   assert.deepEqual(c.m.finti.get(1).ricevuti.filter(x => x.params?.name === 'close_page').map(x => x.params.arguments), [{pageId: 2}]);
   assert.deepEqual(c.registro.elenco().map(p => p.id), [1, 2, 100001]);
-  assert.ok(!c.arrivati.some(x => !x.method && String(x.id).startsWith('vibe-next')), 'le risposte alle richieste dell\'intermediario non arrivano al cliente');
+  assert.ok(!c.arrivati.some(x => !x.method && String(x.id).startsWith('swissknife')), 'le risposte alle richieste dell\'intermediario non arrivano al cliente');
 });
 
 await prova('più Chrome: un Chrome lento non ferma l\'altro', async () => {

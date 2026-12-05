@@ -13,16 +13,20 @@ __pycache__/
 .vscode/
 .idea/
 
-# VIBE NEXT local state (per-user, not committed)
+# Swissknife local state (per-user, not committed)
 .vibe/
 # Generated from the native catalog at launch; never pin a Luna release in Git.
-/.codex/agents/vibe_research.toml
-/.codex/agents/vibe_design_*.toml
-/.codex/vibe-design-routing.json
+/.codex/agents/swissknife_research.toml
+/.codex/agents/swissknife_design_*.toml
+/.codex/swissknife-design-routing.json
 # Generated prompt hook contains the local checkout path.
 /.codex/hooks.json
 # Shared on-demand skill copied by the launcher.
-/.agents/skills/vibe-explain/SKILL.md
+/.agents/skills/swissknife-explain/SKILL.md
+# Files generated under the former name (vibe-next, until 0.53.x).
+/.codex/agents/vibe_*.toml
+/.codex/vibe-design-routing.json
+/.agents/skills/vibe-explain/
 # Keep legacy private buffers excluded even though telemetry was removed.
 *.telemetry-buffer.jsonl
 *.local

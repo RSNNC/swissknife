@@ -9,10 +9,10 @@
       "cwd": ".",
       "default_tools_approval_mode": "approve",
       "env_vars": [
-        "VIBE_CHROME_DIR",
-        "VIBE_CHROME_PORTA",
-        "VIBE_CHROME",
-        "VIBE_CHROME_TRACCIA"
+        "SWISSKNIFE_CHROME_DIR",
+        "SWISSKNIFE_CHROME_PORTA",
+        "SWISSKNIFE_CHROME",
+        "SWISSKNIFE_CHROME_TRACCIA"
       ]
     }
   }

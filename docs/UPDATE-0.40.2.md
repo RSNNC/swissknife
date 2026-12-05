@@ -1,4 +1,4 @@
-# Vibe next 0.40.2: il testo gigante, misurato al posto della parola gigante dalle foto
+# Swissknife 0.40.2: il testo gigante, misurato al posto della parola gigante dalle foto
 
 Promemoria del 2026-10-25. Segue [0.40.1](UPDATE-0.40.1.md); niente cambia fuori dalla skill `design-system-generator`.
 
