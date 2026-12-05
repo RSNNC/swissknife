@@ -24,7 +24,7 @@ FIELDS = {
     "open_questions": ("open questions", "domande aperte"),
     "constraints": ("constraints", "vincoli"),
 }
-REQUIRED = ("genre", "language", "reader", "goal", "position", "facts")
+REQUIRED = ("genre", "language", "reader", "goal", "owner_words")
 PLACEHOLDER = re.compile(r"^\s*(\(.*\)|…|\.\.\.|-|tbd|todo)\s*$", re.I)
 
 

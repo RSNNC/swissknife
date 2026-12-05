@@ -22,6 +22,8 @@ def load(path, name):
 brief = load(SCRIPTS / "brief_check.py", "brief_check")
 conteggi = load(SCRIPTS / "conteggi.py", "conteggi")
 modifiche = load(SCRIPTS / "modifiche.py", "modifiche")
+applica = load(SCRIPTS / "applica.py", "applica")
+distorsione = load(SCRIPTS / "distorsione.py", "distorsione")
 launcher = load(ROOT / "tools" / "swissknife.py", "swissknife_launcher")
 
 
@@ -33,8 +35,7 @@ class BriefCheck(unittest.TestCase):
             text = (f"## Genre\nreport\n## Lingua\nit\n## Reader\n(…)\n## Goal\nDecide\n"
                     f"## Sources\n- {source} — data\n- /missing/file.md — gone\n")
             report = brief.check(text, Path(directory))
-            self.assertIn("position", report["missing"])
-            self.assertIn("facts", report["missing"])
+            self.assertIn("owner_words", report["missing"])
             self.assertIn("reader", report["empty"])
             self.assertEqual(report["unreadable_sources"], ["/missing/file.md"])
             path = Path(directory) / "brief.md"
@@ -43,8 +44,8 @@ class BriefCheck(unittest.TestCase):
 
     def test_notes_a_brief_with_neither_quotes_nor_sources(self):
         report = brief.check("## Genre\npage\n## Language\nen\n## Reader\nUsers\n## Goal\nSell\n"
-                             "## Position\ninformative: no position\n## Facts\n- Runs on Linux 6\n", Path("."))
-        self.assertFalse(report["missing"] or report["empty"])
+                             "## Owner's words\n(…)\n## Facts\n- Runs on Linux 6\n", Path("."))
+        self.assertEqual(report["empty"], ["owner_words"])
         self.assertTrue(any("paraphrase" in note for note in report["notes"]))
 
 
@@ -91,6 +92,38 @@ class RevisionDescription(unittest.TestCase):
 
     def test_identical_text_has_no_changes(self):
         self.assertEqual(modifiche.describe("Uguale.", "Uguale.")["changes"], [])
+
+
+class LocalInterventions(unittest.TestCase):
+    def test_applies_only_local_unique_non_overlapping_changes(self):
+        text = "Vediamo ora come funziona. Il bot salva la foto. Il bot salva la foto."
+        out, applied, refused = applica.apply(text, [
+            {"passage": "Vediamo ora come funziona. ", "replacement": ""},
+            {"passage": "Il bot salva la foto.", "replacement": "Salva."},
+            {"passage": "come funziona", "replacement": "x"},
+            {"passage": "Vediamo", "replacement": "Questa frase diventa molto più lunga di quella di prima"}])
+        self.assertEqual(out, "Il bot salva la foto. Il bot salva la foto.")
+        self.assertEqual(len(applied), 1)
+        reasons = sorted(item["why"] for item in refused)
+        self.assertEqual(len(refused), 3)
+        self.assertTrue(any("2 times" in r for r in reasons))
+        self.assertTrue(any("overlaps" in r for r in reasons))
+
+
+class Distortion(unittest.TestCase):
+    def test_identical_text_has_zero_distance_and_keeps_every_word(self):
+        result = distorsione.compare("Io ho scritto questo testo per voi.", "Io ho scritto questo testo per voi.", "it")
+        self.assertEqual(result["js_distance"], 0.0)
+        self.assertEqual(result["original_content_words_kept"], 1.0)
+
+    def test_rewrite_moves_further_than_a_local_edit(self):
+        original = "Io e Francesca carichiamo le foto dal bot e le vediamo sul filo, giorno per giorno."
+        local = "Io e Francesca carichiamo le foto dal bot e le vediamo sul filo."
+        rewrite = "La piattaforma consente un caricamento semplice e sicuro dei contenuti e una visualizzazione cronologica."
+        near, far = distorsione.compare(original, local, "it"), distorsione.compare(original, rewrite, "it")
+        self.assertLess(near["js_distance"], far["js_distance"])
+        self.assertGreater(near["original_content_words_kept"], far["original_content_words_kept"])
+        self.assertGreater(far["original"]["pronouns_per_100"], far["revised"]["pronouns_per_100"])
 
 
 class CodexSessionRoles(unittest.TestCase):

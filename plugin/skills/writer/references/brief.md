@@ -1,7 +1,9 @@
 # Brief
 
 Copy this template into a file and fill it in. Keep the headings exactly as written: `brief_check.py`
-looks for them. Quote the owner; do not summarise them.
+looks for them. The owner's words are the material of the text: paste every passage where they said
+what this text should say, verbatim, typos included. If there are none, ask the owner to say it in their
+own words before writing.
 
 ```markdown
 ## Genre
@@ -21,7 +23,7 @@ The recommendation, decision or main finding in one sentence, or "informative: n
 "exploratory: not enough to decide, because …".
 
 ## Owner's words
-> "…" (exact quotes from the owner, with where they come from)
+> "…" (every relevant passage, verbatim, with where it comes from: chat, issue, note, document)
 
 ## Sources
 - /absolute/path/to/file — what to take from it

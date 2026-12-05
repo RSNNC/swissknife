@@ -2,62 +2,73 @@
 name: writer
 description: >-
   Write or revise prose meant for other people — reports, documents, website and product page text,
-  README files, store and press descriptions, letters, blog posts — so it reads like a skilled human
-  wrote it: a stated position, concrete facts with sources, no over-explaining. Use whenever such a text
-  is produced or revised, including the text of pages built during design work. Not for chat replies to
-  the user, code, commit messages or code comments.
+  README files, store and press descriptions, letters, blog posts — without the distortions models bring
+  to writing: the author's words replaced, everything made positive and neutral, nouns and adjectives
+  instead of people doing things, personal reasons swapped for generic ones, every text drifting the same
+  way. Use whenever such a text is produced or revised, including the text of pages built during design
+  work. Not for chat replies to the user, code, commit messages or code comments.
 ---
 
 <!-- Managed by Swissknife. -->
 
 # writer
 
-Model-written prose fails as a whole, not through one defect: it explains what the reader already knows,
-announces and recaps itself, avoids taking a position, turns everything positive, hides limits, swaps
-verbs for nouns, cites vague authorities, ties every thread and sounds like every other model text. Most
-of this starts upstream: a text without a position and without specific facts comes out generic however
-it is polished. So the work starts with content, and form comes second.
+When a model writes or rewrites a text, it distorts it in measurable ways (Abdulhai et al., arXiv
+2603.18161): it replaces about three times as many of the author's words as a human editor would; it
+makes the text more positive and more "trustworthy"; it removes pronouns and adds adjectives, nouns and
+conjunctions; it turns personal experience into expert and statistical arguments; it pulls the text
+towards a neutral position; and it moves every text in the same direction, until they all sound alike.
+Asking for "minimal edits" does not stop it. What did not distort was a model used for advice while the
+person kept writing: the voice stayed theirs.
 
-Read `references/difetti.md` before writing and the profile for the genre in `references/generi.md`.
+So writer never lets the model produce the voice. The author's words carry the text; the model points at
+problems and makes the smallest local changes.
 
-## Mode
+Read `references/difetti.md` first.
 
-- **New text** (or a text a model wrote earlier): follow the procedure below.
-- **The author's own text** (the owner wrote it, or says it is theirs): do not rewrite. Return a list of
-  interventions, each with the passage, the proposed change, and the reason. Keep formal fixes
-  (spelling, punctuation, typos) apart from changes of meaning, and flag every change of meaning even
-  when it touches one word. `scripts/modifiche.py ORIGINAL REVISED` describes how much changed; it is a
-  description, not a limit.
+## Which mode
 
-## Procedure for a new text
+- **A text exists** (the author's, a colleague's, an old model draft): **revision**. The text is not
+  rewritten; it receives local interventions.
+- **No text exists yet**: **from the author's words**. The text is assembled from what the owner said
+  or wrote about it, quoted verbatim. If the owner has not said it in their own words, ask them to, as
+  they would say it aloud ("dimmelo come lo diresti a voce"); a page of facts without the owner's words
+  can only produce model prose. Technical documentation with no voice (install steps, option lists) is
+  revision of the existing material, or plain facts in the owner's terms.
 
-1. **Brief, in the main conversation.** Fill `references/brief.md`. Quote the owner's own words between
-   quotation marks and give the paths of the source files; do not paraphrase them, because paraphrase is
-   where position and vocabulary get lost. Separate the goal, the decisions already taken and the open
-   questions. If something that would change the text is missing — what to say, for whom, which facts —
-   ask the owner now: the writing role cannot ask anyone.
-2. **Check the brief.** Run `python3 scripts/brief_check.py BRIEF.md`. It reports missing fields and
-   unreadable paths. It does not judge whether the content is enough; you do.
-3. **Draft in a clean context.** Delegate to the `writer` role (Claude Code: `swissknife:writer`; Codex:
-   `swissknife_writer`, passing the session's own model when spawning). Give it the brief path, the
-   genre, the output path and the absolute paths of this skill's `references/difetti.md` and
-   `references/generi.md`. It writes one draft and lists what it could not support.
-   If the host has no such role, write the draft yourself from the brief and say so.
-4. **Edit in a clean context.** Delegate to the `editor` role (`swissknife:editor` / `swissknife_editor`)
-   with the draft, the brief, the sources, the same two reference paths, the absolute path of
-   `scripts/conteggi.py` and an output path. It checks both directions — claims added without support,
-   and necessary content lost — and proposes minimal interventions, or none. Apply the ones that hold.
-5. **Observe.** Run `python3 scripts/conteggi.py TEXT.md` and look at the occurrences it lists. They are
-   places to read again, not scores: a listed word can be right where it is.
-6. **Deliver** the text, then, separately: what the editor changed and why, the claims that remain
-   unverified, and the open questions for the owner.
+## Revision
 
-An additional judge from another model family may be used only if the user asks and it is installed;
-never wait for one.
+1. Delegate to the `editor` role (Claude Code: `swissknife:editor`; Codex: `swissknife_editor`, passing
+   the session's own model when spawning) with the text path, the reader, the sources if any, the path
+   of `references/difetti.md` and an output path for the proposals. It returns a JSON list of
+   interventions: exact passage, replacement, defect, reason. Most sentences get none.
+2. Run `python3 scripts/applica.py TEXT PROPOSALS.json OUT` . It applies only interventions whose passage
+   is found exactly once, that do not overlap, and whose replacement is not longer than the passage plus a
+   few words; it reports the rest.
+3. Run `python3 scripts/distorsione.py TEXT OUT`: how far the result moved from the original (word
+   distance, length, pronouns, adjectives, conjunctions, positive words). Read it; if the result moved
+   far, look at which interventions did it.
+4. Give the owner the interventions as a list (passage → replacement, why). They decide. Apply only what
+   they accept, unless they asked you to apply everything.
+
+## From the author's words
+
+1. **Brief**, `references/brief.md`: the owner's words quoted verbatim, every passage that concerns this
+   text; reader; genre; facts with their source; length. `python3 scripts/brief_check.py BRIEF.md` reports
+   what is missing.
+2. **Assemble** with the `writer` role (`swissknife:writer` / `swissknife_writer`): it orders and joins
+   the owner's sentences, fixes typos and grammar, removes repetitions, adds the facts the reader needs in
+   the owner's terms, and writes as little of its own as possible.
+3. **Revise the assembly** as above, with the owner's words as the original: the editor marks where the
+   draft departs from them.
+4. Run `python3 scripts/distorsione.py OWNER_WORDS.txt TEXT` and report the share of the owner's words
+   kept. Deliver the text, the list of what was added that the owner did not say, and the open questions.
 
 ## Rules that always hold
 
-- Never invent a fact, number, quote, customer or source. What is missing becomes an open question.
-- The reader is an adult who reads once. Do not explain what they can see or already know.
-- Length follows content. Adding text to "enrich" it shifts its meaning; add only what is missing.
-- Write in the language of the brief; in Italian, avoid calques from English (see `references/difetti.md`).
+- The model gives advice and makes local changes; it does not rewrite a text from top to bottom.
+- Never invent a fact, number, quote, customer or source; say exactly as much as the source.
+- Keep the author's words, examples, first person, opinions and position. Do not make the text more
+  positive, more neutral, more formal or longer.
+- An additional judge from another model family only if the user asks and it is installed; never wait
+  for one.
