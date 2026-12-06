@@ -23,3 +23,31 @@ pages, blog posts, long texts) follow the general rules until they get a profile
 - What it means for the reader — what changes, what they must do, by when — is said once.
 - Limits, risks and open decisions are visible, with who decides.
 - Adult, dry register: clear to anyone, never childish; no exhortations.
+
+## Announcement or blog post
+- The first lines say what changed, for whom, and since when.
+- The reader who wants to try it finds where and how: the address, how to get in, what it costs.
+- The owner's reason for the change, in their words, is the part only they can give; keep it.
+- No story, motivation or closing the owner did not tell.
+
+## Product website, written from the codebase (to be understood, found and downloaded)
+Source: Google Search Central (title links, snippets, SEO starter guide, helpful content, spam policies,
+software app structured data), read on 06/12/2026.
+- Every claim rests on a fact in the brief with its file: a feature that exists today, a platform, a
+  requirement, a price, a limit. What is planned is labelled as planned or left out.
+- The first screen says what the product is and does, for whom, in the words people would type to look
+  for it ("editor per…", "app desktop per…"), then where to download it and on which systems.
+- `<title>`: unique to the page, says what the page is, product name once at the start or the end with a
+  separator. Google sets no length limit and truncates to the device width, so the words that matter go
+  first. No lists of keywords, no "Home".
+- Meta description: short, unique to the page, a description of it, not keywords. Google mostly builds the
+  snippet from the page text, so the first paragraph matters more than the meta.
+- Headings say what the section contains and help the reader find their way; Google gives no rule on how
+  many or which order.
+- Written for people, not for search engines: Google names writing to a word count and filling a page with
+  keywords as warning signs, and treats many generated pages without added value as spam.
+- Download and install are a section of their own: systems, file, size or requirements, the command or
+  the button text, what the first launch does.
+- Structured data (`SoftwareApplication`: name, applicationCategory, operatingSystem, downloadUrl,
+  softwareVersion) is the builder's job; Google requires a rating or a review for the rich result and
+  does not guarantee it: never invent ratings or reviews.

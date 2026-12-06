@@ -12,19 +12,21 @@ from pathlib import Path
 
 # Heading -> accepted spellings (English template, Italian aliases).
 FIELDS = {
+    "tone": ("tone", "tono", "tone of voice"),
     "genre": ("genre", "genere"),
     "language": ("language", "lingua"),
     "reader": ("reader", "lettore", "pubblico"),
     "goal": ("goal", "obiettivo", "scopo"),
     "position": ("position", "posizione"),
     "owner_words": ("owner's words", "owners words", "parole del proprietario"),
+    "owner_answers": ("owner's answers", "owners answers", "risposte del proprietario"),
     "sources": ("sources", "fonti"),
     "facts": ("facts", "fatti"),
     "decisions": ("decisions taken", "decisioni prese"),
     "open_questions": ("open questions", "domande aperte"),
     "constraints": ("constraints", "vincoli"),
 }
-REQUIRED = ("genre", "language", "reader", "goal", "owner_words")
+REQUIRED = ("tone", "genre", "language", "reader", "goal")
 PLACEHOLDER = re.compile(r"^\s*(\(.*\)|…|\.\.\.|-|tbd|todo)\s*$", re.I)
 
 

@@ -24,6 +24,9 @@ conteggi = load(SCRIPTS / "conteggi.py", "conteggi")
 modifiche = load(SCRIPTS / "modifiche.py", "modifiche")
 applica = load(SCRIPTS / "applica.py", "applica")
 distorsione = load(SCRIPTS / "distorsione.py", "distorsione")
+tono = load(SCRIPTS / "tono.py", "tono")
+sys.path.insert(0, str(SCRIPTS))
+controlli = load(SCRIPTS / "controlli.py", "controlli")
 launcher = load(ROOT / "tools" / "swissknife.py", "swissknife_launcher")
 
 
@@ -35,7 +38,7 @@ class BriefCheck(unittest.TestCase):
             text = (f"## Genre\nreport\n## Lingua\nit\n## Reader\n(…)\n## Goal\nDecide\n"
                     f"## Sources\n- {source} — data\n- /missing/file.md — gone\n")
             report = brief.check(text, Path(directory))
-            self.assertIn("owner_words", report["missing"])
+            self.assertIn("tone", report["missing"])
             self.assertIn("reader", report["empty"])
             self.assertEqual(report["unreadable_sources"], ["/missing/file.md"])
             path = Path(directory) / "brief.md"
@@ -43,10 +46,55 @@ class BriefCheck(unittest.TestCase):
             self.assertEqual(brief.main([str(path)]), 0)
 
     def test_notes_a_brief_with_neither_quotes_nor_sources(self):
-        report = brief.check("## Genre\npage\n## Language\nen\n## Reader\nUsers\n## Goal\nSell\n"
+        report = brief.check("## Tone\ndiretto\n## Genre\npage\n## Language\nen\n## Reader\nUsers\n## Goal\nSell\n"
                              "## Owner's words\n(…)\n## Facts\n- Runs on Linux 6\n", Path("."))
-        self.assertEqual(report["empty"], ["owner_words"])
+        self.assertEqual(report["empty"], [])
         self.assertTrue(any("paraphrase" in note for note in report["notes"]))
+
+
+class Tone(unittest.TestCase):
+    def test_tone_is_saved_per_project_and_genre_and_read_back(self):
+        with tempfile.TemporaryDirectory() as project:
+            self.assertIsNone(tono.get(project, "public page"))
+            self.assertEqual(tono.main(["get", project, "public page"]), 1)
+            tono.save(project, "Public page", "diretto")
+            tono.save(project, "report", "sobrio")
+            self.assertEqual(tono.get(project, "public page"), "diretto")
+            self.assertEqual(tono.get(project, "report"), "sobrio")
+            with self.assertRaises(ValueError):
+                tono.save(project, "report", "professionale")
+
+
+class Checks(unittest.TestCase):
+    TEXT = ("# Titolo\n\nLa configurazione del sistema viene gestita dal modulo, che è una soluzione fondamentale. "
+            "È figo e fa pena. Inoltre funziona bene con vibe-next.\n\n"
+            "Il modulo installa il programma sul computer della persona che lo usa ogni giorno con piacere, "
+            "anche quando la rete è lenta e il computer è vecchio e pieno di altri programmi.\n"
+            "Il modulo installa il programma sul computer della persona che lo usa.\n")
+
+    def kinds(self, result):
+        return {(f["category"], f["check"]) for f in result["findings"]}
+
+    def test_the_four_families_find_their_passages(self):
+        result = controlli.check(self.TEXT, "diretto", "it", renames=["vibe-next=swissknife"])
+        kinds = self.kinds(result)
+        for expected in (("sintassi", "frase lunga"), ("sintassi", "passivo"), ("sintassi", "nome al posto del verbo"),
+                         ("sintesi", "ripetizione"), ("prosa", "connettivo"), ("vocabolario", "fuori tono"),
+                         ("vocabolario", "parola da modello"), ("vocabolario", "nome superato")):
+            self.assertIn(expected, kinds)
+
+    def test_slang_is_in_tone_when_colloquial_and_long_sentences_depend_on_tone(self):
+        colloquial = self.kinds(controlli.check(self.TEXT, "colloquiale", "it"))
+        self.assertNotIn(("vocabolario", "fuori tono"), colloquial)
+        self.assertNotIn(("sintassi", "frase lunga"), colloquial)
+
+    def test_owner_terms_missing_and_mixed_register(self):
+        result = controlli.check("Tu scarichi il file. Voi potete aprirlo.\n", "diretto", "it",
+                                 owner="Il catalogo vivo, il catalogo vivo, sempre il catalogo. https://x.it/catalogo")
+        kinds = self.kinds(result)
+        self.assertIn(("vocabolario", "registro misto"), kinds)
+        missing = [f for f in result["findings"] if f["check"] == "termini del proprietario assenti"]
+        self.assertIn("catalogo", missing[0]["passage"])
 
 
 class Occurrences(unittest.TestCase):

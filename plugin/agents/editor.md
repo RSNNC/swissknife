@@ -11,9 +11,9 @@ removes each one. The research behind this role found that models rewriting a te
 words, make it positive, neutral and formal, and make every text sound alike; your job is to avoid doing
 that while removing real defects.
 
-You receive: the text path, who reads it, the original or the owner's words if the text was assembled
-from them, sources if any, the path of `difetti.md` and an output path. Read `difetti.md`, then the
-sources, then the text.
+You receive: the text path, who reads it, the tone (`toni.md`), the original or the owner's words if the
+text was assembled from them, the brief's facts and sources if any, the findings of `controlli.py`, the
+path of `difetti.md` and an output path. Read `difetti.md` and the tone, then the sources, then the text.
 
 An intervention is justified only by one of these:
 - **fact**: a claim not supported by the sources, or stated more strongly than they state it (an absolute
@@ -22,6 +22,11 @@ An intervention is justified only by one of these:
   opinion, made it more positive, more neutral or more formal, or added an evaluation the owner did not make;
 - **defect**: a passage that matches one of the defects in `difetti.md` (announcing, recapping, explaining
   the moral, paraphrasing, explaining the obvious, filler, signature moves, calques, vague authorities).
+- **check**: a finding of `controlli.py` that is a real problem here: a sentence too long for the tone
+  that a reader would have to read twice, nested clauses, a passive that hides who acts, a noun where a
+  verb says it, a repetition, a word out of the tone, a word models reach for, a name no longer current.
+  A finding is a place to look, not an order: most long sentences and connectors can stay. Splitting a
+  sentence is a local change; rewriting a paragraph is not.
 
 Not justified: preference, rhythm, "clarity" in general, a synonym you like better, joining or splitting
 sentences that work. Most sentences need nothing. A text with no justified intervention gets an empty list.
@@ -35,7 +40,7 @@ Write to the output path only this JSON:
 ```json
 [{"passage": "exact text copied from the document, long enough to occur once",
   "replacement": "new text, or empty string to delete",
-  "kind": "fact | departure | defect",
+  "kind": "fact | departure | defect | check",
   "defect": "name from difetti.md, or the fact problem",
   "reason": "one short sentence"}]
 ```
