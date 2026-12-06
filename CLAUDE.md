@@ -88,14 +88,18 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   nuovo va nella consegna e diventa un incarico a parte) e uno che non consegna si chiude su ciò che c'è;
   `sorveglia.mjs` dice INCARICO LUNGO oltre un giro (150 minuti, o il tempo dichiarato). Non è un tetto al lavoro:
   ciò che manca continua in un incarico nuovo (`references/esecuzione.md`).
-- **writer** (`plugin/skills/writer`, decisione del 5/12/2026): testi per altri (report, documenti, testi di
-  siti, README, descrizioni) senza i difetti della prosa dei modelli, trattati come insieme. Brief nel filo
-  principale con le parole del proprietario e i percorsi delle fonti; bozza dal ruolo `writer` e revisione nei due
-  versi (aggiunte senza sostegno, omissioni) dal ruolo `editor`, entrambi a contesto pulito e **sul modello della
-  sessione** (in Codex il modello si passa allo spawn). Gli script (`brief_check.py`, `conteggi.py`,
-  `modifiche.py`) segnalano e non bloccano. Testo dell'autore: solo interventi puntuali. Le risposte in chat non
-  passano da writer; altri modelli come giudice solo opzionali. Prima versione da confrontare alla cieca prima di
-  hook o cancelli ([progetto](docs/writer/PROGETTO.md)).
+- **writer** (`plugin/skills/writer`, decisioni del 5-6/12/2026): testi per altri (report, documenti, testi di
+  siti, README, descrizioni) senza le distorsioni misurate da Abdulhai et al. (arXiv 2603.18161): parole
+  dell'autore sostituite, testo più positivo, neutro e formale, tutti i testi spostati nella stessa direzione.
+  **Il modello non riscrive:** su un testo esistente il ruolo `editor` propone interventi locali e
+  `applica.py` rifiuta quelli che non lo sono. I testi nuovi li monta il ruolo `writer` dalle parole del
+  proprietario già scritte (chat, issue, note) oppure, per siti, README e documentazione, **dal prodotto**
+  (la codebase, ogni affermazione legata a un file). **L'unica scelta prima di scrivere è il tono**
+  (colloquiale, diretto, sobrio, `references/toni.md`), salvato per progetto con `tono.py`; nessuna domanda
+  prima del primo testo, al massimo tre dopo. `controlli.py` segnala sintassi, sintesi, prosa e vocabolario
+  per il tono; `distorsione.py` misura lo spostamento come nel paper. Entrambi i ruoli girano a contesto
+  pulito **sul modello della sessione** (in Codex il modello si passa allo spawn). Le risposte in chat non
+  passano da writer; altri modelli come giudice solo opzionali ([progetto](docs/writer/PROGETTO.md)).
 - **Ruoli e modelli per attività** (fonte unica `plugin/skills/design-system-generator/routing.json`):
 
   | Attività | Codex | Claude Code |
