@@ -90,8 +90,8 @@ def handle(data, timeout=CHECK_TIMEOUT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runtime", choices=["claude", "codex"])
-    parser.parse_args()  # Both runtimes use the documented common Stop output.
+    parser.add_argument("--runtime", choices=["claude", "codex", "lumo"])
+    parser.parse_args()  # All runtimes use the documented common Stop output.
     try:
         data = json.load(sys.stdin)
         if not isinstance(data, dict):

@@ -21,9 +21,12 @@ launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 
 
-def hook(event, payload):
+def hook(event, payload, lumo=False):
     env = dict(os.environ)
     env.pop("PLUGIN_ROOT", None)
+    env.pop("LUMO_CLI", None)
+    if lumo:
+        env["LUMO_CLI"] = "1"
     env["CLAUDE_PLUGIN_ROOT"] = str(ROOT / "plugin")
     for key in ("ANTHROPIC_DEFAULT_HAIKU_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL",
                 "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
@@ -74,6 +77,21 @@ class ResearchPolicy(unittest.TestCase):
             self.assertEqual(main["hookSpecificOutput"]["permissionDecision"], "deny")
             self.assertIsNone(hook("tool", {"tool_name": tool, "tool_input": {},
                                             "agent_type": "swissknife:research"}))
+
+    def test_lumo_cli_is_its_own_runtime_with_instructions_and_no_blocks(self):
+        session = hook("session", {}, lumo=True)["hookSpecificOutput"]["additionalContext"]
+        prompt = hook("prompt", {"prompt": "Fai una ricerca sul web"}, lumo=True)
+        prompt = prompt["hookSpecificOutput"]["additionalContext"]
+        for text in (session, prompt):
+            self.assertIn("'swissknife:research'", text)
+            self.assertIn("web_search", text)
+            self.assertIn("Lumo messages", text)
+            self.assertNotIn("Haiku", text)
+        self.assertIn("agentModels", session)
+        for tool, args in [("WebSearch", {"query": "docs"}), ("WebFetch", {}),
+                           ("Agent", {"subagent_type": "swissknife:research", "prompt": "Find"})]:
+            self.assertIsNone(hook("tool", {"tool_name": tool, "tool_input": args}, lumo=True))
+        self.assertNotIn("web_search", hook("session", {})["hookSpecificOutput"]["additionalContext"])
 
     def test_future_luna_generation_wins_and_hidden_models_are_excluded(self):
         models = [{"model": "gpt-5.6-luna"}, {"model": "gpt-6-luna"},

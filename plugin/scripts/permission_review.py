@@ -59,6 +59,9 @@ GUIDANCE_MAIN = ("Do not retry the same command. Reach the goal another way (lit
 def runtime():
     # Same precedence as research_policy.resolve_runtime: Codex sets PLUGIN_ROOT and the
     # CLAUDE_PLUGIN_ROOT compatibility alias; plugin identity wins over inherited thread variables.
+    # lumo-cli sets LUMO_CLI and CLAUDE_PLUGIN_ROOT: no review there (decided 12/12/2026).
+    if os.environ.get("LUMO_CLI"):
+        return "lumo"
     if os.environ.get("PLUGIN_ROOT"):
         return "codex"
     if os.environ.get("CLAUDE_PLUGIN_ROOT"):

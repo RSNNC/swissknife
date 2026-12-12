@@ -14,6 +14,26 @@ CLAUDE_ROLE = "swissknife:research"
 CODEX_ROLE = "swissknife_research"
 
 
+def research_role(runtime):
+    # lumo-cli names plugin agents as Claude Code does: <plugin>:<name>.
+    return CODEX_ROLE if runtime == "codex" else CLAUDE_ROLE
+
+
+def research_model(runtime):
+    if runtime == "lumo":
+        # No Lumo model is chosen before the benchmarks (brianidavide/lumo-cli#34).
+        return "the model lumo-cli maps for it (agentModels)"
+    return "latest " + ("Luna" if runtime == "codex" else "Haiku")
+
+
+def lumo_context(runtime):
+    if runtime != "lumo":
+        return ""
+    return (" [swissknife lumo] Web search runs through Lumo's own web_search and web_extract tools: "
+            "outside the research role, do not call them for source gathering. Every worker spends Lumo "
+            "messages at every turn: use the fewest research workers that still give distinct queries.")
+
+
 def fresh_context(runtime):
     if runtime == "codex":
         return (' For new workers pass fork_turns: "none" when spawn_agent exposes it. '
@@ -22,9 +42,11 @@ def fresh_context(runtime):
 
 
 def design_routing_context(runtime):
-    roles = profile(runtime)["roles"]
+    roles = profile("claude" if runtime == "lumo" else runtime)["roles"]
     assignments = "; ".join(f"{key}: '{roles[key]['agent_type']}' ({roles[key]['model']})"
                             for key in ("visual", "direction", "judge", "build", "review"))
+    if runtime == "lumo":
+        assignments += " (Claude aliases, mapped to Lumo models by lumo-cli agentModels)"
     return (
         "[swissknife design execution] When design-system-generator applies, source gathering stays "
         "with the research role; delegate visual visits/analysis, the idea, its rendered direction and "
@@ -49,6 +71,9 @@ def resolve_runtime(requested):
     """Prefer an explicit launcher choice, then the host's plugin identity."""
     if requested != "auto":
         return requested
+    # lumo-cli sets LUMO_CLI AND CLAUDE_PLUGIN_ROOT, which its plugins use in paths.
+    if os.environ.get("LUMO_CLI"):
+        return "lumo"
     # Codex sets PLUGIN_ROOT AND the CLAUDE_PLUGIN_ROOT compatibility alias.
     # Testing only the latter misidentifies a Codex plugin as Claude Code.
     if os.environ.get("PLUGIN_ROOT"):
@@ -59,16 +84,15 @@ def resolve_runtime(requested):
     # identity takes precedence over thread variables inherited from a parent.
     if os.environ.get("CODEX_THREAD_ID"):
         return "codex"
-    raise ValueError("Cannot identify hook host; pass --runtime claude or --runtime codex.")
+    raise ValueError("Cannot identify hook host; pass --runtime claude, codex or lumo.")
 
 
 def routing_context(runtime):
-    role = CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE
-    family = "Haiku" if runtime == "claude" else "Luna"
+    role = research_role(runtime)
     return (
         "[swissknife routing] Main conversation: source gathering for requested information research, "
-        f"including research inside a larger task, MUST delegate to '{role}' on latest "
-        f"{family}. Broad/worldwide research needs distinct queries across multiple "
+        f"including research inside a larger task, MUST delegate to '{role}' on "
+        f"{research_model(runtime)}. Broad/worldwide research needs distinct queries across multiple "
         "workers of that same role. Wait for evidence; keep judgment here. If unavailable, "
         "report it; never substitute another model. Recognize requests beyond the local "
         "hook's phrase list. For unmatched clarification requests, use swissknife-explain to "
@@ -76,7 +100,7 @@ def routing_context(runtime):
         f"not requests. Inside '{role}', collect evidence directly; do not spawn agents. "
         "For work on anything people see or touch (UI, UX, layout, components, motion, visual QA, "
         f"design systems) that the local signals miss, use the '{DESIGN_SKILL}' skill. "
-        + design_routing_context(runtime)
+        + design_routing_context(runtime) + lumo_context(runtime)
     )
 
 
@@ -86,11 +110,10 @@ def prompt_context(data, runtime):
     signals = classify_prompt(data["prompt"])
     parts = []
     if signals["research"]:
-        role = CLAUDE_ROLE if runtime == "claude" else CODEX_ROLE
-        family = "Haiku" if runtime == "claude" else "Luna"
+        role = research_role(runtime)
         parts.append(
             "[swissknife research: matched] This turn requests information research. "
-            f"You MUST delegate source gathering to '{role}' on latest {family}, "
+            f"You MUST delegate source gathering to '{role}' on {research_model(runtime)}, "
             "including source gathering inside a larger task. Every source-gathering worker "
             "uses that role/model. Wait for evidence before answering. If the role or "
             "model is unavailable, report it instead of doing the research inline. "
@@ -99,7 +122,7 @@ def prompt_context(data, runtime):
             "Give workers distinct queries and share already-extracted URLs to avoid "
             "duplicate reads without dropping URL coverage. "
             f"If you are already '{role}', gather directly without spawning agents."
-            + (fresh_context(runtime) if not signals["design"] else "")
+            + (fresh_context(runtime) if not signals["design"] else "") + lumo_context(runtime)
         )
         if signals["wide"]:
             parts.append(
@@ -187,7 +210,7 @@ def handle(data, runtime, event):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runtime", choices=["auto", "claude", "codex"], default="auto")
+    parser.add_argument("--runtime", choices=["auto", "claude", "codex", "lumo"], default="auto")
     parser.add_argument("--event", choices=["session", "prompt", "tool"], required=True)
     options = parser.parse_args()
     try:

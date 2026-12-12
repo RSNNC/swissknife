@@ -9,8 +9,8 @@ datate sono dell'utente e prevalgono su note storiche, piani e memorie incompati
   (`RSNNC/swissknife`). Fino alla 0.53.x si chiamava vibe-next: id del plugin, ruoli, skill, variabili
   d'ambiente e file gestiti sono cambiati con la 0.54.0, e il lanciatore Codex trasloca da solo i file che il
   vecchio nome aveva scritto nei progetti.
-- **Resta installabile da solo** come plugin delle CLI: Claude Code, Codex e altre future. Oggi è un plugin;
-  diventare un add-on vero, con il contratto degli add-on di Reasonance, è lavoro da fare dopo.
+- **Resta installabile da solo** come plugin delle CLI: Claude Code, Codex, lumo-cli (runtime `lumo`: solo
+  istruzioni e nessun blocco, decisione del 12/12/2026) e altre future. Oggi è un plugin; diventare un add-on vero, con il contratto degli add-on di Reasonance, è lavoro da fare dopo.
 - **Il framework di Reasonance** (metodo safe-Ralph + Praxis, prima in `RSNNC/reasonance-framework`, ora
   archiviata) è una parte futura di swissknife: la descrizione è in [`docs/framework/`](docs/framework/), le
   sue issue sono qui (#87-#90 aperte).
@@ -120,7 +120,7 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   `plugin/scripts/permission_review.py` (hook `PermissionRequest`) fa giudicare ogni richiesta rimasta,
   dell'agente principale o di un worker, a un revisore Sonnet senza strumenti, sul compito della
   sessione: consentita se serve allo scopo e resta nel suo perimetro, negata con un'alternativa sicura
-  altrimenti; se la revisione fallisce, negata. Nelle altre modalità decide l'utente; Codex invariato.
+  altrimenti; se la revisione fallisce, negata. Nelle altre modalità decide l'utente; Codex e lumo invariati.
   `permissions.denyInsteadOfPrompting` non si usa: nega soltanto, e in tutte le modalità.
 - **Controllo di accettazione** facoltativo: `.swissknife/check.cmd` (o `.claude/done-gate.cmd`).
   Allo Stop principale gira il controllo dichiarato; un fallimento chiede una correzione, un secondo

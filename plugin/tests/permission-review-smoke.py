@@ -59,12 +59,14 @@ class PermissionReview(unittest.TestCase):
         cls.dir.cleanup()
 
     def run_hook(self, payload, mode="allow", runtime="claude", extra=None):
-        env = {k: v for k, v in os.environ.items() if k not in ("PLUGIN_ROOT", "CLAUDE_PLUGIN_ROOT", "CODEX_THREAD_ID", "SWISSKNIFE_PERMISSION_REVIEW")}
+        env = {k: v for k, v in os.environ.items() if k not in ("PLUGIN_ROOT", "CLAUDE_PLUGIN_ROOT", "CODEX_THREAD_ID", "SWISSKNIFE_PERMISSION_REVIEW", "LUMO_CLI")}
         env.update(PATH=f"{self.bin}:{env['PATH']}", FAKE_MODE=mode, FAKE_LOG=str(self.log))
         env.update(extra or {})
         env["CLAUDE_PLUGIN_ROOT"] = str(ROOT / "plugin")
         if runtime == "codex":
             env["PLUGIN_ROOT"] = str(ROOT / "plugin")
+        if runtime == "lumo":
+            env["LUMO_CLI"] = "1"
         if self.log.exists():
             self.log.unlink()
         done = subprocess.run(["bash", str(SCRIPT)], input=payload if isinstance(payload, str) else json.dumps(payload),
@@ -144,6 +146,8 @@ class PermissionReview(unittest.TestCase):
 
     def test_codex_and_the_reviewer_session_are_untouched(self):
         self.assertIsNone(self.run_hook(self.payload, runtime="codex"))
+        self.assertIsNone(self.run_hook(self.payload, runtime="lumo"))
+        self.assertFalse(self.log.exists())
         self.assertIsNone(self.run_hook(self.payload, extra={"SWISSKNIFE_PERMISSION_REVIEW": "1"}))
 
     def test_malformed_input_is_silent(self):

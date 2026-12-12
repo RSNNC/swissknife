@@ -93,7 +93,7 @@ def design_context(runtime):
     skill_path = (Path(plugin_root) / "skills" / DESIGN_SKILL / "SKILL.md" if plugin_root else
                   Path(".agents") / "skills" / DESIGN_SKILL / "SKILL.md")
     load = (f"load the '{DESIGN_SKILL}' skill with the Skill tool (swissknife:{DESIGN_SKILL})"
-            if runtime == "claude" else
+            if runtime in ("claude", "lumo") else
             f"read {skill_path} and follow it")
     return (
         "[swissknife design: matched] This turn mentions interfaces or design. If the work concerns "
