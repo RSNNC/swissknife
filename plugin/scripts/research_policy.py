@@ -45,8 +45,13 @@ def design_routing_context(runtime):
     roles = profile("claude" if runtime == "lumo" else runtime)["roles"]
     assignments = "; ".join(f"{key}: '{roles[key]['agent_type']}' ({roles[key]['model']})"
                             for key in ("visual", "direction", "judge", "build", "review"))
+    lumo_images = ""
     if runtime == "lumo":
         assignments += " (Claude aliases, mapped to Lumo models by lumo-cli agentModels)"
+        # Remove when lumo-cli passes tool images to Lumo (brianidavide/lumo-cli#5).
+        lumo_images = (" On lumo-cli, Lumo does not see images returned by tools yet: visits, directions and "
+                       "judgments cannot see screenshots or frames. Say so to the owner; never judge a look "
+                       "from text alone.")
     return (
         "[swissknife design execution] When design-system-generator applies, source gathering stays "
         "with the research role; delegate visual visits/analysis, the idea, its rendered direction and "
@@ -63,7 +68,7 @@ def design_routing_context(runtime):
         "speed, and close a new or corrected movement only after the owner has watched its video. "
         "Report unavailable roles/models/tools "
         "without silent substitution. Workers perform their brief directly and never spawn agents."
-        + fresh_context(runtime)
+        + lumo_images + fresh_context(runtime)
     )
 
 

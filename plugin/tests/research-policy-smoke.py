@@ -88,6 +88,10 @@ class ResearchPolicy(unittest.TestCase):
             self.assertIn("Lumo messages", text)
             self.assertNotIn("Haiku", text)
         self.assertIn("agentModels", session)
+        self.assertIn("does not see images", session)
+        design = hook("prompt", {"prompt": "Rifai il layout della pagina"}, lumo=True)
+        self.assertIn("does not see images", design["hookSpecificOutput"]["additionalContext"])
+        self.assertNotIn("does not see images", hook("session", {})["hookSpecificOutput"]["additionalContext"])
         for tool, args in [("WebSearch", {"query": "docs"}), ("WebFetch", {}),
                            ("Agent", {"subagent_type": "swissknife:research", "prompt": "Find"})]:
             self.assertIsNone(hook("tool", {"tool_name": tool, "tool_input": args}, lumo=True))
