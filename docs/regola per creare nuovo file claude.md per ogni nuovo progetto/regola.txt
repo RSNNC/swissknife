@@ -1,0 +1,27 @@
+
+  1 · Come si sviluppa — ricerca e qualità della soluzione
+
+  - Info e tecnologie più aggiornate possibili: ricerca lo stato dell'arte (web/doc
+  ufficiali) PRIMA di scegliere/implementare, mai a memoria  (working-rules, latest-tech-challenge-first-idea)
+  - Risultato al top per tecnologia, modalità ed efficienza operativa — non "funziona e  basta". (latest-tech-challenge-first-idea)
+  - La prima idea non è necessariamente la migliore → challenge → confuta → conferma (≥2   alternative, smonta la preferita, poi conferma con motivazione).
+  (latest-tech-challenge-first-idea)
+
+  2 · Spiega prima di costruire
+
+  - Prima di sviluppare QUALUNQUE cosa: spiega bene cosa e perché proprio adesso, e aspetta
+  il via. Sfida lo scope (gli opzionali si rinviano, non si costruiscono di default).
+  (explain-before-build)
+
+  3 · Test e "fatto" (qualità)
+
+  - Test iterativo, e2e E "come utente": far girare davvero (non solo unit/typecheck) e
+  iterare finché verde. (working-rules)
+  - Ogni modifica UI: test e2e funzionali + simulazione utente + estetici/visivi, sempre — e li vuoi VEDERE (headed: video + screenshot degli stati chiave). (ui-ux-e2e-always)
+   - A verde → commit → fase successiva (il "verde" include lint+prettier ed e2e/UI visti,
+  non solo i test tecnici). (working-rules)
+ - aggiungere test di UX;
+  - test o visualizzando l'applicativo oppure ove non possibile facendo screenshot di tutte le schermate e analizzando le schermate
+   - per i test headed o di test da aprte dell'utente, tutti i comandi di avvio del server devono essere svolti dall'AI
+    - quando trovi un bug, identifica la root cause e gli impatti della fix sull'intera codebase e non fixare l'ultimo miglio giusto per farlo funzionare.
+
