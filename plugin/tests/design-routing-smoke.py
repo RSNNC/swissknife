@@ -30,6 +30,12 @@ def catalog():
 
 
 class DesignRouting(unittest.TestCase):
+    def setUp(self):
+        # By default the tests describe Codex without the plugin; no real app-server starts.
+        hooks = patch.object(launcher, "codex_plugin_hooks", return_value=[])
+        hooks.start()
+        self.addCleanup(hooks.stop)
+
     def test_activity_contract_has_complete_coverage_without_routine_escalation(self):
         groups = {
             "collect": {"sources"},
@@ -268,6 +274,61 @@ class DesignRouting(unittest.TestCase):
         signed = shlex.join(["/usr/bin/python3", "/gone/plugin/scripts/done_gate.py", "--runtime", "codex"])
         self.assertTrue(launcher.owned_hook(signed, [], "Swissknife (launcher): acceptance check"))
         self.assertFalse(launcher.owned_hook(signed + " && echo user-command", [], "Swissknife (launcher): x"))
+
+    def test_installed_plugin_replaces_project_hooks_and_skills_but_not_roles_or_guidance(self):
+        import shlex
+        plugin_hook = {"pluginId": launcher.PLUGIN_ID, "eventName": "stop", "enabled": True,
+                       "trustStatus": "trusted"}
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            foreign = shlex.join(["/usr/bin/python3", "/other/plugin/scripts/done_gate.py", "--runtime", "codex"])
+            with patch.object(launcher, "model_catalog", return_value=catalog()):
+                launcher.prepare_codex(target, ["codex"])
+                self.assertTrue((target / ".codex/hooks.json").exists())
+                self.assertTrue((target / ".agents/skills/writer").exists())
+                (target / ".agents/skills/mine").mkdir()
+                with patch.object(launcher, "codex_plugin_hooks", return_value=[plugin_hook]):
+                    launcher.prepare_codex(target, ["codex"])
+                    self.assertFalse((target / ".codex/hooks.json").exists())
+                    for name in ("swissknife-explain", *launcher.SHARED_SKILLS):
+                        self.assertFalse((target / ".agents/skills" / name).exists(), name)
+                    self.assertTrue((target / ".agents/skills/mine").exists())
+                    self.assertTrue((target / ".codex/agents/swissknife_design_build.toml").exists())
+                    self.assertIn("<!-- swissknife research start -->", (target / "AGENTS.md").read_text())
+                    state = json.loads((target / ".codex/swissknife-design-routing.json").read_text())
+                    self.assertEqual((state["hooks"], state["hook_commands"]), ("plugin", []))
+                    # Foreign hooks and a foreign skill under a managed name are left alone.
+                    (target / ".codex/hooks.json").write_text(json.dumps({"hooks": {"Stop": [
+                        {"hooks": [{"type": "command", "command": foreign}]}]}}))
+                    (target / ".agents/skills/writer").mkdir()
+                    (target / ".agents/skills/writer/SKILL.md").write_text("mine\n")
+                    launcher.prepare_codex(target, ["codex"])
+                    hooks = json.loads((target / ".codex/hooks.json").read_text())["hooks"]
+                    self.assertEqual([h["command"] for g in hooks["Stop"] for h in g["hooks"]], [foreign])
+                    self.assertEqual((target / ".agents/skills/writer/SKILL.md").read_text(), "mine\n")
+                # Removing the plugin brings the launcher's copies back.
+                with self.assertRaises(RuntimeError):
+                    launcher.prepare_codex(target, ["codex"])
+                (target / ".agents/skills/writer/SKILL.md").unlink()
+                (target / ".agents/skills/writer").rmdir()
+                launcher.prepare_codex(target, ["codex"])
+            hooks = json.loads((target / ".codex/hooks.json").read_text())["hooks"]
+            self.assertEqual([h["command"] for g in hooks["Stop"] for h in g["hooks"]],
+                             [foreign, launcher.codex_stop_command()])
+            self.assertTrue((target / ".agents/skills/writer").exists())
+            state = json.loads((target / ".codex/swissknife-design-routing.json").read_text())
+            self.assertEqual(state["hooks"], "project")
+
+    def test_plugin_hooks_waiting_for_approval_are_reported(self):
+        waiting = {"pluginId": launcher.PLUGIN_ID, "eventName": "userPromptSubmit", "enabled": True,
+                   "trustStatus": "modified"}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(launcher, "model_catalog", return_value=catalog()), \
+                patch.object(launcher, "codex_plugin_hooks", return_value=[waiting]), \
+                patch("sys.stderr") as stderr:
+            launcher.prepare_codex(Path(directory), ["codex"])
+        self.assertIn("waiting for approval (userPromptSubmit)",
+                      "".join(call.args[0] for call in stderr.write.call_args_list))
 
 
 if __name__ == "__main__":

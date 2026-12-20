@@ -112,14 +112,19 @@ an explicit `--runtime claude` or `--runtime codex` is required. The launcher's
 explicit choice always takes precedence. Unknown hosts produce an error instead
 of receiving the wrong model policy. Stop checks share the same output format.
 When running as a Codex plugin, design guidance points to the bundled skill;
-the launcher path continues to use the prepared project skill.
+without the plugin, the launcher path uses the prepared project skill.
 
 Codex preparation queries `model/list` through app-server without starting a
 model turn, chooses the highest supported Luna version and writes the native
 custom-agent configurations, including available design roles. The coordinator
 uses the configured role without model overrides. The main conversation receives its rule through a
 managed block in `AGENTS.md`; the research worker performs collection directly.
-The launcher installs prompt routing and project acceptance in `.codex/hooks.json`. It resolves
+When the plugin is installed in Codex (its hooks appear in `hooks/list` for the project, even
+if one is disabled), its own hooks and skills serve the project: the launcher writes no hooks or
+skills there and removes the copies it made earlier, keeping foreign hooks and unmarked skills.
+Approving the plugin's hooks stays with `/hooks` or `tools/update.py codex`; the launcher only
+reports hooks still waiting. Without the plugin,
+the launcher installs prompt routing and project acceptance in `.codex/hooks.json`. It resolves
 the hooks’ native hashes and trusts only those generated definitions for the current
 invocation, preserving existing foreign hook-state settings. It stops if the
 required routing hook is missing or disabled, and does not use a blanket trust bypass.
@@ -136,9 +141,9 @@ Codex preparation maintains only:
 - `.codex/swissknife-design-routing.json`, a preparation report, not a runtime or usage log;
 - the project `web_search` default in `.codex/config.toml`;
 - the marked coordinator block in `AGENTS.md`;
-- generated prompt and Stop handlers in `.codex/hooks.json`, preserving foreign hooks;
-- `.agents/skills/swissknife-explain/SKILL.md`, copied from the shared skill source.
-- `.agents/skills/design-system-generator/`, refreshed only when marked as managed.
+- without the plugin, generated prompt and Stop handlers in `.codex/hooks.json`, preserving foreign hooks;
+- without the plugin, `.agents/skills/swissknife-explain/SKILL.md`, copied from the shared skill source;
+- without the plugin, `.agents/skills/design-system-generator/` and `.agents/skills/writer/`, refreshed only when marked as managed.
 
 Other project settings and existing guidance are preserved. An existing
 unmanaged agent with the same name is not overwritten. Discovery failure or no
@@ -293,7 +298,8 @@ foundation when a follow-up still expresses confusion.
 The hook reads the shared body in `plugin/skills/swissknife-explain/SKILL.md` only when
 needed. The body is never put into SessionStart or a permanent `AGENTS.md` block.
 The native skill remains available as a semantic fallback and for manual use;
-Codex receives a generated copy in `.agents/skills/swissknife-explain/SKILL.md`.
+Codex has it from the plugin, or, without the plugin, from a generated copy in
+`.agents/skills/swissknife-explain/SKILL.md`.
 No explanation agent, response-format detector, automatic approval pause or
 telemetry is added. Loaded context can remain in conversation history.
 

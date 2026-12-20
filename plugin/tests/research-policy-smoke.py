@@ -44,6 +44,12 @@ def catalog(model="gpt-6-luna"):
 
 
 class ResearchPolicy(unittest.TestCase):
+    def setUp(self):
+        # Codex without the plugin, unless a test says otherwise; no real app-server starts.
+        hooks = patch.object(launcher, "codex_plugin_hooks", return_value=[])
+        hooks.start()
+        self.addCleanup(hooks.stop)
+
     def test_request_inside_mixed_prompt_does_not_need_a_build_cue(self):
         for prompt in ["Fai una ricerca sul web", "Prima sistema il testo, poi cerca informazioni aggiornate",
                        "Look up the alternatives and then explain them"]:

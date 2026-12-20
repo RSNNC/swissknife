@@ -29,6 +29,8 @@ SKILL_MARKER = ".managed-by-swissknife"
 LEGACY_NAME = "vibe-next"
 LEGACY_MARKER = "# Managed by VIBE NEXT."
 LEGACY_SKILL_MARKER = ".managed-by-vibe-next"
+# The plugin as Codex installs it from the Swissknife marketplace.
+PLUGIN_ID = "swissknife@swissknife"
 
 
 def legacy_codex_files(target):
@@ -70,6 +72,19 @@ def codex_prompt_command():
 def codex_stop_command():
     return shlex.join([sys.executable, str(ROOT / "plugin" / "scripts" / "done_gate.py"),
                        "--runtime", "codex"])
+
+
+def codex_plugin_hooks(command, target):
+    """Hooks of the installed Swissknife plugin that Codex loads for this project.
+
+    Empty when the plugin is absent or disabled: Codex then lists none of its hooks
+    (verified 20/12/2026, Codex 0.179). A hook the owner disabled is still listed,
+    with enabled false, and still means the plugin is present.
+    """
+    with metadata_session(command, cwd=target) as request:
+        listing = request(2, "hooks/list", {"cwds": [str(target)]})
+    return [hook for entry in listing["data"] for hook in entry.get("hooks", [])
+            if hook.get("pluginId") == PLUGIN_ID]
 
 
 def codex_hook_trust(command, target):
@@ -252,6 +267,9 @@ def subagent_model_override(project_config):
 
 def prepare_codex(target, command):
     catalog = model_catalog(command, cwd=target)
+    # With the plugin installed, its own hooks and skills serve the project: the
+    # launcher's copies would run twice (#16). Without it, the copies are needed.
+    plugin_hooks = codex_plugin_hooks(command, target)
     agents, availability = codex_agents(target, catalog)
     model = availability["roles"]["collect"]["model"]
     availability_path = target / ".codex" / "swissknife-design-routing.json"
@@ -297,12 +315,16 @@ def prepare_codex(target, command):
     guidance = managed_guidance(guidance, "explanations", None)
     skill = target / ".agents" / "skills" / "swissknife-explain" / "SKILL.md"
     skill_text = (ROOT / "plugin" / "skills" / "swissknife-explain" / "SKILL.md").read_text()
-    if skill.exists() and "<!-- Managed by Swissknife. -->" not in skill.read_text():
-        raise RuntimeError("swissknife-explain already exists and is not managed by Swissknife")
-    for name in SHARED_SKILLS:
-        folder = target / ".agents" / "skills" / name
-        if folder.exists() and not ((folder / SKILL_MARKER).exists() or (folder / LEGACY_SKILL_MARKER).exists()):
-            raise RuntimeError(f"{name} already exists and is not managed by Swissknife")
+    explain_managed = skill.exists() and "<!-- Managed by Swissknife. -->" in skill.read_text()
+    shared_managed = [name for name in SHARED_SKILLS
+                      if any((target / ".agents" / "skills" / name / marker).exists()
+                             for marker in (SKILL_MARKER, LEGACY_SKILL_MARKER))]
+    if not plugin_hooks:
+        if skill.exists() and not explain_managed:
+            raise RuntimeError("swissknife-explain already exists and is not managed by Swissknife")
+        for name in SHARED_SKILLS:
+            if (target / ".agents" / "skills" / name).exists() and name not in shared_managed:
+                raise RuntimeError(f"{name} already exists and is not managed by Swissknife")
     hooks_path = target / ".codex" / "hooks.json"
     hooks = json.loads(hooks_path.read_text()) if hooks_path.exists() else {"hooks": {}}
     for event, groups in list(hooks.get("hooks", {}).items()):
@@ -317,15 +339,20 @@ def prepare_codex(target, command):
             hooks["hooks"][event] = kept
         else:
             hooks["hooks"].pop(event)
-    hooks.setdefault("hooks", {}).setdefault("UserPromptSubmit", []).append({"hooks": [{
-        "type": "command", "command": codex_prompt_command(), "timeout": 10,
-        "statusMessage": "Swissknife (launcher): prompt routing",
-    }]})
-    hooks["hooks"].setdefault("Stop", []).append({"hooks": [{
-        "type": "command", "command": codex_stop_command(), "timeout": 135,
-        "statusMessage": "Swissknife (launcher): acceptance check",
-    }]})
-    availability["hook_commands"] = [codex_prompt_command(), codex_stop_command()]
+    if plugin_hooks:
+        availability["hooks"] = "plugin"
+        availability["hook_commands"] = []
+    else:
+        hooks.setdefault("hooks", {}).setdefault("UserPromptSubmit", []).append({"hooks": [{
+            "type": "command", "command": codex_prompt_command(), "timeout": 10,
+            "statusMessage": "Swissknife (launcher): prompt routing",
+        }]})
+        hooks["hooks"].setdefault("Stop", []).append({"hooks": [{
+            "type": "command", "command": codex_stop_command(), "timeout": 135,
+            "statusMessage": "Swissknife (launcher): acceptance check",
+        }]})
+        availability["hooks"] = "project"
+        availability["hook_commands"] = [codex_prompt_command(), codex_stop_command()]
     for path in legacy_paths:
         path.unlink(missing_ok=True)
     for folder in legacy_folders:
@@ -337,12 +364,28 @@ def prepare_codex(target, command):
             atomic_write(path, agent_text)
     atomic_write(availability_path, json.dumps(availability, indent=2) + "\n")
     atomic_write(config_path, config_text)
-    atomic_write(skill, skill_text)
-    for name in SHARED_SKILLS:
-        copy_skill(ROOT / "plugin" / "skills" / name, target / ".agents" / "skills" / name)
+    if plugin_hooks:
+        # Only the copies this launcher made go; anything else under those names stays.
+        if explain_managed:
+            shutil.rmtree(skill.parent)
+        for name in shared_managed:
+            shutil.rmtree(target / ".agents" / "skills" / name)
+    else:
+        atomic_write(skill, skill_text)
+        for name in SHARED_SKILLS:
+            copy_skill(ROOT / "plugin" / "skills" / name, target / ".agents" / "skills" / name)
     # Native roles bind models; hooks route prompts and run opt-in acceptance.
-    atomic_write(hooks_path, json.dumps(hooks, indent=2) + "\n")
+    if plugin_hooks and not hooks.get("hooks") and set(hooks) <= {"hooks"}:
+        # Nothing but the launcher's own hooks was there.
+        hooks_path.unlink(missing_ok=True)
+    else:
+        atomic_write(hooks_path, json.dumps(hooks, indent=2) + "\n")
     atomic_write(guidance_path, guidance)
+    untrusted = [hook["eventName"] for hook in plugin_hooks
+                 if hook.get("enabled") and hook.get("trustStatus") != "trusted"]
+    if untrusted:
+        print("swissknife: the plugin's hooks are waiting for approval (" + ", ".join(untrusted)
+              + "); approve them with /hooks or python3 tools/update.py codex", file=sys.stderr)
     return model
 
 
@@ -396,7 +439,7 @@ def main():
         if options.prepare_only:
             print("Native routing configured; no model session started.")
             return 0
-        if options.runtime == "codex":
+        if options.runtime == "codex" and availability.get("hooks") != "plugin":
             command += codex_hook_trust(command, target)
         os.chdir(target)
         os.execvp(command[0], [*command, *extra])
