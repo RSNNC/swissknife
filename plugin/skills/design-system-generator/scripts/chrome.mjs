@@ -63,9 +63,49 @@ export function trovaChrome({env = process.env, piattaforma = process.platform, 
   return posti.find(p => esiste(p)) || null;
 }
 
-// Senza /dev/dri un container Linux non ha scheda grafica: il WebGL va in software, e Chrome con la finestra lo spegne
-// del tutto se non glielo si chiede (--enable-unsafe-swiftshader; senza, il renderer WebGL è nullo: provato il 17/11).
-export const graficaVera = ({piattaforma = process.platform, esiste = existsSync} = {}) => piattaforma !== 'linux' || esiste('/dev/dri');
+// La grafica non si deduce da /dev/dri: si misura nel Chrome acceso, con il renderer del WebGL (#7). Il 13/12 /dev/dri
+// c'era, ma sullo schermo virtuale il WebGL era nullo e due riferimenti in 3D non si sono potuti vedere. Provato il
+// 20/12 con Chrome 159 e una Radeon: su Xvfb Chrome ripiega su SwiftShader (5 fotogrammi al secondo su una scena di
+// prova) e con --use-angle=gl-egl usa la GPU vera via EGL (60 al secondo; foto e screencast di Chrome giusti, la
+// finestra su Xvfb invece resta bianca, e la skill non la registra); con --use-angle=gl il WebGL è nullo. Sullo schermo vero
+// Chrome usa da solo la GPU. --enable-unsafe-swiftshader resta sempre: serve solo quando la GPU manca, e senza
+// il WebGL in software è nullo (17/11).
+export const tipoGrafica = renderer => !renderer ? 'assente'
+  : /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer) ? 'software' : 'vera';
+// I modi di accendere Chrome da provare in fila: con una scheda grafica sullo schermo virtuale prima EGL, poi quello solito.
+export const modiGrafica = ({piattaforma = process.platform, esiste = existsSync, schermo} = {}) =>
+  piattaforma === 'linux' && schermo === 'virtuale' && esiste('/dev/dri') ? ['egl', 'solito'] : ['solito'];
+
+// Il renderer del WebGL in una scheda nuova del Chrome sulla porta p (null se il WebGL è spento o la prova non riesce).
+export async function rendererWebgl(p, attesa = 15000) {
+  if (typeof WebSocket !== 'function') return undefined;
+  let scheda = null, ws = null;
+  try {
+    scheda = await (await fetch(`http://127.0.0.1:${p}/json/new?about:blank`, {method: 'PUT', signal: AbortSignal.timeout(attesa)})).json();
+    ws = new WebSocket(scheda.webSocketDebuggerUrl);
+    const espressione = `(() => { const g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl');
+      if (!g) return null; const i = g.getExtension('WEBGL_debug_renderer_info'); return i ? g.getParameter(i.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); })()`;
+    return await new Promise((fatto, errore) => {
+      const timer = setTimeout(() => errore(new Error('tempo')), attesa);
+      ws.onerror = () => { clearTimeout(timer); errore(new Error('websocket')); };
+      ws.onopen = () => ws.send(JSON.stringify({id: 1, method: 'Runtime.evaluate', params: {expression: espressione, returnByValue: true}}));
+      ws.onmessage = e => { const d = JSON.parse(e.data); if (d.id === 1) { clearTimeout(timer); fatto(d.result?.result?.value ?? null); } };
+    });
+  } catch { return null; }
+  finally {
+    try { ws?.close(); } catch {}
+    if (scheda?.id) await fetch(`http://127.0.0.1:${p}/json/close/${scheda.id}`, {signal: AbortSignal.timeout(3000)}).catch(() => {});
+  }
+}
+
+// Come si dice la grafica misurata, nello stato e all'avvio.
+export function descriviGrafica(g) {
+  const di = g.renderer ? ` (${g.renderer})` : '';
+  return g.tipo === 'vera' ? `scheda grafica${di}`
+    : g.tipo === 'software' ? `in software${di}: le scene 3D si muovono a pochi fotogrammi al secondo`
+    : g.tipo === 'assente' ? 'WebGL spento: i siti in 3D non si vedono'
+    : 'non misurata (questo Node non ha WebSocket)';
+}
 
 // Che cosa accendere. Lo schermo virtuale è la scelta di partenza su Linux, così le finestre dei worker non si aprono
 // sullo schermo di chi lavora; «mio» usa lo schermo della sessione. Fuori da Linux Chrome usa lo schermo e l'audio
@@ -77,10 +117,10 @@ export function piano({env = process.env, piattaforma = process.platform, esiste
   return {schermo: schermo === 'mio' ? 'mio' : 'virtuale', audio: uscitaAudio({env, esiste, piattaforma}) ? 'presente' : 'virtuale'};
 }
 
-export function argomentiChrome({profilo, porta: p = PORTA, grafica = true, larghezza = 1440, altezza = 900}) {
+export function argomentiChrome({profilo, porta: p = PORTA, modo = 'solito', larghezza = 1440, altezza = 900}) {
   return [`--user-data-dir=${profilo}`, `--remote-debugging-port=${p}`, '--remote-debugging-address=127.0.0.1',
     '--no-first-run', '--no-default-browser-check', `--window-size=${larghezza},${altezza}`,
-    ...(grafica ? [] : ['--enable-unsafe-swiftshader']), 'about:blank'];
+    ...(modo === 'egl' ? ['--use-angle=gl-egl'] : []), '--enable-unsafe-swiftshader', 'about:blank'];
 }
 
 // Il server MCP non manda statistiche d'uso né indirizzi al servizio CrUX di Google (CLAUDE.md: niente telemetria).
@@ -143,7 +183,7 @@ export async function stato({env = process.env} = {}) {
     chrome: chrome ? {eseguibile: chrome, versione: versioneChrome(chrome)} : null,
     schermo: linux ? {xvfb: trova('Xvfb', {env}), sessione: Boolean(env.DISPLAY || env.WAYLAND_DISPLAY)} : {sistema: true},
     audio: linux ? {presente: uscitaAudio({env}), pulseaudio: trova('pulseaudio', {env}), pactl: trova('pactl', {env})} : {sistema: true},
-    grafica: graficaVera() ? 'vera' : 'software', ffmpeg: trova('ffmpeg', {env}),
+    grafica: nostro ? (s.grafica?.tipo ? s.grafica : {tipo: s.grafica || 'non misurata'}) : null, ffmpeg: trova('ffmpeg', {env}),
     mcp: {versione: MCP_VERSIONE, locale: mcp.comando !== 'npx', npx: Boolean(trova('npx', {env}))},
     acceso: acceso ? {porta: p, browser: acceso.Browser, nostro, dal: nostro ? s.acceso : null, schermo: s.schermo, audio: s.audio} : null,
     altri: Array.from({length: MAX_CHROME - 1}, (_, i) => i + 1).filter(k => accesoChrome(k, env)).map(k => ({chrome: k + 1, porta: porta(env, k), dal: leggiStato(cartelle(env, k).stato).acceso})),
@@ -172,7 +212,7 @@ function stampaStato(st) {
     console.log(`Schermo: ${st.schermo.xvfb ? 'virtuale possibile (Xvfb)' : 'niente Xvfb'}${st.schermo.sessione ? '; la sessione ha uno schermo' : ''}`);
     console.log(`Audio: ${st.audio.presente ? 'c\'è un\'uscita audio' : st.audio.pulseaudio && st.audio.pactl ? 'nessuna uscita: si accende quella virtuale (PulseAudio)' : 'nessuna uscita e niente PulseAudio: i suoni finiscono subito'}`);
   }
-  console.log(`Grafica: ${st.grafica === 'vera' ? 'scheda grafica' : 'in software (niente /dev/dri): le scene 3D si muovono a pochi fotogrammi al secondo'}`);
+  console.log(`Grafica: ${st.grafica ? descriviGrafica(st.grafica) : 'si misura quando Chrome si accende (node chrome.mjs avvia)'}`);
   console.log(`ffmpeg: ${st.ffmpeg || 'manca'}`);
   console.log(`Chrome MCP ${st.mcp.versione}: ${st.mcp.locale ? 'installato' : st.mcp.npx ? 'si scarica con npx al primo avvio' : 'MANCA npx'}`);
   if (st.acceso) console.log(`Acceso: ${st.acceso.browser} sulla porta ${st.acceso.porta}${st.acceso.nostro ? `, dal ${st.acceso.dal}; schermo ${st.acceso.schermo?.tipo}, audio ${st.acceso.audio?.tipo}` : ' — NON è il Chrome della skill: la porta è di un altro programma (cambiala con SWISSKNIFE_CHROME_PORTA, per tutti)'}`);
@@ -314,18 +354,29 @@ async function avvia(args) {
       }
     }
   } else nuovo.audio = {tipo: pi.audio};
-  const grafica = graficaVera();
-  const log = openSync(join(c.registro, k ? `chrome-${k + 1}.log` : 'chrome.log'), 'a');
-  const ch = spawn(chrome, argomentiChrome({profilo: c.profilo, porta: p, grafica}), {detached: true, env, stdio: ['ignore', log, log]});
-  ch.unref(); closeSync(log);
-  let v = null;
-  for (let i = 0; i < 100 && !(v = await versioneAccesa(p)); i++) await aspetta(200);
-  if (!v) { console.log(`Chrome non risponde sulla porta ${p}: ${join(c.registro, k ? `chrome-${k + 1}.log` : 'chrome.log')}`); return 2; }
+  const registro = join(c.registro, k ? `chrome-${k + 1}.log` : 'chrome.log');
+  const modi = modiGrafica({schermo: nuovo.schermo.tipo});
+  let ch = null, v = null, renderer = null;
+  for (const [i, modo] of modi.entries()) {
+    const log = openSync(registro, 'a');
+    ch = spawn(chrome, argomentiChrome({profilo: c.profilo, porta: p, modo}), {detached: true, env, stdio: ['ignore', log, log]});
+    ch.unref(); closeSync(log);
+    v = null;
+    for (let j = 0; j < 100 && !(v = await versioneAccesa(p)); j++) await aspetta(200);
+    if (!v) { console.log(`Chrome non risponde sulla porta ${p}: ${registro}`); return 2; }
+    renderer = await rendererWebgl(p);
+    // Un modo che non dà la scheda grafica si spegne e si prova il successivo; l'ultimo resta comunque.
+    if (tipoGrafica(renderer) === 'vera' || i === modi.length - 1) break;
+    process.kill(ch.pid, 'SIGTERM');
+    for (let j = 0; j < 50 && vivo(ch.pid); j++) await aspetta(100);
+    for (let j = 0; j < 50 && await versioneAccesa(p); j++) await aspetta(100);
+  }
   nuovo.chrome = {pid: ch.pid, eseguibile: chrome, versione: v.Browser};
-  nuovo.grafica = grafica ? 'vera' : 'software';
+  nuovo.grafica = renderer === undefined ? {tipo: 'non misurata'} : {tipo: tipoGrafica(renderer), renderer};
   writeFileSync(c.stato, JSON.stringify(nuovo, null, 1) + '\n');
   console.log(`Acceso${k ? ` il Chrome ${k + 1}` : ''}: ${v.Browser} sulla porta ${p}, profilo ${c.profilo}`);
-  console.log(`Schermo: ${nuovo.schermo.tipo === 'virtuale' ? `virtuale :${nuovo.schermo.numero}` : nuovo.schermo.tipo}; audio: ${nuovo.audio.tipo}; grafica: ${nuovo.grafica === 'vera' ? 'scheda grafica' : 'in software'}`);
+  console.log(`Schermo: ${nuovo.schermo.tipo === 'virtuale' ? `virtuale :${nuovo.schermo.numero}` : nuovo.schermo.tipo}; audio: ${nuovo.audio.tipo}; grafica: ${descriviGrafica(nuovo.grafica)}`);
+  if (nuovo.grafica.tipo === 'assente') console.log('ATTENZIONE: in questo Chrome il WebGL è spento: i siti in 3D non si vedono. Dillo come limite della visita.');
   return 0;
 }
 

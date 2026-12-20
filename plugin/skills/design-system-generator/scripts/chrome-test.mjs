@@ -9,7 +9,7 @@ import {PassThrough} from 'node:stream';
 import {audioDellaSkill, conAudio} from './lib/comune.mjs';
 import {leggiPagine, postiChrome, registroSchede} from './lib/schede.mjs';
 import {ID_INIZIO, MCP_VERSIONE, SALTO, idGlobale, idLocale, rinumera, unisciElenchi, cartellaProgetto, argomentiChrome, argomentiMcp, intermediario, leggiCopia, mancanze, pacchettiMancanti,
-  piano, rispostaInizio, schermoInUso, serverMcp, trovaChrome, FILE_COPIA} from './chrome.mjs';
+  piano, rispostaInizio, tipoGrafica, modiGrafica, descriviGrafica, schermoInUso, serverMcp, trovaChrome, FILE_COPIA} from './chrome.mjs';
 
 let n = 0;
 const prova = async (nome, fatto) => { await fatto(); n++; console.log(`ok  ${nome}`); };
@@ -23,11 +23,25 @@ await prova('piano: su Linux lo schermo è virtuale se non si chiede il proprio;
   assert.deepEqual(piano({env: {}, esiste: niente, piattaforma: 'darwin'}), {schermo: 'sistema', audio: 'sistema'});
 });
 
-await prova('argomenti di Chrome: profilo suo, porta solo locale, WebGL in software solo senza scheda grafica', () => {
-  const con = argomentiChrome({profilo: '/p', porta: 9400, grafica: true}), senza = argomentiChrome({profilo: '/p', porta: 9400, grafica: false});
-  for (const a of ['--user-data-dir=/p', '--remote-debugging-port=9400', '--remote-debugging-address=127.0.0.1', '--no-first-run']) assert.ok(con.includes(a), a);
-  assert.ok(!con.includes('--enable-unsafe-swiftshader')); assert.ok(senza.includes('--enable-unsafe-swiftshader'));
-  assert.ok(!con.some(a => /enable-automation|headless/.test(a)), 'niente che dichiari l\'automazione');
+await prova('argomenti di Chrome: profilo suo, porta solo locale, EGL solo se chiesto, ripiego in software sempre', () => {
+  const solito = argomentiChrome({profilo: '/p', porta: 9400}), egl = argomentiChrome({profilo: '/p', porta: 9400, modo: 'egl'});
+  for (const a of ['--user-data-dir=/p', '--remote-debugging-port=9400', '--remote-debugging-address=127.0.0.1', '--no-first-run']) assert.ok(solito.includes(a), a);
+  assert.ok(!solito.some(a => a.startsWith('--use-angle'))); assert.ok(egl.includes('--use-angle=gl-egl'));
+  for (const a of [solito, egl]) assert.ok(a.includes('--enable-unsafe-swiftshader'));
+  assert.ok(![...solito, ...egl].some(a => /enable-automation|headless/.test(a)), 'niente che dichiari l\'automazione');
+});
+
+await prova('grafica: si giudica dal renderer misurato, non da /dev/dri', () => {
+  assert.equal(tipoGrafica('ANGLE (AMD, AMD Radeon Graphics (radeonsi rembrandt ACO), OpenGL ES 3.2)'), 'vera');
+  assert.equal(tipoGrafica('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)'), 'software');
+  assert.equal(tipoGrafica('llvmpipe (LLVM 19.1.7, 256 bits)'), 'software');
+  for (const nulla of [null, '']) assert.equal(tipoGrafica(nulla), 'assente');
+  const dri = f => f === '/dev/dri';
+  assert.deepEqual(modiGrafica({piattaforma: 'linux', esiste: dri, schermo: 'virtuale'}), ['egl', 'solito']);
+  assert.deepEqual(modiGrafica({piattaforma: 'linux', esiste: dri, schermo: 'mio'}), ['solito']);
+  assert.deepEqual(modiGrafica({piattaforma: 'linux', esiste: () => false, schermo: 'virtuale'}), ['solito']);
+  assert.deepEqual(modiGrafica({piattaforma: 'darwin', esiste: dri, schermo: 'sistema'}), ['solito']);
+  assert.match(descriviGrafica({tipo: 'assente'}), /WebGL spento/);
 });
 
 await prova('argomenti di Chrome MCP: collegato alla porta, senza statistiche né CrUX, file nel progetto e nella cartella temporanea', () => {

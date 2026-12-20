@@ -83,8 +83,8 @@ disegnato dentro un canvas (il 3D) non è nel DOM: lo dicono solo i fotogrammi.
 non dichiarare una visita riuscita o assenza di caratteristiche. Lo stesso vale per chi raccoglie le fonti
 come testo: una pagina bloccata o disegnata da JavaScript non è una pagina senza contenuto.
 
-**I siti in 3D** (WebGL), su una macchina senza scheda grafica, girano nel Chrome della skill con la grafica in
-software, lentamente: il movimento in scena si dichiara come non osservato o stimato. Al massimo due insieme sulla
+**I siti in 3D** (WebGL), quando `chrome.mjs stato` dice la grafica in software, girano nel Chrome della skill
+lentamente: il movimento in scena si dichiara come non osservato o stimato. Al massimo due insieme sulla
 stessa macchina.
 
 **Le app** si percorrono quando si può; altrimenti dalle schermate ufficiali dello store

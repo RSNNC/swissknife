@@ -11,7 +11,7 @@ Perché proprio così (17/11/2026, provato sui siti):
   una pagina pubblica di prova lo segnala in cinque punti.
 - Anche il Chrome avviato da Chrome MCP dichiara l'automazione.
 - Il Chrome della skill, acceso normalmente e solo collegato, si presenta come un Chrome qualunque: resta segnata solo
-  la grafica in software, dove la macchina non ha una scheda grafica.
+  la grafica in software, dove Chrome non arriva alla scheda grafica.
 - Senza uscita audio un brano di tre minuti finisce in un secondo.
 
 Una richiesta HTTP, un estrattore di testo, lo snippet di ricerca o il solo DOM non sono una visita visiva. Non lo è
@@ -38,8 +38,10 @@ più nemmeno Playwright senza finestra: resta per le misure (sotto). Con lo stes
    (server `plugin:swissknife:chrome`), in Codex quelli del server `chrome`. Se mancano, il server non si è collegato:
    Claude lo tiene per guasto circa un quarto d'ora; in una sessione interattiva si riconnette da `/mcp`, altrimenti
    serve una sessione nuova. Non si ripiega su Playwright: si dice al proprietario.
-4. Scrivi in `STATO.md` versione di Chrome, schermo, audio e grafica come li stampa `stato`. Con la grafica in software
-   le scene 3D si muovono a pochi fotogrammi al secondo: è un limite della visita, come un sito bloccato.
+4. Scrivi in `STATO.md` versione di Chrome, schermo, audio e grafica come li stampa `stato`. La grafica è misurata
+   nel Chrome acceso (il renderer del WebGL), non dedotta dalla macchina. Con la grafica in software le scene 3D si
+   muovono a pochi fotogrammi al secondo; con il WebGL spento non si vedono: è un limite della visita, come un sito
+   bloccato.
 
 Chrome MCP non manda statistiche d'uso né indirizzi al servizio CrUX di Google. Scrive file (foto, video, tracce)
 solo nella cartella del progetto e in quella temporanea. La porta di controllo di Chrome ascolta solo su 127.0.0.1;
@@ -145,9 +147,10 @@ Per questo, sul prodotto (la direzione resa, la pagina intera, le correzioni, il
 7. **Playwright resta per ciò che si ripete:** misure, soglie, impaginazione, dispositivi, tre motori, regressioni
    (`sequenza.mjs`, `passo.mjs`, `prove.md`). Prima o dopo la sessione con Chrome MCP, mai durante.
 
-Limite da dichiarare: senza scheda grafica (niente `/dev/dri`) ogni Chrome di questa macchina disegna in software. Qui
+Limite da dichiarare: quando `stato` dice la grafica in software, ogni Chrome di questa macchina disegna così. Qui
 si vede se un movimento c'è, quanto dura e come cambia; i fotogrammi persi e gli scatti si confermano sul dispositivo
-del proprietario. Con la macchina carica i tempi del video sono anche della macchina: si dice.
+del proprietario. Sullo schermo virtuale, se la macchina ha una scheda grafica (`/dev/dri`), `avvia` prova prima a
+usarla (EGL) e tiene il software solo se non ci arriva. Con la macchina carica i tempi del video sono anche della macchina: si dice.
 
 ## Misure, sequenze e sessioni
 
