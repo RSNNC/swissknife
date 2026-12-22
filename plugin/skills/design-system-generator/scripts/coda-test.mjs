@@ -78,12 +78,15 @@ await prova('finita la sessione proprietaria, i lavori si fermano e restano da r
 });
 await prova('senza lavori in corso la pressione non ferma la coda: parte un lavoro solo, con un avviso', () => {
   const f = scrivi('pressione.json', [{id: 'p1', comando: nodo('')}, {id: 'p2', comando: nodo('')}]);
+  // La coda reagisce se superano la soglia sia la media di 10 s sia quella di 60 s. Su una macchina scarica possono essere
+  // zero alla partenza e salire dopo (CI del 22/12/2026): il caso vale solo se c'è pressione prima e dopo la corsa.
+  const premuta = () => { const m = /some avg10=([\d.]+) avg60=([\d.]+)/.exec(readFileSync('/proc/pressure/cpu', 'utf8')); return +m[1] > 0 && +m[2] > 0; };
+  const prima = premuta();
   // una soglia minima: qualunque pressione sulla macchina respinge, come una macchina carica per lavoro che il registro non vede
   const r = spawnSync(process.execPath, [script, f, '--corsa=pressione'], {encoding: 'utf8', cwd: dir,
     env: {...process.env, PASSO_PROPRIETARIO: '', SWISSKNIFE_PSI_CPU: '0.000001', SWISSKNIFE_PSI_MEMORIA: '0.000001'}});
-  const psi = readFileSync('/proc/pressure/cpu', 'utf8');
-  if (/some avg10=0\.00 avg60=0\.00/.test(psi)) return; // macchina senza alcuna pressione: il caso non si può provare qui
   assert.equal(r.status, 0, r.stdout + r.stderr);
+  if (!prima || !premuta()) { console.log('  (macchina senza pressione: l\'avviso non si può provare qui)'); return; }
   assert.match(r.stdout, /ATTENZIONE: pressione .* Avvio comunque un lavoro solo per non restare fermi/);
   assert.equal(esito('pressione', 'p1').codice, 0); assert.equal(esito('pressione', 'p2').codice, 0);
 });
