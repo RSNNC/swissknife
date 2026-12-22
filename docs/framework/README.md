@@ -5,7 +5,9 @@ parte futura di swissknife: non c'è ancora codice.
 
 - Prodotto e idea: [product.md](product.md)
 - Specifica tecnica: [spec.md](spec.md)
-- Issue aperte: l'epica #87, poi #88 (guardiano `stale-edit`), #89 (work package sequenziali) e #90
-  (rapporto fra il plugin e il framework).
+- Issue, tutte chiuse: l'epica [#18](https://github.com/RSNNC/swissknife/issues/18),
+  [#9](https://github.com/RSNNC/swissknife/issues/9) (work package sequenziali) e
+  [#17](https://github.com/RSNNC/swissknife/issues/17) (rapporto fra il plugin e il framework). Per riprendere il
+  lavoro se ne apre una nuova.
 
 Viene dalla repo `RSNNC/reasonance-framework`, ora archiviata in sola lettura.

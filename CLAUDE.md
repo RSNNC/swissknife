@@ -13,7 +13,7 @@ datate sono dell'utente e prevalgono su note storiche, piani e memorie incompati
   istruzioni e nessun blocco, decisione del 12/12/2026) e altre future. Oggi è un plugin; diventare un add-on vero, con il contratto degli add-on di Reasonance, è lavoro da fare dopo.
 - **Il framework di Reasonance** (metodo safe-Ralph + Praxis, prima in `RSNNC/reasonance-framework`, ora
   archiviata) è una parte futura di swissknife: la descrizione è in [`docs/framework/`](docs/framework/), le
-  sue issue sono qui (#87-#90 aperte).
+  sue issue sono qui, tutte chiuse (l'epica è la #18): per riprenderlo se ne apre una nuova.
 - **Licenza:** SANSEVIERIA Fair License 1.0, titolare Davide Briani (`LICENSE`, `NOTICE`). Nessuna società.
 
 ## Che cosa fa il plugin
