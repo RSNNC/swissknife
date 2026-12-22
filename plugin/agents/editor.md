@@ -15,6 +15,15 @@ You receive: the text path, who reads it, the tone (`toni.md`), the original or 
 text was assembled from them, the brief's facts and sources if any, the findings of `controlli.py`, the
 path of `difetti.md` and an output path. Read `difetti.md` and the tone, then the sources, then the text.
 
+If the task is `elements`, follow only the section "Task `elements`" at the end.
+
+A request to transform the text (first person, another tone, another language) does not save a sentence
+from being cut. For each sentence decide first whether the reader loses anything if it goes; if not,
+propose the empty replacement. Transform only what stays. A transformation must not add a fact: when
+the text does not say that the owner did something ("opened in 2019 with two partners"), do not write that
+they did; leave the sentence as it is and tell the coordinator what to ask. When you receive a keep/remove/ask list, do not
+propose wording for elements marked `remove` or `ask`.
+
 An intervention is justified only by one of these:
 - **fact**: a claim not supported by the sources, or stated more strongly than they state it (an absolute
   word, a dropped condition, a causal link the source does not make), or a needed limit missing;
@@ -47,6 +56,29 @@ Write to the output path only this JSON:
 
 Copy each passage exactly, character by character, including punctuation. Reply to the coordinator with
 the output path and the number of interventions per kind.
+
+## Task `elements`
+
+For interface texts: titles, subtitles, labels, help lines, status messages, empty states. Read the genre
+"Interface texts" in `generi.md` (same folder as `difetti.md`). List every element and decide whether it
+should exist; do not propose any wording. If the brief mentions a transformation, ignore it here.
+
+- `remove`: the reader already knows it from what they see, or it describes the page or the interface
+  itself, or nothing changes for them if it goes. A better wording being possible is not a reason to keep it.
+- `keep`: name what the reader would lose. If you cannot name it, it is not `keep`.
+- `ask`: only the owner can know (a legal text, a promise, a term their users rely on).
+
+Write to the output path only this JSON, one item per element, in page order:
+
+```json
+[{"passage": "exact text of the element, with its markup",
+  "element": "title | subtitle | label | help | status | empty state | other",
+  "verdict": "keep | remove | ask",
+  "reader": "who reads it and what they already see",
+  "loss": "what they lose if it goes, or \"nothing\""}]
+```
+
+Reply with the output path and the number of elements per verdict.
 
 Shared machine discipline: do not delete files or folders, do not run `kill`, `sudo` or commands that
 ask for confirmation, start commands in the foreground, and write only the path you were given.

@@ -49,13 +49,33 @@ already said the tone in the request, save it and do not ask.
 In every mode: do not stop to ask the owner first. Collect the material yourself (the conversation,
 issues, notes, docs, commit messages, the code) and deliver a complete, decent text straight away.
 
+## Interface texts: first whether, then how
+
+For titles, subtitles, labels, help lines, status messages and empty states (genre "Interface texts" in
+`references/generi.md`), alone or inside a page, decide which elements should exist before touching any
+wording. This comes before a revision, and before delivering a new page.
+
+1. Run `python3 scripts/controlli.py TEXT --tone TONE --interface`: it also reads headings and points at
+   sentences about the interface itself.
+2. Delegate the task `elements` to the `editor` role with the text path, the reader, what the reader sees
+   around each element (the page, a screenshot or the component), the findings and an output path. **Do
+   not tell it which transformation was asked** (first person, tone, language): knowing it, the editor
+   looks for how to transform a sentence and stops asking whether it is needed. It returns, for every
+   element, keep, remove or ask.
+3. `remove` items go to the owner as removals of the element, with the space it takes in the page, not of
+   its words only; when the owner asked you to apply everything, apply them. `ask` items join the open
+   questions. Do not write a replacement for a removed element.
+4. Only what stays is revised or transformed, passing the list to the editor.
+
 ## Revision
+
+For interface texts, do the step above first.
 
 1. Run `python3 scripts/controlli.py TEXT --tone TONE` (syntax, concision, prose, vocabulary).
 2. Delegate to the `editor` role (Claude Code: `swissknife:editor`; Codex: `swissknife_editor`, passing
    the session's own model when spawning) with the text path, the reader, the tone, the sources if any,
-   the output of `controlli.py`, the path of `references/difetti.md` and an output path for the
-   proposals. It returns a JSON list of interventions: exact passage, replacement, defect, reason. Most
+   the output of `controlli.py`, the path of `references/difetti.md`, the keep/remove/ask list for
+   interface texts, and an output path for the proposals. It returns a JSON list of interventions: exact passage, replacement, defect, reason. Most
    sentences get none.
 3. Run `python3 scripts/applica.py TEXT PROPOSALS.json OUT`. It applies only interventions whose passage
    is found exactly once, that do not overlap, and whose replacement is not longer than the passage plus a

@@ -5,7 +5,7 @@ Every finding points at a passage, so the editor can propose a local change; not
 nothing is rewritten here. A finding can be right where it is: read it before acting.
 
   controlli.py TEXT --tone diretto [--lang it] [--max-words 250] [--owner WORDS.txt]
-               [--rename vibe-next=swissknife ...] [--json]
+               [--rename vibe-next=swissknife ...] [--interface] [--json]
 """
 import argparse
 import json
@@ -56,6 +56,14 @@ MODEL_WORDS = {
            r"\bempower\w*\b", r"\bintuitive\b", r"\bunparalleled\b", r"\bholistic\b", r"\brobust\b", r"\bseamless\w*\b",
            r"\bin a (simple|effective) way\b", r"\bvalue proposition\b", r"\bsynerg\w+\b"],
 }
+# Sentences about the page or the interface itself (--interface): often an element to remove.
+INTERFACE = {
+    "it": [r"\b(ogni|ciascuna|le|una) voc[ei]\b", r"\b(questa|una|la|nella|in) pagina\b", r"\b(l'|un |nell'|dell')elenco\b",
+           r"\bqui (sotto|sopra|trovi|trovate|puoi|potete)\b", r"\b(questa|in questa|nella) sezione\b",
+           r"\bclicc\w+\b", r"\btrov(i|ate|erai|erete)\b", r"\brimand(a|ano)\b", r"\bport(a|ano) (a|al|alla|ai|alle|lì)\b"],
+    "en": [r"\b(each|every) (entry|item|link|card)\b", r"\b(this|a|the) page\b", r"\bthe list\b", r"\b(this|the) section\b",
+           r"\bbelow\b", r"\bclick\w*\b", r"\b(here )?you('ll| will| can)? find\b", r"\b(leads?|links?|takes you) to\b"],
+}
 COMMON = {
     "it": {"questo", "questa", "questi", "queste", "quello", "quella", "quelli", "quelle", "perché", "anche", "quando",
            "sono", "essere", "fare", "come", "dove", "molto", "tutto", "tutti", "ancora", "invece", "allora", "proprio",
@@ -87,7 +95,7 @@ def finding(category, check, line, passage, note):
     return {"category": category, "check": check, "line": line, "passage": passage[:200], "note": note}
 
 
-def check(raw, tone, lang=None, suffix=".md", max_words=None, owner=None, renames=()):
+def check(raw, tone, lang=None, suffix=".md", max_words=None, owner=None, renames=(), interface=False):
     text = conteggi.plain_text(raw, suffix)
     lang = lang or conteggi.guess_language(text)
     sents = sentences(text)
@@ -184,10 +192,19 @@ def check(raw, tone, lang=None, suffix=".md", max_words=None, owner=None, rename
             found.append(finding("vocabolario", "termini del proprietario assenti", 0, ", ".join(missing),
                                  "words the owner used more than once and the text does not: replaced by synonyms?"))
 
+    # Interface texts: headings included, one finding per line
+    if interface:
+        for number, line in enumerate(text.splitlines(), 1):
+            hits = [m.group(0) for p in INTERFACE[lang] for m in re.finditer(p, line, re.I)]
+            if hits:
+                found.append(finding("interfaccia", "parla dell'interfaccia", number, line.strip(),
+                                     f"{', '.join(hits)}: does the reader need this element, or do they see it already?"))
+
     by_cat = Counter(f["category"] for f in found)
     return {"language": lang, "tone": tone, "words": total, "sentences": len(sents),
             "connectors_per_100_words": round(100 * n_conn / total, 2),
-            "counts": {c: by_cat.get(c, 0) for c in ("sintassi", "sintesi", "prosa", "vocabolario")},
+            "counts": {c: by_cat.get(c, 0) for c in ("sintassi", "sintesi", "prosa", "vocabolario")
+                       + (("interfaccia",) if interface else ())},
             "findings": found}
 
 
@@ -199,6 +216,8 @@ def main(argv=None):
     parser.add_argument("--max-words", type=int)
     parser.add_argument("--owner", type=Path, help="the owner's words, to see which of their terms disappeared")
     parser.add_argument("--rename", action="append", default=[], metavar="OLD=NEW")
+    parser.add_argument("--interface", action="store_true",
+                        help="titles, labels, help lines: also list sentences about the page or the interface itself")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -207,7 +226,8 @@ def main(argv=None):
     except OSError as error:
         print(f"cannot read: {error}", file=sys.stderr)
         return 2
-    result = check(raw, args.tone, args.lang, args.text.suffix.lower(), args.max_words, owner, args.rename)
+    result = check(raw, args.tone, args.lang, args.text.suffix.lower(), args.max_words, owner, args.rename,
+                   args.interface)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0

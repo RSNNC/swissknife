@@ -96,6 +96,23 @@ class Checks(unittest.TestCase):
         missing = [f for f in result["findings"] if f["check"] == "termini del proprietario assenti"]
         self.assertIn("catalogo", missing[0]["passage"])
 
+    def test_interface_sentences_are_listed_only_when_asked_and_in_headings_too(self):
+        text = "# Ogni voce dell'elenco porta alla cosa che descrive\n\nIl bot salva la foto.\n"
+        self.assertNotIn("interfaccia", controlli.check(text, "diretto", "it")["counts"])
+        result = controlli.check(text, "diretto", "it", interface=True)
+        found = [f for f in result["findings"] if f["category"] == "interfaccia"]
+        self.assertEqual([f["line"] for f in found], [1])
+        english = controlli.check("<h1>Each entry leads to its project</h1><p>We ship on Friday.</p>", "diretto", "en",
+                                  ".html", interface=True)
+        self.assertEqual(english["counts"]["interfaccia"], 1)
+
+    def test_elements_are_judged_before_and_without_the_transformation(self):
+        skill = (SCRIPTS.parent / "SKILL.md").read_text(encoding="utf-8")
+        editor = (ROOT / "plugin" / "agents" / "editor.md").read_text(encoding="utf-8")
+        self.assertLess(skill.index("## Interface texts"), skill.index("## Revision"))
+        self.assertIn("not tell it which transformation was asked", " ".join(skill.split()))
+        self.assertIn("## Task `elements`", editor)
+
 
 class Occurrences(unittest.TestCase):
     def test_lists_italian_occurrences_and_skips_quotes_code_and_urls(self):

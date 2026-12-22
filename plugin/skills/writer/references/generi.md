@@ -13,6 +13,19 @@ pages, blog posts, long texts) follow the general rules until they get a profile
 - No slogans as headings unless the owner wrote them; headings say what the section contains.
 - Store and press descriptions: the first sentence must work alone, because it is often the only one shown.
 
+## Interface texts (titles, subtitles, labels, help lines, status messages, empty states)
+- The unit is the element, not the sentence. For each one: who reads it, at what moment, what they already
+  know from what they see (name, position, link, domain, the content below), what they do after reading it,
+  and what they lose if it goes. If the answer is nobody or nothing, the element goes, with the space it takes.
+- An element that describes the interface itself ("here you find…", "each entry leads to…", "a page for…",
+  «qui trovi…», «ogni voce porta a…», «una pagina per…») is a defect to remove, not to rewrite. A page
+  without that title is better than a page with a better-written one.
+- It stays when it tells the reader something they cannot see and need now: what an action will do, a format
+  or limit before the error, why a list is empty and how to fill it, what failed and how to fix it.
+- A name the page needs to be recognised or navigated (page name, field label, button) stays, as a name.
+  When a visible title goes, say so to who builds the page: `<title>` and the heading for assistive
+  technology may still need the name.
+
 ## Report or document for decision-makers
 - The answer first: the first lines say the conclusion or recommendation; then the two to four reasons;
   under each, the facts.
