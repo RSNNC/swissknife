@@ -3,7 +3,9 @@
 The tone is the one choice the owner makes before the first draft. It is chosen once per project and
 genre and saved in the project, in `.swissknife/writer.json` (`python3 scripts/tono.py`), so it is not
 asked again. Each tone is a set of checkable traits, never an adjective: "professional" or "friendly"
-given to a model as a word produces the neutral, positive prose the research measured.
+given to a model as a word leaves it to decide what the word means. (Editorial choice; the nearest
+measurement, on social media replies, found that describing a persona did not make text more human while
+examples of style did: arXiv 2511.04195v2, §4.2.)
 
 The owner's words stay the material in every tone. The tone decides how they are adapted.
 

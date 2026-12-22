@@ -14,12 +14,13 @@ description: >-
 # writer
 
 When a model writes or rewrites a text, it distorts it in measurable ways (Abdulhai et al., arXiv
-2603.18161): it replaces about three times as many of the author's words as a human editor would; it
-makes the text more positive and more "trustworthy"; it removes pronouns and adds adjectives, nouns and
-conjunctions; it turns personal experience into expert and statistical arguments; it pulls the text
-towards a neutral position; and it moves every text in the same direction, until they all sound alike.
-Asking for "minimal edits" does not stop it. What did not distort was a model used for advice while the
-person kept writing: the voice stayed theirs.
+2603.18161, §4.1-4.7): its choice of words moves much further from the author's than a human revision
+does; it uses more emotional words, positive, trusting and negative; it removes pronouns and adds
+adjectives, nouns and conjunctions; it uses more expert and statistical arguments and fewer personal
+ones; more essays end up neutral; and revisions move texts in a common direction. Asking for "minimal
+edits" does not stop it. People who had generated less than 40% of their essay with the model, by their
+own account, wrote essays like those of people without one. The study covers English argumentative
+essays; using its findings for other genres and for Italian is our choice, not a measurement.
 
 So writer never lets the model produce the voice. The material carries the text (the author's words, or
 the facts of the product); the model points at problems and makes the smallest local changes.

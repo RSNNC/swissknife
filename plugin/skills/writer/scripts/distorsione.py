@@ -2,7 +2,7 @@
 """How far a revised text moved from its original, with the measures of Abdulhai et al. (arXiv 2603.18161).
 
 Always: word distance (Jensen-Shannon distance on lowercased whitespace tokens, as in the paper's code;
-human revisions there sit around 0.2-0.3, model revisions around 0.5 and above), length ratio, share of the
+human revisions there sit around 0.2-0.3, claude-haiku at 0.476, gpt-5-mini at nearly triple; English essays, §4.4), length ratio, share of the
 original's content words kept, pronouns and coordinating conjunctions per 100 words (closed lists).
 If spaCy with it_core_news_* / en_core_web_* is installed: adjectives, nouns, pronouns, conjunctions by
 part of speech. Descriptive only: there is no safe threshold.
@@ -106,7 +106,7 @@ def main(argv=None):
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
-    print(f"word distance {result['js_distance']} (human edits in the paper ~0.2-0.3, model rewrites ~0.5+); "
+    print(f"word distance {result['js_distance']} (in the paper, English essays: human edits 0.2-0.3, claude-haiku 0.476); "
           f"length x{result['length_ratio']}; original content words kept {round(100 * result['original_content_words_kept'])}%")
     for key in ("pronouns_per_100", "conjunctions_per_100"):
         print(f"{key}: {result['original'][key]} -> {result['revised'][key]}")
