@@ -88,9 +88,12 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   nuovo va nella consegna e diventa un incarico a parte) e uno che non consegna si chiude su ciò che c'è;
   `sorveglia.mjs` dice INCARICO LUNGO oltre un giro (150 minuti, o il tempo dichiarato). Non è un tetto al lavoro:
   ciò che manca continua in un incarico nuovo (`references/esecuzione.md`).
+  **Le prove superate si tolgono (#22):** chi coordina segna le cartelle di lavoro e `pulisci.mjs` sposta in un cestino le
+  immagini delle fasi superate; il termine di confronto non si tocca.
 - **writer** (`plugin/skills/writer`, decisioni del 5-6/12/2026): testi per altri (report, documenti, testi di
   siti, README, descrizioni) senza le distorsioni misurate da Abdulhai et al. (arXiv 2603.18161): parole
-  dell'autore sostituite, testo più positivo, neutro e formale, tutti i testi spostati nella stessa direzione.
+  dell'autore sostituite, testo più emotivo, neutro e formale, testi spostati in una direzione comune (saggi in inglese:
+  che cosa è misurato e che cosa è scelta editoriale sta in [fonti](docs/writer/fonti.md)).
   **Il modello non riscrive:** su un testo esistente il ruolo `editor` propone interventi locali e
   `applica.py` rifiuta quelli che non lo sono. I testi nuovi li monta il ruolo `writer` dalle parole del
   proprietario già scritte (chat, issue, note) oppure, per siti, README e documentazione, **dal prodotto**
@@ -98,8 +101,9 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   (colloquiale, diretto, sobrio, `references/toni.md`), salvato per progetto con `tono.py`; nessuna domanda
   prima del primo testo, al massimo tre dopo. `controlli.py` segnala sintassi, sintesi, prosa e vocabolario
   per il tono; `distorsione.py` misura lo spostamento come nel paper. Entrambi i ruoli girano a contesto
-  pulito **sul modello della sessione** (in Codex il modello si passa allo spawn). Le risposte in chat non
-  passano da writer; altri modelli come giudice solo opzionali ([progetto](docs/writer/PROGETTO.md)).
+  pulito **sul modello della sessione** (in Codex il modello si passa allo spawn). Nei testi d'interfaccia
+  si decide prima se un elemento serve, senza dire all'editor quale trasformazione è chiesta, poi si ritocca ciò che
+  resta (#21). Le risposte in chat non passano da writer; altri modelli come giudice solo opzionali ([progetto](docs/writer/PROGETTO.md)).
 - **Ruoli e modelli per attività** (fonte unica `plugin/skills/design-system-generator/routing.json`):
 
   | Attività | Codex | Claude Code |
