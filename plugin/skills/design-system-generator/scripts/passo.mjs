@@ -24,7 +24,8 @@
 //   ogni gesto accetta --fotogrammi=8,80 (otto foto, una ogni 80 ms, a partire dal gesto)
 //
 // «finestra» = Chromium con la finestra e il WebGL in software (siti 3D che senza finestra restano vuoti; al massimo
-// due insieme). «leggero» = senza finestra (il WebGL c'è lo stesso, in software). Quanti posti si aprono insieme lo
+// due insieme). «leggero» = senza finestra: usa la scheda grafica se la macchina ne ha una che funziona, altrimenti il
+// WebGL va in software; «avvia» dice quale delle due, misurata nel browser acceso. Quanti posti si aprono insieme lo
 // decide «prendi» dalle risorse della macchina (lib/posti.mjs), non il numero dei posti: ogni browser costa fino a ~250
 // processi e ~700 MB, e un container che finisce i processi fa cadere anche l'host con tutti i suoi worker.
 //
@@ -42,6 +43,7 @@ import {fileURLToPath} from 'node:url';
 import {playwright, fontiCarattere, vistaZoom, PERCENTUALI_TESTO} from './lib/comune.mjs';
 import {registra, leggi, raggruppa} from './lib/movimento.mjs';
 import {BATTITO_MS, disponibili, prenota, rilascia, rinnova} from './lib/registro.mjs';
+import {LEGGI_RENDERER, descriviGrafica, modiGrafica, tipoGrafica} from './lib/ambiente.mjs';
 import {limiti, consumo, prossimoNumero, proprietario, vivo, statoProcesso, elencoPid} from './lib/posti.mjs';
 
 const BASE = process.env.METODO_POSTI || '/tmp/metodo-posti';
@@ -246,15 +248,29 @@ async function servizio(posto) {
     if (process.env.WAYLAND_DISPLAY) args.push('--ozone-platform=wayland');
     else if (!process.env.DISPLAY) guasto('il posto con la finestra vuole uno schermo (WAYLAND_DISPLAY o DISPLAY): usa un posto «leggero»');
   }
-  let pw, ctx;
-  try {
-    pw = await playwright();
+  let pw, ctx, grafica;
+  const accendi = async (modo, timeout) => {
     ctx = await pw.chromium.launchPersistentContext(profilo, {
       headless: !conFinestra, ...(process.env.CHROME ? {executablePath: process.env.CHROME} : conFinestra ? {} : {channel: 'chromium'}),
       viewport: {width: w, height: h}, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, ...(mobile ? {userAgent: UA_MOBILE} : {}),
       locale: process.env.METODO_LINGUA || 'it-IT', reducedMotion: opz.ridotto ? 'reduce' : null, colorScheme: opz.scuro ? 'dark' : null,
-      forcedColors: opz.forzati ? 'active' : null, args, timeout: 60000,
+      forcedColors: opz.forzati ? 'active' : null, args: [...args, ...(modo === 'egl' ? ['--use-angle=gl-egl'] : [])], timeout,
     });
+    const p = ctx.pages()[0] || await ctx.newPage();
+    const renderer = await Promise.race([p.evaluate(LEGGI_RENDERER).catch(() => null), sleep(10000).then(() => null)]);
+    grafica = {tipo: tipoGrafica(renderer), renderer};
+  };
+  try {
+    pw = await playwright();
+    const modi = modiGrafica({schermo: conFinestra ? 'mio' : 'nessuno'});
+    for (const [i, modo] of modi.entries()) {
+      const ultimoModo = i === modi.length - 1;
+      try { await accendi(modo, ultimoModo ? 60000 : 20000); } catch (e) { if (ultimoModo) throw e; log(`grafica ${modo}: ${String(e).split('\n')[0]}`); }
+      // Un modo che non dà la scheda grafica si chiude e si prova il successivo; l'ultimo resta comunque
+      if (ultimoModo || grafica?.tipo === 'vera') break;
+      await Promise.race([ctx?.close().catch(() => {}), sleep(10000)]); ctx = null; grafica = null;
+      fs.rmSync(profilo, {recursive: true, force: true});
+    }
   } catch (e) { guasto(String(e).split('\n')[0].slice(0, 300)); }
   const figlio = elencoPid().find(p => { const x = statoProcesso(p); return x?.ppid === process.pid && /chrom/i.test(x.nome); });
   const browser = figlio ? {pid: figlio, avvio: statoProcesso(figlio).avvio, pgid: statoProcesso(figlio).pgid} : null;
@@ -301,8 +317,8 @@ async function servizio(posto) {
     const emulazione = [opz.ridotto && 'movimento ridotto', opz.scuro && 'tema scuro', opz.forzati && 'colori forzati',
       opz.carattere && `carattere ${opz.carattere}% (${fontiCarattere(opz.carattere).standard} px)`, opz.zoom && `zoom ${opz.zoom}% (${w0}×${h0} → ${vista} px CSS)`].filter(Boolean);
     const s = leggiStato(posto);
-    scriviStato(posto, {...s, servizio: {pid: process.pid, avvio: statoProcesso(process.pid)?.avvio, porta: srv.address().port}, browser, w, h,
-      pronto: `avviato ${posto} (${conFinestra ? 'con finestra' : 'senza finestra'}, ${s.modo}, viewport ${vista}${emulazione.length ? `; ${emulazione.join(', ')}` : ''}); foto in ${s.cartella}`});
+    scriviStato(posto, {...s, servizio: {pid: process.pid, avvio: statoProcesso(process.pid)?.avvio, porta: srv.address().port}, browser, w, h, grafica,
+      pronto: `avviato ${posto} (${conFinestra ? 'con finestra' : 'senza finestra'}, ${s.modo}, viewport ${vista}${emulazione.length ? `; ${emulazione.join(', ')}` : ''}; grafica: ${descriviGrafica(grafica)}); foto in ${s.cartella}`});
     log('pronto sulla porta', srv.address().port, 'browser', browser?.pid);
   });
 

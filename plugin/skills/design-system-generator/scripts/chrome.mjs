@@ -30,8 +30,9 @@ import {delimiter, dirname, join, resolve, sep} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {apriLock, cartellaRegistro} from './lib/registro.mjs';
 import {postiChrome, registroSchede, schedeAperte} from './lib/schede.mjs';
-import {MAX_CHROME, baseChrome, cacheChrome, idChrome, idsChrome, inContainer, portaChrome, reteChrome} from './lib/ambiente.mjs';
+import {LEGGI_RENDERER, MAX_CHROME, baseChrome, descriviGrafica, modiGrafica, tipoGrafica, cacheChrome, idChrome, idsChrome, inContainer, portaChrome, reteChrome} from './lib/ambiente.mjs';
 import {uscitaAudio} from './lib/comune.mjs';
+export {tipoGrafica, modiGrafica, descriviGrafica};
 
 // La versione di Chrome MCP è fissata: cambia con una versione del plugin, dopo averla provata.
 export const MCP_VERSIONE = '1.13.0';
@@ -63,19 +64,6 @@ export function trovaChrome({env = process.env, piattaforma = process.platform, 
   return posti.find(p => esiste(p)) || null;
 }
 
-// La grafica non si deduce da /dev/dri: si misura nel Chrome acceso, con il renderer del WebGL (#7). Il 13/12 /dev/dri
-// c'era, ma sullo schermo virtuale il WebGL era nullo e due riferimenti in 3D non si sono potuti vedere. Provato il
-// 20/12 con Chrome 159 e una Radeon: su Xvfb Chrome ripiega su SwiftShader (5 fotogrammi al secondo su una scena di
-// prova) e con --use-angle=gl-egl usa la GPU vera via EGL (60 al secondo; foto e screencast di Chrome giusti, la
-// finestra su Xvfb invece resta bianca, e la skill non la registra); con --use-angle=gl il WebGL è nullo. Sullo schermo vero
-// Chrome usa da solo la GPU. --enable-unsafe-swiftshader resta sempre: serve solo quando la GPU manca, e senza
-// il WebGL in software è nullo (17/11).
-export const tipoGrafica = renderer => !renderer ? 'assente'
-  : /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer) ? 'software' : 'vera';
-// I modi di accendere Chrome da provare in fila: con una scheda grafica sullo schermo virtuale prima EGL, poi quello solito.
-export const modiGrafica = ({piattaforma = process.platform, esiste = existsSync, schermo} = {}) =>
-  piattaforma === 'linux' && schermo === 'virtuale' && esiste('/dev/dri') ? ['egl', 'solito'] : ['solito'];
-
 // Il renderer del WebGL in una scheda nuova del Chrome sulla porta p (null se il WebGL è spento o la prova non riesce).
 export async function rendererWebgl(p, attesa = 15000) {
   if (typeof WebSocket !== 'function') return undefined;
@@ -83,12 +71,10 @@ export async function rendererWebgl(p, attesa = 15000) {
   try {
     scheda = await (await fetch(`http://127.0.0.1:${p}/json/new?about:blank`, {method: 'PUT', signal: AbortSignal.timeout(attesa)})).json();
     ws = new WebSocket(scheda.webSocketDebuggerUrl);
-    const espressione = `(() => { const g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl');
-      if (!g) return null; const i = g.getExtension('WEBGL_debug_renderer_info'); return i ? g.getParameter(i.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); })()`;
     return await new Promise((fatto, errore) => {
       const timer = setTimeout(() => errore(new Error('tempo')), attesa);
       ws.onerror = () => { clearTimeout(timer); errore(new Error('websocket')); };
-      ws.onopen = () => ws.send(JSON.stringify({id: 1, method: 'Runtime.evaluate', params: {expression: espressione, returnByValue: true}}));
+      ws.onopen = () => ws.send(JSON.stringify({id: 1, method: 'Runtime.evaluate', params: {expression: LEGGI_RENDERER, returnByValue: true}}));
       ws.onmessage = e => { const d = JSON.parse(e.data); if (d.id === 1) { clearTimeout(timer); fatto(d.result?.result?.value ?? null); } };
     });
   } catch { return null; }
@@ -96,15 +82,6 @@ export async function rendererWebgl(p, attesa = 15000) {
     try { ws?.close(); } catch {}
     if (scheda?.id) await fetch(`http://127.0.0.1:${p}/json/close/${scheda.id}`, {signal: AbortSignal.timeout(3000)}).catch(() => {});
   }
-}
-
-// Come si dice la grafica misurata, nello stato e all'avvio.
-export function descriviGrafica(g) {
-  const di = g.renderer ? ` (${g.renderer})` : '';
-  return g.tipo === 'vera' ? `scheda grafica${di}`
-    : g.tipo === 'software' ? `in software${di}: le scene 3D si muovono a pochi fotogrammi al secondo`
-    : g.tipo === 'assente' ? 'WebGL spento: i siti in 3D non si vedono'
-    : 'non misurata (questo Node non ha WebSocket)';
 }
 
 // Che cosa accendere. Lo schermo virtuale è la scelta di partenza su Linux, così le finestre dei worker non si aprono

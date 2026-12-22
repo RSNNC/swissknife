@@ -205,6 +205,9 @@ pagina normale (16/11/2026: cinque visite insieme hanno portato il carico a 45 s
   `--zoom=200`, con la definizione di `prove.md`); le letture nella pagina si fanno con `valuta "<espressione>"`. Alla
   fine `libera`, sempre. Rifare `avvia` sulla stessa cartella continua la numerazione delle foto: per ricominciare non
   si cancella niente.
+- **La grafica la dice `avvia`.** Un posto senza finestra usa la scheda grafica quando c'è e funziona, altrimenti il
+  software: è misurata nel browser acceso e si riporta nella scheda. I confronti di immagini fra versioni si fanno con
+  gli script di regressione, che restano in software: schede diverse disegnano pixel un po' diversi.
 - **Gli avvisi dell'uscita sono limiti della prova.** `⚠ LENTO` (WebGL in software sotto i 10 fotogrammi al secondo:
   le scene si muovono appena; servono una GPU o la macchina dell'utente, come per un sito bloccato), `⚠ OROLOGIO`
   (tempi del video o della pagina non attendibili), `⚠ MACCHINA SOVRACCARICA` (durate e ritardi sono anche della

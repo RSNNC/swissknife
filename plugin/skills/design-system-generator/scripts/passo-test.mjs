@@ -32,7 +32,9 @@ try {
   const a = prendi('a');
   prova('prendi dà il posto con il suo segno', () => assert.match(a, /^l1:[0-9a-f]{8}$/));
   const fa = path.join(radice, 'foto-a');
-  assert.equal(passo([a, 'avvia', 'desktop', fa]).codice, 0);
+  const avviata = passo([a, 'avvia', 'desktop', fa]);
+  assert.equal(avviata.codice, 0, avviata.err);
+  prova('avvia dice la grafica misurata nel browser', () => { assert.match(avviata.out, /grafica: (scheda grafica|in software) \(/); assert.ok(['vera', 'software'].includes(stato(a).grafica.tipo)); });
   passo([a, 'vai', URL_PAGINA, '300']);
   prova('la viewport è quella dichiarata (non 1440×757)', () => assert.deepEqual(valuta(a, Q).slice(0, 2), [1440, 900]));
   prova('la foto è grande quanto la viewport, senza ritaglio', () => assert.deepEqual(dimensioni(path.join(fa, '001-vai.jpg')), [1440, 900]));
@@ -57,6 +59,11 @@ try {
   prova('avvia sulla stessa cartella non sovrascrive: si continua da lì', () => {
     assert.match(r2.out, /003-dopo\.jpg/); assert.equal(fs.statSync(path.join(fa, '001-vai.jpg')).mtimeMs, prima);
   });
+  // una scheda grafica che c'è ma non funziona: EGL dà Mesa in software oppure niente, e si torna a SwiftShader
+  for (const [caso, guasta] of [['EGL in software', {LIBGL_ALWAYS_SOFTWARE: '1'}], ['EGL assente', {__EGL_VENDOR_LIBRARY_FILENAMES: '/nessuno.json'}]]) {
+    const r = passo([c, 'avvia', 'desktop', path.join(radice, 'foto-c')], {env: guasta});
+    prova(`${caso}: si torna al software, con il WebGL acceso`, () => { assert.equal(r.codice, 0, r.err); assert.match(stato(c).grafica.renderer, /SwiftShader/); });
+  }
   passo([c, 'avvia', 'desktop', path.join(radice, 'foto-c'), '--ridotto', '--scuro', '--carattere=200', '--zoom=200']);
   passo([c, 'vai', URL_PAGINA, '300']); passo([c, 'scorri', '300', '200']);
   prova('l\'emulazione resta dopo altri comandi (zoom e carattere con la definizione delle prove)', () => assert.deepEqual(valuta(c, Q), [720, 450, true, true, '32px']));

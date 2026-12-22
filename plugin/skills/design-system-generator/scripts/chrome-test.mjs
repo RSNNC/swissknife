@@ -38,6 +38,8 @@ await prova('grafica: si giudica dal renderer misurato, non da /dev/dri', () => 
   for (const nulla of [null, '']) assert.equal(tipoGrafica(nulla), 'assente');
   const dri = f => f === '/dev/dri';
   assert.deepEqual(modiGrafica({piattaforma: 'linux', esiste: dri, schermo: 'virtuale'}), ['egl', 'solito']);
+  assert.deepEqual(modiGrafica({piattaforma: 'linux', esiste: dri, schermo: 'nessuno'}), ['egl', 'solito']);
+  assert.deepEqual(modiGrafica({piattaforma: 'linux', esiste: () => false, schermo: 'nessuno'}), ['solito']);
   assert.deepEqual(modiGrafica({piattaforma: 'linux', esiste: dri, schermo: 'mio'}), ['solito']);
   assert.deepEqual(modiGrafica({piattaforma: 'linux', esiste: () => false, schermo: 'virtuale'}), ['solito']);
   assert.deepEqual(modiGrafica({piattaforma: 'darwin', esiste: dri, schermo: 'sistema'}), ['solito']);
