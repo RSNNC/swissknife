@@ -122,3 +122,18 @@ Risposta integrale: `/tmp/claude-1000/s/150600714476/scratchpad/codex-contraddit
    (nessuno studio su report o pagine pubbliche in italiano).
 10. **Casi di sviluppo separati dal banco finale** (testi di riserva dell'inventario), così le istruzioni
     non si tarano sui testi che poi si giudicano.
+
+## Decisione del 22/12/2026: writer agnostico, con lo stile come scelta (0.59.0)
+
+Vale sopra le sezioni precedenti dove le contraddicono, compresa «il modello non riscrive» del 5-6/12.
+
+- **Conservare le parole di chi scrive non è un obiettivo**, salvo nella correzione: il plugin scrive per chiunque. Restano
+  obiettivi i fatti, le opinioni con la loro forza e i motivi. La distanza dalle parole (`distorsione.py`) si guarda solo
+  nella correzione.
+- **Lo stile è il tono scelto** oppure `mio-stile`, da uno o più testi indicati dall'utente. Gli esempi danno lo stile e mai i
+  fatti: `fatti.py` cerca numeri, nomi, link e frasi intere passati dall'esempio al testo.
+- **Un testo esistente si corregge o si riscrive**, a scelta dell'utente, che può volerlo diverso perché è scritto male.
+- **Prova dal vivo** (Claude Code, una generazione per caso, senza annotatori): riscrittura di un avviso burocratico, correzione
+  di appunti, richiesta ambigua, stesso annuncio con lo stile di Jerome K. Jerome e in tono diretto, stessa proposta con lo
+  stile di due messaggi di chat e in tono diretto. Nessun numero, nome o link perso o inventato, nessuna frase copiata
+  dagli esempi. Non provato in Codex.

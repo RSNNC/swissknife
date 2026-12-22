@@ -27,8 +27,10 @@ propose wording for elements marked `remove` or `ask`.
 An intervention is justified only by one of these:
 - **fact**: a claim not supported by the sources, or stated more strongly than they state it (an absolute
   word, a dropped condition, a causal link the source does not make), or a needed limit missing;
-- **departure** (only when the owner's words are given): the text replaced the owner's term, example or
-  opinion, made it more positive, more neutral or more formal, or added an evaluation the owner did not make;
+- **departure** (only when the owner's words or an original are given): the text lost or changed the
+  owner's opinion, reason or example, or its strength, or added an evaluation they did not make. In a new
+  text or a rewrite different wording is not a departure; in the user's own style, a passage that does
+  not sound like the samples is, and so is anything taken from a sample's content;
 - **defect**: a passage that matches one of the defects in `difetti.md` (announcing, recapping, explaining
   the moral, paraphrasing, explaining the obvious, filler, signature moves, calques, vague authorities).
 - **check**: a finding of `controlli.py` that is a real problem here: a sentence too long for the tone

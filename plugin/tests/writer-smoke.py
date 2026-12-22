@@ -25,6 +25,7 @@ modifiche = load(SCRIPTS / "modifiche.py", "modifiche")
 applica = load(SCRIPTS / "applica.py", "applica")
 distorsione = load(SCRIPTS / "distorsione.py", "distorsione")
 tono = load(SCRIPTS / "tono.py", "tono")
+fatti = load(SCRIPTS / "fatti.py", "fatti")
 sys.path.insert(0, str(SCRIPTS))
 controlli = load(SCRIPTS / "controlli.py", "controlli")
 launcher = load(ROOT / "tools" / "swissknife.py", "swissknife_launcher")
@@ -64,6 +65,43 @@ class Tone(unittest.TestCase):
             with self.assertRaises(ValueError):
                 tono.save(project, "report", "professionale")
 
+    def test_own_style_needs_samples_and_forgets_them_when_the_tone_changes(self):
+        with tempfile.TemporaryDirectory() as project:
+            mine = Path(project) / "mio.md"
+            mine.write_text("Scrivo così. Poco.", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                tono.save(project, "post", "mio-stile")
+            with self.assertRaises(ValueError):
+                tono.save(project, "post", "diretto", [mine])
+            self.assertEqual(tono.main(["set", project, "post", "mio-stile", "--sample", str(mine) + "x"]), 2)
+            self.assertIsNone(tono.get(project, "post"))
+            self.assertEqual(tono.main(["set", project, "post", "mio-stile", "--sample", str(mine)]), 0)
+            self.assertEqual(tono.samples(project, "post"), [str(mine.resolve())])
+            self.assertEqual(tono.load(project)["samples"]["post"], ["mio.md"])
+            tono.save(project, "post", "sobrio")
+            self.assertEqual(tono.samples(project, "post"), [])
+
+
+class Facts(unittest.TestCase):
+    SOURCE = "Il pagamento arriva entro 60 giorni. Per dubbi scrivi a Marta Riva o a info@riva.example."
+    SAMPLE = "Domenica ho visto Geppetto al mercato e mi ha detto che il pane costa 4 euro, figurati."
+
+    def test_missing_and_added_facts(self):
+        result = fatti.compare("Paghiamo entro 30 giorni. Per dubbi c'è Marta Riva.", [self.SOURCE])
+        self.assertEqual(sorted(result["missing"]), ["60", "info@riva.example"])
+        self.assertEqual(result["added"], ["30"])
+
+    def test_a_faithful_rewrite_has_nothing_to_report(self):
+        text = "Hai un dubbio? Scrivi a Marta Riva, info@riva.example. Paghiamo entro 60 giorni."
+        self.assertEqual(fatti.compare(text, [self.SOURCE], [self.SAMPLE]),
+                         {"missing": [], "added": [], "from_sample": [], "copied_from_sample": []})
+
+    def test_sample_gives_style_not_facts_or_sentences(self):
+        text = "Marta Riva e Geppetto pagano entro 60 giorni, e mi ha detto che il pane costa 4 euro."
+        result = fatti.compare(text, [self.SOURCE], [self.SAMPLE])
+        self.assertEqual(sorted(result["from_sample"]), ["4", "Geppetto"])
+        self.assertEqual(result["copied_from_sample"], ["e mi ha detto che il pane costa 4 euro"])
+
 
 class Checks(unittest.TestCase):
     TEXT = ("# Titolo\n\nLa configurazione del sistema viene gestita dal modulo, che è una soluzione fondamentale. "
@@ -88,6 +126,16 @@ class Checks(unittest.TestCase):
         self.assertNotIn(("vocabolario", "fuori tono"), colloquial)
         self.assertNotIn(("sintassi", "frase lunga"), colloquial)
 
+    def test_own_style_takes_limits_and_habits_from_the_sample(self):
+        sample = "Che figo il lago. " + "Io ci vado quando posso e quando la strada è libera perché mi piace guardare l'acqua. " * 9
+        text = "È figo e fa pena. " + " ".join(["parola"] * 18) + "."
+        result = controlli.check(text, "mio-stile", "it", samples=[sample])
+        slang = [f["passage"] for f in result["findings"] if f["check"] == "fuori tono"]
+        self.assertEqual(slang, ["fa pena"])
+        self.assertIn(("sintassi", "frase lunga"), self.kinds(result))
+        with self.assertRaises(ValueError):
+            controlli.check(text, "mio-stile", "it")
+
     def test_owner_terms_missing_and_mixed_register(self):
         result = controlli.check("Tu scarichi il file. Voi potete aprirlo.\n", "diretto", "it",
                                  owner="Il catalogo vivo, il catalogo vivo, sempre il catalogo. https://x.it/catalogo")
@@ -109,9 +157,17 @@ class Checks(unittest.TestCase):
     def test_elements_are_judged_before_and_without_the_transformation(self):
         skill = (SCRIPTS.parent / "SKILL.md").read_text(encoding="utf-8")
         editor = (ROOT / "plugin" / "agents" / "editor.md").read_text(encoding="utf-8")
-        self.assertLess(skill.index("## Interface texts"), skill.index("## Revision"))
+        self.assertLess(skill.index("## Interface texts"), skill.index("## Correction"))
         self.assertIn("not tell it which transformation was asked", " ".join(skill.split()))
         self.assertIn("## Task `elements`", editor)
+
+    def test_an_existing_text_is_corrected_or_rewritten_as_the_user_chooses(self):
+        skill = (SCRIPTS.parent / "SKILL.md").read_text(encoding="utf-8")
+        writer = (ROOT / "plugin" / "agents" / "writer.md").read_text(encoding="utf-8")
+        for heading in ("## Correction", "## Rewrite"):
+            self.assertIn(heading, skill)
+        self.assertLess(skill.index("correct it or rewrite it?"), skill.index("## Which mode"))
+        self.assertIn("## Task `rewrite`", writer)
 
 
 class Occurrences(unittest.TestCase):

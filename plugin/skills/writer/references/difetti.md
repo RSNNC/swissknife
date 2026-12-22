@@ -7,13 +7,15 @@ when writing and when reading a draft again. They are places to look, not a list
 ## First: what a model must not bring in
 
 These are the distortions measured when models write or revise (Abdulhai et al., arXiv 2603.18161,
-§4.2-4.7). They are the reason writer keeps the author's words and only makes local changes.
+§4.2-4.7). They are the reason a correction only makes local changes, and a new text or a rewrite follows a
+chosen tone and a list of facts instead of the model's habits.
 
 Measured on English argumentative essays, one topic per dataset.
 
 - **The author's words replaced.** Word divergence from the first draft: 0.2-0.3 for human revisions,
   0.476 for claude-haiku, the model that moved least, nearly triple the human value for gpt-5-mini
-  (§4.4, Fig. 7). Keep the author's terms; a synonym is not an improvement.
+  (§4.4, Fig. 7). In a correction keep the author's terms: a synonym is
+  not an improvement. In a new text or a rewrite the wording may change, names and technical terms may not.
 - **More emotional words.** Positive words +37-54%, trust words +17-53%, and negative words +24-38%;
   human edits typically stay under 5% (§4.6, Fig. 9). Do not reassure, praise, soften or dramatise.
 - **Fewer people, more nouns and adjectives.** In general revisions pronouns fall 40-60%, adjectives rise
@@ -24,7 +26,8 @@ Measured on English argumentative essays, one topic per dataset.
 - **Position pulled to neutral.** Essays without a position +68.9% with heavy model use (§4.3). Keep the
   author's opinion at the strength they gave it.
 - **Everything in the same direction.** Model revisions move texts in a common direction, human ones in
-  many (§4.2, Fig. 5). The test of a revision is how much of the author is left, not how polished it reads.
+  many (§4.2, Fig. 5). The test of a correction is how much of the author is left; of a new
+  text or a rewrite, whether facts and opinions are all there and it does not read like any other.
 - **Longer is worse.** Completing or expanding moves meaning the most; even "minimal" requests move it (§4.2).
 
 ## Over-explaining
@@ -112,7 +115,7 @@ Measured on English argumentative essays, one topic per dataset.
   for. Completing or expanding a text is the operation that moves its meaning the most.
 - **Instead:** add only what is missing; cut what the reader does not need.
 
-## When revising someone else's text
+## When correcting someone else's text
 Even "minimal edits" instructions shift meaning (Abdulhai §4.2). Keep the author's examples, terms and
 conclusion; check after revising that the conclusion is unchanged. Targeted corrections by a model were
 preferred to the untouched model text, and a writer's corrections to both (mean rank 1.99, about 2.5 and

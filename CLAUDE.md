@@ -94,13 +94,16 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   siti, README, descrizioni) senza le distorsioni misurate da Abdulhai et al. (arXiv 2603.18161): parole
   dell'autore sostituite, testo più emotivo, neutro e formale, testi spostati in una direzione comune (saggi in inglese:
   che cosa è misurato e che cosa è scelta editoriale sta in [fonti](docs/writer/fonti.md)).
-  **Il modello non riscrive:** su un testo esistente il ruolo `editor` propone interventi locali e
-  `applica.py` rifiuta quelli che non lo sono. I testi nuovi li monta il ruolo `writer` dalle parole del
-  proprietario già scritte (chat, issue, note) oppure, per siti, README e documentazione, **dal prodotto**
-  (la codebase, ogni affermazione legata a un file). **L'unica scelta prima di scrivere è il tono**
-  (colloquiale, diretto, sobrio, `references/toni.md`), salvato per progetto con `tono.py`; nessuna domanda
-  prima del primo testo, al massimo tre dopo. `controlli.py` segnala sintassi, sintesi, prosa e vocabolario
-  per il tono; `distorsione.py` misura lo spostamento come nel paper. Entrambi i ruoli girano a contesto
+  **Doppia scelta su un testo esistente (decisione del 22/12/2026):** *correggere* (il ruolo `editor` propone interventi
+  locali, `applica.py` rifiuta quelli che non lo sono, le parole restano dell'autore) oppure *riscrivere* (testo nuovo nel
+  tono scelto, con gli stessi fatti e le stesse opinioni). Se la richiesta non lo dice, si chiede. I testi nuovi li scrive
+  il ruolo `writer` dai fatti e dai punti del proprietario (chat, issue, note) oppure, per siti, README e documentazione,
+  **dal prodotto** (la codebase, ogni affermazione legata a un file). **Il plugin è agnostico (22/12/2026):** conservare le
+  parole di chi lo usa non è un obiettivo, salvo nella correzione; lo stile viene dal **tono**, chiesto prima di scrivere e
+  salvato per progetto con `tono.py`: colloquiale, diretto, sobrio (`references/toni.md`) o **`mio-stile`**, ricavato da uno
+  o più testi indicati dall'utente, che danno lo stile e mai i fatti. Al massimo tre domande dopo il primo testo.
+  `fatti.py` confronta numeri, nomi e link con le fonti e con gli esempi di stile. `controlli.py` segnala
+  sintassi, sintesi, prosa e vocabolario per il tono; `distorsione.py` misura lo spostamento come nel paper. Entrambi i ruoli girano a contesto
   pulito **sul modello della sessione** (in Codex il modello si passa allo spawn). Nei testi d'interfaccia
   si decide prima se un elemento serve, senza dire all'editor quale trasformazione è chiesta, poi si ritocca ciò che
   resta (#21). Le risposte in chat non passano da writer; altri modelli come giudice solo opzionali ([progetto](docs/writer/PROGETTO.md)).

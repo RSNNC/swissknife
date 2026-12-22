@@ -1,13 +1,14 @@
 # Brief
 
 Copy this template into a file and fill it in. Keep the headings exactly as written: `brief_check.py`
-looks for them. The owner's words are the material of the text: paste every passage where they said
+looks for them. The owner's words are the content of the text, not its wording: paste every passage where they said
 what this text should say, verbatim, typos included. Look for them in the conversation, issues, notes and the repository; do not
 stop to ask the owner before the first text.
 
 ```markdown
 ## Tone
-(colloquiale | diretto | sobrio: references/toni.md; saved with scripts/tono.py)
+(colloquiale | diretto | sobrio | mio-stile, with the path of each sample: references/toni.md; saved with
+scripts/tono.py)
 
 ## Genre
 (public page | report | document | letter | other: …)

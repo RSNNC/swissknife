@@ -1,12 +1,13 @@
 ---
 name: writer
 description: >-
-  Write or revise prose meant for other people — reports, documents, website and product page text,
-  README files, store and press descriptions, letters, blog posts — without the distortions models bring
-  to writing: the author's words replaced, everything made positive and neutral, nouns and adjectives
-  instead of people doing things, personal reasons swapped for generic ones, every text drifting the same
-  way. Use whenever such a text is produced or revised, including the text of pages built during design
-  work. Not for chat replies to the user, code, commit messages or code comments.
+  Write, correct or rewrite prose meant for other people — reports, documents, website and product page
+  text, README files, store and press descriptions, letters, blog posts — in a chosen tone or in the user's
+  own style taken from texts they indicate, without the habits models bring to writing: everything made
+  emotional and neutral, nouns and adjectives instead of people doing things, personal reasons swapped for
+  generic ones, facts invented or lost. Use whenever such a text is produced, corrected or rewritten,
+  including the text of pages built during design work. Not for chat replies to the user, code, commit
+  messages or code comments.
 ---
 
 <!-- Managed by Swissknife. -->
@@ -22,39 +23,53 @@ edits" does not stop it. People who had generated less than 40% of their essay w
 own account, wrote essays like those of people without one. The study covers English argumentative
 essays; using its findings for other genres and for Italian is our choice, not a measurement.
 
-So writer never lets the model produce the voice. The material carries the text (the author's words, or
-the facts of the product); the model points at problems and makes the smallest local changes.
+So the voice is never left to the model's default. In a new text or a rewrite it comes from the chosen
+tone, or from texts the user wrote if they want their own style; in a correction it stays that of the
+text. In every case the facts, the opinions with their strength and the reasons come from the material,
+and nothing is invented. Keeping the user's words is a goal only in a correction.
 
 Read `references/difetti.md` first.
 
-## Before anything: the tone
+## Before anything: the tone, and for an existing text what to do with it
 
-The tone of voice is the one thing the owner chooses before the first draft. Run
-`python3 scripts/tono.py get PROJECT GENRE`. If a tone is saved, use it without asking. If not, ask the
-owner once, with the three tones of `references/toni.md` in one line each (colloquiale, diretto, sobrio),
-then save the answer with `tono.py set`. This is the only question asked before writing. If the owner
-already said the tone in the request, save it and do not ask.
+Ask what the request does not already say, in one message, before writing; these are the only questions
+asked first.
+
+- **An existing text: correct it or rewrite it?** *Correct*: the text stays as its author wrote it and
+  gets local fixes. *Rewrite*: the text is written badly, or not as wanted; its facts and opinions stay
+  and the wording is new, in the chosen tone. "Fix the mistakes", "proofread" mean correct; "it is badly
+  written", "make it better written", "redo it" mean rewrite; "revise it" alone does not say: ask. If
+  nobody can answer, correct, and open the reply by saying that you corrected and that a rewrite is
+  possible.
+- **The tone.** Run `python3 scripts/tono.py get PROJECT GENRE`. If a tone is saved, use it without
+  asking. If not, offer the choices of `references/toni.md` in one line each: colloquiale, diretto,
+  sobrio, or **the user's own style**, for which they indicate one or more texts they wrote. Save it with
+  `tono.py set` (`mio-stile --sample FILE` for their style; pasted samples go into a file first). Tell the
+  user if it says the samples are short. Never choose their own style for them, nor take as samples texts
+  they did not indicate. A correction needs no tone question: with none saved, use the one closest to
+  the text for the checks.
 
 ## Which mode
 
-- **A text exists** (the author's, a colleague's, an old model draft): **revision**. The text is not
-  rewritten; it receives local interventions.
+- **A text exists** (the author's, a colleague's, an old model draft): **correction** or **rewrite**, as
+  chosen above.
 - **A text about the owner's own thoughts, decisions or story** (a post, a proposal, a licence's reasons,
-  a letter): **from the author's words**. The text is assembled from what the owner already said or wrote
-  about it, quoted verbatim, and from the facts in the sources.
+  a letter): **from the author's words**. The content is what the owner already said or wrote
+  about it, collected verbatim in the brief, and the facts in the sources; the wording follows the tone.
 - **A text that presents a product or a project for what it is** (a website, a landing page, a README,
   store pages, documentation): **from the product**. The material is the codebase and its documents: what
   it does today, for whom, on what platforms, how it is installed, what it costs, what it does not do. The
   owner's words are used where they exist (issues, notes, the conversation) but are not required.
 
-In every mode: do not stop to ask the owner first. Collect the material yourself (the conversation,
-issues, notes, docs, commit messages, the code) and deliver a complete, decent text straight away.
+In every mode: beyond those questions, do not stop to ask the owner first. Collect the material yourself
+(the conversation, issues, notes, docs, commit messages, the code) and deliver a complete, decent text
+straight away.
 
 ## Interface texts: first whether, then how
 
 For titles, subtitles, labels, help lines, status messages and empty states (genre "Interface texts" in
 `references/generi.md`), alone or inside a page, decide which elements should exist before touching any
-wording. This comes before a revision, and before delivering a new page.
+wording. This comes before a correction or a rewrite, and before delivering a new page.
 
 1. Run `python3 scripts/controlli.py TEXT --tone TONE --interface`: it also reads headings and points at
    sentences about the interface itself.
@@ -66,9 +81,9 @@ wording. This comes before a revision, and before delivering a new page.
 3. `remove` items go to the owner as removals of the element, with the space it takes in the page, not of
    its words only; when the owner asked you to apply everything, apply them. `ask` items join the open
    questions. Do not write a replacement for a removed element.
-4. Only what stays is revised or transformed, passing the list to the editor.
+4. Only what stays is corrected, rewritten or transformed, passing the list to the editor.
 
-## Revision
+## Correction
 
 For interface texts, do the step above first.
 
@@ -87,6 +102,22 @@ For interface texts, do the step above first.
 5. Give the owner the interventions as a list (passage → replacement, why). They decide. Apply only what
    they accept, unless they asked you to apply everything.
 
+## Rewrite
+
+1. Make a brief (`references/brief.md`) whose material is the text itself: list its facts, opinions,
+   reasons, conditions and limits, one by one, with other sources if the user gave them. What is unclear
+   or contradictory in the original goes to the open questions; do not settle it yourself.
+2. Delegate the task `rewrite` to the `writer` role with the brief, the original, the genre, the tone and
+   the samples if any. It writes a new text; it does not patch the old one.
+3. Run `python3 scripts/fatti.py NEW --source ORIGINAL` (one `--source` per source, one `--sample` per
+   style sample) and `python3 scripts/controlli.py NEW --tone TONE`. Restore a missing fact the reader
+   needs, remove what no source says. The script sees numbers, links and names only: check the brief's
+   list against the new text for the rest.
+4. The editor reads the new text as in "Correction" step 2, with the original as the source of facts and
+   opinions, not of wording. Apply with `applica.py`.
+5. Deliver the new text, what was left out and why, and the open questions. The original stays in place
+   unless the user asked to overwrite it. `distorsione.py` is not a goal here: the wording is meant to move.
+
 ## From the author's words, and from the product
 
 1. **Brief**, `references/brief.md`: tone; genre (`references/generi.md`); reader; goal; the owner's
@@ -101,17 +132,16 @@ For interface texts, do the step above first.
    genre and the paths of `references/difetti.md`, `references/generi.md` and `references/toni.md`.
    Answer every item you can from the sources yourself and add it to the brief's facts. Do not send the
    rest to the owner now: they go with the finished text, as at most three short questions.
-3. **Assemble** with the task `assemble`: the writer role builds the text from the owner's sentences and
-   the facts, in the chosen tone and the shape of the genre, fixes typos and grammar, and writes as little
-   of its own as possible.
+3. **Assemble** with the task `assemble`: the writer role turns the owner's points and the facts into a
+   text in the chosen tone (with the samples, for the user's own style) and the shape of the genre. It
+   adds no fact, opinion or reason.
 4. **Check and revise.** Run `python3 scripts/controlli.py TEXT --tone TONE --max-words N` (add
-   `--owner OWNER_WORDS.txt` when there are owner's words, `--rename OLD=NEW` for names that changed),
-   then revise as above: the editor gets the findings, the brief's facts and the owner's words as the
-   original, and marks unsupported claims, departures from the owner's words and the findings worth acting
-   on. Apply with `applica.py`.
-5. **Measure and deliver.** With owner's words, run `python3 scripts/distorsione.py OWNER_WORDS.txt TEXT`.
-   For a text from the product, `distorsione.py` has no original to compare with: report the
-   `controlli.py` counts and check that every claim has a fact in the brief. Deliver the text, the list of
+   `--rename OLD=NEW` for names that changed) and `python3 scripts/fatti.py TEXT --source FILE` (every
+   source, the owner's words included; `--sample` for style samples), then use the editor as in
+   "Correction": it gets the findings, the brief's facts and the owner's words as the source of facts and
+   opinions, and marks unsupported claims, opinions changed or lost, and the findings worth acting on. Apply with `applica.py`.
+5. **Deliver.** Check that every claim has a fact in the brief or a passage of the owner's words. Deliver
+   the text, the list of
    what was added that no source says (it should be empty), and the open questions (at most three, each
    saying which passage it would change). The text is complete without the answers: a missing fact is
    left out, not filled in or marked with a placeholder. If the owner answers, paste the answers verbatim
@@ -119,10 +149,11 @@ For interface texts, do the step above first.
 
 ## Rules that always hold
 
-- The model gives advice and makes local changes; it does not rewrite a text from top to bottom.
+- A text is rewritten from top to bottom only when the user chose a rewrite.
 - Never invent a fact, number, quote, customer or source; say exactly as much as the source.
-- Keep the author's words, examples, first person, opinions and position, adapted to the chosen tone:
-  the tone changes the register, never the content or the strength of an opinion. Do not make the text
-  more positive or more neutral, and not more formal than the tone asks.
+- Keep the author's facts, examples, opinions, reasons and position: the tone changes the register, never
+  the content or the strength of an opinion. In a correction keep their words too.
+- A style sample gives style only: no fact, name, number, example or whole sentence of it enters the text.
+- Do not make the text more positive or more neutral, and not more formal than the tone asks.
 - An additional judge from another model family only if the user asks and it is installed; never wait
   for one.

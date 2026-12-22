@@ -6,6 +6,7 @@ nothing is rewritten here. A finding can be right where it is: read it before ac
 
   controlli.py TEXT --tone diretto [--lang it] [--max-words 250] [--owner WORDS.txt]
                [--rename vibe-next=swissknife ...] [--interface] [--json]
+  controlli.py TEXT --tone mio-stile --sample MINE.md   sentence length and habitual words come from the samples
 """
 import argparse
 import json
@@ -17,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import conteggi  # noqa: E402
 
+OWN = "mio-stile"
 TONE_MAX_SENTENCE = {"colloquiale": 35, "diretto": 22, "sobrio": 28}
 
 PASSIVE = {
@@ -95,7 +97,7 @@ def finding(category, check, line, passage, note):
     return {"category": category, "check": check, "line": line, "passage": passage[:200], "note": note}
 
 
-def check(raw, tone, lang=None, suffix=".md", max_words=None, owner=None, renames=(), interface=False):
+def check(raw, tone, lang=None, suffix=".md", max_words=None, owner=None, renames=(), interface=False, samples=()):
     text = conteggi.plain_text(raw, suffix)
     lang = lang or conteggi.guess_language(text)
     sents = sentences(text)
@@ -103,7 +105,14 @@ def check(raw, tone, lang=None, suffix=".md", max_words=None, owner=None, rename
     found = []
 
     # Syntax
-    limit = TONE_MAX_SENTENCE[tone]
+    habits = " ".join(conteggi.plain_text(s, ".md") for s in samples)
+    if tone == OWN:
+        lengths = sorted(len(s["words"]) for sample in samples for s in sentences(conteggi.plain_text(sample, ".md")))
+        if not lengths:
+            raise ValueError("mio-stile needs a sample with sentences")
+        limit = max(lengths[int(0.9 * (len(lengths) - 1))], 15)  # nine sentences out of ten of theirs are within it
+    else:
+        limit = TONE_MAX_SENTENCE[tone]
     for s in sents:
         if len(s["words"]) > limit:
             found.append(finding("sintassi", "frase lunga", s["line"], s["text"],
@@ -163,11 +172,15 @@ def check(raw, tone, lang=None, suffix=".md", max_words=None, owner=None, rename
     if tone != "colloquiale":
         for s in sents:
             for pattern in SLANG.get(lang, []):
+                if re.search(pattern, habits, re.I):
+                    continue  # the user writes like this
                 for m in re.finditer(pattern, s["text"], re.I):
                     found.append(finding("vocabolario", "fuori tono", s["line"], m.group(0),
                                          f"spoken or slang, out of the {tone} tone"))
     for s in sents:
         for pattern in MODEL_WORDS[lang]:
+            if re.search(pattern, habits, re.I):
+                continue
             for m in re.finditer(pattern, s["text"], re.I):
                 found.append(finding("vocabolario", "parola da modello", s["line"], m.group(0), "say what it does instead"))
     for hit in occ.get("calco", []):
@@ -211,7 +224,8 @@ def check(raw, tone, lang=None, suffix=".md", max_words=None, owner=None, rename
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("text", type=Path)
-    parser.add_argument("--tone", choices=sorted(TONE_MAX_SENTENCE), required=True)
+    parser.add_argument("--tone", choices=sorted([*TONE_MAX_SENTENCE, OWN]), required=True)
+    parser.add_argument("--sample", type=Path, action="append", default=[], help="texts the user wrote, for mio-stile")
     parser.add_argument("--lang", choices=sorted(PASSIVE))
     parser.add_argument("--max-words", type=int)
     parser.add_argument("--owner", type=Path, help="the owner's words, to see which of their terms disappeared")
@@ -220,14 +234,21 @@ def main(argv=None):
                         help="titles, labels, help lines: also list sentences about the page or the interface itself")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    if (args.tone == OWN) != bool(args.sample):
+        parser.error(f"{OWN} needs --sample, the other tones take none")
     try:
+        samples = [p.read_text(encoding="utf-8") for p in args.sample]
         raw = args.text.read_text(encoding="utf-8")
         owner = args.owner.read_text(encoding="utf-8") if args.owner else None
     except OSError as error:
         print(f"cannot read: {error}", file=sys.stderr)
         return 2
-    result = check(raw, args.tone, args.lang, args.text.suffix.lower(), args.max_words, owner, args.rename,
-                   args.interface)
+    try:
+        result = check(raw, args.tone, args.lang, args.text.suffix.lower(), args.max_words, owner, args.rename,
+                       args.interface, samples)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
