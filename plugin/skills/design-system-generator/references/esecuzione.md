@@ -207,6 +207,22 @@ tempi dello stesso comando e il PSI stampato da `capacita.mjs` a ogni aumento di
 Senza lavori in corso `coda.mjs` non resta ferma per la pressione o per le prenotazioni degli altri: parte un lavoro
 solo, se processi e memoria veri lo reggono.
 
+### Le prove che non servono più
+
+Le prove si conservano finché servono, poi si tolgono: senza una regola un progetto arriva a decine di GB (22/12/2026).
+- **Chi coordina segna lo stato quando una fase si chiude**, cioè dopo la decisione del proprietario o dopo che una
+  correzione ha sostituito una prova:
+  `node <skill>/scripts/pulisci.mjs segna <cartella> superata --decisione "respinta dal proprietario il …"`. La direzione e
+  il percorso approvati si segnano `termine`: sono il termine di confronto e non si toccano mai, nemmeno dentro una
+  cartella superata. Una cartella senza stato vale come aperta.
+- **`pulisci.mjs` elenca** che cosa toglierebbe dalle cartelle superate da almeno 14 giorni; con `--applica` lo sposta in
+  `.swissknife/cestino/`, da cui `ripristina` lo rimette al suo posto. Toglie solo immagini: restano schede, JSON,
+  rapporti, video, ciò che un documento cita e un'immagine per vista. Lo spazio si libera quando `svuota --applica` cancella
+  i cestini di oltre 30 giorni. Mostra l'elenco al proprietario prima di `--applica` e di `svuota --applica`.
+- **Le prove di un worker stanno nella cartella del progetto principale**, anche se lavora in un worktree git:
+  l'incarico gli dà il percorso assoluto dove scriverle. Lasciate nel worktree restano sul disco a lavoro finito;
+  `pulisci.mjs` le segnala, e il worktree si toglie con `git worktree remove` quando il lavoro è unito.
+
 ### Stato del lavoro e consumi
 
 `STATO.md` nel progetto ha una riga per fase di `metodo.md` (fatta, in corso, da fare) e, per ogni attività, worker,

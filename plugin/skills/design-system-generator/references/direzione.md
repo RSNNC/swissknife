@@ -193,7 +193,8 @@ chi coordina la accoglie fra le `regole` o la respinge. Gli identificatori non s
    La approva, chiede correzioni o la respinge (con più direzioni ne sceglie una o le respinge tutte). Finché non ha
    approvato non si congelano token, non si estendono regole, non si lancia la matrice delle prove. Con
    l'approvazione, il file dei token e i componenti della direzione diventano la fonte del sistema: da lì in poi si
-   aggiunge, non si riscrive.
+   aggiunge, non si riscrive. Chi coordina segna la cartella approvata `termine` e quelle respinte `superata` con
+   `pulisci.mjs` (`esecuzione.md`, «Le prove che non servono più»).
 3. **Se la respinge.** Si rifà il §2 a partire da ciò che ha detto; se lo chiede, con più direzioni. Dopo due giri
    respinti si propone il ripiego: partire dal riferimento più forte dello stesso tipo e adattarlo al progetto,
    dichiarandolo.

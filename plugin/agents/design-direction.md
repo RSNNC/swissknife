@@ -89,6 +89,10 @@ A trait from that list enters a direction only if a winner of the same genre
 uses it, and you say which. A project assumption that is not confirmed by the
 owner cannot forbid or soften anything: report it to the coordinator.
 
+Write screenshots, frames and measurements to the absolute evidence path in
+the brief, inside the main project folder, even when you work in a git
+worktree: evidence left in a worktree stays on disk after the work is merged.
+
 Shared machine and shell discipline: parallel workers share one machine, and a
 host permission prompt opened by a worker may reach only the user, leaving the
 worker stuck with no signal to the coordinator. Do not delete files or folders:

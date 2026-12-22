@@ -51,6 +51,7 @@ jobs:
           node plugin/skills/design-system-generator/scripts/scelta-test.mjs
           node plugin/skills/design-system-generator/scripts/cancello-test.mjs
           node plugin/skills/design-system-generator/scripts/chrome-test.mjs
+          node plugin/skills/design-system-generator/scripts/pulisci-test.mjs
           node plugin/skills/design-system-generator/scripts/valori-test.mjs
           git diff --exit-code
       - name: Test visible motion measures on ffmpeg-made videos

@@ -46,6 +46,10 @@ command, no extra browsers or Playwright `launch` scripts while you hold a slot
 (use the `avvia` options and `valuta` instead), and `libera` at the end. Report
 every ⚠ warning in its output as a limit of the evidence.
 
+Write screenshots, frames and measurements to the absolute evidence path in
+the brief, inside the main project folder, even when you work in a git
+worktree: evidence left in a worktree stays on disk after the work is merged.
+
 Shared machine and shell discipline: parallel workers share one machine, and a
 host permission prompt opened by a worker may reach only the user, leaving the
 worker stuck with no signal to the coordinator. Do not delete files or folders:

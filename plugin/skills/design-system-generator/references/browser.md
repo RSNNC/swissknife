@@ -59,7 +59,8 @@ un container che condivide la rete con il computer la rende raggiungibile anche 
    coordina libera il posto, le pagine rimaste in quel contesto le chiude Chrome MCP da solo.
 2. Attendi il rendering e registra URL iniziale e finale, strumento, misura o dispositivo, data e stato di accesso.
    Guarda una schermata a dimensione utile: `take_screenshot` con `filePath` nella cartella del progetto (Chrome MCP
-   rifiuta le altre), `fullPage` per la pagina intera.
+   rifiuta le altre), `format: "webp"` e `quality: 90`, `fullPage` per la pagina intera. Il PNG serve solo dove si
+   confrontano i pixel o per il termine di confronto.
 3. Procedi un gesto alla volta: osserva il risultato e scegli il successivo. I comandi in vista e i loro `uid` vengono
    da `take_snapshot`; i gesti sono `click`, `hover`, `fill`, `type_text`, `press_key`, `drag`. Si scorre con
    `press_key` (PageDown) o con `evaluate_script` (`window.scrollBy`). Telefono e tablet con `emulate` e `viewport`
@@ -70,7 +71,8 @@ un container che condivide la rete con il computer la rende raggiungibile anche 
    scorrimento e varianti pertinenti. Salva le prove e l'inventario richiesti da `riferimenti.md` e `movimento.md`, non
    solo la home.
 4. **Movimento.** `screencast_start` prima del gesto e `screencast_stop` dopo danno un mp4 della coreografia; i
-   fotogrammi si estraggono con `ffmpeg -i <video>.mp4 -vf fps=12 <cartella>/f-%03d.png` e si guardano uno per uno.
+   fotogrammi si estraggono con `ffmpeg -i <video>.mp4 -vf fps=12 -c:v libwebp -quality 90 -f image2 <cartella>/f-%03d.webp` e si guardano uno per uno (in PNG
+   gli stessi fotogrammi pesano circa otto volte tanto, misurato il 22/12/2026: erano un terzo delle immagini di un progetto).
    Proprietà, keyframe e tempi dal runtime con `evaluate_script` (per esempio `document.getAnimations()` con
    `effect.getKeyframes()` e `effect.getTiming()`); tracce con `performance_start_trace`.
    **I valori si misurano.** In ogni stato che conta (il primo schermo al computer e al telefono, dopo uno
