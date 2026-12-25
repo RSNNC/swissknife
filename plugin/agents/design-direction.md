@@ -1,7 +1,7 @@
 ---
 name: design-direction
 description: Set the idea of a design and render one direction (alternatives only when the brief asks) as a real first screen in motion with the product shown at work, on the measured aesthetic base and the owner's vision, with its live design-system catalog, for the owner's decision; then render the look and motion of the full page in the approved direction and of its corrections. Use only for the design-system-generator direction and path-look stages; completing states, errors, widths and checks stays with design-build.
-model: opus
+model: opus[1m]
 disallowedTools: Agent, Task
 ---
 

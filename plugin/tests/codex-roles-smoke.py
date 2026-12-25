@@ -8,10 +8,12 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 PLUGIN = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PLUGIN / "scripts"))
 from codex_roles import MARKER
+from research_policy import handle
 
 ROLES = {f"swissknife_{name}" for name in ("research", "design_visual", "design_direction", "design_judge",
                                            "design_build", "design_review", "writer", "editor")}
@@ -125,6 +127,34 @@ class CodexRoles(unittest.TestCase):
         self.start(plugin=False)
         self.start(agent_type="swissknife_research")
         self.assertFalse(self.agents.exists())
+
+    def spawn(self, runtime, role, session, env=None, **args):
+        key = "agent_type" if runtime == "codex" else "subagent_type"
+        payload = {"tool_name": "spawn_agent" if runtime == "codex" else "Agent",
+                   "tool_input": {key: role, "message": "Work", **args}}
+        if session:
+            payload["model"] = session
+        with patch.dict(os.environ, {"CODEX_HOME": str(self.home), **(env or {})}, clear=True):
+            result = handle(payload, runtime, "tool")
+        if result is None:
+            return None
+        updated = result["hookSpecificOutput"]["updatedInput"]
+        self.assertEqual({**updated, "model": None}, {**payload["tool_input"], "model": None})
+        self.assertEqual("permissionDecision" in result["hookSpecificOutput"], runtime == "codex")
+        return updated["model"]
+
+    def test_writer_and_editor_use_the_newest_version_of_the_session_family(self):
+        self.catalog("6-luna", "6.1-sol", "6.2-sol", "6-astra", "6.3-astra")
+        for role in ("writer", "editor"):
+            codex, claude = f"swissknife_{role}", f"swissknife:{role}"
+            self.assertEqual(self.spawn("codex", codex, "gpt-6.1-sol"), "gpt-6.2-sol")
+            self.assertEqual(self.spawn("codex", codex, "gpt-6-astra", model="gpt-6-astra"), "gpt-6.3-astra")
+            self.assertIsNone(self.spawn("codex", codex, "gpt-6.2-sol", model="gpt-6.2-sol"))
+            for session in (None, "some-provider-model"):
+                self.assertIsNone(self.spawn("codex", codex, session))
+                self.assertIsNone(self.spawn("claude", claude, session))
+        self.assertIsNone(self.spawn("codex", "someone_else", "gpt-6.1-sol"))
+        self.assertIsNone(self.spawn("claude", "other:writer", "claude-opus-5-5"))
 
 
 if __name__ == "__main__":

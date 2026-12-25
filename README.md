@@ -100,8 +100,8 @@ complete understanding.
 
 Claude loads that short fallback at SessionStart. Its scoped tool hook protects
 `swissknife:research` from model overrides and redirects native WebSearch/WebFetch
-outside that role to the researcher. The three owned design roles use their
-table's Sonnet/Opus aliases; foreign agents keep their model choices. The native route requires direct Anthropic configuration;
+outside that role to the researcher. The owned design roles use their
+table's family in its newest version (`opus[1m]`, `sonnet[1m]` in their definition); foreign agents keep their model choices. The native route requires direct Anthropic configuration;
 family/provider overrides are rejected rather than assumed to mean latest.
 
 The same plugin hook commands support both hosts. They detect Codex through

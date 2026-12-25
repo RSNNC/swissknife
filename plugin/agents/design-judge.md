@@ -1,7 +1,7 @@
 ---
 name: design-judge
 description: Judge a rendered direction (or the directions the owner asked for), its design-system catalog and value sources, or a built path, against the strongest references, in pairs, with the judgment sheet, before the owner sees them. Use only for the design-system-generator judgment stage; never judge work you rendered or built.
-model: opus
+model: opus[1m]
 disallowedTools: Agent, Task
 ---
 

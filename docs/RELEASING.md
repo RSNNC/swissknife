@@ -19,7 +19,7 @@ python3 tools/release.py prepare 0.43.0 --notes /percorso/note.md
 python3 tools/release.py check
 ```
 
-Il comando aggiorna insieme `plugin/.claude-plugin/plugin.json`, la voce in `.claude-plugin/marketplace.json`
+Il comando aggiorna insieme `plugin/.claude-plugin/plugin.json`, `plugin/.lumo-plugin/plugin.json`, la voce in `.claude-plugin/marketplace.json`
 e `docs/releases/v0.43.0.md`. Una versione uguale o inferiore è rifiutata. Il normale commit e push su `main`
 attiva test, tag e GitHub Release; non occorre crearli manualmente. I cambiamenti del runtime richiedono
 un nuovo numero: la CI segnala l'errore se il push lascia la versione precedente.

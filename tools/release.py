@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = "plugin/.claude-plugin/plugin.json"
+# lumo-cli reads this one instead of the Claude manifest.
+LUMO = "plugin/.lumo-plugin/plugin.json"
 MARKETPLACE = ".claude-plugin/marketplace.json"
 REPOSITORY = "RSNNC/swissknife"
 RUNTIME_PATHS = ["plugin", "codex", "tools/swissknife.py", "tools/update.py", MARKETPLACE]
@@ -34,6 +36,8 @@ def manifests(root=ROOT):
     semver(version)
     if entries[0].get("version") != version:
         raise ValueError("Plugin and marketplace versions differ")
+    if (root / LUMO).exists() and json.loads((root / LUMO).read_text()).get("version") != version:
+        raise ValueError("Plugin and lumo-cli manifest versions differ")
     return version, plugin, marketplace, entries[0]
 
 
@@ -48,7 +52,10 @@ def prepare(version, notes, root=ROOT):
     destination = root / "docs" / "releases" / f"v{version}.md"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(body + "\n", encoding="utf-8")
-    for path, value in ((PLUGIN, plugin), (MARKETPLACE, marketplace)):
+    written = [(PLUGIN, plugin), (MARKETPLACE, marketplace)]
+    if (root / LUMO).exists():
+        written.append((LUMO, {**json.loads((root / LUMO).read_text()), "version": version}))
+    for path, value in written:
         (root / path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return version
 

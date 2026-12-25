@@ -1,0 +1,32 @@
+{
+  "name": "swissknife",
+  "version": "0.62.1",
+  "description": "Hybrid research and teaching: latest Haiku/Luna researchers extract every result URL; local prompt signals and semantic fallback; opt-in project acceptance; no telemetry; design-system-generator skill.",
+  "author": {
+    "name": "Davide Briani"
+  },
+  "repository": "https://github.com/RSNNC/swissknife",
+  "license": "SEE LICENSE IN LICENSE",
+  "agentModels": {
+    "design-visual": {
+      "model": "lumo-lite",
+      "reasoning": true
+    },
+    "design-direction": {
+      "model": "lumo-max",
+      "reasoning": false
+    },
+    "design-judge": {
+      "model": "lumo-max",
+      "reasoning": false
+    },
+    "design-build": {
+      "model": "lumo-lite",
+      "reasoning": true
+    },
+    "design-review": {
+      "model": "lumo-max",
+      "reasoning": false
+    }
+  }
+}

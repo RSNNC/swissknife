@@ -36,6 +36,17 @@
             "statusMessage": "Swissknife: research delegation check"
           }
         ]
+      },
+      {
+        "matcher": "collaborationspawn_agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/research-policy.sh\" tool",
+            "timeout": 15,
+            "statusMessage": "Swissknife: newest model for writer and editor (Codex)"
+          }
+        ]
       }
     ],
     "Stop": [

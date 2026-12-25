@@ -1,7 +1,7 @@
 ---
 name: design-review
 description: Resolve a specific complex design-system problem after ordinary analysis or implementation remains inconclusive. Requires the unresolved question, prior findings and raw evidence; never a routine final-review stage.
-model: opus
+model: opus[1m]
 disallowedTools: Agent, Task
 ---
 

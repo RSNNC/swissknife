@@ -1,7 +1,7 @@
 ---
 name: design-visual
 description: Visit design references in an interactive browser, analyze all visual dimensions and motion, and review UI evidence. Use only for design-system-generator visual activities; source discovery stays with research.
-model: sonnet
+model: sonnet[1m]
 effort: high
 disallowedTools: Agent, Task
 ---

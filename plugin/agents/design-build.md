@@ -1,7 +1,7 @@
 ---
 name: design-build
 description: Understand the project, compare design evidence, make design decisions, and implement tokens, components, content and a complete live catalog. Use only for design-system-generator synthesis, implementation and technical checks.
-model: sonnet
+model: sonnet[1m]
 effort: xhigh
 disallowedTools: Agent, Task
 ---

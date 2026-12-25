@@ -122,7 +122,10 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   sua famiglia, letto dal catalogo nativo (`latest-<famiglia>` in `routing.json`). Chi installa il plugin apre `codex` direttamente:
   i ruoli li scrive e li aggiorna l'hook SessionStart in `~/.codex/agents/` (`codex_roles.py`), senza launcher; i ruoli
   della prima installazione valgono dalla sessione successiva, un modello nuovo da quella in corso;
-  in Claude Code gli alias li risolve la CLI, quindi una sessione rimasta aperta tiene i modelli della sua versione.
+  in Claude Code gli alias li risolve la CLI, quindi una sessione rimasta aperta tiene i modelli della sua versione. Un
+  alias della stessa famiglia della sessione ne eredita la versione: per questo i ruoli di design dichiarano `opus[1m]` e
+  `sonnet[1m]`, sempre l'ultima, e `plugin/.lumo-plugin/plugin.json` li traduce per lumo. Anche `writer` ed `editor` in Codex
+  passano all'ultima versione della famiglia della sessione; quale famiglia fissare lo dirà il test della #24.
   Assegnazione per scopo (decisione del 13/11/2026): il modello più forte dove si decide e si giudica,
   quello economico con più ragionamento dove si esegue. Non è una parità dimostrata. Fable è escluso.
   L'escalation non è automatica; il modello principale resta quello scelto dall'utente. Ruoli, modelli

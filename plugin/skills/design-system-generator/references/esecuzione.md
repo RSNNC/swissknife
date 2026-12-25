@@ -35,7 +35,8 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
   `.codex/swissknife-design-routing.json`. Verifica che i ruoli compaiano davvero negli strumenti della sessione.
 - **Claude Code:** il plugin distribuisce i subagenti `swissknife:research`, `swissknife:design-visual`,
   `swissknife:design-direction`, `swissknife:design-judge`, `swissknife:design-build` e `swissknife:design-review`.
-  Frontmatter e hook applicano gli alias della tabella; il frontmatter fissa anche il livello di ragionamento.
+  Il frontmatter fissa modello e livello di ragionamento: `opus[1m]` e `sonnet[1m]` sono sempre l'ultima versione, anche
+  da una sessione su una precedente. Non passare `model` ad `Agent`: per i ruoli di design l'hook lo toglie.
 - **Chi decide, chi giudica, chi esegue.** Il modello più forte sta dove si decide l'idea e dove si giudica, che
   sono poco volume e pesano su tutto; il modello economico con più ragionamento sta dove si visita e si costruisce.
   Chi giudica non è mai chi ha reso o costruito ciò che giudica. L'aspetto e il movimento, anche della pagina intera
@@ -50,8 +51,8 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
 
 ## Deleghe, contesto e controllo
 
-In Codex usa `spawn_agent` con `agent_type` della tabella; in Claude usa `Agent` con `subagent_type` e l'alias
-`model` previsto. I ruoli configurati determinano il modello: non presumere che una frase nel prompt lo cambi.
+In Codex usa `spawn_agent` con `agent_type` della tabella; in Claude usa `Agent` con `subagent_type`, senza
+`model`. I ruoli configurati determinano il modello: non presumere che una frase nel prompt lo cambi.
 Per un nuovo incarico passa un brief autosufficiente. In Codex specifica `fork_turns: "none"`
 se presente nello schema di `spawn_agent`. Ometti gli override di modello e ragionamento: li stabilisce il ruolo.
 Se lo schema non espone il controllo del contesto, segnala che l’isolamento non è verificato.

@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from prompt_signals import classify_prompt, design_context, explanation_context, DESIGN_SKILL
@@ -163,6 +164,28 @@ def real_prompt(data):
     ))
 
 
+def provider_overrides(alias):
+    """Whether the environment turns a Claude family alias into some other model."""
+    return any(os.environ.get(key) for key in (
+        f"ANTHROPIC_DEFAULT_{alias.upper()}_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL",
+        "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
+        "ANTHROPIC_BASE_URL",
+    ))
+
+
+def codex_session_model(data, args):
+    """Writer and editor in Codex: the family of the session's model, in its newest version."""
+    family = re.match(r"gpt-[\d.]+-([a-z]+)", str(data.get("model")))
+    if args.get("agent_type") not in ("swissknife_writer", "swissknife_editor") or family is None:
+        return None
+    from codex_roles import cached_catalog, codex_home
+    from research_models import latest_model
+    try:
+        return latest_model(cached_catalog(codex_home()) or [], family[1])
+    except RuntimeError:
+        return None
+
+
 def handle(data, runtime, event):
     if event == "session":
         if not data.get("agent_type"):
@@ -174,11 +197,17 @@ def handle(data, runtime, event):
             return output("UserPromptSubmit", additionalContext=context)
         return None
 
+    tool = data.get("tool_name")
+    args = data.get("tool_input")
+    # Codex flattens the namespace into the name: collaboration + spawn_agent.
+    if runtime == "codex" and str(tool).endswith("spawn_agent") and isinstance(args, dict):
+        model = codex_session_model(data, args)
+        if model and args.get("model") != model:
+            # Codex applies a rewrite only together with an explicit allow.
+            return output("PreToolUse", permissionDecision="allow", updatedInput={**args, "model": model})
     if runtime != "claude":
         return None
 
-    tool = data.get("tool_name")
-    args = data.get("tool_input")
     if runtime == "claude" and tool in {"WebSearch", "WebFetch"}:
         if data.get("agent_type") != CLAUDE_ROLE:
             return deny(f"Delegate this research to {CLAUDE_ROLE} on latest Haiku.")
@@ -193,17 +222,16 @@ def handle(data, runtime, event):
     model = assignment["model"]
     # Family overrides can turn an approved alias into another model.
     # Latest is maintained by launching the current CLI, not a historical ID.
-    if any(os.environ.get(key) for key in (
-        f"ANTHROPIC_DEFAULT_{model.upper()}_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL",
-        "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
-        "ANTHROPIC_BASE_URL",
-    )):
+    if provider_overrides(model):
         return deny(f"{role} requires the native {model} alias on Anthropic from the routing table. "
                     "Remove model/provider overrides or configure an explicit integration.")
-    if args.get("model") == model:
+    updated = {**args, "model": model}
+    if assignment["source"] != "research":
+        # An alias passed here takes the session's own version when the family is the same. The role's
+        # definition says <alias>[1m], which this parameter refuses and which is always the newest.
+        del updated["model"]
+    if updated == args:
         return None
-    updated = dict(args)
-    updated["model"] = model
     # Change only dispatch arguments. Leave normal permission checks to the host.
     return output("PreToolUse", updatedInput=updated)
 

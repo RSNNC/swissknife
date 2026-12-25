@@ -106,26 +106,37 @@ class DesignRouting(unittest.TestCase):
         for assignment in load_routing()["profiles"]["claude"]["roles"].values():
             source = (ROOT / "plugin" / "agents" / f"{assignment['source']}.md").read_text()
             frontmatter = source.split("---", 2)[1]
-            self.assertEqual(re.search(r"(?m)^model: (.+)$", frontmatter)[1], assignment["model"])
+            # <alias>[1m] is the newest version even from a session on an older one of the same family.
+            newest = "" if assignment["source"] == "research" else "[1m]"
+            self.assertEqual(re.search(r"(?m)^model: (.+)$", frontmatter)[1], assignment["model"] + newest)
             effort = re.search(r"(?m)^effort: (.+)$", frontmatter)
             self.assertEqual(effort[1] if effort else None, assignment.get("effort"),
                              "the reasoning level in the frontmatter must be the one in the routing table")
             self.assertIsNone(re.search(r"(?m)^tools:", frontmatter), "Browser MCP must be inherited from the host")
             self.assertIn("Agent", re.search(r"(?m)^disallowedTools: (.+)$", frontmatter)[1])
 
-    def test_owned_claude_roles_bind_models_preserving_arguments_and_permissions(self):
+    def test_owned_claude_roles_leave_the_model_to_their_definition_preserving_arguments_and_permissions(self):
         with patch.dict(os.environ, {}, clear=True):
-            for role, model in (("design-visual", "sonnet"), ("design-direction", "opus"), ("design-judge", "opus"),
-                                ("design-build", "sonnet"), ("design-review", "opus")):
+            for role in ("design-visual", "design-direction", "design-judge", "design-build", "design-review"):
                 for tool in ("Agent", "Task"):
                     args = {"subagent_type": f"swissknife:{role}", "model": "haiku", "prompt": "Assigned work",
                             "description": "Scoped activity", "run_in_background": False}
                     output = handle({"tool_name": tool, "tool_input": args}, "claude", "tool")["hookSpecificOutput"]
-                    self.assertEqual(output["updatedInput"], {**args, "model": model})
+                    del args["model"]
+                    self.assertEqual(output["updatedInput"], args)
                     self.assertNotIn("permissionDecision", output)
-                    self.assertIsNone(handle({"tool_name": tool, "tool_input": {**args, "model": model}}, "claude", "tool"))
+                    self.assertIsNone(handle({"tool_name": tool, "tool_input": args}, "claude", "tool"))
             self.assertIsNone(handle({"tool_name": "Agent", "tool_input": {
                 "subagent_type": "foreign:design-visual", "model": "opus"}}, "claude", "tool"))
+
+    def test_lumo_maps_every_design_role_because_it_does_not_know_the_suffix(self):
+        lumo = json.loads((ROOT / "plugin/.lumo-plugin/plugin.json").read_text())
+        claude = json.loads((ROOT / "plugin/.claude-plugin/plugin.json").read_text())
+        self.assertEqual((lumo["name"], lumo["version"]), (claude["name"], claude["version"]))
+        expected = {"opus": {"model": "lumo-max", "reasoning": False}, "sonnet": {"model": "lumo-lite", "reasoning": True}}
+        self.assertEqual(lumo["agentModels"], {
+            entry["source"]: expected[entry["model"]]
+            for entry in load_routing()["profiles"]["claude"]["roles"].values() if entry["source"] != "research"})
 
     def test_alias_override_cannot_silently_change_a_design_model(self):
         with patch.dict(os.environ, {"ANTHROPIC_DEFAULT_SONNET_MODEL": "different-model"}, clear=True):
