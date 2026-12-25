@@ -57,8 +57,8 @@ nelle impostazioni prima del refresh nativo. Non occorre rimuovere e reinstallar
   configurazione nativa, solo gli hook di Swissknife caricati da quella cache; non tocca altri plugin, gli
   hook di progetto né le scelte di abilitazione, e se l'approvazione non risulta applicata riporta
   l'aggiornamento come incompleto. Una sorgente cambiata dall'utente, un plugin rimosso o disabilitato non
-  vengono corretti silenziosamente. Per applicare nuove istruzioni e nuovi ruoli occorre una nuova sessione
-  e, quando cambiano i ruoli, la preparazione tramite il launcher aggiornato. `--prepare` prepara
+  vengono corretti silenziosamente. Le nuove istruzioni richiedono una nuova sessione. I ruoli li aggiorna l'hook di avvio
+  del plugin, una volta approvato: un ruolo già presente cambia subito, uno nuovo vale dalla sessione successiva. `--prepare` prepara
   esplicitamente il progetto indicato.
 - **Claude Code:** `extraKnownMarketplaces.swissknife.autoUpdate` abilita il meccanismo nativo. Il comando
   aggiorna sia marketplace sia plugin, perché il refresh del solo catalogo non basta. Le altre impostazioni

@@ -61,8 +61,8 @@ python3 tools/swissknife.py codex
 ```
 
 The launcher runs the current published CLI using `npx ...@latest`. Model
-selection for the research role is refreshed at launch; design roles use the
-explicit models in the shared routing table, checked against the native catalog.
+selection for every Codex role is refreshed at launch, on the newest visible model
+of its family. The plugin does the same when `codex` is started directly.
 Restart through the launcher when a new
 release becomes available during an existing session.
 
@@ -151,9 +151,15 @@ Luna in the catalog stops preparation without selecting the main model instead.
 An unavailable design model is reported and its managed role is not installed;
 other roles remain usable. Existing foreign role definitions are not shadowed.
 
-Installing the shared plugin's hooks and skills alone does not perform this
-Codex preparation. Use the launcher to generate the native research and design roles; a second
-plugin is not needed. Changes to an installed plugin require updating that
+The launcher is optional. With the plugin installed and its hooks approved, starting
+`codex` directly is enough: the SessionStart hook (`plugin/scripts/codex_roles.py`) writes the
+same roles in `~/.codex/agents/` (or `CODEX_HOME/agents`), choosing the models from the catalog
+Codex caches at startup. Codex lists roles before hooks run but reads each file at every spawn,
+so a new model applies to the current session, while the roles installed by the very first
+session work from the next one; the hook says so. It also refreshes the copies the launcher left in
+the project, and leaves alone files without the Swissknife marker and roles declared in
+`config.toml`. Removing the plugin leaves those marked files: delete `~/.codex/agents/swissknife_*.toml`.
+The project `web_search` default and the `AGENTS.md` block remain launcher work. Changes to an installed plugin require updating that
 installation and starting a new session; editing this checkout does not update
 the installed cache or remove instructions already loaded into a conversation.
 

@@ -43,8 +43,8 @@ un effort non supportato rende indisponibile quel ruolo, senza sostituirlo. Una 
 non più valida viene rimossa. Ruoli e configurazioni dell'utente non vengono sovrascritti o nascosti.
 La ricerca continua a richiedere Luna; la mancanza di quel modello ferma la preparazione come prima.
 
-Il plugin caricato da solo in Codex non installa i ruoli nativi: occorre il launcher documentato in
-`UPDATE-0.38.0.md`, poi una nuova sessione. Il modello principale dell'utente resta invariato. Le definizioni
+Con il solo plugin i ruoli nativi li scrive e li aggiorna l'hook di avvio in `~/.codex/agents/`; quelli della
+prima installazione valgono dalla sessione successiva. Il modello principale dell'utente resta invariato. Le definizioni
 native e gli hook non dimostrano da soli che il coordinatore abbia completato ogni fase: gli esiti devono
 conservare ruolo, modello richiesto, metadati effettivamente esposti dall'host, prove e lacune.
 

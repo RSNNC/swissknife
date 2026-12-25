@@ -119,7 +119,9 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   | Problema irrisolto, con evidenze | Astra latest | Opus |
 
   **Sempre l'ultima versione (decisione del 25/12/2026):** in Codex ogni ruolo usa il modello visibile più recente della
-  sua famiglia, letto dal catalogo nativo quando il launcher prepara il progetto (`latest-<famiglia>` in `routing.json`);
+  sua famiglia, letto dal catalogo nativo (`latest-<famiglia>` in `routing.json`). Chi installa il plugin apre `codex` direttamente:
+  i ruoli li scrive e li aggiorna l'hook SessionStart in `~/.codex/agents/` (`codex_roles.py`), senza launcher; i ruoli
+  della prima installazione valgono dalla sessione successiva, un modello nuovo da quella in corso;
   in Claude Code gli alias li risolve la CLI, quindi una sessione rimasta aperta tiene i modelli della sua versione.
   Assegnazione per scopo (decisione del 13/11/2026): il modello più forte dove si decide e si giudica,
   quello economico con più ragionamento dove si esegue. Non è una parità dimostrata. Fable è escluso.
@@ -178,7 +180,7 @@ vecchio done-gate) stanno in `docs/archive/components-2026-10-13/`, fuori dal pl
 - A verde (test, lint e formattazione, prove dal vivo viste) → commit → fase successiva.
 - Un solo manutentore: commit semantici e lineari su `main`, niente rami di funzionalità né PR. Il push
   è un passo esplicito, solo su autorizzazione.
-- Le modifiche al runtime (`plugin/`, `codex/`, `tools/swissknife.py`, `tools/update.py`, marketplace)
+- Le modifiche al runtime (`plugin/`, `tools/swissknife.py`, `tools/update.py`, marketplace)
   richiedono una nuova versione: `python3 tools/release.py prepare <versione> --notes <file>` aggiorna
   i due manifest e aggiunge `docs/releases/v<versione>.md`; `python3 tools/release.py check` controlla.
 - Ogni push su `main` fa girare la CI; con i controlli verdi pubblica tag e GitHub Release, poi avanza

@@ -8,21 +8,17 @@ import shlex
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
-from research_models import latest_model, model_catalog, metadata_session
+from codex_roles import atomic_write, render_roles
+from research_models import model_catalog, metadata_session
 from research_policy import routing_context
 from instradamento import profile
 
-MARKER = "# Managed by Swissknife."
 # Whole skill folders copied into each Codex project, refreshed at every launch.
 SHARED_SKILLS = ("design-system-generator", "writer")
-# Roles that must follow the session's own model (writer decision, 5/12/2026): no model is
-# fixed in their definition; the coordinator passes its own model when it spawns them.
-SESSION_ROLES = ("writer", "editor")
 SKILL_MARKER = ".managed-by-swissknife"
 # The plugin was called vibe-next until 0.53.x. Its managed files are recognised
 # only by its own markers and removed when a project is prepared again.
@@ -140,15 +136,6 @@ def managed_guidance(guidance, name, context):
     return guidance.rstrip() + "\n\n" + start + "\n" + context + "\n" + end + "\n"
 
 
-def atomic_write(path, content):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                     delete=False) as file:
-        file.write(content)
-        temporary = file.name
-    os.replace(temporary, path)
-
-
 def generated_hook_script(command):
     """Recognize only the exact command forms emitted by this launcher."""
     try:
@@ -194,68 +181,10 @@ def owned_hook(command, recorded, status_message=""):
 
 def codex_agents(target, catalog):
     """Prepare available roles without substituting a different model or effort."""
-    files, statuses = {}, {}
-    for key, assignment in profile("codex")["roles"].items():
-        name = assignment["agent_type"]
-        path = target / ".codex" / "agents" / f"{name}.toml"
-        if path.exists() and not path.read_text().startswith(MARKER):
-            raise RuntimeError(f"{name} already exists and is not managed by Swissknife")
-        # "latest-<family>" follows the catalog; any other value is an exact model.
-        model = assignment["model"]
-        if model.startswith("latest-"):
-            try:
-                model = latest_model(catalog, model.removeprefix("latest-"))
-            except RuntimeError:
-                if key == "collect":
-                    raise
-        info = next((item for item in catalog if item.get("model") == model and not item.get("hidden")), None)
-        effort = (info or {}).get("defaultReasoningEffort") if key == "collect" else assignment["effort"]
-        supported = {item.get("reasoningEffort") for item in (info or {}).get("supportedReasoningEfforts", [])}
-        status = {"agent_type": name, "model": model, "model_reasoning_effort": effort}
-        if info is None or not effort or effort not in supported:
-            reason = "model not exposed by the native catalog" if info is None else "reasoning effort not supported by the native catalog"
-            if key == "collect":
-                raise RuntimeError("The Luna catalog has no supported default reasoning effort")
-            statuses[key] = {**status, "status": "unavailable", "reason": reason}
-            # Remove a stale *managed* definition at commit time; it must not
-            # advertise an unavailable model after the next launch.
-            files[path] = None
-            continue
-        source = (ROOT / "plugin" / "agents" / f"{assignment['source']}.md").read_text()
-        instructions = source.split("---", 2)[2].strip()
-        if key == "collect":
-            template = (ROOT / "codex" / "agents" / "swissknife_research.toml.in").read_text()
-            rendered = template.replace("__LATEST_LUNA__", model).replace(
-                "__REASONING_EFFORT__", effort).replace(
-                "__RESEARCH_INSTRUCTIONS__", json.dumps(instructions, ensure_ascii=False))
-        else:
-            description = re.search(r"(?m)^description: (.+)$", source).group(1)
-            template = (ROOT / "codex" / "agents" / "swissknife_design.toml.in").read_text()
-            rendered = template.replace("__NAME__", name).replace("__MODEL__", model).replace(
-                "__REASONING_EFFORT__", effort).replace(
-                "__DESCRIPTION__", json.dumps(description, ensure_ascii=False)).replace(
-                "__INSTRUCTIONS__", json.dumps(instructions, ensure_ascii=False))
-        import tomllib
-        tomllib.loads(rendered)
-        files[path] = rendered
-        statuses[key] = {**status, "status": "prepared"}
+    files, statuses = render_roles(target / ".codex" / "agents", catalog)
     import tomllib
-    for source_name in SESSION_ROLES:
-        name = f"swissknife_{source_name}"
-        path = target / ".codex" / "agents" / f"{name}.toml"
-        if path.exists() and not path.read_text().startswith(MARKER):
-            raise RuntimeError(f"{name} already exists and is not managed by Swissknife")
-        source = (ROOT / "plugin" / "agents" / f"{source_name}.md").read_text()
-        instructions = source.split("---", 2)[2].strip()
-        description = re.search(r"(?m)^description: (.+)$", source).group(1)
-        template = (ROOT / "codex" / "agents" / "swissknife_session.toml.in").read_text()
-        rendered = template.replace("__NAME__", name).replace(
-            "__DESCRIPTION__", json.dumps(description, ensure_ascii=False)).replace(
-            "__INSTRUCTIONS__", json.dumps(instructions, ensure_ascii=False))
+    for rendered in filter(None, files.values()):
         tomllib.loads(rendered)
-        files[path] = rendered
-        statuses[source_name] = {"agent_type": name, "model": "session", "status": "prepared"}
-
     return files, {"managed_by": "swissknife", "runtime": "codex", "roles": statuses}
 
 

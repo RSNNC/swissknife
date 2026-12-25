@@ -1,12 +1,12 @@
 # Managed by Swissknife. Generated from the current native model catalog.
 name = "swissknife_research"
 description = "Gather sources for any requested information research, including research inside mixed tasks. All parallel research workers use this role on latest Luna."
-model = "__LATEST_LUNA__"
+model = "__MODEL__"
 model_reasoning_effort = "__REASONING_EFFORT__"
 web_search = "live"
 sandbox_mode = "read-only"
 
-developer_instructions = __RESEARCH_INSTRUCTIONS__
+developer_instructions = __INSTRUCTIONS__
 
 [agents]
 enabled = false

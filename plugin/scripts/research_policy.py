@@ -228,6 +228,16 @@ def main():
         print(f"swissknife: {error}", file=sys.stderr)
         return 2
     result = handle(data, runtime, options.event)
+    if options.event == "session" and runtime == "codex" and result is not None and os.environ.get("PLUGIN_ROOT"):
+        try:
+            from codex_roles import refresh
+            report = refresh(data.get("cwd"))
+        except Exception as error:  # the routing rules must reach the session anyway
+            report = (f"[swissknife roles] Role preparation failed: {error}",
+                      f"Swissknife could not prepare its Codex roles: {error}")
+        if report:
+            result["hookSpecificOutput"]["additionalContext"] += "\n\n" + report[0]
+            result["systemMessage"] = report[1]
     if result is not None:
         print(json.dumps(result))
     return 0

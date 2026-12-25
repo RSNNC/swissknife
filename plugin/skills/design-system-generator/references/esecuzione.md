@@ -26,13 +26,13 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
 
 ## Preparazione e disponibilità
 
-- **Codex:** il launcher Swissknife prepara `swissknife_research`, `swissknife_design_visual`, `swissknife_design_direction`,
-  `swissknife_design_judge`, `swissknife_design_build` e `swissknife_design_review` in `.codex/agents/`, verificando i modelli nel
-  catalogo nativo. Ogni ruolo segue
-  il modello visibile più recente della famiglia in tabella (`latest-<famiglia>`), scelto a ogni preparazione. Il riepilogo `.codex/swissknife-design-routing.json`
-  indica ruoli preparati e indisponibili; non è un log di esecuzione. La sola installazione della skill non
-  crea ruoli nativi. Usa `python3 <checkout-swissknife>/tools/swissknife.py codex --cwd <progetto> --prepare-only`
-  per prepararli, poi una nuova sessione. Verifica che i ruoli compaiano davvero negli strumenti della sessione.
+- **Codex:** il plugin prepara a ogni avvio `swissknife_research`, `swissknife_design_visual`, `swissknife_design_direction`,
+  `swissknife_design_judge`, `swissknife_design_build` e `swissknife_design_review` in `~/.codex/agents/`. Ogni ruolo segue
+  il modello visibile più recente della famiglia in tabella (`latest-<famiglia>`), scelto dal catalogo nativo. Un modello
+  nuovo vale dalla sessione in corso; i ruoli appena installati dalla successiva, e l'hook lo dice insieme ai ruoli
+  indisponibili. Servono gli hook approvati (`/hooks`). Senza plugin li prepara nel progetto
+  `python3 <checkout-swissknife>/tools/swissknife.py codex --cwd <progetto> --prepare-only`, con il riepilogo in
+  `.codex/swissknife-design-routing.json`. Verifica che i ruoli compaiano davvero negli strumenti della sessione.
 - **Claude Code:** il plugin distribuisce i subagenti `swissknife:research`, `swissknife:design-visual`,
   `swissknife:design-direction`, `swissknife:design-judge`, `swissknife:design-build` e `swissknife:design-review`.
   Frontmatter e hook applicano gli alias della tabella; il frontmatter fissa anche il livello di ragionamento.

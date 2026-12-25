@@ -10,6 +10,11 @@ import unittest
 from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parents[1]
+# The Codex SessionStart hook writes the user's roles: never in the real home during tests.
+CODEX_HOME = tempfile.TemporaryDirectory(prefix="codex home ")
+(Path(CODEX_HOME.name) / "models_cache.json").write_text(json.dumps({"models": [
+    {"slug": f"gpt-6-{family}", "visibility": "list", "default_reasoning_level": "medium",
+     "supported_reasoning_levels": [{"effort": "medium"}]} for family in ("luna", "terra", "sol", "astra")]}))
 HOOKS = json.loads((PLUGIN / "hooks/hooks.json").read_text())["hooks"]
 
 
@@ -22,6 +27,7 @@ def environment(runtime=None):
     if runtime == "codex":
         # Codex provides both its native variable and the compatibility alias.
         env["PLUGIN_ROOT"] = str(PLUGIN)
+        env["CODEX_HOME"] = CODEX_HOME.name
     return env
 
 
