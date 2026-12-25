@@ -8,17 +8,18 @@ import time
 from contextlib import contextmanager
 
 
-def luna_version(model):
+def family_version(model, family):
     if not isinstance(model, str):
         return None
-    match = re.fullmatch(r"gpt-(\d+(?:\.\d+)*)-luna(?:-(\d{8}))?", model)
+    match = re.fullmatch(rf"gpt-(\d+(?:\.\d+)*)-{re.escape(family)}(?:-(\d{{8}}))?", model)
     if match is None:
         return None
     version = tuple(int(part) for part in match[1].split("."))
     return version + (0,) * (4 - len(version)), int(match[2] or 0)
 
 
-def latest_luna(models):
+def latest_model(models, family):
+    """The newest visible model of a family; never one of another family."""
     candidates = []
     for item in models:
         if not isinstance(item, dict):
@@ -26,11 +27,11 @@ def latest_luna(models):
         if item.get("hidden"):
             continue
         model = item.get("model")
-        version = luna_version(model)
+        version = family_version(model, family)
         if version is not None:
             candidates.append((version, model))
     if not candidates:
-        raise RuntimeError("The native catalog exposes no supported Luna model")
+        raise RuntimeError(f"The native catalog exposes no supported {family.capitalize()} model")
     return max(candidates)[1]
 
 

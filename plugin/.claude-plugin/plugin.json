@@ -1,6 +1,6 @@
 {
   "name": "swissknife",
-  "version": "0.60.0",
+  "version": "0.61.0",
   "description": "Hybrid research and teaching: latest Haiku/Luna researchers extract every result URL; local prompt signals and semantic fallback; opt-in project acceptance; no telemetry; design-system-generator skill.",
   "author": {
     "name": "Davide Briani"

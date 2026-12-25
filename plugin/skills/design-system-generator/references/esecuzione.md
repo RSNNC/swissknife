@@ -28,8 +28,8 @@ prima della revisione. Non far rifare a tutti la stessa visita o lo stesso docum
 
 - **Codex:** il launcher Swissknife prepara `swissknife_research`, `swissknife_design_visual`, `swissknife_design_direction`,
   `swissknife_design_judge`, `swissknife_design_build` e `swissknife_design_review` in `.codex/agents/`, verificando i modelli nel
-  catalogo nativo. La raccolta segue latest
-  Luna; gli altri modelli sono quelli espliciti della tabella. Il riepilogo `.codex/swissknife-design-routing.json`
+  catalogo nativo. Ogni ruolo segue
+  il modello visibile più recente della famiglia in tabella (`latest-<famiglia>`), scelto a ogni preparazione. Il riepilogo `.codex/swissknife-design-routing.json`
   indica ruoli preparati e indisponibili; non è un log di esecuzione. La sola installazione della skill non
   crea ruoli nativi. Usa `python3 <checkout-swissknife>/tools/swissknife.py codex --cwd <progetto> --prepare-only`
   per prepararli, poi una nuova sessione. Verifica che i ruoli compaiano davvero negli strumenti della sessione.

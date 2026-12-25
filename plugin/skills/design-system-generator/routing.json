@@ -5,11 +5,11 @@
       "tool": "spawn_agent",
       "roles": {
         "collect": {"agent_type": "swissknife_research", "model": "latest-luna", "source": "research", "effort": "catalog-default"},
-        "visual": {"agent_type": "swissknife_design_visual", "model": "gpt-6.1-terra", "source": "design-visual", "effort": "medium"},
-        "direction": {"agent_type": "swissknife_design_direction", "model": "gpt-6-astra", "source": "design-direction", "effort": "medium"},
-        "judge": {"agent_type": "swissknife_design_judge", "model": "gpt-6-astra", "source": "design-judge", "effort": "medium"},
-        "build": {"agent_type": "swissknife_design_build", "model": "gpt-6.1-sol", "source": "design-build", "effort": "medium"},
-        "review": {"agent_type": "swissknife_design_review", "model": "gpt-6-astra", "source": "design-review", "effort": "medium"}
+        "visual": {"agent_type": "swissknife_design_visual", "model": "latest-terra", "source": "design-visual", "effort": "medium"},
+        "direction": {"agent_type": "swissknife_design_direction", "model": "latest-astra", "source": "design-direction", "effort": "medium"},
+        "judge": {"agent_type": "swissknife_design_judge", "model": "latest-astra", "source": "design-judge", "effort": "medium"},
+        "build": {"agent_type": "swissknife_design_build", "model": "latest-sol", "source": "design-build", "effort": "medium"},
+        "review": {"agent_type": "swissknife_design_review", "model": "latest-astra", "source": "design-review", "effort": "medium"}
       }
     },
     "claude": {

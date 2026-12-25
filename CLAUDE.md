@@ -112,12 +112,15 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   | Attività | Codex | Claude Code |
   |---|---|---|
   | Raccolta delle fonti | Luna latest | Haiku latest |
-  | Visite, analisi visiva e motion, schede di giudizio, visual QA | GPT-6.1 Terra | Sonnet (high) |
-  | Idea, direzioni rese in movimento, aspetto della pagina intera nella direzione scelta | GPT-6 Astra | Opus |
-  | Giudizio accanto ai riferimenti (mai chi ha costruito) | GPT-6 Astra | Opus |
-  | Sintesi, completamento del percorso, costruzione, codice, verifiche | GPT-6.1 Sol | Sonnet (xhigh) |
-  | Problema irrisolto, con evidenze | GPT-6 Astra | Opus |
+  | Visite, analisi visiva e motion, schede di giudizio, visual QA | Terra latest | Sonnet (high) |
+  | Idea, direzioni rese in movimento, aspetto della pagina intera nella direzione scelta | Astra latest | Opus |
+  | Giudizio accanto ai riferimenti (mai chi ha costruito) | Astra latest | Opus |
+  | Sintesi, completamento del percorso, costruzione, codice, verifiche | Sol latest | Sonnet (xhigh) |
+  | Problema irrisolto, con evidenze | Astra latest | Opus |
 
+  **Sempre l'ultima versione (decisione del 25/12/2026):** in Codex ogni ruolo usa il modello visibile più recente della
+  sua famiglia, letto dal catalogo nativo quando il launcher prepara il progetto (`latest-<famiglia>` in `routing.json`);
+  in Claude Code gli alias li risolve la CLI, quindi una sessione rimasta aperta tiene i modelli della sua versione.
   Assegnazione per scopo (decisione del 13/11/2026): il modello più forte dove si decide e si giudica,
   quello economico con più ragionamento dove si esegue. Non è una parità dimostrata. Fable è escluso.
   L'escalation non è automatica; il modello principale resta quello scelto dall'utente. Ruoli, modelli

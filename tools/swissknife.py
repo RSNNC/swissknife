@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
-from research_models import latest_luna, model_catalog, metadata_session
+from research_models import latest_model, model_catalog, metadata_session
 from research_policy import routing_context
 from instradamento import profile
 
@@ -200,7 +200,14 @@ def codex_agents(target, catalog):
         path = target / ".codex" / "agents" / f"{name}.toml"
         if path.exists() and not path.read_text().startswith(MARKER):
             raise RuntimeError(f"{name} already exists and is not managed by Swissknife")
-        model = latest_luna(catalog) if key == "collect" else assignment["model"]
+        # "latest-<family>" follows the catalog; any other value is an exact model.
+        model = assignment["model"]
+        if model.startswith("latest-"):
+            try:
+                model = latest_model(catalog, model.removeprefix("latest-"))
+            except RuntimeError:
+                if key == "collect":
+                    raise
         info = next((item for item in catalog if item.get("model") == model and not item.get("hidden")), None)
         effort = (info or {}).get("defaultReasoningEffort") if key == "collect" else assignment["effort"]
         supported = {item.get("reasoningEffort") for item in (info or {}).get("supportedReasoningEfforts", [])}

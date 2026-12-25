@@ -115,7 +115,7 @@ When running as a Codex plugin, design guidance points to the bundled skill;
 without the plugin, the launcher path uses the prepared project skill.
 
 Codex preparation queries `model/list` through app-server without starting a
-model turn, chooses the highest supported Luna version and writes the native
+model turn, chooses the newest visible model of each role's family (Luna, Terra, Sol, Astra) and writes the native
 custom-agent configurations, including available design roles. The coordinator
 uses the configured role without model overrides. The main conversation receives its rule through a
 managed block in `AGENTS.md`; the research worker performs collection directly.
@@ -137,7 +137,7 @@ shell commands and unrelated MCP tools are outside that hosted-search setting.
 Codex preparation maintains only:
 
 - `.codex/agents/swissknife_research.toml`, regenerated from the native catalog;
-- `.codex/agents/swissknife_design_{visual,direction,judge,build,review}.toml`, for the available configured models;
+- `.codex/agents/swissknife_design_{visual,direction,judge,build,review}.toml`, on the newest available model of each family;
 - `.codex/swissknife-design-routing.json`, a preparation report, not a runtime or usage log;
 - the project `web_search` default in `.codex/config.toml`;
 - the marked coordinator block in `AGENTS.md`;

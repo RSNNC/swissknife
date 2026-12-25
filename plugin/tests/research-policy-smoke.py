@@ -14,7 +14,7 @@ from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "plugin" / "scripts"))
-from research_models import latest_luna
+from research_models import latest_model
 
 spec = importlib.util.spec_from_file_location("swissknife_launcher", ROOT / "tools" / "swissknife.py")
 launcher = importlib.util.module_from_spec(spec)
@@ -105,11 +105,11 @@ class ResearchPolicy(unittest.TestCase):
         models = [{"model": "gpt-5.6-luna"}, {"model": "gpt-6-luna"},
                   {"model": "gpt-6.1-luna"}, {"model": "gpt-7-luna", "hidden": True},
                   {"model": "gpt-8-astra"}]
-        self.assertEqual(latest_luna(models), "gpt-6.1-luna")
+        self.assertEqual(latest_model(models, "luna"), "gpt-6.1-luna")
 
     def test_no_luna_does_not_fall_back_to_main_model(self):
         with self.assertRaises(RuntimeError):
-            latest_luna([{"model": "gpt-6.1-sol"}])
+            latest_model([{"model": "gpt-6.1-sol"}], "luna")
 
     def test_native_configuration_is_repeatable_and_preserves_existing_guidance(self):
         with tempfile.TemporaryDirectory() as directory:

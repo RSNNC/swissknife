@@ -15,11 +15,11 @@ gli strumenti nativi per eseguirla. Non è un runner API separato e non avvia au
 | Attività | Codex | Claude Code |
 |---|---|---|
 | Raccolta fonti e metadati | `swissknife_research`, latest Luna | `swissknife:research`, Haiku |
-| Visita, analisi visiva e motion, visual QA | `swissknife_design_visual`, GPT-6.1 Terra | `swissknife:design-visual`, Sonnet |
-| Idea, direzioni rese in movimento, aspetto della pagina intera nella direzione scelta e sue correzioni | `swissknife_design_direction`, GPT-6 Astra | `swissknife:design-direction`, Opus |
-| Giudizio a coppie accanto ai riferimenti e secondo sguardo dopo le correzioni | `swissknife_design_judge`, GPT-6 Astra | `swissknife:design-judge`, Opus |
-| Sintesi, completamento del percorso, costruzione, codice e controlli | `swissknife_design_build`, GPT-6.1 Sol | `swissknife:design-build`, Sonnet (xhigh) |
-| Problema complesso irrisolto e motivato | `swissknife_design_review`, GPT-6 Astra | `swissknife:design-review`, Opus |
+| Visita, analisi visiva e motion, visual QA | `swissknife_design_visual`, Terra latest | `swissknife:design-visual`, Sonnet |
+| Idea, direzioni rese in movimento, aspetto della pagina intera nella direzione scelta e sue correzioni | `swissknife_design_direction`, Astra latest | `swissknife:design-direction`, Opus |
+| Giudizio a coppie accanto ai riferimenti e secondo sguardo dopo le correzioni | `swissknife_design_judge`, Astra latest | `swissknife:design-judge`, Opus |
+| Sintesi, completamento del percorso, costruzione, codice e controlli | `swissknife_design_build`, Sol latest | `swissknife:design-build`, Sonnet (xhigh) |
+| Problema complesso irrisolto e motivato | `swissknife_design_review`, Astra latest | `swissknife:design-review`, Opus |
 
 Aggiornamento del 13 novembre 2026 (decisione del proprietario): i modelli si assegnano per scopo. Il modello più
 forte decide l'idea e giudica, perché è poco volume e pesa su tutto; il modello economico con più ragionamento visita

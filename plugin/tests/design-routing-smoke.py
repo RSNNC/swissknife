@@ -65,10 +65,10 @@ class DesignRouting(unittest.TestCase):
     def test_native_dispatch_uses_the_agreed_models_and_tools(self):
         for runtime, tool, expected in (
             ("codex", "spawn_agent", {"sources": ("swissknife_research", "latest-luna"),
-              "motion": ("swissknife_design_visual", "gpt-6.1-terra"),
-              "direction": ("swissknife_design_direction", "gpt-6-astra"),
-              "direction-judgment": ("swissknife_design_judge", "gpt-6-astra"),
-              "direction-record": ("swissknife_design_build", "gpt-6.1-sol")}),
+              "motion": ("swissknife_design_visual", "latest-terra"),
+              "direction": ("swissknife_design_direction", "latest-astra"),
+              "direction-judgment": ("swissknife_design_judge", "latest-astra"),
+              "direction-record": ("swissknife_design_build", "latest-sol")}),
             ("claude", "Agent", {"sources": ("swissknife:research", "haiku"),
               "motion": ("swissknife:design-visual", "sonnet"),
               "direction": ("swissknife:design-direction", "opus"),
@@ -82,7 +82,7 @@ class DesignRouting(unittest.TestCase):
                 self.assertEqual(plan["delegations"][0]["model"], model)
 
     def test_escalation_requires_a_reason_and_uses_only_astra_or_opus(self):
-        for runtime, model in (("codex", "gpt-6-astra"), ("claude", "opus")):
+        for runtime, model in (("codex", "latest-astra"), ("claude", "opus")):
             for reason in (None, "", "  "):
                 with self.assertRaises(ValueError):
                     route(runtime, "escalation", escalation_reason=reason)
@@ -97,7 +97,7 @@ class DesignRouting(unittest.TestCase):
             self.assertEqual(result.stdout, "")
         result = subprocess.run([sys.executable, script, "--runtime", "codex", "--activity", "motion"],
                                 capture_output=True, text=True, check=True)
-        self.assertEqual(json.loads(result.stdout)["delegations"][0]["model"], "gpt-6.1-terra")
+        self.assertEqual(json.loads(result.stdout)["delegations"][0]["model"], "latest-terra")
 
     def test_published_tables_and_native_claude_definitions_match_dispatch(self):
         for runtime in ("codex", "claude"):
@@ -171,20 +171,38 @@ class DesignRouting(unittest.TestCase):
             self.assertEqual(config["sandbox_mode"], "read-only")
             self.assertEqual(config["agents"]["max_concurrent_threads_per_session"], 2)
 
-    def test_missing_model_removes_stale_managed_role_without_substitution(self):
+    def test_newer_family_model_replaces_the_previous_one_at_the_next_preparation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            newer = [{**catalog()[0], "model": f"gpt-{version}"} for version in
+                     ("6.3-astra", "6.10-astra", "6.2-sol", "7-terra")]
+            hidden = {**catalog()[0], "model": "gpt-8-sol", "hidden": True}
+            for models, expected in (
+                (catalog(), {"visual": "gpt-6.1-terra", "build": "gpt-6.1-sol", "judge": "gpt-6-astra"}),
+                ([*newer, hidden, *catalog()],
+                 {"visual": "gpt-7-terra", "build": "gpt-6.2-sol", "direction": "gpt-6.10-astra",
+                  "judge": "gpt-6.10-astra", "review": "gpt-6.10-astra", "collect": "gpt-6-luna"}),
+            ):
+                with patch.object(launcher, "model_catalog", return_value=models):
+                    launcher.prepare_codex(target, ["codex"])
+                status = json.loads((target / ".codex/swissknife-design-routing.json").read_text())["roles"]
+                for role, model in expected.items():
+                    self.assertEqual(status[role]["model"], model)
+                    agent = tomllib.loads((target / f".codex/agents/{status[role]['agent_type']}.toml").read_text())
+                    self.assertEqual(agent["model"], model)
+
+    def test_missing_family_removes_stale_managed_role_without_substitution(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
             with patch.object(launcher, "model_catalog", return_value=catalog()):
                 launcher.prepare_codex(target, ["codex"])
             available = [m for m in catalog() if m["model"] != "gpt-6.1-terra"]
-            available.append({"model": "gpt-7-terra", "defaultReasoningEffort": "medium",
-                              "supportedReasoningEfforts": [{"reasoningEffort": "medium"}]})
             with patch.object(launcher, "model_catalog", return_value=available):
                 launcher.prepare_codex(target, ["codex"])
             self.assertFalse((target / ".codex/agents/swissknife_design_visual.toml").exists())
             status = json.loads((target / ".codex/swissknife-design-routing.json").read_text())["roles"]
             self.assertEqual(status["visual"]["status"], "unavailable")
-            self.assertEqual(status["visual"]["model"], "gpt-6.1-terra")
+            self.assertEqual(status["visual"]["model"], "latest-terra")
             self.assertEqual(status["build"]["status"], "prepared")
             self.assertEqual(status["collect"]["status"], "prepared")
 

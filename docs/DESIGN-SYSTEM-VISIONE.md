@@ -57,7 +57,7 @@ di estetica ed esperienza d'uso, prestazioni sui dispositivi lenti, metodo degli
   diverso dall'autore le confronta a coppie con i riferimenti più forti; sceglie il proprietario
   (`references/direzione.md`, `references/giudizio.md`). Il giudizio di gusto non è più vietato.
 - **Modelli per scopo**, per Claude Code e Codex: il modello più forte dove si decide l'idea e dove si giudica
-  (Opus, GPT-6 Astra), quello economico con più ragionamento dove si visita e si costruisce (Sonnet, GPT-6.1 Terra e
+  (Opus, Astra), quello economico con più ragionamento dove si visita e si costruisce (Sonnet, Terra e
   Sol). Fable resta escluso ([esecuzione](DESIGN-SYSTEM-ESECUZIONE.md)).
 - **Colore.** Una base di colorimetria e di associazioni colore-emozione, senza cromoterapia né fototerapia (la
   prima non ha prove, la seconda non riguarda gli schermi), da costruire dopo la prova. Le convenzioni di un genere
