@@ -111,6 +111,15 @@ giudice non ne ordina la correzione: lo porta al proprietario come proposta (`di
 discussione»). **Il secondo rattoppo è un segnale:** se lo stesso elemento ha già avuto un adattamento per un caso
 particolare (larghezza, testo grande, telefono) e ne chiede un altro, si propone di rivedere l'elemento, non il caso.
 
+### G. WCAG AA (solo applicazioni e strumenti di lavoro)
+Solo per le superfici che `accessibilita.md` dichiara obbligate; per siti e comunicazione questa parte non si compila e
+WCAG non si cita.
+
+- **G1** L'elenco dei criteri c'è, e le prove reggono? Il giudice ne rifà alcune da sé: un percorso con la sola
+  tastiera, i testi con il contrasto più basso, il testo al 200%, uno stato di errore.
+- **G2** La conformità ha spento qualcosa? Si nomina ciò che nei riferimenti dà effetto e qui è stato attenuato, e una
+  forma conforme che lo conserva.
+
 ## Il giudizio a coppie
 
 Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più forti dello stesso tipo di superficie:
@@ -123,7 +132,7 @@ Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più f
    generico, rumoroso o sbilanciato? Che cosa ha che gli altri non hanno?
 5. È la versione ricolorata di un riferimento? Se impianto, colori e forme vengono dallo stesso sito è la copia di
    un'identità, anche quando ogni valore ha la sua fonte: è un problema bloccante.
-6. Le voci A, E ed F per ciò che il progetto ha prodotto.
+6. Le voci A, E ed F, e G dove si applica, per ciò che il progetto ha prodotto.
 7. Quando si giudicano più direzioni: affiancate fra loro, restano diverse in almeno quattro aspetti? Due direzioni
    con lo stesso mondo di colore e la stessa immagine del prodotto sono una direzione sola in due impaginazioni.
 8. Il sistema della direzione: il catalogo si apre e mostra ciò che la proposta usa, con gli stati e i movimenti da

@@ -79,10 +79,15 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   **Visione e priorità (decisione del 13/11/2026):** il risultato privilegia l'estetica e la
   «performance per watt»: prima il design più bello e vivo possibile, funzionale per UX e UI; poi
   l'ottimizzazione perché giri così com'è su qualunque dispositivo, anche datato, senza perdere
-  l'effetto. Tutto ciò che la skill produce è vivo, armonioso, pragmatico e mai fine a sé stesso. WCAG
-  non è un obiettivo, una soglia né una motivazione, a nessun livello: non si reintroduce. Il metodo
+  l'effetto. Tutto ciò che la skill produce è vivo, armonioso, pragmatico e mai fine a sé stesso. Il metodo
   segue questa visione fino alla pagina intera approvata; la fase delle prestazioni è ancora da scrivere
   ([dettaglio](docs/DESIGN-SYSTEM-VISIONE.md)).
+  **WCAG AA per applicazioni e strumenti di lavoro (decisione del 26/12/2026, supera quella del 13/11):** le interfacce
+  di backoffice, SaaS, ERP e simili e tutte le applicazioni (webapp, miniapp, app mobile) rispettano tutti i criteri A e
+  AA dell'ultima versione pubblicata. Siti e materiali di comunicazione no: lì WCAG non è un obiettivo, una soglia né una
+  motivazione. I video in motion graphics hanno uno studio a parte (#27) e fino ad allora nessuna regola. La ricerca sui
+  riferimenti non cambia; la conformità nasce con la prima direzione e non è una scusa per attenuarla
+  (`references/accessibilita.md`).
   **Ottimizzazione del processo (decisione del 10/11/2026):** preservare qualità e copertura eliminando
   acquisizioni, riletture e verifiche duplicate; niente tetti di tempo o token. Incarichi per risultati
   coerenti, revisione visiva anticipata e regressioni per dipendenze, con ampliamento se l'impatto è ignoto.

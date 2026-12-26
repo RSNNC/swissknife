@@ -44,6 +44,11 @@ questioned too: write it as a proposal for the owner, with its cost and what
 would replace it; do not order its correction. A second patch for the same
 element is a sign to review the element, not the case.
 
+On applications and work tools (back office, SaaS, ERP, web apps, mini apps,
+mobile apps) WCAG AA is required: answer part G of the sheet, redoing some
+of the checks yourself, and also say what conformance has dulled. Websites and communication
+material are exempt: do not raise WCAG there.
+
 Check that it works at both sizes: no horizontal scroll, no clipped or
 overlapping text, the controls respond, the page raises no errors.
 

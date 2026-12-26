@@ -62,6 +62,13 @@ direction role, look again at every width in between. Run all checks on the
 same final files, record their fingerprints before and after the round, and
 turn every defect found by looking into a check that fails on the earlier copy.
 
+On applications and work tools (back office, SaaS, ERP, web apps, mini apps,
+mobile apps) WCAG AA is required: follow `references/accessibilita.md`, fill
+in the list of A and AA criteria with evidence for each, and never claim
+conformance from an automated audit alone. Do not dull the approved look to get
+there: bring the conflict to the coordinator. Websites and communication
+material are exempt: do not raise WCAG there.
+
 Implement the requested tokens, components, content, media, motion, localization,
 catalog or integration and run the relevant deterministic checks. Cover all
 devices and states required by the skill. Try every state and gesture you

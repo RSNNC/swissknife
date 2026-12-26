@@ -319,7 +319,8 @@ fondi, gradienti, immagini, veli e strati compresi. Si fanno due foto, una con i
 trasparente; conta la parte peggiore del fondo dietro le lettere (fondo vario dichiarato). Lo strumento non ha una
 soglia sua. Se il progetto dichiara i suoi minimi (`contrasto: {normale, grande}`; «grande» è il testo da 24 px, o da
 18,66 px con peso almeno 700, e senza valore usa quello di «normale») segnala i testi che stanno sotto, e un minimo
-dichiarato non si arrotonda: 6,99:1 non raggiunge 7:1. Se non li dichiara riporta i valori e i più bassi di ogni
+dichiarato non si arrotonda: 6,99:1 non raggiunge 7:1. Sulle superfici in cui WCAG AA è obbligatorio si dichiarano
+4,5 e 3 (`accessibilita.md`). Se il progetto non li dichiara riporta i valori e i più bassi di ogni
 pagina, da guardare a vista, senza giudicare. Il colore di un testo con filtri, fusioni o riempimento a gradiente si
 stima dai pixel e lo dice; quando non si legge resta «da guardare». Controllare le coppie di token dichiarate non basta: una coppia
 non dichiarata, un inserto o uno stato possono scendere a 1:1 senza che nessun controllo dei token lo veda.

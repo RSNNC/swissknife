@@ -94,7 +94,7 @@ export default {
   //                           // COMPOSIZIONE: solo le decisioni del progetto sulla composizione ai computer
   // riciclo: 50,              // pagine dopo cui gli strumenti rinnovano il browser (la memoria di Firefox cresce)
   // lavoratori: 4,            // pagine provate insieme da esame-impaginazione.mjs e dispositivi-qa.mjs (meno su una macchina lenta)
-  // contrasto: {normale: 5, grande: 4},  // contrasto-qa.mjs: i minimi che il progetto dichiara (senza: misura e non giudica)
+  // contrasto: {normale: 5, grande: 4},  // contrasto-qa.mjs: i minimi che il progetto dichiara (senza: misura e non giudica); {normale: 4.5, grande: 3} dove WCAG AA è obbligatorio (references/accessibilita.md)
   // temi: ['light', 'dark'],  // contrasto-qa.mjs: le preferenze di colore da provare
   cartella: '/tmp/metodo-qa',  // foto e risultati
 };

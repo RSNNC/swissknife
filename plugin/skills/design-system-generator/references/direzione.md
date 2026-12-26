@@ -75,6 +75,8 @@ La direzione si **rende**, non si descrive:
   quale colonna o contenuto compare, dove il contenuto si ferma e perché. Un `max-width` senza un motivo è un difetto;
   lo è anche togliere il limite e stirare le tabelle, che allontana il nome dall'importo. Il giudice confronta la pagina
   con questa regola (`giudizio.md`, parte F);
+- **conforme a WCAG AA se la superficie è un'applicazione o uno strumento di lavoro** (`accessibilita.md`): colori, fuoco,
+  aree da toccare e movimento nascono così, perché correggerli dopo cambia l'aspetto approvato. Siti e comunicazione no;
 - con le prove: provata in Chrome MCP con l'input di ogni misura, l'arrivo e il gesto registrati nei due versi e
   misurati con `movimento-visibile.mjs` (`browser.md`, «Il prodotto»); `sequenza.mjs` dà le sequenze ripetibili e il
   video per chi decide;

@@ -20,6 +20,10 @@ contraddetta qui.
 
 ## Priorità
 
+- **WCAG: superato in parte il 26/12/2026.** Il proprietario ha deciso che le interfacce di backoffice, SaaS, ERP e le
+  applicazioni (webapp, miniapp, app mobile) rispettano WCAG AA al 100%, ultima versione
+  (`references/accessibilita.md`). Quanto segue resta valido solo per siti e materiali di comunicazione; per i video in
+  motion graphics si deciderà dopo uno studio (#27).
 - **Niente WCAG.** «Niente wcag perché il risultato deve prediligere l'estetica e la performance per watt.» Prima:
   «wcag aaa deve sparire totalmente dal design system. Non lo voglio più. Ma proprio mai.» WCAG non è un obiettivo,
   una soglia predefinita né una motivazione per escludere o attenuare, a nessun livello, nella skill, nelle regole

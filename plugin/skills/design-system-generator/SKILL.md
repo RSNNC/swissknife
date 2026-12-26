@@ -55,6 +55,7 @@ regressioni (`references/browser.md`, «Il prodotto»).
 | Delega per attività e profilo dell'host | `references/esecuzione.md`, `routing.json` |
 | Il Chrome della skill, Chrome MCP, suono e blocchi di visualizzazione | `references/browser.md` |
 | Requisiti tecnici e completezza, prima di costruire | `references/presidi.md` |
+| WCAG AA: superfici obbligate (applicazioni, backoffice, SaaS, ERP), come entra e come si verifica | `references/accessibilita.md` |
 | Progetto, persone, percorsi e vincoli | `references/progetto.md` |
 | Fasi del lavoro e passaggio dalle evidenze alle scelte | `references/metodo.md` |
 | Scelta dei vincitori, visita, scheda individuale | `references/riferimenti.md` |
@@ -70,7 +71,8 @@ regressioni (`references/browser.md`, «Il prodotto»).
 
 ## Il ciclo
 
-1. Ricostruisci cosa fa il progetto, come e perché. Documenta persone, compiti, superfici, vincoli e lacune. Chiedi
+1. Ricostruisci cosa fa il progetto, come e perché. Documenta persone, compiti, superfici, vincoli e lacune, e per ogni
+   superficie se WCAG AA è obbligatorio (applicazioni, backoffice, SaaS, ERP) o no (siti, comunicazione). Chiedi
    al proprietario che cosa si immagina e scrivilo in `visione.json`: non entra negli incarichi di ricerca, di visita
    e di confronto, ma nella resa dell'aspetto (`references/progetto.md`).
 2. Scegli categorie e vincitori dai compiti. Verifica anno, categoria e riconoscimento. Separa la motivazione
@@ -89,7 +91,8 @@ regressioni (`references/browser.md`, «Il prodotto»).
    proprietario, scritta sui suoi token e componenti (niente congelato) e con il suo catalogo vivo; ogni valore viene
    dalla base, dalla visione o da una scelta dichiarata (`controlla-valori.mjs`). Più direzioni, al massimo tre, solo
    se il proprietario le chiede o dopo una direzione respinta. Movimento ridotto, senza
-   JavaScript, tastiera e testo grande chiedono un ripiego, non escludono. Le scelte non dimostrate si dichiarano
+   JavaScript, tastiera e testo grande chiedono un ripiego, non escludono. Dove WCAG AA è obbligatorio la direzione
+   nasce conforme, senza perdere effetto (`references/accessibilita.md`). Le scelte non dimostrate si dichiarano
    come progettuali; dove l'ambizione lo chiede, inventare è legittimo.
 6. Il cancello: chi non ha reso la direzione la giudica a coppie con i riferimenti più forti
    (`references/giudizio.md`); il proprietario la guarda in video e dal vivo insieme al suo design system
@@ -118,7 +121,8 @@ regressioni (`references/browser.md`, «Il prodotto»).
 10. Guarda tutte le schermate e le sequenze a grandezza utile: la revisione visiva è obbligatoria, con copertura
     dichiarata e risultati scritti mentre si procede. Una matrice senza fallimenti non vede composizione, gerarchia,
     menu stretti o contrasto reso: usa anche `contrasto-qa.mjs` e STRETTO. Prova i gesti in Chrome MCP con l'input
-    del dispositivo, misura ogni movimento con `movimento-visibile.mjs` e correggi ogni caso dello stesso difetto. Le
+    del dispositivo, misura ogni movimento con `movimento-visibile.mjs` e correggi ogni caso dello stesso difetto. Sulle
+    superfici obbligate compila l'elenco dei criteri WCAG A e AA, ognuno con la prova (`references/accessibilita.md`). Le
     nuove verifiche devono riconoscere anche una copia guastata apposta.
 11. Riferisci risultati, limiti e decisioni ancora aperte; `STATO.md` dice in ogni momento fasi, tempi, consumi e
     ciò che resta. Una simulazione non è una prova su hardware reale.

@@ -54,7 +54,12 @@ references' exits, or that jumps where theirs fade, goes unnoticed even if the
 CSS says otherwise). Say in your notes what happens on wide screens (what grows, which column
 or content appears, where the content stops and why) and look at the page at
 1920×1080 and 2560×1440: a `max-width` without a reason is a defect, and so is a
-table merely stretched. Deliver it with its live catalog (`references/catalogo.md`):
+table merely stretched. On applications and work tools (back office, SaaS, ERP,
+web apps, mini apps, mobile apps) the direction is born WCAG AA conformant
+(`references/accessibilita.md`): find the conformant form that keeps the
+effect, never a duller one, and show the owner any real conflict with the
+alternatives you tried. Websites and communication material are exempt.
+Deliver it with its live catalog (`references/catalogo.md`):
 an HTML page built from the same tokens and components where the owner sees and
 touches every element the direction uses (colours and materials, typefaces and
 scale, spacing and shapes, each component in all its states, each motion with a
