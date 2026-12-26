@@ -34,6 +34,16 @@ clumsy, dated, generic, noisy or unbalanced; what it has that the others lack.
 Finally read the idea and answer whether it shows, and which default-style
 traits appear without a winner that justifies them.
 
+Judge how space is used (part F of the sheet), with photos at the widest size
+(2560×1440) and the narrowest, and the SPAZIO lines of
+`esame-impaginazione.mjs` next to them: whether the extra width gives the person
+something or is only left over, whether controls, fields and rows are sized for
+what they hold, and whether each element repeated in every row, message or card
+is worth the space it takes. An element of the approved direction can be
+questioned too: write it as a proposal for the owner, with its cost and what
+would replace it; do not order its correction. A second patch for the same
+element is a sign to review the element, not the case.
+
 Check that it works at both sizes: no horizontal scroll, no clipped or
 overlapping text, the controls respond, the page raises no errors.
 

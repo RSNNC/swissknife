@@ -12,7 +12,7 @@ const tool = fileURLToPath(new URL('./foto.mjs', import.meta.url));
 const configFile = path.join(root, 'metodo.config.mjs');
 const basic = {lingua: 'it-IT', pagine: [{nome: 'home', url: 'it.html'}],
   foto: {misure: ['326x326', '1000x700'], varianti: [{id: 'it', lingua: 'it-IT'}]}};
-assert.equal(pianoFoto(basic, ['chromium', '', 'dispositivi']).misure.length, 15);
+assert.equal(pianoFoto(basic, ['chromium', '', 'dispositivi']).misure.length, 17);
 assert.equal(pianoFoto(basic, []).misure.length, 6);
 for (const override of [
   {misure: ['0x700']}, {misure: ['326x326', '326x326']},

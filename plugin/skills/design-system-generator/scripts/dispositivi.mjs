@@ -16,4 +16,6 @@ export const DISPOSITIVI = [
   {nome: 'Tablet', nota: 'iPad 11″, in verticale', w: 820, h: 1180},
   {nome: 'Tablet girato', nota: 'iPad 11″, in orizzontale', w: 1180, h: 820},
   {nome: 'Computer', nota: 'portatile', w: 1440, h: 900},
+  {nome: 'Monitor', nota: 'Full HD, a tutto schermo', w: 1920, h: 1080},
+  {nome: 'Monitor grande', nota: '27″ a 2560×1440, a tutto schermo', w: 2560, h: 1440},
 ];

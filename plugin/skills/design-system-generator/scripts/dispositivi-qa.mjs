@@ -1,4 +1,4 @@
-// Le pagine del progetto sui quindici dispositivi (dispositivi.mjs), pieghevoli compresi, con il testo al 100%:
+// Le pagine del progetto su tutti i dispositivi (dispositivi.mjs), pieghevoli compresi, con il testo al 100%:
 // l'esame dell'impaginazione più le cose ferme a metà della loro entrata, gli errori della pagina e una foto ciascuna.
 // Una pagina con «dopo» e «inVista» è uno stato: ciò che il gesto apre dev'essere nello schermo e in cima (esame-impaginazione.mjs).
 // Ciò che a una misura il progetto ha deciso di non poter dare si dichiara in «limiti» (lib/comune.mjs): sta a parte.

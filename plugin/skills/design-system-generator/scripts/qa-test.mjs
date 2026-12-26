@@ -1,4 +1,4 @@
-// Controprove dei controlli visivi nel browser: STRETTO, COMPOSIZIONE, COPERTO, ESCE, gli stati in vista e i limiti dichiarati
+// Controprove dei controlli visivi nel browser: STRETTO, COMPOSIZIONE, SPAZIO, COPERTO, ESCE, gli stati in vista e i limiti dichiarati
 // (esame-impaginazione.mjs, dispositivi-qa.mjs, anche ripreso a metà) e il contrasto reso, anche su una pagina che cambia mentre si
 // misura (contrasto-qa.mjs),
 // nei tre motori che si avviano. Ogni controllo deve trovare il difetto messo apposta e tacere sulla pagina pulita.
@@ -60,6 +60,34 @@ try {
     prova(`${m}: COMPOSIZIONE solo con le decisioni del progetto e solo dalla larghezza dichiarata`, () => {
       assert.match(k1.stdout, /colonna · 1440×900[^\n]*\n(?:  .*\n)*?  COMPOSIZIONE main largo 450px su 1440/); assert.match(k1.stdout, /COMPOSIZIONE main \.azione comincia a \d+px/);
       assert.match(k1.stdout, /colonna · 390×844 · testo 100%: pulito/); assert.doesNotMatch(k0.stdout, /COMPOSIZIONE/);
+    });
+    // ---------- SPAZIO ----------
+    // tre copie dello stesso elenco con il menu laterale: bloccata a metà schermo, stirata, e ben disposta su due colonne
+    const righe = Array.from({length: 6}, (_, i) => `<tr><td>Cliente ${i}</td><td style="text-align:right">${i}00 €</td></tr>`).join('');
+    const tabella = `<table style="width:100%;border-collapse:collapse">${righe}</table>`;
+    const lato = '<style>.lato{width:240px;flex:none;height:100vh}@media (max-width:700px){.lato{display:none}}</style>';
+    const guscio = (stile, corpo) => `<div style="display:flex;margin:-24px"><nav class="lato">Menu</nav><main style="flex:1;min-width:0"><div style="${stile}">${corpo}</div></main></div>`;
+    const elenchi = Array.from({length: 4}, () => `<section>${tabella}</section>`).join('');
+    pagina('spazio-bloccata.html', lato, guscio('max-width:900px;margin:0 auto', tabella)); pagina('spazio-stirata.html', lato, guscio('', tabella));
+    pagina('spazio-buona.html', lato, guscio('display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:24px', elenchi));
+    // come un elenco vero: il menu laterale sta dentro main, con la barra larga in cima e un titolo per i lettori di schermo
+    pagina('spazio-dentro.html', `${lato}<style>.vis{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap}@media (max-width:700px){.barra{display:none!important}}</style>`, `<main style="margin:-24px"><h2 class="vis">Navigazione del progetto</h2><div class="barra" style="display:flex;justify-content:space-between"><b>Progetto</b><b>Esci</b></div><div style="display:flex"><div class="lato"><nav>Menu</nav></div><div style="flex:1;min-width:0"><div style="max-width:900px;margin:0 auto">${tabella.repeat(4)}</div></div></div></main>`);
+    const sz = lancia('esame-impaginazione.mjs', ['bloccata', 'stirata', 'buona'].map(x => ({nome: x, url: `spazio-${x}.html`})), [m, 'normale']);
+    const dati = (nome, misura) => { const x = new RegExp(`${nome} · ${misura} · testo 100%: pulito\\n  SPAZIO contenuto \\d+px su (\\d+) \\((\\d+)%\\).*?(?:riga (\\d+)px|\\n)`).exec(sz.stdout); assert.ok(x, `${nome} ${misura}\n${sz.stdout}${sz.stderr}`); return {disponibile: +x[1], percento: +x[2], vuoto: +(x[3] || 0)}; };
+    prova(`${m}: SPAZIO distingue la pagina bloccata, quella stirata e quella ben disposta a 2560 px, senza contarle come difetti`, () => {
+      const [b, s, g] = ['bloccata', 'stirata', 'buona'].map(x => dati(x, '2560×1440'));
+      for (const x of [b, s, g]) assert.equal(x.disponibile, 2320, 'il menu laterale non è spazio disponibile');
+      assert.ok(b.percento < 45, JSON.stringify(b)); assert.ok(s.percento > 95 && s.vuoto > 1900, JSON.stringify(s));
+      assert.ok(g.percento > 95 && g.vuoto < 700, JSON.stringify(g)); assert.equal(sz.status, 0, sz.stdout);
+      assert.match(sz.stdout, /2560×1440: la pagina più stretta è bloccata \(\d+%\); la riga più vuota è in stirata/);
+    });
+    prova(`${m}: SPAZIO non conta il menu laterale dentro main, la barra in cima e i testi nascosti`, () => {
+      const r = lancia('esame-impaginazione.mjs', [{nome: 'dentro', url: 'spazio-dentro.html'}], [m, 'normale', '', '2560x1440']);
+      const x = /SPAZIO contenuto \d+px su (\d+) \((\d+)%\)/.exec(r.stdout); assert.ok(x, r.stdout + r.stderr); assert.equal(+x[1], 2320, x[0]); assert.ok(+x[2] < 45, x[0]);
+    });
+    prova(`${m}: SPAZIO c'è dai 1024 px in su; le misure larghe sono di serie solo al 100%`, () => {
+      dati('buona', '1440×900'); dati('buona', '1920×1080'); assert.doesNotMatch(sz.stdout, /(360×760|820×1180) · testo 100%: pulito\n  SPAZIO/);
+      const z = lancia('esame-impaginazione.mjs', [{nome: 'buona', url: 'spazio-buona.html'}], [m, 'zoom']); assert.match(z.stdout, /1440×900 · zoom 200%/); assert.doesNotMatch(z.stdout, /1920|2560|SPAZIO/);
     });
     // ---------- COPERTO ----------
     const nota = extra => `<main style="position:relative"><p style="width:300px;margin:0">Le frasi che dici restano qui, per ripeterle quando serve di nuovo in riunione.</p>${extra}<div style="height:1400px"></div></main>`;

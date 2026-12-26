@@ -293,6 +293,53 @@ export function esame({escludi = '', zone = '', minimoCaratteri = 12, composizio
   return d;
 }
 
+// SPAZIO: come la pagina usa la larghezza su uno schermo da computer. Sono dati per chi giudica, non difetti: una pagina
+// editoriale può volere il vuoto, uno strumento di lavoro di solito no. L'esame cerca ciò che non ci sta; questo guarda il
+// contrario. Due numeri che si leggono insieme, perché il rimedio sbagliato a uno peggiora l'altro (una tabella stirata
+// occupa tutto e allontana il nome dall'importo):
+// - la larghezza occupata da testi, campi e immagini del contenuto, su quella disponibile (la finestra meno le colonne
+//   laterali: ciò che contiene un nav, un aside o un header, è alto almeno metà schermo e sta a un bordo, anche dentro
+//   main). I bordi sono quelli di quasi tutta l'altezza (dal decimo al novantesimo percentile): una barra in cima larga
+//   quanto lo schermo non nasconde un elenco fermo al centro (26/12/2026: su un sito vero dava 80% invece di circa 50%);
+// - il vuoto più largo dentro una riga (tr, li, role=row, o un contenitore flex o grid alto al massimo 160 px).
+// Il contenuto è il selettore dato, o main, o la pagina. Non vede fondi e bordi: una scheda larga e vuota conta per ciò
+// che contiene. Gira nella pagina; null con una finestra modale aperta o senza niente da misurare.
+export function spazio({contenuto = '', escludi = ''} = {}) {
+  if (document.querySelector('dialog[open]:modal')) return null;
+  const radice = (contenuto && document.querySelector(contenuto)) || document.querySelector('main, [role="main"]') || document.body;
+  const SALTA = ['.sr-only', '.visually-hidden', '.nascosto', '[aria-hidden="true"]', 'script', 'style', 'noscript', '[data-qa-salta]', '[hidden]', '[inert]', escludi].filter(Boolean).join(', ');
+  const vis = el => { for (let e = el; e && e !== document.documentElement; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < .05 || (/hidden|clip/.test(s.overflowX) && e.clientWidth <= 1 && s.display !== 'inline')) return false; } return !el.closest(SALTA); };
+  const nome = el => `${el.tagName.toLowerCase()}${el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : ''}`;
+  const corto = el => el.textContent.trim().replace(/\s+/g, ' ').slice(0, 32);
+  const W = document.documentElement.clientWidth, laterali = [];
+  for (const el of document.querySelectorAll('nav, aside, header, [role="navigation"], [role="complementary"]')) {
+    if (el.contains(radice) || !vis(el)) continue;
+    let col = null;
+    for (let e = el; e && e !== radice && !e.contains(radice); e = e.parentElement) { const q = e.getBoundingClientRect(); if (q.width >= W / 2) break; if (q.width > 0 && q.height >= innerHeight / 2 && (q.left <= 24 || q.right >= W - 24)) col = {el: e, left: q.left, right: q.right}; }
+    if (col && !laterali.some(x => x.el === col.el)) laterali.push(col);
+  }
+  const da = Math.max(0, ...laterali.filter(q => q.left <= 24).map(q => q.right)), a = Math.min(W, ...laterali.filter(q => q.left > 24).map(q => q.left));
+  const disponibile = a - da, pezzi = [];
+  const metti = (el, q) => { if (laterali.some(x => x.el.contains(el))) return; const l = Math.max(q.left, da), r = Math.min(q.right, a); if (r - l > 1 && q.height > 1) pezzi.push({el, l, r, t: q.top, b: q.bottom}); };
+  const tw = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode()) { const n = tw.currentNode; if (!n.textContent.trim() || !vis(n.parentElement)) continue; const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) metti(n.parentElement, q); }
+  for (const el of radice.querySelectorAll('input:not([type="hidden"]), select, textarea, button, img, video, canvas, iframe, svg')) if (vis(el)) metti(el, el.getBoundingClientRect());
+  if (!pezzi.length || disponibile <= 0) return null;
+  const fasce = new Map(); // l'altezza a fasce di 8 px: di ognuna, da dove a dove arriva il contenuto
+  for (const p of pezzi) for (let y = Math.floor(p.t / 8); y * 8 < p.b; y++) { const f = fasce.get(y); fasce.set(y, f ? [Math.min(f[0], p.l), Math.max(f[1], p.r)] : [p.l, p.r]); }
+  const ordina = i => [...fasce.values()].map(f => f[i]).sort((x, y) => x - y), n = fasce.size;
+  const sinistra = ordina(0)[Math.floor((n - 1) * .1)], destra = ordina(1)[Math.ceil((n - 1) * .9)];
+  let vuoto = {px: 0, riga: ''};
+  for (const el of radice.querySelectorAll('*')) {
+    const s = getComputedStyle(el), riga = el.matches('tr, li, [role="row"]') || (/flex|grid/.test(s.display) && el.getBoundingClientRect().height <= 160);
+    if (!riga || !vis(el)) continue;
+    const suoi = pezzi.filter(p => el.contains(p.el)).sort((x, y) => x.l - y.l);
+    for (let i = 1, fine = suoi[0]?.r; i < suoi.length; i++) { const px = Math.round(suoi[i].l - fine); if (px > vuoto.px) vuoto = {px, riga: `${nome(el)} «${corto(el)}»`}; fine = Math.max(fine, suoi[i].r); }
+  }
+  const occupata = Math.round(destra - sinistra);
+  return {occupata, disponibile: Math.round(disponibile), percento: Math.round(100 * occupata / disponibile), sinistra: Math.round(sinistra), destra: Math.round(destra), vuoto};
+}
+
 // Fermo a metà: a riposo, una cosa che ha finito di entrare deve essere com'è senza il movimento. In Firefox una cosa
 // entrata mentre le colonne scorrevano restava storta e mezza trasparente, con l'animazione «finita». Si toglie
 // l'animazione e si confronta: va fatto per ultimo, perché rimettendola l'animazione ripartirebbe.

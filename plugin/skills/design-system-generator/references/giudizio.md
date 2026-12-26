@@ -90,6 +90,27 @@ Un tratto di default senza un riferimento che lo giustifichi è un difetto impor
 ricerca. L'elenco invecchia con i modelli e si aggiorna; chiedere genericamente di «evitare l'aspetto da IA» sposta
 soltanto su un altro default.
 
+### F. Lo spazio (solo per ciò che il progetto produce)
+Un confronto con la direzione a una sola larghezza dice se la pagina è fedele, non se lo spazio è usato bene
+(25/12/2026: un gestionale fedele a 1440 px occupava metà di un monitor da 2560, e se n'è accorto il proprietario).
+Si guardano le foto alla misura più larga, 2560×1440, e a quella più stretta, con le righe SPAZIO di
+`esame-impaginazione.mjs` accanto. I numeri sono dati, non soglie: una pagina editoriale può volere il vuoto, uno
+strumento di lavoro di solito no.
+
+- **F1** Alla misura più larga, lo spazio in più porta qualcosa a chi usa la pagina, o è solo avanzato? La risposta si
+  confronta con ciò che la direzione ha deciso per gli schermi larghi (`direzione.md` §2). Si guardano anche il vuoto
+  dentro le righe, che cresce quando una tabella viene soltanto stirata, i bordi di barra, titolo e contenuto che non
+  coincidono e i pannelli che restano vuoti finché non si sceglie una voce.
+- **F2** Le dimensioni di comandi, campi e righe corrispondono a ciò che contengono e a quanto si usano?
+- **F3** Ogni elemento che si ripete in ogni riga, messaggio o scheda vale lo spazio che prende? Quanto ne prende in
+  tutto alla misura più stretta: i suoi pixel sulla larghezza, e che cosa ne avrebbe il contenuto senza?
+
+Uno spazio avanzato senza motivo, o un elemento ripetuto che costa più di quanto serve, è un problema importante.
+F3 si chiede già sulla prima direzione, quando cambiare costa meno. Vale anche per un elemento già approvato, ma lì il
+giudice non ne ordina la correzione: lo porta al proprietario come proposta (`direzione.md` §6, «Rimettere in
+discussione»). **Il secondo rattoppo è un segnale:** se lo stesso elemento ha già avuto un adattamento per un caso
+particolare (larghezza, testo grande, telefono) e ne chiede un altro, si propone di rivedere l'elemento, non il caso.
+
 ## Il giudizio a coppie
 
 Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più forti dello stesso tipo di superficie:
@@ -102,7 +123,7 @@ Per una direzione o per il risultato, contro ciascuno dei tre riferimenti più f
    generico, rumoroso o sbilanciato? Che cosa ha che gli altri non hanno?
 5. È la versione ricolorata di un riferimento? Se impianto, colori e forme vengono dallo stesso sito è la copia di
    un'identità, anche quando ogni valore ha la sua fonte: è un problema bloccante.
-6. Le voci A ed E per ciò che il progetto ha prodotto.
+6. Le voci A, E ed F per ciò che il progetto ha prodotto.
 7. Quando si giudicano più direzioni: affiancate fra loro, restano diverse in almeno quattro aspetti? Due direzioni
    con lo stesso mondo di colore e la stessa immagine del prodotto sono una direzione sola in due impaginazioni.
 8. Il sistema della direzione: il catalogo si apre e mostra ciò che la proposta usa, con gli stati e i movimenti da
@@ -142,6 +163,7 @@ Oltre alla scheda risponde a queste domande, ognuna con la prova:
   scritta del proprietario è un problema importante, anche se la pagina è bella; una funzione che il progetto non ha
   è bloccante.
 - Quali tratti dello stile di default (parte E) compaiono sotto il primo schermo?
+- Lo spazio regge alla misura più larga e a quella più stretta (parte F), in ogni tratto e non solo nel primo schermo?
 
 ## Il secondo sguardo, dopo le correzioni
 

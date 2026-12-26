@@ -71,6 +71,10 @@ La direzione si **rende**, non si descrive:
 - **in movimento**: ciò che accade all'arrivo e almeno un gesto. Il linguaggio del movimento (che cosa si muove, in
   che ordine, con quali curve e durate) si decide insieme all'impaginazione, non dopo (`movimento.md`);
 - con il prodotto mostrato al lavoro, dove la pagina lo presenta;
+- **con una regola per gli schermi larghi**, scritta nelle note e guardata a 1920×1080 e a 2560×1440: che cosa cresce,
+  quale colonna o contenuto compare, dove il contenuto si ferma e perché. Un `max-width` senza un motivo è un difetto;
+  lo è anche togliere il limite e stirare le tabelle, che allontana il nome dall'importo. Il giudice confronta la pagina
+  con questa regola (`giudizio.md`, parte F);
 - con le prove: provata in Chrome MCP con l'input di ogni misura, l'arrivo e il gesto registrati nei due versi e
   misurati con `movimento-visibile.mjs` (`browser.md`, «Il prodotto»); `sequenza.mjs` dà le sequenze ripetibili e il
   video per chi decide;
@@ -223,6 +227,14 @@ confronto di ogni passo successivo, e il lavoro continua su una copia. Nel primo
 difetti già noti, dalle note di chi l'ha reso e dal giudizio; tutto il resto resta uguale o migliora, e un
 peggioramento è un problema bloccante. `confronta-scelta.mjs` lo misura a ogni passo contro la scelta, non contro la
 copia del passo prima, che può avere già il difetto; le differenze volute si dichiarano con il motivo.
+
+**Rimettere in discussione un elemento approvato.** Che resti fermo non vuol dire che nessuno possa più dirne un difetto.
+Se il giudice o chi costruisce trova che un elemento della direzione approvata costa più di quanto serve
+(`giudizio.md`, F3) o chiede un secondo rattoppo, lo scrive come proposta: che cosa costa, con la foto e la misura, e
+che cosa si farebbe al suo posto. La proposta va al proprietario; finché non decide l'elemento resta com'è, e il giro
+non si ferma ad aspettarlo. Un incarico che scrive «questo resta» dice se l'ha scelto il proprietario, con le sue parole,
+o se viene soltanto dalla direzione (23/12/2026: la colonna delle ore di una chat toglieva circa 80 px a ogni messaggio;
+aveva già due rattoppi, gli incarichi ripetevano «resta», e l'ha vista il proprietario).
 
 **Il sistema cresce con la pagina.** La pagina intera si rende e si completa sopra i token e i componenti della
 direzione scelta. Un valore nuovo entra dal file dei token con il suo ruolo; un pezzo nuovo che torna diventa un

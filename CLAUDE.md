@@ -65,6 +65,10 @@ Un plugin per Claude Code e Codex, con la stessa sorgente per i due host (`plugi
   prima di estendersi, con la scelta del proprietario come termine di confronto (`references/direzione.md`,
   `cancello.mjs`, `confronta-scelta.mjs`, `controlla-direzione.mjs`); `contrasto-qa.mjs` misura il contrasto del testo
   reso.
+  **Lo spazio si giudica (decisione del 26/12/2026, #23 e #25):** le prove arrivano a 2560 px e l'esame misura larghezza
+  occupata e vuoto nelle righe, come dati e senza soglie; la direzione dice che cosa succede sugli schermi larghi e il
+  giudice risponde alla parte F di `references/giudizio.md`. Un elemento già approvato si può contestare, ma solo come
+  proposta: cambia se lo decide il proprietario.
   **Il sistema nasce con la direzione (decisione del 15/11/2026):** la direzione è scritta sui suoi token e
   componenti, senza congelare nulla prima della scelta; la pagina intera è costruita sopra quelli della direzione
   approvata e il catalogo cresce con lei. Al proprietario arrivano sempre insieme la proposta e il suo sistema (file

@@ -242,7 +242,7 @@ senza ridurre la copertura.
 
 Misure, intersezioni e controlli ripetibili restano agli script. I modelli interpretano i dati, guidano le
 visite e prendono decisioni. Non ridurre le 21 dimensioni, le peculiarità, gli effetti, gli stati o tutti i
-15 dispositivi e tre motori per risparmiare token. Riusa le acquisizioni e passa riferimenti alle prove
+dispositivi e i tre motori per risparmiare token. Riusa le acquisizioni e passa riferimenti alle prove
 originali; una sintesi non deve nascondere al modello successivo una peculiarità omessa.
 Per coordinare riuso e correzioni fra incarichi usa `lavoro-incrementale.md`. Tempi e token, quando disponibili
 localmente, aiutano a diagnosticare le ripetizioni: non sono tetti, scadenze dei worker o ragioni per ridurre

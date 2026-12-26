@@ -54,7 +54,10 @@ previous step's copy, which may already carry the defect. A state check looks
 at what the person sees (`references/presidi.md`): where the message sits on
 the screen and what the scene shows, not only its text; walk the keyboard at a
 person's pace and at a fast one. A defect of look that is not yours to decide
-goes into your notes with its photo. After a round of corrections by the
+goes into your notes with its photo. When the same element needs a second
+patch for a particular case (a width, large text, the phone), do not only patch
+it: report it with its cost and propose reviewing the element; an approved one
+changes only if the owner decides so. After a round of corrections by the
 direction role, look again at every width in between. Run all checks on the
 same final files, record their fingerprints before and after the round, and
 turn every defect found by looking into a check that fails on the earlier copy.

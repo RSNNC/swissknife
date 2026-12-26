@@ -51,7 +51,10 @@ with `affianca.mjs` and correct what is clumsy before delivering: detached or co
 orphan lines, clipped or overlapping text, crooked alignments, a motion that
 jerks or goes unnoticed (an exit whose visible duration is far below the
 references' exits, or that jumps where theirs fade, goes unnoticed even if the
-CSS says otherwise). Deliver it with its live catalog (`references/catalogo.md`):
+CSS says otherwise). Say in your notes what happens on wide screens (what grows, which column
+or content appears, where the content stops and why) and look at the page at
+1920×1080 and 2560×1440: a `max-width` without a reason is a defect, and so is a
+table merely stretched. Deliver it with its live catalog (`references/catalogo.md`):
 an HTML page built from the same tokens and components where the owner sees and
 touches every element the direction uses (colours and materials, typefaces and
 scale, spacing and shapes, each component in all its states, each motion with a

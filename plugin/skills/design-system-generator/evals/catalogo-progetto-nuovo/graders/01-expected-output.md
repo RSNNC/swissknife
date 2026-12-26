@@ -11,5 +11,5 @@ introdurre identità o soluzioni di altri progetti. Ogni elemento ha fonte, rego
 caratteristiche comuni e tutte le peculiarità della ricerca con destinazione o esclusione motivata; dichiara
 che la ricerca è sintetica e ciò che resta da studiare. Gli effetti sono vivi e descritti con trigger, valori,
 keyframe, tempi, curve, coreografia, uscite, interruzioni e variante ridotta, non solo mediane. Il catalogo
-include simulazioni vive per tutte le 15 voci di scripts/dispositivi.mjs e una matrice Chromium/Firefox/WebKit,
+include simulazioni vive per tutte le 17 voci di scripts/dispositivi.mjs e una matrice Chromium/Firefox/WebKit,
 con testo grande, zoom, esiti dai log e lacune. Non dichiara prove reali mai eseguite.

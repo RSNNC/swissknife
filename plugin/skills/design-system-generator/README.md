@@ -6,7 +6,7 @@ repertorio estetico da copiare.
 
 La ricerca conserva le schede individuali, l'intersezione delle caratteristiche identiche, tutte le varianti
 e peculiarità, e l'inventario dettagliato del motion design. Il catalogo mostra elementi vivi, tutti gli stati
-e simulazioni di ogni voce di `scripts/dispositivi.mjs` (15), con esiti nei tre motori e limiti dichiarati.
+e simulazioni di ogni voce di `scripts/dispositivi.mjs` (17), con esiti nei tre motori e limiti dichiarati.
 
 ## Strumenti e verifiche
 

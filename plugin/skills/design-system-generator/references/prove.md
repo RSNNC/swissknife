@@ -104,7 +104,7 @@ motori sono pronti anche per il suono e il video: va lanciato dopo ogni preparaz
 
 ## 2. I dispositivi
 
-Tutte le voci di `scripts/dispositivi.mjs` (oggi 15) sono obbligatorie nelle simulazioni vive del catalogo e nella
+Tutte le voci di `scripts/dispositivi.mjs` (oggi 17) sono obbligatorie nelle simulazioni vive del catalogo e nella
 matrice delle prove, nei tre motori. Genera l'elenco da quel file. Un filtro di sviluppo non vale come verifica
 completa; un caso bloccato resta in elenco con il motivo, mai contato come passato. Le viewport non simulano
 integralmente hardware, sensori o cerniere. Le note sulle stime devono restare visibili.
@@ -128,9 +128,12 @@ Pixel CSS del viewport, non dello schermo. Sono simulazioni: la verifica di un m
 | Tablet | 820×1180 | iPad 11″ in verticale |
 | Tablet girato | 1180×820 | |
 | Computer | 1440×900 | portatile |
+| Monitor | 1920×1080 | Full HD, a tutto schermo |
+| Monitor grande | 2560×1440 | 27″ a 2560×1440, a tutto schermo |
 
 L'elenco è in `scripts/dispositivi.mjs`: un elenco solo per tutte le prove. Per l'esame del testo grande bastano tre
-misure (360×760, 820×1180, 1440×900) moltiplicate per i modi; per i dispositivi tutte e quindici al 100%.
+misure (360×760, 820×1180, 1440×900) moltiplicate per i modi, più 1920×1080 e 2560×1440 soltanto al 100%; per i
+dispositivi tutte le voci al 100%.
 
 Le combinazioni richieste sono distinte, non un unico prodotto cartesiano:
 
@@ -156,7 +159,7 @@ dell'aspetto: una correzione guardata a due misure rompe quelle di mezzo.
 sulle soglie, gli stati e gli errori, la tastiera, senza JavaScript, il movimento ridotto, e `confronta-scelta.mjs`
 contro la direzione scelta. La matrice completa parte quando il percorso è approvato e le regole sono estese.
 
-Non estendere automaticamente tutti i modi del testo grande ai quindici dispositivi, né tutti gli stati a ogni
+Non estendere automaticamente tutti i modi del testo grande a tutti i dispositivi, né tutti gli stati a ogni
 combinazione di lingua, input e preferenza. Questo non esonera da una combinazione richiesta dal progetto o
 necessaria per riprodurre un difetto. La revisione visiva copre tutte le schermate e sequenze richieste, senza
 confondere due contesti diversi. Per un piano con più incarichi o correzioni usa `lavoro-incrementale.md`.
@@ -187,6 +190,17 @@ Cerca in tutta la pagina, non solo nella parte in vista:
   finestra, un contenitore più stretto del minimo deciso o la prima azione più in basso del limite deciso. Serve a
   vedere il telefono allargato sul computer quando la direzione ha deciso altro;
 - NON SEGUE IL TESTO DEL SISTEMA (modo `sistema`): la radice non cresce.
+
+**SPAZIO, il contrario di ciò che non ci sta.** Da 1024 px in su, con il testo al 100%, l'esame scrive per ogni pagina
+quanta larghezza occupa il contenuto, su quella che resta tolto il menu laterale (i bordi
+sono quelli di quasi tutta l'altezza: una barra larga in cima non conta), e il vuoto più largo dentro una riga;
+alla fine, per ogni misura, la pagina più stretta e la riga più vuota. Sono dati per il giudice (`giudizio.md`, parte F),
+non difetti: non cambiano l'esito e non hanno soglie. I due numeri si leggono insieme: un contenuto bloccato al centro
+occupa poco, una tabella stirata occupa tutto e svuota le righe. Il contenuto è `main`, o il primo `contenuto` dichiarato
+in `composizione`. Non vede fondi e bordi (una scheda larga e vuota conta per ciò che contiene), un pannello vuoto né i
+bordi che non coincidono: quelli si guardano nelle foto. Se il progetto decide un minimo o l'altezza a cui deve cominciare
+la prima azione, lo dichiara in `composizione` e da lì è un difetto. Un elenco di misure scritto a mano, come quello di
+`soglie.mjs`, sostituisce quelle di serie: aggiungi le due larghe se servono.
 
 **Gli stati sono pagine.** L'esame e i dispositivi guardano ciò che la configurazione elenca: con la sola pagina a
 riposo non vedono una scheda aperta, un menu, un messaggio d'errore. Ogni stato che cambia l'impaginazione è una voce
@@ -253,7 +267,7 @@ Le differenze volute si dichiarano in un file (`--ammesse`), una per causa, e re
 
 Chi giudica guarda le dichiarazioni una per una, con le foto: sono affermazioni di chi ha costruito.
 
-**I dispositivi** (`dispositivi-qa.mjs [motore] [filtro] [dispositivo] [--continua]`): le pagine sui quindici
+**I dispositivi** (`dispositivi-qa.mjs [motore] [filtro] [dispositivo] [--continua]`): le pagine su tutti i
 dispositivi, con le stesse prove e in più le cose ferme a metà della loro entrata (in Firefox una cosa che entra
 mentre le colonne scorrono può restare ferma a metà anche se la sua animazione risulta finita). Le pagine di un
 dispositivo girano insieme (`lavoratori` nella configurazione, 4 di serie; vale anche per l'esame) e ogni caso è

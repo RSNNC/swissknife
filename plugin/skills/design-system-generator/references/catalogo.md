@@ -66,7 +66,7 @@ un video: questi aiutano a documentare, ma non sostituiscono l'effetto funzionan
 
 ## Tutti i dispositivi, visibili nel catalogo
 
-La fonte è `scripts/dispositivi.mjs`: oggi **15 voci**, ciascuna con nome, larghezza, altezza e note. Genera
+La fonte è `scripts/dispositivi.mjs`: oggi **17 voci**, ciascuna con nome, larghezza, altezza e note. Genera
 l'inventario delle simulazioni da quell'elenco, senza ricopiarne una selezione manuale. Ogni composizione
 principale deve essere raggiungibile in ogni viewport: cornici vive, non solo screenshot o sagome vuote.
 Un selettore può evitare di caricare tutte le scene insieme, ma deve esporre l'intero elenco e il contenuto reale.
@@ -83,7 +83,7 @@ Dichiara cosa è simulato e cosa è stato provato su hardware reale, per ciascun
 - Ogni caratteristica comune e ogni peculiarità ha una destinazione, oppure un'esclusione motivata nella matrice.
 - L'inventario di effetti e animazioni include entrate, uscite, interruzioni, scene e varianti osservate; le lacune
   della ricerca e della misura sono esplicite. Le mediane non hanno sostituito i dettagli.
-- Le anteprime coprono persone, compiti e superfici; tutte le 15 voci dell'elenco sono presenti nelle simulazioni.
+- Le anteprime coprono persone, compiti e superfici; tutte le voci dell'elenco sono presenti nelle simulazioni.
 - Token, componenti e catalogo usano la stessa fonte; i vincoli autorizzati sono rispettati.
 - Ogni esito ha evidenza e data; un caso bloccato non è segnato come passato.
 - Il catalogo è stato aperto e provato nei formati di consegna, incluse le sue simulazioni e i controlli motion.
